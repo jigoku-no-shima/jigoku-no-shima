@@ -1,0 +1,10 @@
+# Godot editor cache and generated files
+.godot/
+*.translation
+
+# Blender autosave backups
+*.blend1
+*.blend2
+
+.DS_Store
+Thumbs.db
