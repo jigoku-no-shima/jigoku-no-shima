@@ -1,0 +1,47 @@
+class_name Player
+extends CharacterBody3D
+
+@onready var armature: Node3D = $Armature
+@onready var spring_arm_pivot: Node3D = $SpringArmPivot
+@onready var spring_arm:  SpringArm3D = $SpringArmPivot/SpringArm3D
+@onready var anim_tree: AnimationTree = $AnimationTree
+
+@export var walk_speed: float = 3.0
+@export var run_speed: float = 6.5
+@export var jump_velocity: float = 4.5
+
+const LERP_VAL := 0.15
+const MOUSE_SENSITIVITY := 0.005
+
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("quit"):
+		get_tree().quit()
+		
+	if event is InputEventMouseMotion:
+		spring_arm_pivot.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
+		spring_arm.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
+		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PI/4, PI/4)
+		
+func get_move_direction() -> Vector3:
+	var input_dir := Input.get_vector("left", "right", "forward", "back")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	return direction.rotated(Vector3.UP, spring_arm_pivot.rotation.y)
+
+func apply_gravity(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+func apply_movement(direction: Vector3, move_speed: float) -> void:
+	if direction:
+		velocity.x = lerp(velocity.x, direction.x * move_speed, LERP_VAL)
+		velocity.z = lerp(velocity.z, direction.z * move_speed, LERP_VAL)
+		armature.rotation.y = lerp_angle(armature.rotation.y, atan2(-velocity.x, -velocity.z), LERP_VAL)
+	else:
+		velocity.x = lerp(velocity.x, 0.0, LERP_VAL)
+		velocity.z = lerp(velocity.z, 0.0, LERP_VAL)
+func update_run_blend() -> void:
+	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed)

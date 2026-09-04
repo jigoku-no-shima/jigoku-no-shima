@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://bdvg1p8ktvswu"]
+
+[ext_resource type="PackedScene" uid="uid://kot51yr4igfl" path="res://assets/models/character1.glb" id="1_ui45g"]
+[ext_resource type="Script" uid="uid://6gm8jockd2u3" path="res://systems/character_1.gd" id="2_f06a8"]
+[ext_resource type="Texture2D" uid="uid://oj3ouc8xxwqd" path="res://assets/uv_textures/character1_Uv.png" id="3_l82gq"]
+[ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://systems/state_machine.gd" id="4_tfkyx"]
+[ext_resource type="Script" uid="uid://b0d14vop4p5rw" path="res://systems/idle_state.gd" id="5_w2t02"]
+[ext_resource type="Script" uid="uid://b8wvnvrvmq5bw" path="res://systems/run_state.gd" id="6_o12to"]
+[ext_resource type="Script" uid="uid://c0mt644u4bfw4" path="res://systems/walk_state.gd" id="6_w2t02"]
+[ext_resource type="Script" uid="uid://c0pvuqk0ogdas" path="res://systems/jump_state.gd" id="7_aclxv"]
+[ext_resource type="Script" uid="uid://gj8smhi4beov" path="res://systems/fall_state.gd" id="8_4ugrg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0e3c"]
+albedo_texture = ExtResource("3_l82gq")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
+radius = 0.3
+height = 0.9760742
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f06a8"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l82gq"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_pw62m"]
+min_space = 0.0
+blend_point_0/node = SubResource("AnimationNodeAnimation_f06a8")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"idle"
+blend_point_1/node = SubResource("AnimationNodeAnimation_l82gq")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"walk"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3t8gh"]
+nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_pw62m")
+nodes/BlendSpace1D/position = Vector2(-64, 64)
+node_connections = [&"output", 0, &"BlendSpace1D"]
+
+[node name="character1" unique_id=1738031119 instance=ExtResource("1_ui45g")]
+script = ExtResource("2_f06a8")
+run_speed = 6.5
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1508808048) index="0" unique_id=1039803095]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+bones/0/position = Vector3(-9.757049e-12, 0.3768904, 5.776206e-08)
+bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634703e-10, 0.9999965)
+bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
+bones/2/rotation = Quaternion(0.0009785714, 0.002466917, -0.92951334, 0.3687791)
+bones/3/rotation = Quaternion(3.2091026e-07, 2.4808367e-07, -0.16993271, 0.98545575)
+bones/4/rotation = Quaternion(0.003571454, 0.08384004, 0.9963669, -0.014532121)
+bones/5/rotation = Quaternion(-0.21588852, 2.3054246e-05, -0.028231371, 0.9760098)
+bones/6/rotation = Quaternion(0.6031016, 0.010916093, 0.010730333, 0.7975175)
+bones/7/rotation = Quaternion(0.0009784374, -0.00246697, 0.9295001, 0.3688122)
+bones/8/rotation = Quaternion(3.2079546e-07, -2.480595e-07, 0.16993277, 0.98545575)
+bones/9/rotation = Quaternion(-0.0035716582, 0.08384029, 0.9963669, 0.014532152)
+bones/10/rotation = Quaternion(-0.21588919, -2.3067285e-05, 0.028231425, 0.97600967)
+bones/11/rotation = Quaternion(0.6031019, -0.010916063, -0.010730388, 0.7975174)
+bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
+bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
+bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
+
+[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=2056290942]
+surface_material_override/0 = SubResource("StandardMaterial3D_w0e3c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1357302566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4880371, 0)
+shape = SubResource("CapsuleShape3D_3t8gh")
+
+[node name="SpringArmPivot" type="Node3D" parent="." index="3" unique_id=697132035]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="SpringArmPivot" index="0" unique_id=1634603803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7697315, 0)
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArmPivot/SpringArm3D" index="0" unique_id=1105388876]
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="4" unique_id=573575354]
+tree_root = SubResource("AnimationNodeBlendTree_3t8gh")
+anim_player = NodePath("../AnimationPlayer")
+parameters/BlendSpace1D/blend_position = 0.0
+
+[node name="StateMachine" type="Node" parent="." index="5" unique_id=1479599102]
+script = ExtResource("4_tfkyx")
+print_state_changes = true
+
+[node name="Idle" type="Node" parent="StateMachine" index="0" unique_id=1798516793]
+script = ExtResource("5_w2t02")
+
+[node name="Walk" type="Node" parent="StateMachine" index="1" unique_id=1328635131]
+script = ExtResource("6_w2t02")
+
+[node name="Run" type="Node" parent="StateMachine" index="2" unique_id=1106100284]
+script = ExtResource("6_o12to")
+
+[node name="Jump" type="Node" parent="StateMachine" index="3" unique_id=1953117448]
+script = ExtResource("7_aclxv")
+
+[node name="Fall" type="Node" parent="StateMachine" index="4" unique_id=1339154002]
+script = ExtResource("8_4ugrg")
