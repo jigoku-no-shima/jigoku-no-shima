@@ -8,9 +8,12 @@ var balance: int:
 	get:
 		return _balance
 
+func _ready() -> void:
+	Save.register("money", self)
+
 func can_afford(amount: int) -> bool:
 	return amount >= 0 and amount <= _balance
-	
+
 func add(amount: int) -> void:
 	if amount < 0:
 		push_error("Money.add expects a non-negative amount")
@@ -40,3 +43,9 @@ func set_balance(value: int) -> void:
 		return
 	_balance = value
 	balance_changed.emit(_balance)
+
+func save_state() -> Dictionary:
+	return {"balance": _balance}
+
+func load_state(data: Dictionary) -> void:
+	set_balance(int(data.get("balance", 0)))

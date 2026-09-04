@@ -12,11 +12,14 @@ config_version=5
 
 config/name="Jigoku No Shima"
 run/main_scene="uid://cfo3elytaapmj"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Jigoku No Shima"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
+Save="*uid://fs6crxiptwe4"
 Money="*uid://cr3q0xisqmex6"
 
 [input]
