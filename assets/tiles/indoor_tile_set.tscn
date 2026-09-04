@@ -1,5 +1,5 @@
 [gd_scene format=3 uid="uid://bi7ixbbuk4ckp"]
 
-[ext_resource type="PackedScene" uid="uid://pa6m6d3r4ds5" path="res://indoor_tile_set.glb" id="1_v2doq"]
+[ext_resource type="PackedScene" uid="uid://pa6m6d3r4ds5" path="res://assets/tiles/indoor_tile_set.glb" id="1_v2doq"]
 
 [node name="indoor_tile_set" unique_id=134231004 instance=ExtResource("1_v2doq")]

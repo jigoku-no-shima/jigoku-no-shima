@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8aqy8os4oxat"]
 
-[ext_resource type="PackedScene" uid="uid://bdvg1p8ktvswu" path="res://character_1.tscn" id="1_f3sb7"]
-[ext_resource type="MeshLibrary" uid="uid://d3dgpw6uiq1hm" path="res://indoor_tileset.tres" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://bdvg1p8ktvswu" path="res://scenes/character_1.tscn" id="1_f3sb7"]
+[ext_resource type="MeshLibrary" uid="uid://d3dgpw6uiq1hm" path="res://assets/tiles/indoor_tileset.tres" id="2_fj7yv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

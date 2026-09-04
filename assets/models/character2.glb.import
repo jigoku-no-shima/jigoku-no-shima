@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://blgtgtwjyx8fp"
-path="res://.godot/imported/samurai.glb-5a209ba5cfa694a7b5a953959dcdd598.scn"
+path="res://.godot/imported/character2.glb-1f3157defb24bd689d42e9eba32a95aa.scn"
 
 [deps]
 
-source_file="res://samurai.glb"
-dest_files=["res://.godot/imported/samurai.glb-5a209ba5cfa694a7b5a953959dcdd598.scn"]
+source_file="res://assets/models/character2.glb"
+dest_files=["res://.godot/imported/character2.glb-1f3157defb24bd689d42e9eba32a95aa.scn"]
 
 [params]
 
