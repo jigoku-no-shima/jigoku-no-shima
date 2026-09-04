@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://c0mt644u4bfw4" path="res://characters/player/states/walk_state.gd" id="6_w2t02"]
 [ext_resource type="Script" uid="uid://c0pvuqk0ogdas" path="res://characters/player/states/jump_state.gd" id="7_aclxv"]
 [ext_resource type="Script" uid="uid://gj8smhi4beov" path="res://characters/player/states/fall_state.gd" id="8_4ugrg"]
-[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://systems/stats_component.gd" id="10_o12to"]
-[ext_resource type="Resource" uid="uid://bcm855ta40dlm" path="res://data/player_stats.tres" id="11_aclxv"]
+[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://combat/stats_component.gd" id="10_o12to"]
+[ext_resource type="Resource" uid="uid://bcm855ta40dlm" path="res://combat/player_stats.tres" id="11_aclxv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0e3c"]
 albedo_texture = ExtResource("3_l82gq")
