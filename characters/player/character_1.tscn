@@ -9,6 +9,8 @@
 [ext_resource type="Script" uid="uid://c0mt644u4bfw4" path="res://characters/player/states/walk_state.gd" id="6_w2t02"]
 [ext_resource type="Script" uid="uid://c0pvuqk0ogdas" path="res://characters/player/states/jump_state.gd" id="7_aclxv"]
 [ext_resource type="Script" uid="uid://gj8smhi4beov" path="res://characters/player/states/fall_state.gd" id="8_4ugrg"]
+[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://systems/stats_component.gd" id="10_o12to"]
+[ext_resource type="Resource" uid="uid://bcm855ta40dlm" path="res://data/player_stats.tres" id="11_aclxv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0e3c"]
 albedo_texture = ExtResource("3_l82gq")
@@ -39,23 +41,22 @@ node_connections = [&"output", 0, &"BlendSpace1D"]
 
 [node name="character1" unique_id=1738031119 instance=ExtResource("1_ui45g")]
 script = ExtResource("2_f06a8")
-run_speed = 6.5
 
 [node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1508808048) index="0" unique_id=1039803095]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-9.757049e-12, 0.3768904, 5.776206e-08)
+bones/0/position = Vector3(-2.9949981e-12, 0.38223425, 5.7831176e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634703e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.0009785714, 0.002466917, -0.92951334, 0.3687791)
-bones/3/rotation = Quaternion(3.2091026e-07, 2.4808367e-07, -0.16993271, 0.98545575)
-bones/4/rotation = Quaternion(0.003571454, 0.08384004, 0.9963669, -0.014532121)
-bones/5/rotation = Quaternion(-0.21588852, 2.3054246e-05, -0.028231371, 0.9760098)
-bones/6/rotation = Quaternion(0.6031016, 0.010916093, 0.010730333, 0.7975175)
-bones/7/rotation = Quaternion(0.0009784374, -0.00246697, 0.9295001, 0.3688122)
-bones/8/rotation = Quaternion(3.2079546e-07, -2.480595e-07, 0.16993277, 0.98545575)
-bones/9/rotation = Quaternion(-0.0035716582, 0.08384029, 0.9963669, 0.014532152)
-bones/10/rotation = Quaternion(-0.21588919, -2.3067285e-05, 0.028231425, 0.97600967)
-bones/11/rotation = Quaternion(0.6031019, -0.010916063, -0.010730388, 0.7975174)
+bones/2/rotation = Quaternion(0.00094839075, 0.0024786752, -0.9339453, 0.3574062)
+bones/3/rotation = Quaternion(3.2110077e-07, 2.4783836e-07, -0.16921258, 0.9855796)
+bones/4/rotation = Quaternion(0.0036426838, 0.047204394, 0.99883294, -0.00955828)
+bones/5/rotation = Quaternion(-0.12263285, 2.343833e-05, -0.01603649, 0.9923225)
+bones/6/rotation = Quaternion(0.5559682, 0.0069157523, 0.004105196, 0.83116466)
+bones/7/rotation = Quaternion(0.0009482568, -0.0024787262, 0.9339324, 0.35743973)
+bones/8/rotation = Quaternion(3.2098598e-07, -2.4781428e-07, 0.1692127, 0.98557955)
+bones/9/rotation = Quaternion(-0.0036428885, 0.04720488, 0.99883294, 0.0095583415)
+bones/10/rotation = Quaternion(-0.122634076, -2.3453147e-05, 0.016036628, 0.9923224)
+bones/11/rotation = Quaternion(0.5559688, -0.006915749, -0.004105297, 0.8311643)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
@@ -98,3 +99,8 @@ script = ExtResource("7_aclxv")
 
 [node name="Fall" type="Node" parent="StateMachine" index="4" unique_id=1339154002]
 script = ExtResource("8_4ugrg")
+
+[node name="StatsComponent" type="Node" parent="." index="6" unique_id=1078592235]
+script = ExtResource("10_o12to")
+base_stats = ExtResource("11_aclxv")
+metadata/_custom_type_script = "uid://cxijn7rar0rtx"
