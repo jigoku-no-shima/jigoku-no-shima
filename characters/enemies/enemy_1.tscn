@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://gt42o3rc6gnw"]
+
+[ext_resource type="Script" uid="uid://cee3kcvbu0d17" path="res://combat/enemy_1.gd" id="1_sw221"]
+[ext_resource type="PackedScene" uid="uid://blgtgtwjyx8fp" path="res://characters/npcs/character2.glb" id="2_urx4y"]
+[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://combat/stats_component.gd" id="3_7ypmt"]
+[ext_resource type="Resource" uid="uid://4v337yk8kgb8" path="res://combat/enemy_stats.tres" id="4_jqeeg"]
+[ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://combat/hurtbox_component.gd" id="5_urx4y"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
+radius = 0.46435547
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pkmd4"]
+radius = 0.464
+
+[node name="Enemy" type="CharacterBody3D" unique_id=342421787]
+script = ExtResource("1_sw221")
+
+[node name="character2" parent="." unique_id=1185948977 instance=ExtResource("2_urx4y")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1218916784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_3t8gh")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1682929582]
+script = ExtResource("3_7ypmt")
+base_stats = ExtResource("4_jqeeg")
+metadata/_custom_type_script = "uid://cxijn7rar0rtx"
+
+[node name="HurtboxComponent" type="Area3D" parent="." unique_id=527959227 node_paths=PackedStringArray("stats")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("5_urx4y")
+stats = NodePath("../StatsComponent")
+metadata/_custom_type_script = "uid://cftp1ir1vkq5n"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent" unique_id=30144347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_pkmd4")

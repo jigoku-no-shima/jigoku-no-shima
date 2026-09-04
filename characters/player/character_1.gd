@@ -5,6 +5,8 @@ extends CharacterBody3D
 @onready var spring_arm_pivot: Node3D = $SpringArmPivot
 @onready var spring_arm:  SpringArm3D = $SpringArmPivot/SpringArm3D
 @onready var anim_tree: AnimationTree = $AnimationTree
+@onready var stats: StatsComponent = $StatsComponent
+@onready var hitbox: HitboxComponent = $Armature/HitboxComponent
 
 @export var walk_speed: float = 3.0
 @export var run_speed: float = 6.5

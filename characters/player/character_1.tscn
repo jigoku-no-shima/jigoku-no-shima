@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://kot51yr4igfl" path="res://characters/player/character1.glb" id="1_ui45g"]
 [ext_resource type="Script" uid="uid://6gm8jockd2u3" path="res://characters/player/character_1.gd" id="2_f06a8"]
 [ext_resource type="Texture2D" uid="uid://oj3ouc8xxwqd" path="res://characters/player/character1_Uv.png" id="3_l82gq"]
+[ext_resource type="Script" uid="uid://dkqn4mn83pps" path="res://combat/hitbox_component.gd" id="4_ailor"]
 [ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://characters/player/states/state_machine.gd" id="4_tfkyx"]
 [ext_resource type="Script" uid="uid://b0d14vop4p5rw" path="res://characters/player/states/idle_state.gd" id="5_w2t02"]
 [ext_resource type="Script" uid="uid://b8wvnvrvmq5bw" path="res://characters/player/states/run_state.gd" id="6_o12to"]
@@ -10,10 +11,15 @@
 [ext_resource type="Script" uid="uid://c0pvuqk0ogdas" path="res://characters/player/states/jump_state.gd" id="7_aclxv"]
 [ext_resource type="Script" uid="uid://gj8smhi4beov" path="res://characters/player/states/fall_state.gd" id="8_4ugrg"]
 [ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://combat/stats_component.gd" id="10_o12to"]
+[ext_resource type="Script" uid="uid://cje7nnoel5sr5" path="res://characters/player/states/attack_state.gd" id="11_52qrr"]
 [ext_resource type="Resource" uid="uid://bcm855ta40dlm" path="res://combat/player_stats.tres" id="11_aclxv"]
+[ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://combat/hurtbox_component.gd" id="13_52qrr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0e3c"]
 albedo_texture = ExtResource("3_l82gq")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3t8gh"]
+size = Vector3(0.2067604, 0.4489746, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
 radius = 0.3
@@ -39,30 +45,45 @@ nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_pw62m")
 nodes/BlendSpace1D/position = Vector2(-64, 64)
 node_connections = [&"output", 0, &"BlendSpace1D"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pkmd4"]
+radius = 0.3
+height = 0.9760132
+
 [node name="character1" unique_id=1738031119 instance=ExtResource("1_ui45g")]
 script = ExtResource("2_f06a8")
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1508808048) index="0" unique_id=1039803095]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(2027070779) index="0" unique_id=38335384]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-2.9949981e-12, 0.38223425, 5.7831176e-08)
+bones/0/position = Vector3(-9.250664e-12, 0.37729058, 5.776386e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634703e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.00094839075, 0.0024786752, -0.9339453, 0.3574062)
-bones/3/rotation = Quaternion(3.2110077e-07, 2.4783836e-07, -0.16921258, 0.9855796)
-bones/4/rotation = Quaternion(0.0036426838, 0.047204394, 0.99883294, -0.00955828)
-bones/5/rotation = Quaternion(-0.12263285, 2.343833e-05, -0.01603649, 0.9923225)
-bones/6/rotation = Quaternion(0.5559682, 0.0069157523, 0.004105196, 0.83116466)
-bones/7/rotation = Quaternion(0.0009482568, -0.0024787262, 0.9339324, 0.35743973)
-bones/8/rotation = Quaternion(3.2098598e-07, -2.4781428e-07, 0.1692127, 0.98557955)
-bones/9/rotation = Quaternion(-0.0036428885, 0.04720488, 0.99883294, 0.0095583415)
-bones/10/rotation = Quaternion(-0.122634076, -2.3453147e-05, 0.016036628, 0.9923224)
-bones/11/rotation = Quaternion(0.5559688, -0.006915749, -0.004105297, 0.8311643)
+bones/2/rotation = Quaternion(0.00097633863, 0.0024678016, -0.92984676, 0.36793777)
+bones/3/rotation = Quaternion(3.209284e-07, 2.4806027e-07, -0.16986406, 0.98546755)
+bones/4/rotation = Quaternion(0.0035748037, 0.081738345, 0.9965457, -0.014245893)
+bones/5/rotation = Quaternion(-0.210551, 2.3082306e-05, -0.027533393, 0.97719514)
+bones/6/rotation = Quaternion(0.6004272, 0.010684466, 0.010348482, 0.799541)
+bones/7/rotation = Quaternion(0.00097620505, -0.002467854, 0.92983353, 0.367971)
+bones/8/rotation = Quaternion(3.208136e-07, -2.4803614e-07, 0.16986413, 0.98546755)
+bones/9/rotation = Quaternion(-0.0035750077, 0.0817386, 0.9965457, 0.014245923)
+bones/10/rotation = Quaternion(-0.2105517, -2.309517e-05, 0.027533453, 0.97719496)
+bones/11/rotation = Quaternion(0.6004275, -0.010684434, -0.010348541, 0.799541)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
 
-[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=2056290942]
+[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=720790361]
 surface_material_override/0 = SubResource("StandardMaterial3D_w0e3c")
+
+[node name="HitboxComponent" type="Area3D" parent="Armature" parent_id_path=PackedInt32Array(2027070779) index="1" unique_id=937313198 node_paths=PackedStringArray("stats")]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_ailor")
+stats = NodePath("../../StatsComponent")
+metadata/_custom_type_script = "uid://dkqn4mn83pps"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/HitboxComponent" index="0" unique_id=1907190630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009403229, 0.7244873, -1)
+shape = SubResource("BoxShape3D_3t8gh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1357302566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4880371, 0)
@@ -100,7 +121,21 @@ script = ExtResource("7_aclxv")
 [node name="Fall" type="Node" parent="StateMachine" index="4" unique_id=1339154002]
 script = ExtResource("8_4ugrg")
 
+[node name="Attack" type="Node" parent="StateMachine" index="5" unique_id=27574259]
+script = ExtResource("11_52qrr")
+
 [node name="StatsComponent" type="Node" parent="." index="6" unique_id=1078592235]
 script = ExtResource("10_o12to")
 base_stats = ExtResource("11_aclxv")
 metadata/_custom_type_script = "uid://cxijn7rar0rtx"
+
+[node name="HurtboxComponent" type="Area3D" parent="." index="7" unique_id=2137325419 node_paths=PackedStringArray("stats")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("13_52qrr")
+stats = NodePath("../StatsComponent")
+metadata/_custom_type_script = "uid://cftp1ir1vkq5n"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent" index="0" unique_id=683773361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4880066, 0)
+shape = SubResource("CapsuleShape3D_pkmd4")
