@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://bdvg1p8ktvswu"]
 
-[ext_resource type="PackedScene" uid="uid://kot51yr4igfl" path="res://assets/models/character1.glb" id="1_ui45g"]
-[ext_resource type="Script" uid="uid://6gm8jockd2u3" path="res://systems/character_1.gd" id="2_f06a8"]
-[ext_resource type="Texture2D" uid="uid://oj3ouc8xxwqd" path="res://assets/uv_textures/character1_Uv.png" id="3_l82gq"]
-[ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://systems/state_machine.gd" id="4_tfkyx"]
-[ext_resource type="Script" uid="uid://b0d14vop4p5rw" path="res://systems/idle_state.gd" id="5_w2t02"]
-[ext_resource type="Script" uid="uid://b8wvnvrvmq5bw" path="res://systems/run_state.gd" id="6_o12to"]
-[ext_resource type="Script" uid="uid://c0mt644u4bfw4" path="res://systems/walk_state.gd" id="6_w2t02"]
-[ext_resource type="Script" uid="uid://c0pvuqk0ogdas" path="res://systems/jump_state.gd" id="7_aclxv"]
-[ext_resource type="Script" uid="uid://gj8smhi4beov" path="res://systems/fall_state.gd" id="8_4ugrg"]
+[ext_resource type="PackedScene" uid="uid://kot51yr4igfl" path="res://characters/player/character1.glb" id="1_ui45g"]
+[ext_resource type="Script" uid="uid://6gm8jockd2u3" path="res://characters/player/character_1.gd" id="2_f06a8"]
+[ext_resource type="Texture2D" uid="uid://oj3ouc8xxwqd" path="res://characters/player/character1_Uv.png" id="3_l82gq"]
+[ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://characters/player/states/state_machine.gd" id="4_tfkyx"]
+[ext_resource type="Script" uid="uid://b0d14vop4p5rw" path="res://characters/player/states/idle_state.gd" id="5_w2t02"]
+[ext_resource type="Script" uid="uid://b8wvnvrvmq5bw" path="res://characters/player/states/run_state.gd" id="6_o12to"]
+[ext_resource type="Script" uid="uid://c0mt644u4bfw4" path="res://characters/player/states/walk_state.gd" id="6_w2t02"]
+[ext_resource type="Script" uid="uid://c0pvuqk0ogdas" path="res://characters/player/states/jump_state.gd" id="7_aclxv"]
+[ext_resource type="Script" uid="uid://gj8smhi4beov" path="res://characters/player/states/fall_state.gd" id="8_4ugrg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0e3c"]
 albedo_texture = ExtResource("3_l82gq")

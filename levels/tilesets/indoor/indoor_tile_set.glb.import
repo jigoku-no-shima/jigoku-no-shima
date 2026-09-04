@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://pa6m6d3r4ds5"
-path="res://.godot/imported/indoor_tile_set.glb-57e582e4452591cb2dff8684c6bf9926.scn"
+path="res://.godot/imported/indoor_tile_set.glb-b502f6dd77380c6feebecefbd6995c9d.scn"
 
 [deps]
 
-source_file="res://assets/tiles/indoor_tile_set.glb"
-dest_files=["res://.godot/imported/indoor_tile_set.glb-57e582e4452591cb2dff8684c6bf9926.scn"]
+source_file="res://levels/tilesets/indoor/indoor_tile_set.glb"
+dest_files=["res://.godot/imported/indoor_tile_set.glb-b502f6dd77380c6feebecefbd6995c9d.scn"]
 
 [params]
 
