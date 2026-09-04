@@ -8,3 +8,6 @@
 
 .DS_Store
 Thumbs.db
+
+# Godot per-machine project setting overrides
+override.cfg
