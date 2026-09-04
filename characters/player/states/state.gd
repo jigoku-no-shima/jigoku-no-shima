@@ -1,7 +1,7 @@
 class_name State
 extends Node
 
-var player: Player
+var actor: CharacterBody3D
 var state_machine: StateMachine
 
 func enter(_previous_state: State) -> void:

@@ -15,7 +15,7 @@ func _ready() -> void:
 	for child in get_children():
 		if child is State:
 			_states[child.name] = child
-			child.player = owner
+			child.actor = owner
 			child.state_machine = self
 	if initial_state == null and not _states.is_empty():
 		initial_state = _states.values().front()
