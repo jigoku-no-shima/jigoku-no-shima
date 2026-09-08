@@ -11,9 +11,9 @@ func physics_update(delta: float) -> void:
 		state_machine.change_state(&"Fall")
 	elif Input.is_action_just_pressed("jump"):
 		state_machine.change_state(&"Jump")
-	elif  Input.is_action_just_pressed("attack"):
+	elif Input.is_action_just_pressed("attack"):
 		state_machine.change_state(&"Attack")
 	elif direction == Vector3.ZERO:
 		state_machine.change_state(&"Idle")
-	elif Input.is_action_just_pressed("run"):
+	elif Input.is_action_pressed("run"):
 		state_machine.change_state(&"Run")

@@ -23,6 +23,8 @@ func _ready() -> void:
 	
 	current_state = initial_state
 	current_state.enter(null)
+	if print_state_changes:
+		print("%s: (start) -> %s" % [owner.name, current_state.name])
 
 func _physics_process(delta: float) -> void:
 	current_state.physics_update(delta)
@@ -45,4 +47,4 @@ func change_state(state_name: StringName) -> void:
 	
 	state_changed.emit(previous, current_state)
 	if print_state_changes:
-		print("State: %s -> %s" % [previous.name, current_state.name])
+		print("%s: %s -> %s" % [owner.name, previous.name, current_state.name])

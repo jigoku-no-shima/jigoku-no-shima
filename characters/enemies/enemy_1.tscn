@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://combat/stats_component.gd" id="3_7ypmt"]
 [ext_resource type="Resource" uid="uid://4v337yk8kgb8" path="res://combat/enemy_stats.tres" id="4_jqeeg"]
 [ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://combat/hurtbox_component.gd" id="5_urx4y"]
+[ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://characters/player/states/state_machine.gd" id="6_jqeeg"]
+[ext_resource type="Script" uid="uid://dk0w2nlrmqnau" path="res://characters/enemies/states/enemy_idle_state.gd" id="7_71ayj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
 radius = 0.46435547
@@ -36,3 +38,11 @@ metadata/_custom_type_script = "uid://cftp1ir1vkq5n"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent" unique_id=30144347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_pkmd4")
+
+[node name="StateMachine" type="Node" parent="." unique_id=152406274 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("6_jqeeg")
+initial_state = NodePath("Idle")
+print_state_changes = true
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1497806516]
+script = ExtResource("7_71ayj")
