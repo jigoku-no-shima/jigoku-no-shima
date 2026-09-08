@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://gt42o3rc6gnw"]
 
-[ext_resource type="Script" uid="uid://cee3kcvbu0d17" path="res://combat/enemy_1.gd" id="1_sw221"]
+[ext_resource type="Script" uid="uid://cee3kcvbu0d17" path="res://characters/enemies/enemy_1.gd" id="1_sw221"]
 [ext_resource type="PackedScene" uid="uid://blgtgtwjyx8fp" path="res://characters/npcs/character2.glb" id="2_urx4y"]
-[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://combat/stats_component.gd" id="3_7ypmt"]
-[ext_resource type="Resource" uid="uid://4v337yk8kgb8" path="res://combat/enemy_stats.tres" id="4_jqeeg"]
-[ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://combat/hurtbox_component.gd" id="5_urx4y"]
-[ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://characters/player/states/state_machine.gd" id="6_jqeeg"]
+[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://systems/stats/stats_component.gd" id="3_7ypmt"]
+[ext_resource type="Resource" uid="uid://4v337yk8kgb8" path="res://characters/enemies/enemy_stats.tres" id="4_jqeeg"]
+[ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://systems/combat/hurtbox_component.gd" id="5_urx4y"]
+[ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://systems/state_machine/state_machine.gd" id="6_jqeeg"]
 [ext_resource type="Script" uid="uid://dk0w2nlrmqnau" path="res://characters/enemies/states/enemy_idle_state.gd" id="7_71ayj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
