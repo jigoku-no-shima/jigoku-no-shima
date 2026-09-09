@@ -8,17 +8,22 @@ extends CharacterBody3D
 @onready var stats: StatsComponent = $StatsComponent
 @onready var hitbox: HitboxComponent = $Armature/HitboxComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
+@onready var state_machine: StateMachine = $StateMachine
 
 @export var walk_speed: float = 3.0
 @export var run_speed: float = 6.5
 @export var jump_velocity: float = 4.5
+@export var death_linger: float = 2.0
+@export var respawn_point: Node3D
 
 const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
 
+var _spawn_position: Vector3
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	_spawn_position = global_position
 	hurtbox.hit_received.connect(_on_hit_received)
 	stats.died.connect(_on_died)
 
@@ -48,11 +53,19 @@ func apply_movement(direction: Vector3, move_speed: float) -> void:
 	else:
 		velocity.x = lerp(velocity.x, 0.0, LERP_VAL)
 		velocity.z = lerp(velocity.z, 0.0, LERP_VAL)
+		
 func update_run_blend() -> void:
 	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed)
+
+func respawn() -> void:
+	velocity = Vector3.ZERO
+	global_position = respawn_point.global_position if respawn_point != null else _spawn_position
+	stats.heal(stats.get_stat(StatNames.MAX_HEALTH))
+	stats.restore_stamina(stats.get_stat(StatNames.MAX_STAMINA))
+	print("%s respawned" % name)
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
 
 func _on_died() -> void:
-	print("%s died" % name)
+	state_machine.change_state(&"Dead")
