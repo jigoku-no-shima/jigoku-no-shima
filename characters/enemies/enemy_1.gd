@@ -13,6 +13,9 @@ extends CharacterBody3D
 @export var idle_duration: float = 2.0
 @export var waypoints: Array[Node3D] = []
 @export var waypoint_reach_distance: float = 0.5
+@export var attack_cooldown: float = 0.8
+@export var knockback_force: float = 6.0
+@export var hurt_duration: float = 0.25
 
 const LERP_VAL := 0.15
 
@@ -37,6 +40,9 @@ func horizontal_distance_to(point: Vector3) -> float:
 	var flat := point - global_position
 	flat.y = 0.0
 	return flat.length()
+	
+func is_alive() -> bool:
+	return stats.current_health > 0.0
 	
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
@@ -63,6 +69,8 @@ func face_toward(point: Vector3) -> void:
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
+	if is_alive():
+		state_machine.change_state(&"Hurt")
 	
 func _on_died() -> void:
 	state_machine.change_state(&"Dead")

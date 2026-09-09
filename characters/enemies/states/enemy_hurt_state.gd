@@ -1,0 +1,21 @@
+extends State
+
+var _time_left: float = 0.0
+
+func enter(_previous_state: State) -> void:
+	_time_left = actor.hurt_duration
+	var player: Node3D = actor.get_player()
+	if player != null:
+		var away: Vector3 = actor.global_position - player.global_position
+		away.y = 0.0
+		away = away.normalized()
+		actor.velocity.x = away.x * actor.knockback_force
+		actor.velocity.z = away.z * actor.knockback_force
+		
+func physics_update(delta: float) -> void:
+	actor.apply_gravity(delta)
+	actor.move_and_slide()
+	_time_left -= delta
+	
+	if _time_left <= 0.0:
+		state_machine.change_state(&"Chase")

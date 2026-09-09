@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cwyt3vs10sj3q" path="res://characters/enemies/states/enemy_attack_state.gd" id="10_w2r3r"]
 [ext_resource type="Script" uid="uid://jbu32snw4m8" path="res://characters/enemies/states/enemy_dead_state.gd" id="11_43p8p"]
 [ext_resource type="Script" uid="uid://b1k58m6ambcvp" path="res://characters/enemies/states/enemy_patrol_state.gd" id="12_ahre8"]
+[ext_resource type="Script" uid="uid://blkh533uu3jv2" path="res://characters/enemies/states/enemy_hurt_state.gd" id="13_fncnh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
 radius = 0.46435547
@@ -76,3 +77,6 @@ script = ExtResource("11_43p8p")
 
 [node name="Patrol" type="Node" parent="StateMachine" unique_id=1011441116]
 script = ExtResource("12_ahre8")
+
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=912353325]
+script = ExtResource("13_fncnh")
