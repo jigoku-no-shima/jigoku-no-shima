@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://ky5n3m7sdb7j" path="res://characters/enemies/states/enemy_chase_state.gd" id="8_71ayj"]
 [ext_resource type="Script" uid="uid://dkqn4mn83pps" path="res://systems/combat/hitbox_component.gd" id="9_5alm5"]
 [ext_resource type="Script" uid="uid://cwyt3vs10sj3q" path="res://characters/enemies/states/enemy_attack_state.gd" id="10_w2r3r"]
+[ext_resource type="Script" uid="uid://jbu32snw4m8" path="res://characters/enemies/states/enemy_dead_state.gd" id="11_43p8p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
 radius = 0.46435547
@@ -68,3 +69,6 @@ script = ExtResource("8_71ayj")
 
 [node name="Attack" type="Node" parent="StateMachine" unique_id=227016472]
 script = ExtResource("10_w2r3r")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=762888872]
+script = ExtResource("11_43p8p")

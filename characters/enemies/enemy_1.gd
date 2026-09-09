@@ -55,4 +55,4 @@ func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
 	
 func _on_died() -> void:
-	queue_free()
+	state_machine.change_state(&"Dead")
