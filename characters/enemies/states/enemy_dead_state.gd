@@ -3,7 +3,7 @@ extends State
 var _time_left: float = 0.0
 
 func enter(_previous_state: State) -> void:
-	_time_left = 1.0
+	_time_left = actor.death_linger
 	actor.hurtbox.set_deferred("monitorable", false)
 	actor.hitbox.deactivate()
 	print("%s died" % actor.name)

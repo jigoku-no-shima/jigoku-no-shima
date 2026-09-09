@@ -8,6 +8,11 @@ extends CharacterBody3D
 
 @export var aggro_range: float = 8.0
 @export var attack_range: float = 1.5
+@export var attack_duration: float = 0.4
+@export var death_linger: float = 1.0
+@export var idle_duration: float = 2.0
+@export var waypoints: Array[Node3D] = []
+@export var waypoint_reach_distance: float = 0.5
 
 const LERP_VAL := 0.15
 
@@ -27,6 +32,11 @@ func distance_to_player() -> float:
 	if player == null:
 		return INF
 	return global_position.distance_to(player.global_position)
+	
+func horizontal_distance_to(point: Vector3) -> float:
+	var flat := point - global_position
+	flat.y = 0.0
+	return flat.length()
 	
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():

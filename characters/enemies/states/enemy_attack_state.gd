@@ -3,7 +3,7 @@ extends State
 var _time_left: float = 0.0
 
 func enter(_previous_state: State) -> void:
-	_time_left = 0.4
+	_time_left = actor.attack_duration
 	actor.hitbox.activate()
 	
 func physics_update(delta: float) -> void:
