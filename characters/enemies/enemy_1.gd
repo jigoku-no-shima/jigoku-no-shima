@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var stats: StatsComponent = $StatsComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var state_machine: StateMachine = $StateMachine
+@onready var hitbox: HitboxComponent = $HitboxComponent
 
 @export var aggro_range: float = 8.0
 @export var attack_range: float = 1.5

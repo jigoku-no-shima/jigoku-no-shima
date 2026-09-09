@@ -8,12 +8,16 @@
 [ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://systems/state_machine/state_machine.gd" id="6_jqeeg"]
 [ext_resource type="Script" uid="uid://dk0w2nlrmqnau" path="res://characters/enemies/states/enemy_idle_state.gd" id="7_71ayj"]
 [ext_resource type="Script" uid="uid://ky5n3m7sdb7j" path="res://characters/enemies/states/enemy_chase_state.gd" id="8_71ayj"]
+[ext_resource type="Script" uid="uid://dkqn4mn83pps" path="res://systems/combat/hitbox_component.gd" id="9_5alm5"]
+[ext_resource type="Script" uid="uid://cwyt3vs10sj3q" path="res://characters/enemies/states/enemy_attack_state.gd" id="10_w2r3r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
 radius = 0.46435547
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pkmd4"]
 radius = 0.464
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3t8gh"]
 
 [node name="Enemy" type="CharacterBody3D" unique_id=342421787]
 script = ExtResource("1_sw221")
@@ -40,6 +44,17 @@ metadata/_custom_type_script = "uid://cftp1ir1vkq5n"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_pkmd4")
 
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=981560470 node_paths=PackedStringArray("stats")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_5alm5")
+stats = NodePath("../StatsComponent")
+metadata/_custom_type_script = "uid://dkqn4mn83pps"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent" unique_id=1068735055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -1)
+shape = SubResource("BoxShape3D_3t8gh")
+
 [node name="StateMachine" type="Node" parent="." unique_id=152406274 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_jqeeg")
 initial_state = NodePath("Idle")
@@ -50,3 +65,6 @@ script = ExtResource("7_71ayj")
 
 [node name="Chase" type="Node" parent="StateMachine" unique_id=2144682807]
 script = ExtResource("8_71ayj")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=227016472]
+script = ExtResource("10_w2r3r")

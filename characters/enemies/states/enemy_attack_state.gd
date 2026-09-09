@@ -1,11 +1,19 @@
-extends Node
+extends State
 
+var _time_left: float = 0.0
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+func enter(_previous_state: State) -> void:
+	_time_left = 0.4
+	actor.hitbox.activate()
+	
+func physics_update(delta: float) -> void:
+	actor.apply_gravity(delta)
+	actor.stop_moving()
+	actor.move_and_slide()
+	_time_left -= delta
+	
+	if _time_left <= 0.0:
+		state_machine.change_state(&"Chase")
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func exit() -> void:
+	actor.hitbox.deactivate()

@@ -12,5 +12,8 @@ func physics_update(delta: float) -> void:
 	actor.move_toward_point(player.global_position, speed)
 	actor.move_and_slide()
 	
-	if actor.distance_to_player() > actor.aggro_range:
+	var distance: float = actor.distance_to_player()
+	if distance <= actor.attack_range:
+		state_machine.change_state(&"Attack")
+	elif distance > actor.aggro_range:
 		state_machine.change_state(&"Idle")

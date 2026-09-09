@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var anim_tree: AnimationTree = $AnimationTree
 @onready var stats: StatsComponent = $StatsComponent
 @onready var hitbox: HitboxComponent = $Armature/HitboxComponent
+@onready var hurtbox: HurtboxComponent = $HurtboxComponent
 
 @export var walk_speed: float = 3.0
 @export var run_speed: float = 6.5
@@ -18,6 +19,8 @@ const MOUSE_SENSITIVITY := 0.005
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	hurtbox.hit_received.connect(_on_hit_received)
+	stats.died.connect(_on_died)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("quit"):
@@ -47,3 +50,9 @@ func apply_movement(direction: Vector3, move_speed: float) -> void:
 		velocity.z = lerp(velocity.z, 0.0, LERP_VAL)
 func update_run_blend() -> void:
 	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed)
+
+func _on_hit_received(damage: float) -> void:
+	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
+
+func _on_died() -> void:
+	print("%s died" % name)
