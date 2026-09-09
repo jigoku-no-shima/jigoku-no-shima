@@ -1,0 +1,16 @@
+extends State
+
+func physics_update(delta: float) -> void:
+	actor.apply_gravity(delta)
+	
+	var player: Node3D = actor.get_player()
+	if player == null:
+		state_machine.change_state(&"Idle")
+		return
+		
+	var speed: float = actor.stats.get_stat(StatNames.MOVE_SPEED)
+	actor.move_toward_point(player.global_position, speed)
+	actor.move_and_slide()
+	
+	if actor.distance_to_player() > actor.aggro_range:
+		state_machine.change_state(&"Idle")
