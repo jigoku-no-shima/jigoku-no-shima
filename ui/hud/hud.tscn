@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cgq4b1d86v40s"]
+
+[ext_resource type="Script" uid="uid://bel6nsujxlk5w" path="res://ui/hud/hud.gd" id="1_xmswo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3t8gh"]
+bg_color = Color(0.8, 0.06666667, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pkmd4"]
+bg_color = Color(0, 1, 0, 1)
+
+[node name="Hud" type="CanvasLayer" unique_id=50100262]
+script = ExtResource("1_xmswo")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1811379402]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -136.0
+offset_top = -80.0
+offset_right = 136.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Bars" type="VBoxContainer" parent="Margin" unique_id=553034643]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Margin/Bars" unique_id=1476781207]
+custom_minimum_size = Vector2(240, 22)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_3t8gh")
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="Margin/Bars" unique_id=1979982054]
+custom_minimum_size = Vector2(240, 22)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_pkmd4")
+show_percentage = false
