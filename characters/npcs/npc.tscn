@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://blgtgtwjyx8fp" path="res://characters/npcs/character2.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://ciqbjg8sjfpls" path="res://characters/npcs/npc.gd" id="2_npc"]
+[ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://systems/state_machine/state_machine.gd" id="3_f4l5k"]
+[ext_resource type="Script" uid="uid://bboid52lbi4xj" path="res://characters/npcs/states/npc_idle_state.gd" id="4_f4l5k"]
+[ext_resource type="Script" uid="uid://oicvqxns5hmd" path="res://characters/npcs/states/npc_chase_state.gd" id="5_catk3"]
+[ext_resource type="Script" uid="uid://b244pthtsshu4" path="res://characters/npcs/states/npc_interact_state.gd" id="6_cpgyq"]
+[ext_resource type="Script" uid="uid://bfcfusqrn70y7" path="res://characters/npcs/states/npc_talking_state.gd" id="7_of1af"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
 radius = 0.46435547
@@ -18,3 +23,19 @@ shape = SubResource("CapsuleShape3D_npc")
 
 [node name="DialogueCamera" type="Camera3D" parent="." unique_id=359704123]
 transform = Transform3D(0.8660254, 0.12940952, -0.4829629, 0, 0.9659258, 0.25881904, 0.5, -0.2241439, 0.83651626, 1.2, 1.4, 1.6)
+
+[node name="StateMachine" type="Node" parent="." unique_id=1384380793]
+script = ExtResource("3_f4l5k")
+metadata/_custom_type_script = "uid://ddf1a5jb2vdcf"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=587441140]
+script = ExtResource("4_f4l5k")
+
+[node name="Chase" type="Node" parent="StateMachine" unique_id=1411991663]
+script = ExtResource("5_catk3")
+
+[node name="Interact" type="Node" parent="StateMachine" unique_id=653366884]
+script = ExtResource("6_cpgyq")
+
+[node name="Talking" type="Node" parent="StateMachine" unique_id=2049060219]
+script = ExtResource("7_of1af")
