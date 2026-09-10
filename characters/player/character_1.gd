@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var armature: Node3D = $Armature
 @onready var spring_arm_pivot: Node3D = $SpringArmPivot
 @onready var spring_arm:  SpringArm3D = $SpringArmPivot/SpringArm3D
+@onready var camera: Camera3D = $SpringArmPivot/SpringArm3D/Camera3D
 @onready var anim_tree: AnimationTree = $AnimationTree
 @onready var stats: StatsComponent = $StatsComponent
 @onready var hitbox: HitboxComponent = $Armature/HitboxComponent
@@ -20,6 +21,7 @@ const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
 
 var _spawn_position: Vector3
+var is_talking: bool = false
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -30,12 +32,24 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
-		
+
+	if is_talking:
+		return
+
 	if event is InputEventMouseMotion:
 		spring_arm_pivot.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
 		spring_arm.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
 		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PI/4, PI/4)
-		
+
+func enter_dialogue() -> void:
+	is_talking = true
+	state_machine.change_state(&"Talk")
+
+func exit_dialogue() -> void:
+	is_talking = false
+	camera.current = true
+	state_machine.change_state(&"Idle")
+
 func get_move_direction() -> Vector3:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -53,7 +67,7 @@ func apply_movement(direction: Vector3, move_speed: float) -> void:
 	else:
 		velocity.x = lerp(velocity.x, 0.0, LERP_VAL)
 		velocity.z = lerp(velocity.z, 0.0, LERP_VAL)
-		
+
 func update_run_blend() -> void:
 	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed)
 

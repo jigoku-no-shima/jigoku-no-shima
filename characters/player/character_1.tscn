@@ -15,6 +15,8 @@
 [ext_resource type="Resource" uid="uid://bcm855ta40dlm" path="res://characters/player/player_stats.tres" id="11_aclxv"]
 [ext_resource type="Script" uid="uid://bt1dq46t1d0ke" path="res://characters/player/states/dead_state.gd" id="12_mnmjr"]
 [ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://systems/combat/hurtbox_component.gd" id="13_52qrr"]
+[ext_resource type="Script" uid="uid://bdnmy1h21xn1s" path="res://characters/player/states/talk_state.gd" id="14_bdnmy"]
+[ext_resource type="Script" uid="uid://dpxyycbexr7px" path="res://characters/player/interaction_area.gd" id="16_hfvlt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w0e3c"]
 albedo_texture = ExtResource("3_l82gq")
@@ -49,6 +51,9 @@ node_connections = [&"output", 0, &"BlendSpace1D"]
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pkmd4"]
 radius = 0.3
 height = 0.9760132
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8whbf"]
+radius = 1.5
 
 [node name="character1" unique_id=1738031119 groups=["player"] instance=ExtResource("1_ui45g")]
 script = ExtResource("2_f06a8")
@@ -128,6 +133,9 @@ script = ExtResource("11_52qrr")
 [node name="Dead" type="Node" parent="StateMachine" index="6" unique_id=1088183183]
 script = ExtResource("12_mnmjr")
 
+[node name="Talk" type="Node" parent="StateMachine" index="7" unique_id=318419149]
+script = ExtResource("14_bdnmy")
+
 [node name="StatsComponent" type="Node" parent="." index="6" unique_id=1078592235]
 script = ExtResource("10_o12to")
 base_stats = ExtResource("11_aclxv")
@@ -143,3 +151,12 @@ metadata/_custom_type_script = "uid://cftp1ir1vkq5n"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent" index="0" unique_id=683773361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4880066, 0)
 shape = SubResource("CapsuleShape3D_pkmd4")
+
+[node name="InteractionArea" type="Area3D" parent="." index="8" unique_id=220717158]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("16_hfvlt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" index="0" unique_id=1619693725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_8whbf")

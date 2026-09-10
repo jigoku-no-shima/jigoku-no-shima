@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dmmbw2eu8dwjn"]
+
+[ext_resource type="PackedScene" uid="uid://blgtgtwjyx8fp" path="res://characters/npcs/character2.glb" id="1_model"]
+[ext_resource type="Script" uid="uid://ciqbjg8sjfpls" path="res://characters/npcs/npc.gd" id="2_npc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
+radius = 0.46435547
+
+[node name="NPC" type="CharacterBody3D" unique_id=1272932533]
+collision_layer = 9
+script = ExtResource("2_npc")
+
+[node name="character2" parent="." unique_id=1849521488 instance=ExtResource("1_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=556357310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_npc")
+
+[node name="DialogueCamera" type="Camera3D" parent="." unique_id=359704123]
+transform = Transform3D(0.8660254, 0.12940952, -0.4829629, 0, 0.9659258, 0.25881904, 0.5, -0.2241439, 0.83651626, 1.2, 1.4, 1.6)
