@@ -2,7 +2,7 @@ class_name NPC
 extends CharacterBody3D
 
 @export var display_name: String = "Villager"
-@export_multiline var prompt: String = "Wassup homie?"
+@export_multiline var prompt: String = "May I follow you on your journey?"
 @export var options: Array[String] = ["No", "Yes"]
 @export var face_player: bool = true
 
@@ -13,6 +13,7 @@ extends CharacterBody3D
 @export var track_range: float = 6.0 
 # same thing for the stopping distance
 @export var stop_distance: float = 1.5
+@export var follow_distance: float = 2.5
 @export var waypoints: Array[Node3D] = []
 @export var waypoint_reach_distance: float = 0.5
 
@@ -23,6 +24,7 @@ const lerp_value := 0.15
 
 var _player: Player
 var _talking: bool = false
+var following: bool = false
 
 func get_player() -> Node3D:
 	if _player == null or not is_instance_valid(_player):
@@ -96,6 +98,12 @@ func _end_dialogue() -> void:
 	_player = null
 	state_machine.change_state(&"Idle")
 
-# will add real logic here
 func _handle_choice(index: int) -> void:
-	print("%s: player chose '%s'" % [display_name, options[index]])
+	# print("%s: player chose '%s'" % [display_name, options[index]])
+	match options[index]:
+		"Yes":
+			following = true
+			state_machine.change_state(&"Chase")
+		"No":
+			following = false
+			

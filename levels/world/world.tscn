@@ -93,10 +93,10 @@ waypoints = [NodePath("../NPCWaypoint1"), NodePath("../NPCWaypoint2")]
 [node name="DialogueCamera" parent="NPC" index="2" unique_id=359704123]
 transform = Transform3D(0.28568837, 0.14660978, -0.9470415, 0, 0.9882284, 0.15298583, 0.9583226, -0.043706276, 0.28232533, -2, 1.75, 1)
 
-[node name="Hud" parent="." unique_id=50100262 instance=ExtResource("5_h0il2")]
-
 [node name="StateMachine" parent="NPC" index="3" unique_id=1384380793]
 print_state_changes = true
+
+[node name="Hud" parent="." unique_id=50100262 instance=ExtResource("5_h0il2")]
 
 [node name="NPCWaypoint1" type="Marker3D" parent="." unique_id=1025673906]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -2)
