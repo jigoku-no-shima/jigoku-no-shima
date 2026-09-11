@@ -1,5 +1,6 @@
 extends Control
 
+## Keys that mean the player is on keyboard or controller
 const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
 
 @onready var _main: Control = $Main
@@ -9,6 +10,7 @@ const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
 @onready var _picker: SlotPicker = $SlotPicker
 @onready var _settings: SettingsMenu = $SettingsMenu
 
+## Wire every button then show the title screen
 func _ready() -> void:
 	_new_game.pressed.connect(_on_new_game_pressed)
 	_continue.pressed.connect(Save.start_last_slot)
@@ -19,10 +21,12 @@ func _ready() -> void:
 	_settings.closed.connect(_show_main)
 	_show_main()
 
+## Mouse moved? Drop the highlight
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_release_focus()
 
+## Keyboard or controller pressed with nothing highlighted? Highlight first button
 func _unhandled_input(event: InputEvent) -> void:
 	if get_viewport().gui_get_focus_owner() != null:
 		return
@@ -31,11 +35,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			_focus_first_button()
 			return
 
+## Grey out Continue and Load Game if nothing to load then show title screen
 func _show_main() -> void:
 	_continue.disabled = Save.last_slot() == 0
 	_load_game.disabled = not Save.has_any_slot()
 	_main.show()
 
+## Highlight the first live button on whichever panel is open
 func _focus_first_button() -> void:
 	var panel: Control = _main
 	if _picker.visible:
@@ -47,14 +53,17 @@ func _focus_first_button() -> void:
 			button.grab_focus()
 			return
 
+## Hide title screen then open picker for a new game
 func _on_new_game_pressed() -> void:
 	_main.hide()
 	_picker.open(SlotPicker.Mode.NEW)
 
+## Hide title screen then open picker to load a game
 func _on_load_game_pressed() -> void:
 	_main.hide()
 	_picker.open(SlotPicker.Mode.LOAD)
 
+## Hide title screen then show settings
 func _on_settings_pressed() -> void:
 	_main.hide()
 	_settings.show()
