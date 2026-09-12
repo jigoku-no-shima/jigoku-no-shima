@@ -17,11 +17,16 @@ config/custom_user_dir_name="Jigoku No Shima"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bbwjfs7ahnpi4"
+
 [autoload]
 
 Save="*uid://fs6crxiptwe4"
 Money="*uid://cr3q0xisqmex6"
 Dialogue="*res://systems/dialogue.tscn"
+Settings="*uid://cedeinnoos0g2"
 
 [input]
 

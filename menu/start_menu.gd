@@ -32,7 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	for action in NAV_ACTIONS:
 		if event.is_action_pressed(action):
-			_focus_first_button()
+			_focus_first_control()
 			return
 
 ## Grey out Continue and Load Game if nothing to load then show title screen
@@ -41,17 +41,16 @@ func _show_main() -> void:
 	_load_game.disabled = not Save.has_any_slot()
 	_main.show()
 
-## Highlight the first live button on whichever panel is open
-func _focus_first_button() -> void:
+## Highlight the first live control on whichever panel is open
+func _focus_first_control() -> void:
 	var panel: Control = _main
 	if _picker.visible:
 		panel = _picker
 	elif _settings.visible:
 		panel = _settings
-	for button in panel.find_children("*", "Button", true, false):
-		if not button.disabled:
-			button.grab_focus()
-			return
+	var first := panel.find_next_valid_focus()
+	if first != null and panel.is_ancestor_of(first): # Nothing focusable in the panel? Leave it
+		first.grab_focus()
 
 ## Hide title screen then open picker for a new game
 func _on_new_game_pressed() -> void:
@@ -66,4 +65,4 @@ func _on_load_game_pressed() -> void:
 ## Hide title screen then show settings
 func _on_settings_pressed() -> void:
 	_main.hide()
-	_settings.show()
+	_settings.open()
