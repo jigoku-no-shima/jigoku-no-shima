@@ -9,12 +9,14 @@ signal died
 
 @export var base_stats: CharacterStats
 @export var stamina_regen_per_second: float = 15.0
+@export var stamina_regen_delay: float = 1.0
 
 var stamina_regen_enabled: bool = true
 var current_health: float
 var current_stamina: float
 var _base: Dictionary = {}
 var _modifiers: Dictionary = {}
+var _regen_wait: float = 0.0
 
 func _ready() -> void:
 	assert(base_stats != null, "StatsComponent needs a CharacterStats resource.")
@@ -23,6 +25,9 @@ func _ready() -> void:
 	current_stamina = get_stat(StatNames.MAX_STAMINA)
 	
 func _process(delta: float) -> void:
+	if _regen_wait > 0.0:
+		_regen_wait -= delta
+		return
 	if stamina_regen_enabled and current_stamina < get_stat(StatNames.MAX_STAMINA):
 		restore_stamina(stamina_regen_per_second * delta)
 		
@@ -81,6 +86,7 @@ func try_spend_stamina(amount: float) -> bool:
 	if current_stamina < amount:
 		return false
 	current_stamina -= amount
+	_regen_wait = stamina_regen_delay
 	stamina_changed.emit(current_stamina, get_stat(StatNames.MAX_STAMINA))
 	return true
 

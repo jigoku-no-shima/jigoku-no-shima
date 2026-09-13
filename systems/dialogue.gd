@@ -15,11 +15,9 @@ var active: bool = false
 var _options: Array[String] = []
 var _selected: int = 0
 
-
 func _ready() -> void:
 	panel.visible = false
 	prompt_panel.visible = false
-
 
 func show_prompt(text: String) -> void:
 	if active:
@@ -27,10 +25,8 @@ func show_prompt(text: String) -> void:
 	prompt_label.text = text
 	prompt_panel.visible = true
 
-
 func hide_prompt() -> void:
 	prompt_panel.visible = false
-
 
 func show_dialogue(prompt: String, options: Array[String]) -> void:
 	if options.is_empty():
@@ -57,11 +53,9 @@ func show_dialogue(prompt: String, options: Array[String]) -> void:
 	panel.visible = true
 	active = true
 
-
 func hide_dialogue() -> void:
 	panel.visible = false
 	active = false
-
 
 func _refresh() -> void:
 	var labels := option_box.get_children()
@@ -73,7 +67,6 @@ func _refresh() -> void:
 		else:
 			label.text = "   %s" % _options[i]
 			label.modulate = Color(1.0, 1.0, 1.0)
-
 
 func _input(event: InputEvent) -> void:
 	if not active:

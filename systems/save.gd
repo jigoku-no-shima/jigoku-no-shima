@@ -14,7 +14,8 @@ var active_slot: int:
 	get:
 		return _slot
 
-# load_state receives {} on New Game. A missing key must mean the default.
+## Register a system by id. Needs save_state() and load_state(data)
+## load_state receives {} on New Game. A missing key must mean the default.
 func register(id: String, system: Object) -> void:
 	if _systems.has(id) and is_instance_valid(_systems[id]):
 		push_error("Save.register: duplicate id '%s'" % id)
@@ -24,23 +25,26 @@ func register(id: String, system: Object) -> void:
 		return
 	_systems[id] = system
 
+## Builds slot path
 func slot_path(slot: int) -> String:
 	return "%s/slot_%d.json" % [SAVE_DIR, slot]
 
+## Check if slot file exists
 func slot_exists(slot: int) -> bool:
 	return FileAccess.file_exists(slot_path(slot))
 
+## Check if any slot file exists
 func has_any_slot() -> bool:
 	for slot in range(1, SLOT_COUNT + 1):
 		if slot_exists(slot):
 			return true
 	return false
 
-# Unix time (UTC) of the slot's last save. 0 when its empty
+## Reads unix timestamp of slot. 0 if empty
 func slot_saved_at(slot: int) -> int:
 	return int(_read_slot(slot).get("saved_at", 0))
 
-# Slot opened most recently by start_new_game or start_slot, 0 when none
+## Which slot was opened most recently. 0 if none
 func last_slot() -> int:
 	if not FileAccess.file_exists(LAST_SLOT_PATH):
 		return 0
@@ -49,6 +53,7 @@ func last_slot() -> int:
 		return 0
 	return slot
 
+## Reset slot to defaults then enter game fresh
 func start_new_game(slot: int) -> bool:
 	if not _valid_slot(slot):
 		return false
@@ -61,6 +66,7 @@ func start_new_game(slot: int) -> bool:
 	_enter_game.call_deferred(false)
 	return true
 
+## Read slot and start game
 func start_slot(slot: int) -> bool:
 	if not _valid_slot(slot):
 		return false
@@ -73,21 +79,23 @@ func start_slot(slot: int) -> bool:
 	_enter_game.call_deferred(true)
 	return true
 
+## Start the slot played last. False if none
 func start_last_slot() -> bool:
 	var slot := last_slot()
 	if slot == 0:
 		return false
 	return start_slot(slot)
 
+## Ask every system for what to save then save it.
 func save_game() -> bool:
-	if _slot == 0:
+	if _slot == 0: # No slot is open?
 		push_error("Save.save_game: no active slot")
 		return false
 	var systems := {}
-	for id in _live_systems():
+	for id in _live_systems(): # Get all registered systems
 		systems[id] = _systems[id].save_state()
-	var err := DirAccess.make_dir_recursive_absolute(SAVE_DIR)
-	if err != OK:
+	var err := DirAccess.make_dir_recursive_absolute(SAVE_DIR) # Folder structure creation
+	if err != OK: # If failed to create folders.
 		push_error("Save.save_game: cannot create %s (%s)" % [SAVE_DIR, error_string(err)])
 		return false
 	var path := slot_path(_slot)
@@ -103,7 +111,7 @@ func save_game() -> bool:
 	file.close()
 	return true
 
-# Applies the active slot to the systems registered right now
+## Applies the active slot to the systems registered right now (used when already in the game)
 func load_game() -> bool:
 	if _slot == 0:
 		push_error("Save.load_game: no active slot")
@@ -114,18 +122,20 @@ func load_game() -> bool:
 	_apply_systems(data["systems"])
 	return true
 
+## Delete slot file. False if slot is empty
 func delete_slot(slot: int) -> bool:
 	if not _valid_slot(slot) or not slot_exists(slot):
 		return false
 	return DirAccess.remove_absolute(slot_path(slot)) == OK
 
+## Check if slot is 1 to 3. Errors if not
 func _valid_slot(slot: int) -> bool:
 	if slot < 1 or slot > SLOT_COUNT:
 		push_error("Save: slot %d is outside 1..%d" % [slot, SLOT_COUNT])
 		return false
 	return true
 
-# {} when the slot is empty or unreadable
+## {} when the slot is empty or unreadable
 func _read_slot(slot: int) -> Dictionary:
 	var path := slot_path(slot)
 	if not FileAccess.file_exists(path):
@@ -136,6 +146,7 @@ func _read_slot(slot: int) -> Dictionary:
 		return {}
 	return data
 
+## Write slot number to last_slot file
 func _write_last_slot(slot: int) -> void:
 	var file := FileAccess.open(LAST_SLOT_PATH, FileAccess.WRITE)
 	if file == null:
@@ -144,31 +155,31 @@ func _write_last_slot(slot: int) -> void:
 	file.store_string(str(slot))
 	file.close()
 
-# Drops entries whose node was freed with its scene
+## Drops entries whose node was freed or does not exist anymore
 func _live_systems() -> Array:
 	for id in _systems.keys():
 		if not is_instance_valid(_systems[id]):
 			_systems.erase(id)
 	return _systems.keys()
 
-# Every live system gets its slice, or {} so it falls back to defaults
+## Give every live system its saved data. {} if none so it uses defaults
 func _apply_systems(systems: Dictionary) -> void:
 	for id in _live_systems():
 		_systems[id].load_state(systems.get(id, {}))
 
-# Deferred: removing the current scene fails while it is still being added, e.g. from _ready
+## Swap to game scene then apply pending data if any
 func _enter_game(apply_pending: bool) -> void:
 	var tree := get_tree()
-	if apply_pending:
+	if apply_pending: # If data is waiting to be applied
 		tree.scene_changed.connect(_on_game_scene_ready, CONNECT_ONE_SHOT)
-	var err := tree.change_scene_to_file(GAME_SCENE)
+	var err := tree.change_scene_to_file(GAME_SCENE) # Try to swap scenes.
 	if err != OK:
 		if apply_pending:
 			tree.scene_changed.disconnect(_on_game_scene_ready)
 		_pending = {}
 		push_error("Save: cannot open %s (%s)" % [GAME_SCENE, error_string(err)])
 
-# scene_changed fires once every node in the new scene has run _ready
+## Hands the loaded slot to every system once the game scene is ready
 func _on_game_scene_ready() -> void:
 	_apply_systems(_pending)
 	_pending = {}

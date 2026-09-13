@@ -16,6 +16,9 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var death_linger: float = 2.0
 @export var respawn_point: Node3D
+@export var attack_stamina_cost: float = 10.0
+@export var run_stamina_per_second: float = 20.0
+@export var run_min_stamina: float = 20.0
 
 const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005

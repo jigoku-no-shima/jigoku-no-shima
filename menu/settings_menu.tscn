@@ -26,35 +26,79 @@ text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Placeholder" type="Label" parent="." unique_id=390191547]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=98238454]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -20.0
-offset_right = 300.0
-offset_bottom = 20.0
+offset_left = -210.0
+offset_top = -110.0
+offset_right = 210.0
+offset_bottom = 110.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "No settings yet."
-horizontal_alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Master" type="HBoxContainer" parent="Rows" unique_id=838301275]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Rows/Master" unique_id=966064534]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "Master"
 vertical_alignment = 1
 
-[node name="Back" type="Button" parent="." unique_id=1186224429]
+[node name="Slider" type="HSlider" parent="Rows/Master" unique_id=1333935732]
 custom_minimum_size = Vector2(0, 40)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -120.0
-offset_top = 60.0
-offset_right = 120.0
-offset_bottom = 100.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Master volume"
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Music" type="HBoxContainer" parent="Rows" unique_id=1908395566]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Rows/Music" unique_id=1699699097]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "Music"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Rows/Music" unique_id=914030155]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Music volume"
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFX" type="HBoxContainer" parent="Rows" unique_id=852571849]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Rows/SFX" unique_id=1810894498]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "SFX"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Rows/SFX" unique_id=1938534320]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Sound effects volume"
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Back" type="Button" parent="Rows" unique_id=1186224429]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
 text = "Back"

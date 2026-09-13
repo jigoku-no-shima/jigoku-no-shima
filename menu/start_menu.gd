@@ -1,5 +1,6 @@
 extends Control
 
+## Keys that mean the player is on keyboard or controller
 const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
 
 @onready var _main: Control = $Main
@@ -9,6 +10,7 @@ const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
 @onready var _picker: SlotPicker = $SlotPicker
 @onready var _settings: SettingsMenu = $SettingsMenu
 
+## Wire every button then show the title screen
 func _ready() -> void:
 	_new_game.pressed.connect(_on_new_game_pressed)
 	_continue.pressed.connect(Save.start_last_slot)
@@ -19,42 +21,48 @@ func _ready() -> void:
 	_settings.closed.connect(_show_main)
 	_show_main()
 
+## Mouse moved? Drop the highlight
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_release_focus()
 
+## Keyboard or controller pressed with nothing highlighted? Highlight first button
 func _unhandled_input(event: InputEvent) -> void:
 	if get_viewport().gui_get_focus_owner() != null:
 		return
 	for action in NAV_ACTIONS:
 		if event.is_action_pressed(action):
-			_focus_first_button()
+			_focus_first_control()
 			return
 
+## Grey out Continue and Load Game if nothing to load then show title screen
 func _show_main() -> void:
 	_continue.disabled = Save.last_slot() == 0
 	_load_game.disabled = not Save.has_any_slot()
 	_main.show()
 
-func _focus_first_button() -> void:
+## Highlight the first live control on whichever panel is open
+func _focus_first_control() -> void:
 	var panel: Control = _main
 	if _picker.visible:
 		panel = _picker
 	elif _settings.visible:
 		panel = _settings
-	for button in panel.find_children("*", "Button", true, false):
-		if not button.disabled:
-			button.grab_focus()
-			return
+	var first := panel.find_next_valid_focus()
+	if first != null and panel.is_ancestor_of(first): # Nothing focusable in the panel? Leave it
+		first.grab_focus()
 
+## Hide title screen then open picker for a new game
 func _on_new_game_pressed() -> void:
 	_main.hide()
 	_picker.open(SlotPicker.Mode.NEW)
 
+## Hide title screen then open picker to load a game
 func _on_load_game_pressed() -> void:
 	_main.hide()
 	_picker.open(SlotPicker.Mode.LOAD)
 
+## Hide title screen then show settings
 func _on_settings_pressed() -> void:
 	_main.hide()
-	_settings.show()
+	_settings.open()
