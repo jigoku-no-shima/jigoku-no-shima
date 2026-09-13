@@ -205,6 +205,7 @@ material = SubResource("ShaderMaterial_b8p08")
 size = Vector2(1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h5f2j"]
+size = Vector3(1, 0.1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qybtq"]
 render_priority = 0
@@ -217,6 +218,9 @@ shader_parameter/strength = 0.12
 [sub_resource type="PlaneMesh" id="PlaneMesh_sxyql"]
 material = SubResource("ShaderMaterial_qybtq")
 size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aavma"]
+size = Vector3(1, 2, 1)
 
 [resource]
 item/0/name = "wall"
@@ -262,6 +266,6 @@ item/5/name = "water_tile"
 item/5/mesh = SubResource("PlaneMesh_sxyql")
 item/5/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/5/mesh_cast_shadow = 1
-item/5/shapes = []
+item/5/shapes = [SubResource("BoxShape3D_aavma"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
 item/5/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/5/navigation_layers = 1
