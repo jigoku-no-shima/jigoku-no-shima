@@ -58,6 +58,7 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="stairs" type="CSGPolygon3D" parent="GridMap_Extension" unique_id=734560720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9705935, -0.03864476, 0.005166054)
+use_collision = true
 polygon = PackedVector2Array(0, 0, 0, 0.6, 0.6, 0.6, 0.5, 1.2, 1.2, 1.2, 1.2, 1.8, 1.8, 1.8, 1.8, 2.4, 2.4, 2.4, 2.4, 3, 3, 3, 3, 0)
 depth = 3.0
 material = SubResource("StandardMaterial3D_ajtct")
