@@ -1,3 +1,7 @@
 [gd_scene format=3 uid="uid://cfo3elytaapmj"]
 
+[ext_resource type="PackedScene" uid="uid://8aqy8os4oxat" path="res://levels/world/world.tscn" id="1_80nbo"]
+
 [node name="Game" type="Node3D" unique_id=966275410]
+
+[node name="World" parent="." unique_id=577348182 instance=ExtResource("1_80nbo")]
