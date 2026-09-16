@@ -220,7 +220,7 @@ material = SubResource("ShaderMaterial_qybtq")
 size = Vector2(1, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aavma"]
-size = Vector3(1, 2, 1)
+size = Vector3(1, 5, 1)
 
 [resource]
 item/0/name = "wall"
