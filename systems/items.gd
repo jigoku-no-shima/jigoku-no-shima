@@ -1,0 +1,51 @@
+## Catalog of every item the game knows by id
+extends Node
+
+# One preload per item file
+const _ITEMS: Array = []
+
+var _by_id: Dictionary = {}
+
+func _ready() -> void:
+	for entry in _ITEMS:
+		var item := entry as ItemData
+		if item == null:
+			push_error("Items: not an ItemData: %s" % entry)
+			continue
+		register(item)
+
+## Checks then stores one item. False if rejected
+func register(item: ItemData) -> bool:
+	if item == null:
+		push_error("Items.register: null item")
+		return false
+	if item.id == &"":
+		push_error("Items.register: empty id in %s" % (item.resource_path if item.resource_path != "" else "unsaved item"))
+		return false
+	if _by_id.has(item.id):
+		push_error("Items.register: duplicate id %s" % item.id)
+		return false
+	if item.buy_price < 0 or item.sell_price < 0:
+		push_error("Items.register: negative price on %s" % item.id)
+		return false
+	if item.buy_price > 0 and item.sell_price >= item.buy_price:
+		push_warning("Items.register: %s sells for %d, buys for %d" % [item.id, item.sell_price, item.buy_price])
+	_by_id[item.id] = item
+	return true
+
+## True if the id is a known item
+func exists(id: StringName) -> bool:
+	return _by_id.has(id)
+
+## Item for an id. Null and an error if unknown
+func get_item(id: StringName) -> ItemData:
+	if not _by_id.has(id):
+		push_error("Items.get_item: unknown id %s" % id)
+		return null
+	return _by_id[id]
+
+## Every registered item
+func all() -> Array[ItemData]:
+	var items: Array[ItemData] = []
+	items.assign(_by_id.values())
+	return items
