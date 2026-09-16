@@ -3,6 +3,7 @@ extends State
 var _time_left: float = 0.0
 
 func enter(_previous_state: State) -> void:
+	actor.armature.rotation.y = actor.spring_arm_pivot.rotation.y
 	_time_left = 0.4
 	actor.hitbox.activate()
 	

@@ -2,6 +2,8 @@ extends CanvasLayer
 
 @onready var health_bar: ProgressBar = $Margin/Bars/HealthBar
 @onready var stamina_bar: ProgressBar = $Margin/Bars/StaminaBar
+@onready var health_value: Label = $Margin/Bars/HealthBar/Value
+@onready var stamina_value: Label = $Margin/Bars/StaminaBar/Value
 
 var _stats: StatsComponent
 
@@ -19,7 +21,9 @@ func _ready() -> void:
 func _on_health_changed(current: float, maximum: float) -> void:
 	health_bar.max_value = maximum
 	health_bar.value = current
+	health_value.text = "%d / %d" % [roundi(current), roundi(maximum)]
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
 	stamina_bar.max_value = maximum
 	stamina_bar.value = current
+	stamina_value.text = "%d / %d" % [roundi(current), roundi(maximum)]

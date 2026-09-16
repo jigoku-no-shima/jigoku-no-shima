@@ -22,7 +22,7 @@
 albedo_texture = ExtResource("3_l82gq")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3t8gh"]
-size = Vector3(0.2067604, 0.4489746, 1)
+size = Vector3(0.8, 1, 0.5)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
 radius = 0.3
@@ -44,6 +44,7 @@ blend_point_1/pos = 1.0
 blend_point_1/name = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3t8gh"]
+graph_offset = Vector2(-57.813793, -31.03634)
 nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_pw62m")
 nodes/BlendSpace1D/position = Vector2(-64, 64)
 node_connections = [&"output", 0, &"BlendSpace1D"]
@@ -62,19 +63,19 @@ run_stamina_per_second = 15.0
 
 [node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(2027070779) index="0" unique_id=38335384]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-7.5588304e-13, 0.38400376, 5.7937118e-08)
+bones/0/position = Vector3(-1.579945e-11, 0.37211528, 5.778835e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634703e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.00093743, 0.0024828406, -0.9355154, 0.35327587)
-bones/3/rotation = Quaternion(3.2120988e-07, 2.4769776e-07, -0.16880001, 0.9856504)
-bones/4/rotation = Quaternion(0.0037081046, 0.02129682, 0.999748, -0.0060570035)
-bones/5/rotation = Quaternion(-0.056441177, 2.358163e-05, -0.0073807174, 0.9983787)
-bones/6/rotation = Quaternion(0.52185535, 0.004117754, -0.0005598779, 0.8530239)
-bones/7/rotation = Quaternion(0.00093729544, -0.0024828918, 0.9355029, 0.35330927)
-bones/8/rotation = Quaternion(3.2109506e-07, -2.4767368e-07, 0.16880016, 0.9856503)
-bones/9/rotation = Quaternion(-0.0037083083, 0.021297898, 0.999748, 0.006057146)
-bones/10/rotation = Quaternion(-0.05644394, -2.3596313e-05, 0.0073810676, 0.9983785)
-bones/11/rotation = Quaternion(0.5218568, -0.004117819, 0.0005596625, 0.85302305)
+bones/2/rotation = Quaternion(0.0010050768, 0.0024562392, -0.9254883, 0.37876707)
+bones/3/rotation = Quaternion(3.2070153e-07, 2.4835188e-07, -0.17072059, 0.98531955)
+bones/4/rotation = Quaternion(0.0035404079, 0.106053635, 0.994199, -0.017563382)
+bones/5/rotation = Quaternion(-0.27214447, 2.2715423e-05, -0.035587866, 0.96159816)
+bones/6/rotation = Quaternion(0.631141, 0.013380115, 0.0147814825, 0.7754119)
+bones/7/rotation = Quaternion(0.0010049434, -0.002456293, 0.92547476, 0.3788)
+bones/8/rotation = Quaternion(3.2058665e-07, -2.4832764e-07, 0.17072062, 0.98531955)
+bones/9/rotation = Quaternion(-0.0035406132, 0.10605386, 0.9941989, 0.017563405)
+bones/10/rotation = Quaternion(-0.27214497, -2.2728229e-05, 0.03558789, 0.961598)
+bones/11/rotation = Quaternion(0.63114125, -0.013380076, -0.014781523, 0.7754117)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
@@ -90,7 +91,7 @@ stats = NodePath("../../StatsComponent")
 metadata/_custom_type_script = "uid://dkqn4mn83pps"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/HitboxComponent" index="0" unique_id=1907190630]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009403229, 0.7244873, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.33892518)
 shape = SubResource("BoxShape3D_3t8gh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1357302566]
