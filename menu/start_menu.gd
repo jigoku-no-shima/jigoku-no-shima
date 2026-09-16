@@ -37,9 +37,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Grey out Continue and Load Game if nothing to load then show title screen
 func _show_main() -> void:
-	_continue.disabled = Save.last_slot() == 0
-	_load_game.disabled = not Save.has_any_slot()
+	_set_enabled(_continue, Save.last_slot() != 0)
+	_set_enabled(_load_game, Save.has_any_slot())
 	_main.show()
+
+## Enable or disable a button
+func _set_enabled(button: Button, enabled: bool) -> void:
+	button.disabled = not enabled
+	button.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
 
 ## Highlight the first live control on whichever panel is open
 func _focus_first_control() -> void:
