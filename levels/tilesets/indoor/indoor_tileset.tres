@@ -94,8 +94,8 @@ data = {
 [sub_resource type="ImageTexture" id="ImageTexture_o55bn"]
 image = SubResource("Image_aavma")
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_pdv5a"]
-data = PackedVector3Array(-0.5, 0, 0.5, 0.5, 5.9604645e-08, -0.5, 0.5, 5.9604645e-08, 0.5, -0.5, 0, 0.5, -0.5, 0, -0.5, 0.5, 5.9604645e-08, -0.5, -0.5, 0, -0.5, 0.5, 1, -0.5, 0.5, 5.9604645e-08, -0.5, -0.5, 0, -0.5, -0.5, 1, -0.5, 0.5, 1, -0.5, -0.5, 1, -0.5, 0.5, 2, -0.5, 0.5, 1, -0.5, -0.5, 1, -0.5, -0.5, 2, -0.5, 0.5, 2, -0.5, -0.5, 2, -0.5, 0, 2.5, 0, 0.5, 2, -0.5, -0.5, 2, -0.5, -0.5, 2.5, 0, 0, 2.5, 0, -0.5, 2.5, 0, -0.5, 2.5, 0.5, 0, 2.5, 0, 0.5, 5.9604645e-08, -0.5, 0.49999997, 1, 0.5, 0.5, 5.9604645e-08, 0.5, 0.5, 5.9604645e-08, -0.5, 0.5, 1, -0.5, 0.49999997, 1, 0.5, 0.5, 1, -0.5, 0.49999997, 2, 0.5, 0.49999997, 1, 0.5, 0.5, 1, -0.5, 0.5, 2, -0.5, 0.49999997, 2, 0.5, 0.5, 2, -0.5, 0, 2.5, 0.5, 0.49999997, 2, 0.5, 0.5, 2, -0.5, 0, 2.5, 0, 0, 2.5, 0.5, 0, 2.5, 0, -0.5, 2.5, 0.5, 0, 2.5, 0.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_t16fk"]
+size = Vector3(1, 0.1, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0t8ku"]
 albedo_color = Color(0.8226938, 0.73325056, 0.72266895, 1)
@@ -204,6 +204,9 @@ shader_parameter/strength = 0.18
 material = SubResource("ShaderMaterial_b8p08")
 size = Vector2(1, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5f2j"]
+size = Vector3(1, 0.1, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qybtq"]
 render_priority = 0
 shader = ExtResource("1_a5kjr")
@@ -215,6 +218,9 @@ shader_parameter/strength = 0.12
 [sub_resource type="PlaneMesh" id="PlaneMesh_sxyql"]
 material = SubResource("ShaderMaterial_qybtq")
 size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aavma"]
+size = Vector3(1, 5, 1)
 
 [resource]
 item/0/name = "wall"
@@ -229,7 +235,7 @@ item/1/name = "corner-in"
 item/1/mesh = SubResource("ArrayMesh_h52pe")
 item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/1/mesh_cast_shadow = 1
-item/1/shapes = [SubResource("ConcavePolygonShape3D_pdv5a"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/1/shapes = [SubResource("BoxShape3D_t16fk"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)]
 item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/1/navigation_layers = 1
 item/1/preview = SubResource("ImageTexture_o55bn")
@@ -253,13 +259,13 @@ item/4/name = "grass"
 item/4/mesh = SubResource("PlaneMesh_q4c7r")
 item/4/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/4/mesh_cast_shadow = 1
-item/4/shapes = []
+item/4/shapes = [SubResource("BoxShape3D_h5f2j"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
 item/4/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/4/navigation_layers = 1
 item/5/name = "water_tile"
 item/5/mesh = SubResource("PlaneMesh_sxyql")
 item/5/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/5/mesh_cast_shadow = 1
-item/5/shapes = []
+item/5/shapes = [SubResource("BoxShape3D_aavma"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
 item/5/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/5/navigation_layers = 1

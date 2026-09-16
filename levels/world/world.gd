@@ -1,0 +1,65 @@
+extends Node
+
+@onready var sun_light = $DirectionalLight3D
+@onready var sun_mesh = $Sun
+@onready var timer = $DayNightTimer
+@onready var moon_mesh = $Moon
+@onready var fireflies = $Fireflies
+
+var phase = 0
+
+func _ready():
+	timer.timeout.connect(_on_day_night_timer_timeout)
+	set_day()
+
+
+func _on_day_night_timer_timeout():
+	phase += 1
+
+	if phase > 3:
+		phase = 0
+
+	if phase == 0:
+		set_day()
+	elif phase == 1:
+		set_sunset()
+	elif phase == 2:
+		set_night()
+	elif phase == 3:
+		set_sunrise()
+
+
+func set_day():
+	sun_light.light_energy = 1.0
+	sun_light.light_color = Color(1.0, 0.95, 0.8)
+
+	sun_mesh.visible = true
+	moon_mesh.visible = false
+	fireflies.emitting = false
+
+
+func set_sunset():
+	sun_light.light_energy = 0.6
+	sun_light.light_color = Color(1.0, 0.45, 0.2)
+
+	sun_mesh.visible = true
+	moon_mesh.visible = false
+	fireflies.emitting = false
+
+
+func set_night():
+	sun_light.light_energy = 0.15
+	sun_light.light_color = Color(0.25, 0.35, 0.6)
+
+	sun_mesh.visible = false
+	moon_mesh.visible = true
+	fireflies.emitting = true
+
+
+func set_sunrise():
+	sun_light.light_energy = 0.5
+	sun_light.light_color = Color(1.0, 0.65, 0.35)
+
+	sun_mesh.visible = true
+	moon_mesh.visible = true
+	fireflies.emitting = false

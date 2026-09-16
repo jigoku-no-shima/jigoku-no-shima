@@ -1,6 +1,7 @@
 # Godot editor cache and generated files
 .godot/
 *.translation
+*.tmp
 
 # Blender autosave backups
 *.blend1
