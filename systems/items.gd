@@ -28,6 +28,9 @@ func register(item: ItemData) -> bool:
 	if item.buy_price < 0 or item.sell_price < 0:
 		push_error("Items.register: negative price on %s" % item.id)
 		return false
+	if item.max_stack < 1:
+		push_error("Items.register: max_stack below 1 on %s" % item.id)
+		return false
 	if item.buy_price > 0 and item.sell_price >= item.buy_price:
 		push_warning("Items.register: %s sells for %d, buys for %d" % [item.id, item.sell_price, item.buy_price])
 	_by_id[item.id] = item
