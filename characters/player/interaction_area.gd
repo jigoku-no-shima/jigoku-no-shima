@@ -1,6 +1,9 @@
 extends Area3D
 
 @export var prompt_text: String = "Press T to talk"
+@export var pickup_prompt: String = "Press T to pick up %s"
+@export var give_prompt: String = "Press Q to give %s"
+@export var drop_prompt: String = "Press Q to drop %s"
 
 @onready var player: Player = get_parent()
 
@@ -11,68 +14,121 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	Dialogue.choice_made.connect(_on_dialogue_closed)
+	player.held_item_changed.connect(_on_held_item_changed)
 
 func _on_dialogue_closed(_index: int) -> void:
 	await get_tree().process_frame
 	_update_prompt()
-	
+
+func _on_held_item_changed(item: CarryItem) -> void:
+	if item != null:
+		_nearby.erase(item)
+	_update_prompt()
+
 func _on_body_entered(body: Node3D) -> void:
 	if body == player:
 		return
-	if not body.has_method("start_dialogue"):
+	if not (body is NPC or body is CarryItem):
 		return
 	if body in _nearby:
 		return
 	_nearby.append(body)
 	_update_prompt()
 
-
 func _on_body_exited(body: Node3D) -> void:
 	if body in _nearby:
 		_nearby.erase(body)
 		_update_prompt()
 
-
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("interact"):
-		return
-	if Dialogue.active:
+	if Dialogue.active or player.is_talking:
 		return
 
-	var target := _closest()
-	if target == null:
-		return
+	if event.is_action_pressed("interact"):
+		var target := _closest_interactable()
+		if target == null:
+			return
+		get_viewport().set_input_as_handled()
+		if target is CarryItem:
+			player.pick_up(target)
+		elif target is NPC:
+			hide_prompt_now()
+			target.start_dialogue(player)
 
-	hide_prompt_now()
-	target.start_dialogue(player)
-	get_viewport().set_input_as_handled()
-
+	elif event.is_action_pressed("drop"):
+		if not player.is_holding():
+			return
+		get_viewport().set_input_as_handled()
+		# Dropping it near an NPC that wants it hands it over
+		var receiver := _closest_receiver()
+		if receiver != null:
+			hide_prompt_now()
+			player.give_held_item_to(receiver)
+		else:
+			player.drop_held_item()
 
 func hide_prompt_now() -> void:
 	Dialogue.hide_prompt()
 
-
 func _update_prompt() -> void:
 	_prune()
-	if _nearby.is_empty() or Dialogue.active:
+	if Dialogue.active:
+		Dialogue.hide_prompt()
+		return
+
+	var lines: PackedStringArray = []
+	var target := _closest_interactable()
+	if target is CarryItem:
+		lines.append(pickup_prompt % target.display_name)
+	elif target != null:
+		lines.append(prompt_text)
+
+	if player.is_holding():
+		var item_name := player.held_item.display_name
+		if _closest_receiver() != null:
+			lines.append(give_prompt % item_name)
+		else:
+			lines.append(drop_prompt % item_name)
+
+	if lines.is_empty():
 		Dialogue.hide_prompt()
 	else:
-		Dialogue.show_prompt(prompt_text)
-
+		Dialogue.show_prompt("\n".join(lines))
 
 func _prune() -> void:
 	for i in range(_nearby.size() - 1, -1, -1):
-		if not is_instance_valid(_nearby[i]):
+		var node := _nearby[i]
+		if not is_instance_valid(node) or node.is_queued_for_deletion():
+			_nearby.remove_at(i)
+		elif node is CarryItem and node.is_held:
 			_nearby.remove_at(i)
 
-
-func _closest() -> Node3D:
+func _closest_interactable() -> Node3D:
 	_prune()
+	var holding := player.is_holding()
 	var best: Node3D = null
 	var best_distance := INF
 	for node in _nearby:
+		if node is CarryItem and holding:
+			continue
 		var distance: float = player.global_position.distance_squared_to(node.global_position)
 		if distance < best_distance:
 			best_distance = distance
 			best = node
+	return best
+
+func _closest_receiver() -> NPC:
+	_prune()
+	if not player.is_holding():
+		return null
+	var best: NPC = null
+	var best_distance := INF
+	for node in _nearby:
+		var npc := node as NPC
+		if npc == null or not npc.accepts_item(player.held_item):
+			continue
+		var distance: float = player.global_position.distance_squared_to(npc.global_position)
+		if distance < best_distance:
+			best_distance = distance
+			best = npc
 	return best

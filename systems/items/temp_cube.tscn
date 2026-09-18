@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cxxj8lsqopnow"]
+
+[ext_resource type="Script" uid="uid://lt621v01r1y" path="res://systems/items/carry_item.gd" id="1_msp1e"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ooo5g"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ooo5g"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="TempCube" type="RigidBody3D" unique_id=1810886360]
+collision_layer = 9
+mass = 0.5
+script = ExtResource("1_msp1e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1996934508]
+mesh = SubResource("BoxMesh_ooo5g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=66173129]
+shape = SubResource("BoxShape3D_ooo5g")

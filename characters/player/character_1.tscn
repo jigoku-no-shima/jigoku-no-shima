@@ -58,32 +58,37 @@ radius = 1.5
 
 [node name="character1" unique_id=1738031119 groups=["player"] instance=ExtResource("1_ui45g")]
 script = ExtResource("2_f06a8")
+walk_speed = null
+run_speed = null
+jump_velocity = null
+death_linger = null
 attack_stamina_cost = 30.0
 run_stamina_per_second = 15.0
+run_min_stamina = null
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(2027070779) index="0" unique_id=38335384]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1539046253) index="0" unique_id=1320928678]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-1.579945e-11, 0.37211528, 5.778835e-08)
+bones/0/position = Vector3(-2.1576462e-12, 0.38289598, 5.7858742e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634703e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.0010050768, 0.0024562392, -0.9254883, 0.37876707)
-bones/3/rotation = Quaternion(3.2070153e-07, 2.4835188e-07, -0.17072059, 0.98531955)
-bones/4/rotation = Quaternion(0.0035404079, 0.106053635, 0.994199, -0.017563382)
-bones/5/rotation = Quaternion(-0.27214447, 2.2715423e-05, -0.035587866, 0.96159816)
-bones/6/rotation = Quaternion(0.631141, 0.013380115, 0.0147814825, 0.7754119)
-bones/7/rotation = Quaternion(0.0010049434, -0.002456293, 0.92547476, 0.3788)
-bones/8/rotation = Quaternion(3.2058665e-07, -2.4832764e-07, 0.17072062, 0.98531955)
-bones/9/rotation = Quaternion(-0.0035406132, 0.10605386, 0.9941989, 0.017563405)
-bones/10/rotation = Quaternion(-0.27214497, -2.2728229e-05, 0.03558789, 0.961598)
-bones/11/rotation = Quaternion(0.63114125, -0.013380076, -0.014781523, 0.7754117)
+bones/2/rotation = Quaternion(0.0009449492, 0.002479989, -0.93444055, 0.35610932)
+bones/3/rotation = Quaternion(3.2112644e-07, 2.478053e-07, -0.16911557, 0.9855963)
+bones/4/rotation = Quaternion(0.0036582141, 0.040836707, 0.9991213, -0.008697181)
+bones/5/rotation = Quaternion(-0.10631434, 2.3483644e-05, -0.013902549, 0.9942354)
+bones/6/rotation = Quaternion(0.5476164, 0.0062237787, 0.002953297, 0.83670115)
+bones/7/rotation = Quaternion(0.0009448149, -0.0024800398, 0.93442786, 0.3561427)
+bones/8/rotation = Quaternion(3.2101164e-07, -2.477812e-07, 0.16911569, 0.98559624)
+bones/9/rotation = Quaternion(-0.0036584185, 0.040837284, 0.99912125, 0.0086972555)
+bones/10/rotation = Quaternion(-0.106315754, -2.3498458e-05, 0.013902711, 0.9942352)
+bones/11/rotation = Quaternion(0.5476172, -0.006223786, -0.0029534139, 0.8367007)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
 
-[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=720790361]
+[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=1098834848]
 surface_material_override/0 = SubResource("StandardMaterial3D_w0e3c")
 
-[node name="HitboxComponent" type="Area3D" parent="Armature" parent_id_path=PackedInt32Array(2027070779) index="1" unique_id=937313198 node_paths=PackedStringArray("stats")]
+[node name="HitboxComponent" type="Area3D" parent="Armature" parent_id_path=PackedInt32Array(1539046253) index="1" unique_id=937313198 node_paths=PackedStringArray("stats")]
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_ailor")
@@ -93,6 +98,9 @@ metadata/_custom_type_script = "uid://dkqn4mn83pps"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/HitboxComponent" index="0" unique_id=1907190630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.33892518)
 shape = SubResource("BoxShape3D_3t8gh")
+
+[node name="HoldPoint" type="Marker3D" parent="Armature" parent_id_path=PackedInt32Array(1539046253) index="2" unique_id=1167940363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1357302566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4880371, 0)
@@ -160,6 +168,7 @@ shape = SubResource("CapsuleShape3D_pkmd4")
 collision_layer = 0
 collision_mask = 8
 script = ExtResource("16_hfvlt")
+prompt_text = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" index="0" unique_id=1619693725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

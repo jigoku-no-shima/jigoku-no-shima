@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody3D
 
+signal held_item_changed(item: CarryItem)
+
 @onready var armature: Node3D = $Armature
 @onready var spring_arm_pivot: Node3D = $SpringArmPivot
 @onready var spring_arm:  SpringArm3D = $SpringArmPivot/SpringArm3D
@@ -25,13 +27,21 @@ const MOUSE_SENSITIVITY := 0.005
 
 var _spawn_position: Vector3
 var is_talking: bool = false
+var held_item: CarryItem = null
+var _hold_point: Node3D
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	_spawn_position = global_position
 	hurtbox.hit_received.connect(_on_hit_received)
 	stats.died.connect(_on_died)
-
+	_hold_point = get_node_or_null(^"Armature/HoldPoint")
+	if _hold_point == null:
+		_hold_point = Marker3D.new()
+		_hold_point.name = "HoldPoint"
+		_hold_point.position = Vector3(0.0, 0.55, -0.5)
+		armature.add_child(_hold_point)
+		
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
@@ -53,6 +63,35 @@ func exit_dialogue() -> void:
 	camera.current = true
 	state_machine.change_state(&"Idle")
 
+func is_holding() -> bool:
+	return held_item != null and is_instance_valid(held_item)
+
+func pick_up(item: CarryItem) -> bool:
+	if is_holding() or item == null or item.is_held:
+		return false
+	held_item = item
+	item.pick_up(self, _hold_point)
+	held_item_changed.emit(held_item)
+	return true
+
+func drop_held_item() -> void:
+	if not is_holding():
+		held_item = null
+		return
+	var item := held_item
+	held_item = null
+	item.drop(get_parent(), Vector3(velocity.x, 0.0, velocity.z))
+	held_item_changed.emit(null)
+
+func give_held_item_to(npc: NPC) -> bool:
+	if not is_holding() or not npc.can_receive_item(held_item):
+		return false
+	var item := held_item
+	held_item = null
+	held_item_changed.emit(null)
+	npc.receive_item(self, item)
+	return true
+	
 func get_move_direction() -> Vector3:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -85,4 +124,5 @@ func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
 
 func _on_died() -> void:
+	drop_held_item()
 	state_machine.change_state(&"Dead")
