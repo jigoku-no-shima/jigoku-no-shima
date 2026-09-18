@@ -28,6 +28,7 @@ Money="*uid://cr3q0xisqmex6"
 Dialogue="*res://systems/dialogue.tscn"
 Settings="*uid://cedeinnoos0g2"
 Items="*uid://en8d5p6vf3su"
+Inventory="*uid://dovc20f1rjjpa"
 
 [input]
 
