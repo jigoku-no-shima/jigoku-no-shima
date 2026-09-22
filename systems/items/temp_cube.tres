@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b2asvkne4ubsl"]
+
+[ext_resource type="PackedScene" uid="uid://cxxj8lsqopnow" path="res://systems/items/temp_cube.tscn" id="1_8kxld"]
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+
+[resource]
+script = ExtResource("1_l0t2e")
+id = &"temp_cube"
+display_name = "Cube"
+category = 3
+max_stack = 1
+model = ExtResource("1_8kxld")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

@@ -2,7 +2,9 @@
 extends Node
 
 # One preload per item file
-const _ITEMS: Array = []
+const _ITEMS: Array = [
+	preload("res://systems/items/temp_cube.tres"),
+]
 
 var _by_id: Dictionary = {}
 

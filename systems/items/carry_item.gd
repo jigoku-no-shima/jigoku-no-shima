@@ -6,10 +6,14 @@ signal dropped
 signal delivered(receiver: Node3D)
 
 @export var item_id: StringName = &"temp_cube"
-@export var display_name: String = "Cube"
 @export var drop_push: float = 1.0
 
 var is_held: bool = false
+var display_name: String:
+	get:
+		if not Items.exists(item_id):
+			return String(item_id)
+		return Items.get_item(item_id).display_name
 
 var _world_layer: int
 var _world_mask: int
@@ -17,6 +21,8 @@ var _world_mask: int
 func _ready() -> void:
 	_world_layer = collision_layer
 	_world_mask = collision_mask
+	if not Items.exists(item_id):
+		push_error("CarryItem: unknown item_id %s on %s" % [item_id, name])
 
 func pick_up(holder: Node3D, hold_point: Node3D) -> void:
 	if is_held:
