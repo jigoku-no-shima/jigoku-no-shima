@@ -21,6 +21,10 @@ signal held_item_changed(item: CarryItem)
 @export var attack_stamina_cost: float = 10.0
 @export var run_stamina_per_second: float = 20.0
 @export var run_min_stamina: float = 20.0
+@export var attack_duration: float = 0.46
+@export var attack_hit_start: float = 0.12
+@export var attack_hit_end: float = 0.30
+@export var combo_window: float = 0.15
 
 const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
@@ -113,6 +117,8 @@ func apply_movement(direction: Vector3, move_speed: float) -> void:
 func update_run_blend() -> void:
 	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed)
 
+func play_attack() -> void:
+	anim_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 func respawn() -> void:
 	velocity = Vector3.ZERO
 	global_position = respawn_point.global_position if respawn_point != null else _spawn_position

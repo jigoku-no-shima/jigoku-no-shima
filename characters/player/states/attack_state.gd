@@ -1,21 +1,45 @@
 extends State
 
 var _time_left: float = 0.0
+var _queued: bool = false
+var _hit_started: bool = false
+var _hit_ended: bool = false
 
 func enter(_previous_state: State) -> void:
-	actor.armature.rotation.y = actor.spring_arm_pivot.rotation.y
-	_time_left = 0.4
-	actor.hitbox.activate()
-	
+	_start_swing()
+
+func handle_input(event: InputEvent) -> void:
+	if event.is_action_pressed("attack"):
+		_queued = true
+
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	actor.apply_movement(Vector3.ZERO, actor.walk_speed)
 	actor.update_run_blend()
 	actor.move_and_slide()
 	_time_left -= delta
+	var elapsed: float = actor.attack_duration - _time_left
 	
-	if _time_left <= 0.0:
+	if not _hit_started and elapsed >= actor.attack_hit_start:
+		_hit_started = true
+		actor.hitbox.activate()
+	if _hit_started and not _hit_ended and elapsed >= actor.attack_hit_end:
+		_hit_ended = true
+		actor.hitbox.deactivate()
+		
+	if _time_left <= actor.combo_window and _queued and actor.stats.try_spend_stamina(actor.attack_stamina_cost):
+		_start_swing()
+	elif _time_left <= 0.0:
 		state_machine.change_state(&"Idle")
 	
 func exit() -> void:
+	actor.hitbox.deactivate()
+	
+func _start_swing() -> void:
+	actor.armature.rotation.y = actor.spring_arm_pivot.rotation.y
+	actor.play_attack()
+	_time_left = actor.attack_duration
+	_queued = false
+	_hit_started = false
+	_hit_ended = false
 	actor.hitbox.deactivate()
