@@ -37,6 +37,10 @@ var has_received_item: bool = false
 var _mode: TalkMode = TalkMode.NORMAL
 var _received_item_id: StringName = &""
 
+func _ready() -> void:
+	if accepted_item_id != &"" and not Items.exists(accepted_item_id):
+		push_error("NPC: unknown accepted_item_id %s on %s" % [accepted_item_id, name])
+
 func get_player() -> Node3D:
 	if _player == null or not is_instance_valid(_player):
 		_player = get_tree().get_first_node_in_group("player") as Player

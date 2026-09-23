@@ -2,7 +2,9 @@
 extends Node
 
 # One preload per item file
-const _ITEMS: Array = []
+const _ITEMS: Array = [
+	preload("res://systems/items/temp_cube.tres"),
+]
 
 var _by_id: Dictionary = {}
 
@@ -24,6 +26,9 @@ func register(item: ItemData) -> bool:
 		return false
 	if _by_id.has(item.id):
 		push_error("Items.register: duplicate id %s" % item.id)
+		return false
+	if item.category == ItemData.Category.UNSET or ItemData.Category.find_key(item.category) == null:
+		push_error("Items.register: category unset or unknown (%d) on %s" % [item.category, item.id])
 		return false
 	if item.buy_price < 0 or item.sell_price < 0:
 		push_error("Items.register: negative price on %s" % item.id)

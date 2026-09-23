@@ -1,4 +1,4 @@
-## What the player carries: a grid of slots each one stack of one item
+## What the player carries: a grid of stacking slots plus a pocket of mission items with no limit
 extends Node
 
 signal changed
@@ -7,6 +7,8 @@ const CAPACITY := 20
 
 # Each entry {} or {"id": StringName, "count": int}
 var _slots: Array[Dictionary] = []
+# Mission items by id, any count, never a slot
+var _mission: Dictionary = {}
 
 func _ready() -> void:
 	_reset()
@@ -22,9 +24,13 @@ func slot(index: int) -> Dictionary:
 		return {}
 	return _slots[index].duplicate()
 
-## Copies of an item across every stack. 0 if none
+## Copy of the mission pocket, id to count
+func mission_items() -> Dictionary:
+	return _mission.duplicate()
+
+## Copies of an item across every stack and the pocket. 0 if none
 func count(id: StringName) -> int:
-	var total := 0
+	var total: int = _mission.get(id, 0)
 	for entry in _slots:
 		if entry.get("id") == id:
 			total += entry["count"]
@@ -34,7 +40,7 @@ func count(id: StringName) -> int:
 func has(id: StringName, amount: int = 1) -> bool:
 	return amount > 0 and count(id) >= amount
 
-## True if amount copies would fit right now
+## True if amount copies would fit right now. Always for a mission item
 func can_add(id: StringName, amount: int) -> bool:
 	if amount < 1:
 		push_error("Inventory.can_add expects a positive amount")
@@ -42,57 +48,50 @@ func can_add(id: StringName, amount: int) -> bool:
 	var item := Items.get_item(id)
 	if item == null:
 		return false
-	return _room_for(item) >= amount
+	return _is_mission(item) or _room_for(item) >= amount
 
-## Fills stacks then empty slots. False and untouched if not all fit
+## Fills stacks then empty slots, or the pocket for a mission item. False and untouched if not all fit
 func add(id: StringName, amount: int) -> bool:
 	if amount < 1:
 		push_error("Inventory.add expects a positive amount")
 		return false
 	var item := Items.get_item(id)
-	if item == null or _room_for(item) < amount:
+	if item == null:
 		return false
-	var left := amount
-	# Top up existing stacks before opening new slots
-	for entry in _slots:
-		if left == 0:
-			break
-		if entry.get("id") == id and entry["count"] < item.max_stack:
-			var take: int = mini(item.max_stack - entry["count"], left)
-			entry["count"] += take
-			left -= take
-	for i in CAPACITY:
-		if left == 0:
-			break
-		if _slots[i].is_empty():
-			var take: int = mini(item.max_stack, left)
-			_slots[i] = {"id": id, "count": take}
-			left -= take
+	if _is_mission(item):
+		_mission[id] = _mission.get(id, 0) + amount
+	elif _room_for(item) >= amount:
+		_fill(item, amount)
+	else:
+		return false
 	changed.emit()
 	return true
 
-## Takes from the highest stacks down. False and untouched if not enough held
+## Takes from the highest stacks down, or from the pocket. False and untouched if not enough held
 func remove(id: StringName, amount: int) -> bool:
 	if amount < 1:
 		push_error("Inventory.remove expects a positive amount")
 		return false
-	if not Items.exists(id):
-		push_error("Inventory.remove: unknown id %s" % id)
+	var item := Items.get_item(id)
+	if item == null or count(id) < amount:
 		return false
-	if count(id) < amount:
-		return false
-	var left := amount
-	for i in range(CAPACITY - 1, -1, -1):
-		if left == 0:
-			break
-		var entry := _slots[i]
-		if entry.get("id") != id:
-			continue
-		var take: int = mini(entry["count"], left)
-		entry["count"] -= take
-		left -= take
-		if entry["count"] == 0:
-			_slots[i] = {}
+	if _is_mission(item):
+		_mission[id] -= amount
+		if _mission[id] == 0:
+			_mission.erase(id)
+	else:
+		var left := amount
+		for i in range(CAPACITY - 1, -1, -1):
+			if left == 0:
+				break
+			var entry := _slots[i]
+			if entry.get("id") != id:
+				continue
+			var take: int = mini(entry["count"], left)
+			entry["count"] -= take
+			left -= take
+			if entry["count"] == 0:
+				_slots[i] = {}
 	changed.emit()
 	return true
 
@@ -113,9 +112,12 @@ func save_state() -> Dictionary:
 			slots.append({})
 		else:
 			slots.append({"id": String(entry["id"]), "count": entry["count"]})
-	return {"slots": slots}
+	var mission := {}
+	for id in _mission:
+		mission[String(id)] = _mission[id]
+	return {"slots": slots, "mission": mission}
 
-## Rebuilds the grid from a save. {} empties every slot
+## Rebuilds grid and pocket from a save. {} empties both. Entries go where the current category says
 func load_state(data: Dictionary) -> void:
 	_reset()
 	var saved = data.get("slots", [])
@@ -128,16 +130,35 @@ func load_state(data: Dictionary) -> void:
 		var entry = saved[i]
 		if not (entry is Dictionary) or entry.is_empty():
 			continue
-		var id := StringName(str(entry.get("id", "")))
+		var item := _saved_item(entry.get("id", ""), entry.get("count", 0), "slot %d" % i)
+		if item == null:
+			continue
 		var amount := int(entry.get("count", 0))
-		if not Items.exists(id):
-			push_error("Inventory.load_state: unknown item %s in slot %d, left empty" % [id, i])
+		if _is_mission(item):
+			_mission[item.id] = _mission.get(item.id, 0) + amount
+		else:
+			_slots[i] = {"id": item.id, "count": amount}
+	var pocket = data.get("mission", {})
+	if not (pocket is Dictionary):
+		push_error("Inventory.load_state: mission is not a map")
+		pocket = {}
+	for key in pocket:
+		var item := _saved_item(key, pocket[key], "the mission pocket")
+		if item == null:
 			continue
-		if amount < 1:
-			push_error("Inventory.load_state: bad count for %s in slot %d, left empty" % [id, i])
-			continue
-		_slots[i] = {"id": id, "count": amount}
+		var amount := int(pocket[key])
+		if _is_mission(item):
+			_mission[item.id] = _mission.get(item.id, 0) + amount
+		else:
+			# Item left the mission category since this save. Grid takes what fits
+			var lost := amount - _fill(item, amount)
+			if lost > 0:
+				push_error("Inventory.load_state: no room for %d %s from the mission pocket, dropped" % [lost, item.id])
 	changed.emit()
+
+## True if the item goes in the pocket, not the grid
+func _is_mission(item: ItemData) -> bool:
+	return item.category == ItemData.Category.MISSION
 
 ## Copies of item that fit in stacks with room plus empty slots
 func _room_for(item: ItemData) -> int:
@@ -149,11 +170,43 @@ func _room_for(item: ItemData) -> int:
 			room += maxi(item.max_stack - entry["count"], 0)
 	return room
 
-## Every slot back to {}
+## Puts copies into stacks with room then empty slots. Returns how many were placed
+func _fill(item: ItemData, amount: int) -> int:
+	var left := amount
+	# Top up existing stacks before opening new slots
+	for entry in _slots:
+		if left == 0:
+			break
+		if entry.get("id") == item.id and entry["count"] < item.max_stack:
+			var take: int = mini(item.max_stack - entry["count"], left)
+			entry["count"] += take
+			left -= take
+	for i in CAPACITY:
+		if left == 0:
+			break
+		if _slots[i].is_empty():
+			var take: int = mini(item.max_stack, left)
+			_slots[i] = {"id": item.id, "count": take}
+			left -= take
+	return amount - left
+
+## Item for one saved entry. Null and an error if the id is unknown or the count below 1
+func _saved_item(raw_id, raw_count, where: String) -> ItemData:
+	var id := StringName(str(raw_id))
+	if not Items.exists(id):
+		push_error("Inventory.load_state: unknown item %s in %s, skipped" % [id, where])
+		return null
+	if int(raw_count) < 1:
+		push_error("Inventory.load_state: bad count for %s in %s, skipped" % [id, where])
+		return null
+	return Items.get_item(id)
+
+## Every slot back to {} and the pocket emptied
 func _reset() -> void:
 	_slots.clear()
 	for _i in CAPACITY:
 		_slots.append({})
+	_mission.clear()
 
 ## Check if index is 0 to CAPACITY - 1. Errors if not
 func _valid_index(index: int) -> bool:
