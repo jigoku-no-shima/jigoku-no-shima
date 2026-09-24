@@ -97,3 +97,4 @@ layout_mode = 1
 [node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=187533975]
 stream = ExtResource("4_qfafo")
 autoplay = true
+bus = &"Music"

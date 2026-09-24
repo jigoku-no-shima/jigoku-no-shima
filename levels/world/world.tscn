@@ -332,6 +332,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7988895, 0.1, -0.8440604)
 stream = ExtResource("8_6qp4l")
 volume_db = -4.023
 autoplay = true
+bus = &"Music"
 
 [node name="BossTriggerRoom" type="Area3D" parent="." unique_id=625090266]
 

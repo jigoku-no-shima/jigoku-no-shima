@@ -7,4 +7,4 @@
 
 [node name="World" parent="." unique_id=577348182 instance=ExtResource("1_80nbo")]
 
-[node name="InventoryScreen" parent="." instance=ExtResource("2_inv")]
+[node name="InventoryScreen" parent="." unique_id=1778204384 instance=ExtResource("2_inv")]
