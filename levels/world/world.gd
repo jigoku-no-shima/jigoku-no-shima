@@ -5,6 +5,7 @@ extends Node
 @onready var timer = $DayNightTimer
 @onready var moon_mesh = $Moon
 @onready var fireflies = $Fireflies
+@onready var normal_environment = $WorldEnvironment.environment
 
 var phase = 0
 
@@ -63,3 +64,17 @@ func set_sunrise():
 	sun_mesh.visible = true
 	moon_mesh.visible = true
 	fireflies.emitting = false
+
+
+func _on_boss_trigger_room_body_entered(body: Node3D) -> void:
+	if body.name == "character1":
+		$WorldEnvironment.environment = $BossEnvironment.environment
+		$DirectionalLight3D.visible = false
+		$BossLight.visible = true
+
+
+func _on_boss_trigger_room_body_exited(body: Node3D) -> void:
+	if body.name == "character1":
+		$WorldEnvironment.environment = normal_environment
+		$DirectionalLight3D.visible = true
+		$BossLight.visible = false
