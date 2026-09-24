@@ -95,13 +95,59 @@ func remove(id: StringName, amount: int) -> bool:
 	changed.emit()
 	return true
 
-## Swaps two slots, either may be empty. False if same or out of range
-func move(from: int, to: int) -> bool:
+## Moves a stack, or amount of it, onto a slot: pours onto the same item, else swaps. Part of a stack never swaps. False if nothing moved
+func move(from: int, to: int, amount: int = 0) -> bool:
 	if not _valid_index(from) or not _valid_index(to) or from == to:
 		return false
 	var moved := _slots[from]
-	_slots[from] = _slots[to]
-	_slots[to] = moved
+	var target := _slots[to]
+	var held: int = moved.get("count", 0)
+	if amount < 0 or amount > held:
+		push_error("Inventory.move: slot %d holds %d, not %d" % [from, held, amount])
+		return false
+	if amount == 0:
+		amount = held
+	var same: bool = not moved.is_empty() and moved.get("id") == target.get("id")
+	var room: int = (Items.get_item(moved["id"]).max_stack - target["count"]) if same else 0
+	if room > 0:
+		var take: int = mini(room, amount)
+		target["count"] += take
+		moved["count"] -= take
+	elif amount < held:
+		# No swapping half a stack
+		if not target.is_empty():
+			return false
+		_slots[to] = {"id": moved["id"], "count": amount}
+		moved["count"] -= amount
+	else:
+		_slots[from] = target
+		_slots[to] = moved
+	if moved.get("count") == 0:
+		_slots[from] = {}
+	changed.emit()
+	return true
+
+## Pulls every other stack of a slot's item into it, up to max_stack. False if empty, out of range, or nothing moved
+func gather(index: int) -> bool:
+	if not _valid_index(index) or _slots[index].is_empty():
+		return false
+	var target := _slots[index]
+	var limit: int = Items.get_item(target["id"]).max_stack
+	var moved := 0
+	for i in CAPACITY:
+		if target["count"] >= limit:
+			break
+		var entry := _slots[i]
+		if i == index or entry.get("id") != target["id"]:
+			continue
+		var take: int = mini(limit - target["count"], entry["count"])
+		target["count"] += take
+		entry["count"] -= take
+		moved += take
+		if entry["count"] == 0:
+			_slots[i] = {}
+	if moved == 0:
+		return false
 	changed.emit()
 	return true
 

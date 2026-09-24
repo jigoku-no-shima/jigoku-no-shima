@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://btmdkdfu2bmpq"]
+
+[ext_resource type="Script" uid="uid://cdykfnptmmlqg" path="res://ui/inventory/inventory_slot.gd" id="1_slot"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.16, 0.16, 0.19, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36, 0.36, 0.42, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.24, 0.24, 0.28, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.55, 0.62, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="InventorySlot" type="Button" unique_id=1912240733]
+custom_minimum_size = Vector2(88, 88)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/focus = SubResource("focus")
+text_overrun_behavior = 3
+autowrap_mode = 3
+clip_text = true
+script = ExtResource("1_slot")
+
+[node name="Count" type="Label" parent="." unique_id=1099699062]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -26.0
+offset_right = -6.0
+offset_bottom = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
