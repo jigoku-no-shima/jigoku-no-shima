@@ -111,6 +111,8 @@ func _closest_interactable() -> Node3D:
 	for node in _nearby:
 		if node is CarryItem and holding:
 			continue
+		if node is NPC and not (node as NPC).is_interactable():
+			continue
 		var distance: float = player.global_position.distance_squared_to(node.global_position)
 		if distance < best_distance:
 			best_distance = distance

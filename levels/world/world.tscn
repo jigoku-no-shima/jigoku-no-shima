@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cgq4b1d86v40s" path="res://ui/hud/hud.tscn" id="5_h0il2"]
 [ext_resource type="PackedScene" uid="uid://cxxj8lsqopnow" path="res://systems/items/temp_cube.tscn" id="7_cjrbv"]
 [ext_resource type="AudioStream" uid="uid://dsh1wlt33b3y0" path="res://assets/music/island_come_on.mp3" id="8_6qp4l"]
+[ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="9_dlib7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -236,10 +237,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0488634, 0, -13)
 [node name="Waypoint2" type="Marker3D" parent="." unique_id=1937077985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -15)
 
-[node name="NPC" parent="." unique_id=1272932533 instance=ExtResource("4_8gvdk")]
+[node name="NPC" parent="." unique_id=1272932533 node_paths=PackedStringArray("waypoints") instance=ExtResource("4_8gvdk")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5, 0, -2)
-track_range = 0.0
 stop_distance = 0.8
+waypoints = [NodePath("../NPCWaypoint1"), NodePath("../NPCWaypoint2")]
 
 [node name="DialogueCamera" parent="NPC" index="2" unique_id=359704123]
 transform = Transform3D(0.28568837, 0.14660978, -0.9470415, 0, 0.9882284, 0.15298583, 0.9583226, -0.043706276, 0.28232533, -2, 1.75, 1)
@@ -348,6 +349,20 @@ visible = false
 layers = 2
 light_color = Color(0.20688957, 0.023364594, 0.053816438, 1)
 light_energy = 3.482
+
+[node name="Villagers" type="Node3D" parent="." unique_id=1543859658]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5, 0, -2)
+
+[node name="Test" parent="Villagers" unique_id=1734548894 instance=ExtResource("9_dlib7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.471033, 0.059081554, 0.26568794)
+
+[node name="Hisako" parent="Villagers" unique_id=1761487178 instance=ExtResource("9_dlib7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.126915, -0.051820517, -9.043268)
+display_name = "Old Hisako"
+prompt = ""
+bark_lines = Array[String](["Mind your step, young one.", "The fountain is the center of the village."])
+conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima\". Also known as \"Hell Island\". That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
+repeat_line = "俺のちんちんは大きくない？"
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]

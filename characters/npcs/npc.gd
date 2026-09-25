@@ -3,15 +3,16 @@ extends CharacterBody3D
 
 signal item_received(item_id: StringName, choice_index: int)
 
-enum TalkMode { NORMAL, ITEM }
+enum TalkMode { NORMAL, ITEM, CONVERSATION }
 
 @export var display_name: String = "Villager"
+@export var interactable: bool = true
 @export_multiline var prompt: String = "May I follow you on your journey?"
 @export var options: Array[String] = ["No", "Yes"]
 @export var face_player: bool = true
 
 @export var move_speed: float = 2.0
-@export var idle_duration: float = 2.0
+@export var idle_duration: float = 0.5
 @export var interact_duration: float = 0.2
 # for future reference, change this if you don't want the npc to track in the inspector
 @export var track_range: float = 6.0 
@@ -20,13 +21,32 @@ enum TalkMode { NORMAL, ITEM }
 @export var follow_distance: float = 2.5
 @export var waypoints: Array[Node3D] = []
 @export var waypoint_reach_distance: float = 0.5
+@export var wander_radius: float = 0.0
+@export var wander_pause: Vector2 = Vector2(1.5, 4.0)
+@export var notice_player_range: float = 0.0
+
 @export_group("Item Delivery")
 @export var accepted_item_id: StringName = &"temp_cube"
 @export_multiline var item_prompt: String = "Oh! You brought this for me? Thank you!"
 @export var item_options: Array[String] = ["You're welcome", "Take care of it"]
 @export var accept_item_once: bool = true
+@export var approach_patience: float = 8.0
+@export var approach_cooldown: float = 6.0
+
+@export_group("Speech Bubble")
+@export var bark_lines: Array[String] = []
+@export var bark_range: float = 4.0
+@export var bark_duration: float = 3.5
+@export var bark_cooldown: float = 10.0
+@export var give_up_line: String = "I'll catch you later, I guess...?"
+
+@export_group("Conversation")
+@export var conversation: Array[String] = []
+@export_multiline var repeat_line: String = ""
+
 @onready var dialogue_camera: Camera3D = $DialogueCamera
 @onready var state_machine: StateMachine = $StateMachine
+@onready var bubble: SpeechBubble = get_node_or_null(^"SpeechBubble") as SpeechBubble
 
 const lerp_value := 0.15
 
@@ -36,8 +56,18 @@ var following: bool = false
 var has_received_item: bool = false
 var _mode: TalkMode = TalkMode.NORMAL
 var _received_item_id: StringName = &""
+var waypoint_index: int = 0
+var home_position: Vector3
+var home_yaw: float
+var _approach_cooldown_left: float = 0.0
+var _bark_cooldown_left: float = 0.0
+var _pages: Array[String] = []
+var _page: int = 0
+var _heard_conversation: bool = false
 
 func _ready() -> void:
+	home_position = global_position
+	home_yaw = rotation.y
 	if accepted_item_id != &"" and not Items.exists(accepted_item_id):
 		push_error("NPC: unknown accepted_item_id %s on %s" % [accepted_item_id, name])
 
@@ -56,7 +86,57 @@ func horizontal_distance_to(point: Vector3) -> float:
 	var flat := point - global_position
 	flat.y = 0.0
 	return flat.length()
-	
+
+func _process(delta: float) -> void:
+	_approach_cooldown_left = maxf(_approach_cooldown_left - delta, 0.0)
+	_update_barks(delta)
+
+func say(line: String) -> void:
+	if bubble == null or line.is_empty() or _talking:
+		return
+	bubble.say(line, bark_duration)
+
+func _update_barks(delta: float) -> void:
+	if bubble == null:
+		return
+	if _talking or Dialogue.active:
+		if bubble.visible:
+			bubble.hide_now()
+		return
+	_bark_cooldown_left -= delta
+	if bark_lines.is_empty() or _bark_cooldown_left > 0.0 or bubble.is_showing():
+		return
+	if distance_to_player() > bark_range:
+		return
+	bubble.say(bark_lines.pick_random(), bark_duration)
+	_bark_cooldown_left = bark_cooldown + randf_range(0.0, bark_cooldown * 0.5)
+
+func player_has_wanted_item() -> bool:
+	var player := get_player() as Player
+	if player == null or not player.is_holding():
+		return false
+	return accepts_item(player.held_item)
+
+func wants_to_approach() -> bool:
+	if following or _talking or track_range <= 0.0 or _approach_cooldown_left > 0.0:
+		return false
+	return player_has_wanted_item() and distance_to_player() <= track_range
+
+func give_up_approach() -> void:
+	_approach_cooldown_left = approach_cooldown
+	say(give_up_line)
+	state_machine.change_state(&"Return")
+
+func nearest_waypoint_index() -> int:
+	var best := 0
+	var best_distance := INF
+	for i in waypoints.size():
+		var d := horizontal_distance_to(waypoints[i].global_position)
+		if d < best_distance:
+			best_distance = d
+			best = i
+	return best
+
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -67,7 +147,9 @@ func move_toward_point(point: Vector3, speed: float) -> void:
 	direction = direction.normalized()
 	velocity.x = lerp(velocity.x, direction.x * speed, lerp_value)
 	velocity.z = lerp(velocity.z, direction.z * speed, lerp_value)
-	face_toward(point)
+	var flat := Vector2(velocity.x, velocity.z)
+	if flat.length_squared() > 0.01:
+		rotation.y = lerp_angle(rotation.y, atan2(flat.x, flat.y), lerp_value)
 
 func stop_moving() -> void:
 	velocity.x = lerp(velocity.x, 0.0, lerp_value)
@@ -84,15 +166,68 @@ func look_at_player() -> void:
 	var player := get_player()
 	if face_player and player != null:
 		face_toward(player.global_position)
+		
+func face_home_direction() -> void:
+	rotation.y = lerp_angle(rotation.y, home_yaw, lerp_value * 0.5)
+
+func is_interactable() -> bool:
+	return interactable and not _talking
 
 func start_dialogue(player: Player) -> void:
-	if _talking or Dialogue.active:
+	if _talking or Dialogue.active or not interactable:
 		return
-	
-	_mode = TalkMode.NORMAL 
+
+	if conversation.is_empty():
+		_mode = TalkMode.NORMAL
+	else:
+		_mode = TalkMode.CONVERSATION
+		_pages.clear()
+		if _heard_conversation and repeat_line != "":
+			_pages.append(repeat_line)
+		else:
+			_pages.assign(conversation)
+		_page = 0
+
 	_talking = true
 	_player = player
 	state_machine.change_state(&"Interact")
+
+func begin_talking() -> void:
+	if is_instance_valid(_player):
+		_player.enter_dialogue()
+	dialogue_camera.current = true
+	if bubble != null:
+		bubble.hide_now()
+	_show_current()
+	state_machine.change_state(&"Talking")
+
+func _show_current() -> void:
+	Dialogue.choice_made.connect(_on_choice_made, CONNECT_ONE_SHOT)
+	match _mode:
+		TalkMode.ITEM:
+			Dialogue.show_dialogue(item_prompt, item_options, display_name)
+		TalkMode.CONVERSATION:
+			var is_last := _page >= _pages.size() - 1
+			var page_options: Array[String] = ["Goodbye" if is_last else "..."]
+			Dialogue.show_dialogue(_pages[_page], page_options, display_name)
+		_:
+			Dialogue.show_dialogue(prompt, options, display_name)
+
+func _on_choice_made(index: int) -> void:
+	if _mode == TalkMode.CONVERSATION and _page < _pages.size() - 1:
+		_page += 1
+		_show_current()
+		return
+
+	var mode := _mode
+	_mode = TalkMode.NORMAL
+	if mode == TalkMode.CONVERSATION:
+		_heard_conversation = true
+	_end_dialogue()
+	if mode == TalkMode.ITEM:
+		_handle_item_choice(index)
+	elif mode == TalkMode.NORMAL:
+		_handle_choice(index)
 
 func accepts_item(item: CarryItem) -> bool:
 	if item == null or accepted_item_id == &"":
@@ -115,44 +250,23 @@ func receive_item(player: Player, item: CarryItem) -> bool:
 	_player = player
 	state_machine.change_state(&"Interact")
 	return true
-	
-func begin_talking() -> void:
-	if is_instance_valid(_player):
-		_player.enter_dialogue()
-	dialogue_camera.current = true
-	
-	Dialogue.choice_made.connect(_on_choice_made, CONNECT_ONE_SHOT)
-	if _mode == TalkMode.ITEM:
-		Dialogue.show_dialogue(item_prompt, item_options)
-	else:
-		Dialogue.show_dialogue(prompt, options)
-	state_machine.change_state(&"Talking")
-
-func _on_choice_made(index: int) -> void:
-	var mode := _mode
-	_mode = TalkMode.NORMAL
-	_end_dialogue()
-	if mode == TalkMode.ITEM:
-		_handle_item_choice(index) 
-	else:
-		_handle_choice(index)        
 
 func _end_dialogue() -> void:
 	_talking = false
 	if is_instance_valid(_player):
 		_player.exit_dialogue()
 	_player = null
-	state_machine.change_state(&"Idle")
+	state_machine.change_state(&"Chase" if following else &"Return")
 
 func _handle_choice(index: int) -> void:
-	# print("%s: player chose '%s'" % [display_name, options[index]])
 	match options[index]:
 		"Yes":
 			following = true
 			state_machine.change_state(&"Chase")
 		"No":
 			following = false
-			
+			state_machine.change_state(&"Return")
+
 func _handle_item_choice(index: int) -> void:
 	item_received.emit(_received_item_id, index)
 	_received_item_id = &""

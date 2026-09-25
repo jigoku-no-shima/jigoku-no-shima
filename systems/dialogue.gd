@@ -9,6 +9,7 @@ const OPTION_FONT_SIZE := 26
 @onready var option_box: VBoxContainer = $Panel/Margin/VBox/Options
 @onready var prompt_panel: PanelContainer = $PromptPanel
 @onready var prompt_label: Label = $PromptPanel/PromptMargin/Prompt
+@onready var speaker_label: Label = $Panel/Margin/VBox/Speaker
 
 var active: bool = false
 
@@ -28,12 +29,14 @@ func show_prompt(text: String) -> void:
 func hide_prompt() -> void:
 	prompt_panel.visible = false
 
-func show_dialogue(prompt: String, options: Array[String]) -> void:
+func show_dialogue(prompt: String, options: Array[String], speaker: String = "") -> void:
 	if options.is_empty():
 		push_error("Dialogue.show_dialogue: needs at least one option")
 		return
 
 	hide_prompt()
+	speaker_label.text = speaker
+	speaker_label.visible = speaker != ""
 	text_label.text = prompt
 
 	_options = options.duplicate()

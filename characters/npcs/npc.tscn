@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://oicvqxns5hmd" path="res://characters/npcs/states/npc_chase_state.gd" id="5_catk3"]
 [ext_resource type="Script" uid="uid://b244pthtsshu4" path="res://characters/npcs/states/npc_interact_state.gd" id="6_cpgyq"]
 [ext_resource type="Script" uid="uid://bfcfusqrn70y7" path="res://characters/npcs/states/npc_talking_state.gd" id="7_of1af"]
+[ext_resource type="Script" uid="uid://cgnogk05i00ua" path="res://characters/npcs/states/npc_return_state.gd" id="8_5q8ph"]
+[ext_resource type="Script" uid="uid://dcxmlj7ykghpy" path="res://characters/npcs/speech_bubble.gd" id="9_catk3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
 radius = 0.46435547
@@ -39,3 +41,17 @@ script = ExtResource("6_cpgyq")
 
 [node name="Talking" type="Node" parent="StateMachine" unique_id=2049060219]
 script = ExtResource("7_of1af")
+
+[node name="Return" type="Node" parent="StateMachine" unique_id=1506250456]
+script = ExtResource("8_5q8ph")
+
+[node name="SpeechBubble" type="Label3D" parent="." unique_id=2104027197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0)
+pixel_size = 0.008
+billboard = 1
+no_depth_test = true
+font_size = 44
+outline_size = 14
+autowrap_mode = 3
+width = 520.0
+script = ExtResource("9_catk3")
