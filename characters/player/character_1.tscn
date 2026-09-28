@@ -51,7 +51,6 @@ blend_point_1/pos = 1.0
 blend_point_1/name = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3t8gh"]
-graph_offset = Vector2(-141.7303, -1.5295166)
 nodes/output/position = Vector2(320, 144)
 nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_pw62m")
 nodes/BlendSpace1D/position = Vector2(-176, 80)
@@ -75,19 +74,19 @@ run_stamina_per_second = 15.0
 
 [node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1026336020) index="0" unique_id=1135826994]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-1.02050475e-13, 0.37957546, 5.7825876e-08)
+bones/0/position = Vector3(-4.953619e-13, 0.37926465, 5.7826597e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634706e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.00091455266, 0.002491388, -0.9387208, 0.34466848)
+bones/2/rotation = Quaternion(0.0009186859, 0.0024898672, -0.9381474, 0.34622598)
 bones/3/rotation = Quaternion(2.8999298e-07, 2.5356937e-07, -0.18578564, 0.9825904)
-bones/4/rotation = Quaternion(0.002919583, 0.015175108, 0.99986696, -0.0052177897)
-bones/5/rotation = Quaternion(-0.040782716, 2.3570075e-05, -0.0053330883, 0.99915385)
-bones/6/rotation = Quaternion(0.5136938, 0.0027477387, -0.0012825198, 0.8579683)
-bones/7/rotation = Quaternion(0.0009143288, -0.0024914702, 0.9387208, 0.34466848)
+bones/4/rotation = Quaternion(0.0029026736, 0.021030823, 0.99975663, -0.0060028443)
+bones/5/rotation = Quaternion(-0.055760268, 2.355289e-05, -0.0072916793, 0.99841756)
+bones/6/rotation = Quaternion(0.5215073, 0.003374134, -0.00023493334, 0.8532401)
+bones/7/rotation = Quaternion(0.00091846177, -0.0024899493, 0.9381474, 0.34622598)
 bones/8/rotation = Quaternion(2.8987395e-07, -2.535424e-07, 0.18578564, 0.9825904)
-bones/9/rotation = Quaternion(-0.0029198274, 0.015173699, 0.9998671, 0.005217601)
-bones/10/rotation = Quaternion(-0.040779073, -2.3540042e-05, 0.005332604, 0.999154)
-bones/11/rotation = Quaternion(0.5136917, -0.0027475976, 0.0012827859, 0.8579695)
+bones/9/rotation = Quaternion(-0.0029029155, 0.021029783, 0.9997567, 0.006002703)
+bones/10/rotation = Quaternion(-0.055757582, -2.3522385e-05, 0.0072913165, 0.9984178)
+bones/11/rotation = Quaternion(0.52150583, -0.0033740313, 0.00023513485, 0.8532411)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
