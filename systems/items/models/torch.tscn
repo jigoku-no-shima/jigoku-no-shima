@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://r6aljm0l4wji"]
+
+[ext_resource type="PackedScene" uid="uid://c4dl0yw80hgx0" path="res://assets/3dMesh/torch_item.glb" id="1_xtrcq"]
+
+[node name="Torch" type="Node3D" unique_id=1329570172]
+
+[node name="torch_item" parent="." unique_id=1245671156 instance=ExtResource("1_xtrcq")]
+transform = Transform3D(-0.6678325, -0.7443116, 0, 0.7443116, -0.6678325, 0, 0, 0, 1, 0.388, 0.355, 0)

@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://6gm8jockd2u3" path="res://characters/player/character_1.gd" id="2_f06a8"]
 [ext_resource type="Texture2D" uid="uid://oj3ouc8xxwqd" path="res://characters/player/character1_Uv.png" id="3_l82gq"]
 [ext_resource type="Script" uid="uid://dkqn4mn83pps" path="res://systems/combat/hitbox_component.gd" id="4_ailor"]
+[ext_resource type="PackedScene" uid="uid://1gex7mpvlrbw" path="res://systems/items/models/sword.tscn" id="4_k750b"]
 [ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://systems/state_machine/state_machine.gd" id="4_tfkyx"]
+[ext_resource type="PackedScene" uid="uid://r6aljm0l4wji" path="res://systems/items/models/torch.tscn" id="5_11ehh"]
 [ext_resource type="Script" uid="uid://b0d14vop4p5rw" path="res://characters/player/states/idle_state.gd" id="5_w2t02"]
 [ext_resource type="Script" uid="uid://b8wvnvrvmq5bw" path="res://characters/player/states/run_state.gd" id="6_o12to"]
 [ext_resource type="Script" uid="uid://c0mt644u4bfw4" path="res://characters/player/states/walk_state.gd" id="6_w2t02"]
@@ -74,25 +76,45 @@ run_stamina_per_second = 15.0
 
 [node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1026336020) index="0" unique_id=1135826994]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-4.953619e-13, 0.37926465, 5.7826597e-08)
+bones/0/position = Vector3(-1.1176002e-11, 0.37082398, 5.7844755e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634706e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.0009186859, 0.0024898672, -0.9381474, 0.34622598)
+bones/2/rotation = Quaternion(0.0010851038, 0.0024219807, -0.9125589, 0.4089368)
 bones/3/rotation = Quaternion(2.8999298e-07, 2.5356937e-07, -0.18578564, 0.9825904)
-bones/4/rotation = Quaternion(0.0029026736, 0.021030823, 0.99975663, -0.0060028443)
-bones/5/rotation = Quaternion(-0.055760268, 2.355289e-05, -0.0072916793, 0.99841756)
-bones/6/rotation = Quaternion(0.5215073, 0.003374134, -0.00023493334, 0.8532401)
-bones/7/rotation = Quaternion(0.00091846177, -0.0024899493, 0.9381474, 0.34622598)
+bones/4/rotation = Quaternion(0.002730679, 0.09427169, 0.9954163, -0.01587347)
+bones/5/rotation = Quaternion(-0.24402943, 2.2861524e-05, -0.03191132, 0.9692427)
+bones/6/rotation = Quaternion(0.61744314, 0.011391397, 0.013083836, 0.7864242)
+bones/7/rotation = Quaternion(0.0010848859, -0.002422078, 0.9125589, 0.4089368)
 bones/8/rotation = Quaternion(2.8987395e-07, -2.535424e-07, 0.18578564, 0.9825904)
-bones/9/rotation = Quaternion(-0.0029029155, 0.021029783, 0.9997567, 0.006002703)
-bones/10/rotation = Quaternion(-0.055757582, -2.3522385e-05, 0.0072913165, 0.9984178)
-bones/11/rotation = Quaternion(0.52150583, -0.0033740313, 0.00023513485, 0.8532411)
+bones/9/rotation = Quaternion(-0.0027309186, 0.09427148, 0.9954163, 0.01587344)
+bones/10/rotation = Quaternion(-0.24402885, -2.2836844e-05, 0.031911194, 0.9692429)
+bones/11/rotation = Quaternion(0.6174427, -0.011391374, -0.013083767, 0.78642464)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
 
 [node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=95374191]
 surface_material_override/0 = SubResource("StandardMaterial3D_w0e3c")
+
+[node name="RightHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1" unique_id=145316701]
+transform = Transform3D(-0.8920939, -0.4518497, 8.485239e-08, 0.45184964, -0.89209396, -2.7574322e-07, 2.0035998e-07, -2.080574e-07, 1, -0.18507515, 0.59256876, -6.0504746e-08)
+bone_name = "lowerarm.r"
+bone_idx = 8
+
+[node name="Grip" type="Node3D" parent="Armature/Skeleton3D/RightHand" index="0" unique_id=431870534]
+transform = Transform3D(0.9615314, 0.27469504, -2.6199672e-08, -0.27469507, 0.9615316, 2.2125776e-07, 8.7892346e-08, -2.0899346e-07, 1, -0.0022627115, 0.16310939, -0.0025654028)
+
+[node name="Sword" parent="Armature/Skeleton3D/RightHand/Grip" index="0" unique_id=1521662710 instance=ExtResource("4_k750b")]
+
+[node name="LeftHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=10809067]
+transform = Transform3D(-0.8920939, 0.4518497, -8.527985e-08, -0.45184964, -0.89209396, -2.7651873e-07, -2.0132427e-07, -2.0817347e-07, 1, 0.18507515, 0.59256876, -6.0504775e-08)
+bone_name = "lowerarm.l"
+bone_idx = 3
+
+[node name="Grip" type="Node3D" parent="Armature/Skeleton3D/LeftHand" index="0" unique_id=1106748169]
+transform = Transform3D(0.9869444, -0.16106173, 2.2324649e-08, 0.16106153, 0.9869442, 1.2438441e-07, -4.1624688e-08, -1.2073417e-07, 1, 0.008613169, 0.18862206, 2.4017638e-08)
+
+[node name="Torch" parent="Armature/Skeleton3D/LeftHand/Grip" index="0" unique_id=1329570172 instance=ExtResource("5_11ehh")]
 
 [node name="HitboxComponent" type="Area3D" parent="Armature" parent_id_path=PackedInt32Array(1026336020) index="1" unique_id=937313198 node_paths=PackedStringArray("stats")]
 collision_layer = 0
