@@ -30,11 +30,6 @@ Settings="*uid://cedeinnoos0g2"
 Items="*uid://en8d5p6vf3su"
 Inventory="*uid://dovc20f1rjjpa"
 
-[display]
-
-window/size/viewport_width=1920
-window/size/viewport_height=1080
-
 [input]
 
 forward={
