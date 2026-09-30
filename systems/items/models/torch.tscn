@@ -6,3 +6,10 @@
 
 [node name="torch_item" parent="." unique_id=1245671156 instance=ExtResource("1_xtrcq")]
 transform = Transform3D(-0.6678325, -0.7443116, 0, 0.7443116, -0.6678325, 0, 0, 0, 1, 0.388, 0.355, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=160111389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10864258, -0.08758545, -0.0031738281)
+light_color = Color(0.99607843, 0.87058824, 0.09019608, 1)
+light_energy = 0.5
+omni_range = 4.0
+omni_attenuation = 1.5
