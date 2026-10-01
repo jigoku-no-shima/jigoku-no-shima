@@ -56,11 +56,19 @@ theme_override_font_sizes/font_size = 32
 text = "Inventory"
 horizontal_alignment = 1
 
-[node name="Grid" type="GridContainer" parent="Dim/Panel/Margin/VBox" unique_id=1953151326]
+[node name="Slots" type="VBoxContainer" parent="Dim/Panel/Margin/VBox" unique_id=176047411]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Grid" type="GridContainer" parent="Dim/Panel/Margin/VBox/Slots" unique_id=1953151326]
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 5
+
+[node name="HotbarRow" type="HBoxContainer" parent="Dim/Panel/Margin/VBox/Slots" unique_id=1967900115]
+layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Separator" type="HSeparator" parent="Dim/Panel/Margin/VBox" unique_id=1591336306]
 layout_mode = 2
