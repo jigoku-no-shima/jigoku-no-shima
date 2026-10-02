@@ -367,6 +367,7 @@ prompt = ""
 bark_lines = Array[String](["Mind your step, young one.", "The fountain is the center of the village."])
 conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima\". Also known as \"Hell Island\". That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
 repeat_line = "俺のちんちんは大きくない？"
+npc_id = &"hisako"
 
 [node name="BossMusicTrigger" type="Area3D" parent="." unique_id=541148441]
 

@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://d1uthh1wxm5xk"]
+
+[ext_resource type="Script" uid="uid://c0djebhi8j0ra" path="res://systems/missions/mission_screen.gd" id="1_tyxcd"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.09, 0.09, 0.11, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.36, 0.42, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MissionScreen" type="CanvasLayer" unique_id=195472003]
+process_mode = 3
+layer = 20
+script = ExtResource("1_tyxcd")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1267076763]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="Dim" unique_id=1385442740]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Margin" type="MarginContainer" parent="Dim/Panel" unique_id=397159221]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Dim/Panel/Margin" unique_id=1381149252]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Missions" type="Label" parent="Dim/Panel/Margin/VBox" unique_id=1301817765]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Inventory"
+horizontal_alignment = 1
+
+[node name="Body" type="HBoxContainer" parent="Dim/Panel/Margin/VBox" unique_id=1829406067]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Dim/Panel/Margin/VBox/Body" unique_id=1349619414]
+custom_minimum_size = Vector2(280, 320)
+layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Dim/Panel/Margin/VBox/Body/Scroll" unique_id=581219992]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSeparator" type="VSeparator" parent="Dim/Panel/Margin/VBox/Body" unique_id=802318273]
+layout_mode = 2
+
+[node name="Detail" type="VBoxContainer" parent="Dim/Panel/Margin/VBox/Body" unique_id=1977467984]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Dim/Panel/Margin/VBox/Body/Detail" unique_id=1397360635]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="Dim/Panel/Margin/VBox/Body/Detail" unique_id=1816843063]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Objective" type="Label" parent="Dim/Panel/Margin/VBox/Body/Detail" unique_id=1302593561]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="Label" type="Label" parent="Dim/Panel/Margin/VBox" unique_id=1370768112]
+layout_mode = 2
+text = "M or Esc to close"
+horizontal_alignment = 1

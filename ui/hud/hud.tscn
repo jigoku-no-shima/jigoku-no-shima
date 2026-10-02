@@ -51,3 +51,31 @@ show_percentage = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="MissionTracker" type="MarginContainer" parent="." unique_id=1740680758]
+custom_minimum_size = Vector2(420, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+
+[node name="Lines" type="VBoxContainer" parent="MissionTracker" unique_id=1319529126]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MissionTracker/Lines" unique_id=681073451]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 2
+
+[node name="Objective" type="Label" parent="MissionTracker/Lines" unique_id=83078185]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 2
+autowrap_mode = 3

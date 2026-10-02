@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://8aqy8os4oxat" path="res://levels/world/world.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://dkys40qec28lb" path="res://ui/inventory/inventory_screen.tscn" id="2_inv"]
 [ext_resource type="PackedScene" uid="uid://r0bo861iejil" path="res://ui/hotbar/hotbar.tscn" id="3_bar"]
+[ext_resource type="PackedScene" uid="uid://d1uthh1wxm5xk" path="res://systems/missions/mission_screen.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node3D" unique_id=966275410]
 
@@ -11,3 +12,5 @@
 [node name="InventoryScreen" parent="." unique_id=1778204384 instance=ExtResource("2_inv")]
 
 [node name="Hotbar" parent="." unique_id=2079818602 instance=ExtResource("3_bar")]
+
+[node name="MissionScreen" parent="." unique_id=195472003 instance=ExtResource("3_feb5d")]

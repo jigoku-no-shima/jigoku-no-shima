@@ -60,7 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Freeze the game, free the mouse, then show the bag. Nothing while a dialogue is up
 func open() -> void:
-	if visible or Dialogue.active:
+	if visible or Dialogue.active or get_tree().paused:
 		return
 	_redraw()
 	_mouse_mode_before = Input.get_mouse_mode()
