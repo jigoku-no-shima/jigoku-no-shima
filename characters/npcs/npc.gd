@@ -44,6 +44,9 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var conversation: Array[String] = []
 @export_multiline var repeat_line: String = ""
 
+@export_group("Missions")
+@export var npc_id: StringName = &""
+
 @onready var dialogue_camera: Camera3D = $DialogueCamera
 @onready var state_machine: StateMachine = $StateMachine
 @onready var bubble: SpeechBubble = get_node_or_null(^"SpeechBubble") as SpeechBubble
@@ -224,6 +227,8 @@ func _on_choice_made(index: int) -> void:
 	if mode == TalkMode.CONVERSATION:
 		_heard_conversation = true
 	_end_dialogue()
+	if npc_id != &"":
+		Missions.talked_to(npc_id)
 	if mode == TalkMode.ITEM:
 		_handle_item_choice(index)
 	elif mode == TalkMode.NORMAL:

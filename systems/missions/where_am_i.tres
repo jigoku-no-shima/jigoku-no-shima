@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://dk0pgtgr1b8ui"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_qs2vs"]
+
+[resource]
+script = ExtResource("1_qs2vs")
+id = &"where_am_i"
+title = "Where Am I?"
+description = "You awaken in a random place. You are confused. Find someone who knows where you are..."
+objective = "Find someone who knows where you are..."
+talk_to = &"hisako"
+complete_text = "Old Hisako says you're on Jigoku No Shima, or \"Hell's Island\"."
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

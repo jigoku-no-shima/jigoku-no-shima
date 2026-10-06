@@ -5,7 +5,8 @@ const SLOT_SCENE := preload("res://ui/inventory/inventory_slot.tscn")
 ## Keys that mean the player is on keyboard or controller
 const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
 
-@onready var _grid: GridContainer = $Dim/Panel/Margin/VBox/Grid
+@onready var _grid: GridContainer = $Dim/Panel/Margin/VBox/Slots/Grid
+@onready var _hotbar_row: HBoxContainer = $Dim/Panel/Margin/VBox/Slots/HotbarRow
 @onready var _mission_list: VBoxContainer = $Dim/Panel/Margin/VBox/MissionList
 
 var _slots: Array[InventorySlot] = []
@@ -25,7 +26,7 @@ func _ready() -> void:
 		slot.mouse_pressed.connect(_on_slot_mouse_pressed)
 		slot.mouse_released.connect(_on_slot_mouse_released)
 		slot.pressed.connect(_on_slot_activated.bind(i))
-		_grid.add_child(slot)
+		(_hotbar_row if i >= Hotbar.first_slot() else _grid).add_child(slot)
 		_slots.append(slot)
 	Inventory.changed.connect(_redraw)
 	visible = false
@@ -59,7 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Freeze the game, free the mouse, then show the bag. Nothing while a dialogue is up
 func open() -> void:
-	if visible or Dialogue.active:
+	if visible or Dialogue.active or get_tree().paused:
 		return
 	_redraw()
 	_mouse_mode_before = Input.get_mouse_mode()
