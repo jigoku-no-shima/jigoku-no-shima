@@ -75,19 +75,19 @@ run_stamina_per_second = 3.0
 
 [node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1026336020) index="0" unique_id=1135826994]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-8.766678e-12, 0.37272802, 5.7936234e-08)
+bones/0/position = Vector3(-8.195445e-13, 0.37900847, 5.7827833e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634706e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.0010331819, 0.00244458, -0.9210771, 0.38937122)
+bones/2/rotation = Quaternion(0.00092494057, 0.0024875505, -0.9372742, 0.34858295)
 bones/3/rotation = Quaternion(2.8999298e-07, 2.5356937e-07, -0.18578564, 0.9825904)
-bones/4/rotation = Quaternion(0.0027592292, 0.07963661, 0.99672335, -0.01389237)
-bones/5/rotation = Quaternion(-0.20519643, 2.3077879e-05, -0.026833197, 0.97835296)
-bones/6/rotation = Quaternion(0.59775746, 0.009692129, 0.010276944, 0.80155253)
-bones/7/rotation = Quaternion(0.001032962, -0.0024446726, 0.9210771, 0.38937122)
+bones/4/rotation = Quaternion(0.0028840632, 0.0276493, 0.99958986, -0.0068907184)
+bones/5/rotation = Quaternion(-0.07268202, 2.3526823e-05, -0.009504506, 0.9973099)
+bones/6/rotation = Quaternion(0.530292, 0.004082675, 0.0009491696, 0.8478048)
+bones/7/rotation = Quaternion(0.000924717, -0.0024876338, 0.9372742, 0.34858295)
 bones/8/rotation = Quaternion(2.8987395e-07, -2.535424e-07, 0.18578564, 0.9825904)
-bones/9/rotation = Quaternion(-0.0027594692, 0.07963638, 0.9967234, 0.013892336)
-bones/10/rotation = Quaternion(-0.20519571, -2.3050638e-05, 0.026833063, 0.978353)
-bones/11/rotation = Quaternion(0.5977571, -0.009692103, -0.010276869, 0.8015529)
+bones/9/rotation = Quaternion(-0.0028843035, 0.027648516, 0.9995898, 0.0068906127)
+bones/10/rotation = Quaternion(-0.07267999, -2.3496508e-05, 0.009504226, 0.99731004)
+bones/11/rotation = Quaternion(0.5302909, -0.0040826, -0.0009490119, 0.8478055)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
@@ -96,7 +96,7 @@ bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e
 surface_material_override/0 = SubResource("StandardMaterial3D_w0e3c")
 
 [node name="RightHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1" unique_id=145316701]
-transform = Transform3D(-0.9105606, -0.4133754, 9.172004e-08, 0.41337538, -0.91056067, -2.4271787e-07, 1.8389096e-07, -1.8309154e-07, 1, -0.17977771, 0.58878124, -5.7274192e-08)
+transform = Transform3D(-0.9432945, -0.331957, 1.011345e-07, 0.33195698, -0.9432945, -1.7362706e-07, 1.5326503e-07, -1.298151e-07, 1, -0.16814531, 0.5840937, -5.0383278e-08)
 bone_name = "lowerarm.r"
 bone_idx = 8
 
@@ -106,7 +106,7 @@ transform = Transform3D(0.9615314, 0.27469504, -2.6199672e-08, -0.27469507, 0.96
 [node name="Sword" parent="Armature/Skeleton3D/RightHand/Grip" index="0" unique_id=1521662710 instance=ExtResource("4_k750b")]
 
 [node name="LeftHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=10809067]
-transform = Transform3D(-0.9105606, 0.4133754, -9.237351e-08, -0.41337538, -0.91056067, -2.4348552e-07, -1.8477022e-07, -1.8342442e-07, 1, 0.17977771, 0.58878124, -5.731664e-08)
+transform = Transform3D(-0.9432945, 0.331957, -1.0165655e-07, -0.33195698, -0.9432945, -1.7298245e-07, -1.5353231e-07, -1.2915766e-07, 1, 0.16814531, 0.5840937, -5.0298468e-08)
 bone_name = "lowerarm.l"
 bone_idx = 3
 
