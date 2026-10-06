@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://cxir4htosjexb"]
+
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="1_napam"]
+[ext_resource type="PackedScene" uid="uid://1gex7mpvlrbw" path="res://systems/items/models/sword.tscn" id="1_o0rl7"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="2_o0rl7"]
+
+[sub_resource type="Resource" id="Resource_5on06"]
+script = ExtResource("1_napam")
+value = 10.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[resource]
+script = ExtResource("2_o0rl7")
+modifiers = Array[ExtResource("1_napam")]([SubResource("Resource_5on06")])
+id = &"sword"
+display_name = "Sword"
+category = 1
+max_stack = 1
+model = ExtResource("1_o0rl7")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

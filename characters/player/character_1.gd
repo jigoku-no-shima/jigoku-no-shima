@@ -2,6 +2,7 @@ class_name Player
 extends CharacterBody3D
 
 signal held_item_changed(item: CarryItem)
+signal equipped_changed(item_id: StringName)
 
 @onready var armature: Node3D = $Armature
 @onready var spring_arm_pivot: Node3D = $SpringArmPivot
@@ -12,6 +13,7 @@ signal held_item_changed(item: CarryItem)
 @onready var hitbox: HitboxComponent = $Armature/HitboxComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var state_machine: StateMachine = $StateMachine
+@onready var equipment: EquipmentComponent = $EquipmentComponent
 
 @export var walk_speed: float = 3.0
 @export var run_speed: float = 6.5
@@ -33,6 +35,7 @@ var _spawn_position: Vector3
 var is_talking: bool = false
 var held_item: CarryItem = null
 var _hold_point: Node3D
+var _hotbar_equipped: StringName = &""
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -46,6 +49,9 @@ func _ready() -> void:
 		_hold_point.position = Vector3(0.0, 0.55, -0.5)
 		armature.add_child(_hold_point)
 		
+	## TEMP Starting gear for testing
+	Inventory.add(&"sword", 1)
+	Inventory.add(&"torch", 1)
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
@@ -66,6 +72,29 @@ func exit_dialogue() -> void:
 	is_talking = false
 	camera.current = true
 	state_machine.change_state(&"Idle")
+	
+## Called by the hotbar with an item id
+## Pressing an already equipped item unequips
+func equip(id: StringName) -> void:
+	var item := Items.get_item(id) as EquipmentData
+	if item == null:
+		return
+	if equipment.is_equipped(item):
+		equipment.unequip(item.slot)
+		_hotbar_equipped = &""
+	else:
+		equipment.equip(item)
+		_hotbar_equipped = id
+	equipped_changed.emit(_hotbar_equipped)
+	
+## called by the hotbar with no argument: take off the item its maping
+func unequip() -> void:
+	if _hotbar_equipped != &"":
+		var item := Items.get_item(_hotbar_equipped) as EquipmentData
+		if item != null:
+			equipment.unequip(item.slot)
+	_hotbar_equipped = &""
+	equipped_changed.emit(&"")
 
 func is_holding() -> bool:
 	return held_item != null and is_instance_valid(held_item)

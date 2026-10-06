@@ -4,6 +4,8 @@ extends Node
 # One preload per item file
 const _ITEMS: Array = [
 	preload("res://systems/items/temp_cube.tres"),
+	preload("res://systems/items/data/sword.tres"),
+	preload("res://systems/items/data/torch.tres")
 ]
 
 var _by_id: Dictionary = {}

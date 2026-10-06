@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://blx6fqktbmxjr"]
+
+[ext_resource type="PackedScene" uid="uid://r6aljm0l4wji" path="res://systems/items/models/torch.tscn" id="1_7d88n"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="1_c6hm3"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="2_7d88n"]
+
+[resource]
+script = ExtResource("2_7d88n")
+slot = &"left_hand"
+id = &"torch"
+display_name = "Torch"
+category = 4
+max_stack = 1
+model = ExtResource("1_7d88n")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"
