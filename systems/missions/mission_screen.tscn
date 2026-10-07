@@ -53,7 +53,7 @@ theme_override_constants/separation = 12
 [node name="Missions" type="Label" parent="Dim/Panel/Margin/VBox" unique_id=1301817765]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Inventory"
+text = "Missions"
 horizontal_alignment = 1
 
 [node name="Body" type="HBoxContainer" parent="Dim/Panel/Margin/VBox" unique_id=1829406067]
