@@ -5,10 +5,15 @@ const SLOT_SCENE := preload("res://ui/inventory/inventory_slot.tscn")
 ## Keys that mean the player is on keyboard or controller
 const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
 
-@onready var _grid: GridContainer = $Dim/Panel/Margin/VBox/Slots/Grid
-@onready var _hotbar_row: HBoxContainer = $Dim/Panel/Margin/VBox/Slots/HotbarRow
-@onready var _mission_list: VBoxContainer = $Dim/Panel/Margin/VBox/MissionList
+@onready var _dim: ColorRect = $Dim
+@onready var _grid: GridContainer = $Dim/Center/Panel/VBox/Body/Slots/Grid
+@onready var _hotbar_row: HBoxContainer = $Dim/Center/Panel/VBox/Body/Slots/Bar/HotbarRow
+@onready var _mission_rule: VSeparator = $Dim/Center/Panel/VBox/Body/Rule
+@onready var _missions: VBoxContainer = $Dim/Center/Panel/VBox/Body/Missions
+@onready var _mission_scroll: ScrollContainer = $Dim/Center/Panel/VBox/Body/Missions/Scroll
+@onready var _mission_list: VBoxContainer = $Dim/Center/Panel/VBox/Body/Missions/Scroll/MissionList
 
+var _player: Player
 var _slots: Array[InventorySlot] = []
 # Slot the carried stack came from. -1 if nothing is carried
 var _carry_from: int = -1
@@ -18,15 +23,20 @@ var _carry_amount: int = 0
 var _carry_preview: Control
 var _mouse_mode_before: Input.MouseMode
 
-## Build every slot then listen to the bag. Starts hidden
+## Build every slot, fill and number bar row, then listen to bag. Starts hidden
 func _ready() -> void:
+	_player = get_tree().get_first_node_in_group("player") as Player
 	for i in Inventory.capacity():
 		var slot: InventorySlot = SLOT_SCENE.instantiate()
 		slot.index = i
 		slot.mouse_pressed.connect(_on_slot_mouse_pressed)
 		slot.mouse_released.connect(_on_slot_mouse_released)
 		slot.pressed.connect(_on_slot_activated.bind(i))
-		(_hotbar_row if i >= Hotbar.first_slot() else _grid).add_child(slot)
+		var on_bar := i >= Hotbar.first_slot()
+		(_hotbar_row if on_bar else _grid).add_child(slot)
+		if on_bar:
+			slot.theme_type_variation = &"BarSlot"
+			slot.show_key(i - Hotbar.first_slot() + 1)
 		_slots.append(slot)
 	Inventory.changed.connect(_redraw)
 	visible = false
@@ -63,6 +73,7 @@ func open() -> void:
 	if visible or Dialogue.active or get_tree().paused:
 		return
 	_redraw()
+	_mission_scroll.scroll_vertical = 0
 	_mouse_mode_before = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
@@ -81,8 +92,11 @@ func close() -> void:
 
 ## Redraw every slot and the mission list from the bag. Picked slot shows what is left
 func _redraw() -> void:
+	var hands := _hands()
 	for i in _slots.size():
-		_slots[i].show_stack(Inventory.slot(i), _carry_amount if i == _carry_from else 0)
+		var entry := Inventory.slot(i)
+		_slots[i].show_stack(entry, _carry_amount if i == _carry_from else 0)
+		_slots[i].mark(hands.get(entry.get("id", &""), &""), false)
 	for child in _mission_list.get_children():
 		_mission_list.remove_child(child)
 		child.queue_free()
@@ -90,10 +104,27 @@ func _redraw() -> void:
 	var ids := pocket.keys()
 	ids.sort()
 	for id in ids:
-		var row := Label.new()
-		row.add_theme_font_size_override("font_size", 18)
-		row.text = "%s x%d" % [Items.get_item(id).display_name, pocket[id]]
-		_mission_list.add_child(row)
+		_add_mission_row("%s x%d" % [Items.get_item(id).display_name, pocket[id]])
+	_missions.visible = not ids.is_empty()
+	_mission_rule.visible = _missions.visible
+
+## Add row to mission list
+func _add_mission_row(text: String) -> void:
+	var row := Label.new()
+	row.text = text
+	row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_mission_list.add_child(row)
+
+## Map each equipped id to its hand. Empty if no player
+func _hands() -> Dictionary:
+	var hands := {}
+	if _player == null:
+		return hands
+	for hand in EquipmentComponent.SLOTS:
+		var item := _player.equipment.get_equipped(hand)
+		if item != null:
+			hands[item.id] = hand
+	return hands
 
 ## Left picks up the stack, right picks up half, double click gathers the item first. Carrying? Place it here
 func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> void:
@@ -133,7 +164,8 @@ func _pick(index: int, amount: int) -> void:
 	_carry_from = index
 	_carry_amount = amount
 	_carry_preview = _slots[index].picked_copy(amount)
-	add_child(_carry_preview)
+	# Under Dim, not layer, so theme reaches it
+	_dim.add_child(_carry_preview)
 	_carry_preview.position = get_viewport().get_mouse_position() - _carry_preview.size / 2
 	_redraw()
 

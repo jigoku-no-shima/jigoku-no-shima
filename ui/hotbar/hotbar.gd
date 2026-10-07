@@ -5,23 +5,17 @@ extends CanvasLayer
 const SIZE := 5
 const SLOT_SCENE := preload("res://ui/inventory/inventory_slot.tscn")
 const KEY_ACTIONS: Array[StringName] = [&"hotbar_1", &"hotbar_2", &"hotbar_3", &"hotbar_4", &"hotbar_5"]
-const EQUIPPED_FILL := Color(0.36, 0.36, 0.44, 1)
-const OFF_HAND_FILL := Color(0.44, 0.38, 0.28, 1)
-const OFF_HAND := &"left_hand"
-const HIGHLIGHT_BORDER := Color(1, 1, 1, 1)
 const CARRYING_ALPHA := 0.4
-const SLOT_PX := 64
+const SLOT_PX := 52
 const NAME_FONT := 12
 const COUNT_FONT := 13
-const KEY_FONT := 11
 
-@onready var _margin: MarginContainer = $Margin
-@onready var _row: HBoxContainer = $Margin/Row
+@onready var _tray: PanelContainer = $Tray
+@onready var _row: HBoxContainer = $Tray/Row
 
 # Node, not Player, so a test stand-in works too
 var _player: Node
 var _slots: Array[InventorySlot] = []
-var _base_style: StyleBoxFlat
 var _highlight: int = 0
 # Item id per hand. No entry for empty hand
 var _equipped: Dictionary[StringName, StringName] = {}
@@ -42,12 +36,12 @@ func _ready() -> void:
 		slot.focus_mode = Control.FOCUS_NONE
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.custom_minimum_size = Vector2(SLOT_PX, SLOT_PX)
+		slot.theme_type_variation = &"BarSlot"
 		slot.add_theme_font_size_override(&"font_size", NAME_FONT)
 		slot.get_node(^"Count").add_theme_font_size_override(&"font_size", COUNT_FONT)
 		_row.add_child(slot)
-		slot.add_child(_key_label(i))
+		slot.show_key(i + 1)
 		_slots.append(slot)
-	_base_style = _slots[0].get_theme_stylebox(&"normal")
 	# Player has no equip yet? Bar only moves its highlight
 	if _player.has_signal(&"equipped_changed"):
 		_player.equipped_changed.connect(_on_equipped_changed)
@@ -81,7 +75,7 @@ func _toggle(i: int) -> void:
 	var entry := Inventory.slot(_slots[i].index)
 	if entry.is_empty():
 		for hand in _equipped.keys():
-			if hand != OFF_HAND:
+			if hand != InventorySlot.OFF_HAND:
 				_player.unequip_item(_equipped[hand])
 	elif _player.has_method(&"equip"):
 		_player.equip(entry["id"])
@@ -112,25 +106,19 @@ func _on_inventory_changed() -> void:
 
 ## Fade bar while player carries something
 func _on_held_item_changed(_item) -> void:
-	_margin.modulate.a = CARRYING_ALPHA if _player.is_holding() else 1.0
+	_tray.modulate.a = CARRYING_ALPHA if _player.is_holding() else 1.0
 
-## Draw each stack, fill equipped slots, then outline highlighted one
+## Draw each stack, mark hands on equipped slots, then outline highlighted one
 func _redraw() -> void:
-	var fills := {}
+	var hands := {}
 	for hand in _equipped:
 		var marked := _slot_of(_equipped[hand])
 		if marked != -1:
-			fills[marked] = OFF_HAND_FILL if hand == OFF_HAND else EQUIPPED_FILL
+			hands[marked] = hand
 	for i in SIZE:
 		var slot := _slots[i]
 		slot.show_stack(Inventory.slot(slot.index))
-		var style := _base_style.duplicate() as StyleBoxFlat
-		if fills.has(i):
-			style.bg_color = fills[i]
-		if i == _highlight:
-			style.border_color = HIGHLIGHT_BORDER
-			style.set_border_width_all(2)
-		slot.add_theme_stylebox_override(&"normal", style)
+		slot.mark(hands.get(i, &""), i == _highlight)
 
 ## Find bar slot holding item_id, highlighted first. -1 if none
 func _slot_of(item_id: StringName) -> int:
@@ -140,11 +128,3 @@ func _slot_of(item_id: StringName) -> int:
 		if Inventory.slot(_slots[i].index).get("id") == item_id:
 			return i
 	return -1
-
-## Make key number for top left of slot i
-func _key_label(i: int) -> Label:
-	var label := Label.new()
-	label.text = str(i + 1)
-	label.position = Vector2(6, 2)
-	label.add_theme_font_size_override(&"font_size", KEY_FONT)
-	return label

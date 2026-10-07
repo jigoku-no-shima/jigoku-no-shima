@@ -5,7 +5,13 @@ extends Button
 signal mouse_pressed(index: int, button: MouseButton, double: bool)
 signal mouse_released(index: int, button: MouseButton)
 
+const OFF_HAND := &"left_hand"
+const BOTH_HANDS := &"both_hands"
+
 @onready var _count: Label = $Count
+@onready var _key: Label = $Key
+@onready var _left_bar: ColorRect = $Hands/Left
+@onready var _right_bar: ColorRect = $Hands/Right
 
 var index: int = -1
 
@@ -22,6 +28,24 @@ func show_stack(entry: Dictionary, carried: int = 0) -> void:
 	text = item.display_name
 	_count.text = str(left) if left > 1 else ""
 
+## Show key number in top left corner
+func show_key(number: int) -> void:
+	_key.text = str(number)
+	_key.show()
+
+## Show bar for hand holding slot, outline if highlighted. No hand? No bar
+func mark(hand: StringName, highlighted: bool) -> void:
+	_left_bar.visible = hand == OFF_HAND or hand == BOTH_HANDS
+	_right_bar.visible = hand != &"" and hand != OFF_HAND
+	for state: StringName in [&"normal", &"hover"]:
+		remove_theme_stylebox_override(state)
+		if not highlighted:
+			continue
+		var style := get_theme_stylebox(state).duplicate() as StyleBoxFlat
+		style.border_color = get_theme_color(&"highlight_border")
+		style.set_border_width_all(2)
+		add_theme_stylebox_override(state, style)
+
 ## Faded copy of this slot showing amount, to ride the cursor
 func picked_copy(amount: int) -> Control:
 	var copy := duplicate(0) as Button
@@ -30,6 +54,8 @@ func picked_copy(amount: int) -> Control:
 	copy.size = size
 	copy.modulate.a = 0.85
 	(copy.get_node(^"Count") as Label).text = str(amount) if amount > 1 else ""
+	copy.get_node(^"Key").hide()
+	copy.get_node(^"Hands").hide()
 	return copy
 
 ## Hand left and right mouse to the screen. Keyboard accept still presses the button
