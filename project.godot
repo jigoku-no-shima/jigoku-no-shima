@@ -31,6 +31,11 @@ Items="*uid://en8d5p6vf3su"
 Inventory="*uid://dovc20f1rjjpa"
 Missions="*uid://rmmnxyq16mxc"
 
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [input]
 
 forward={

@@ -62,8 +62,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventMouseMotion:
-		spring_arm_pivot.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
-		spring_arm.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
+		spring_arm_pivot.rotate_y(-event.screen_relative.x * MOUSE_SENSITIVITY)
+		spring_arm.rotate_x(-event.screen_relative.y * MOUSE_SENSITIVITY)
 		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PI/4, PI/4)
 
 func enter_dialogue() -> void:
