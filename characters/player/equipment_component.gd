@@ -7,6 +7,9 @@ extends Node
 
 signal equipment_changed(slot: StringName, item: EquipmentData)
 
+## Match slot dropdown in EquipmentData
+const SLOTS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands"]
+
 ## Modifiers
 @export var stats: StatsComponent
 @export var right_hand: Node3D
@@ -23,10 +26,18 @@ func get_equipped(slot: StringName) -> EquipmentData:
 func is_equipped(item: EquipmentData) -> bool:
 	return item != null and _equipped.get(item.slot) == item
 
-## Clears what is already in hand to swap item on hand
+## Swap item into its hand. Two-handed frees both
 func equip(item: EquipmentData) -> void:
 	if item == null:
 		return
+	if item.slot not in SLOTS:
+		push_error("EquipmentComponent: %s has unknown slot %s" % [item.id, item.slot])
+		return
+	if item.slot == &"both_hands":
+		unequip(&"right_hand")
+		unequip(&"left_hand")
+	else:
+		unequip(&"both_hands")
 	unequip(item.slot)
 	_equipped[item.slot] = item
 	for mod in item.modifiers:
@@ -50,6 +61,17 @@ func unequip(slot: StringName) -> void:
 	_equipped.erase(slot)
 	equipment_changed.emit(slot, null)
 
+## Empty every hand
+func unequip_all() -> void:
+	for slot in _equipped.keys():
+		unequip(slot)
+
+## List items in hand, oldest first
+func equipped_items() -> Array[EquipmentData]:
+	var items: Array[EquipmentData] = []
+	items.assign(_equipped.values())
+	return items
+
 ## Equip if not equipped and unequip if it is
 func toggle(item: EquipmentData) -> void:
 	if is_equipped(item):
@@ -60,7 +82,7 @@ func toggle(item: EquipmentData) -> void:
 ## Slot name to the grip node
 func _hand_for(slot: StringName) -> Node3D:
 	match slot:
-		&"right_hand":
+		&"right_hand", &"both_hands":
 			return right_hand
 		&"left_hand":
 			return left_hand

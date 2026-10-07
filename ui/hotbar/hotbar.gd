@@ -6,6 +6,8 @@ const SIZE := 5
 const SLOT_SCENE := preload("res://ui/inventory/inventory_slot.tscn")
 const KEY_ACTIONS: Array[StringName] = [&"hotbar_1", &"hotbar_2", &"hotbar_3", &"hotbar_4", &"hotbar_5"]
 const EQUIPPED_FILL := Color(0.36, 0.36, 0.44, 1)
+const OFF_HAND_FILL := Color(0.44, 0.38, 0.28, 1)
+const OFF_HAND := &"left_hand"
 const HIGHLIGHT_BORDER := Color(1, 1, 1, 1)
 const CARRYING_ALPHA := 0.4
 const SLOT_PX := 64
@@ -21,8 +23,8 @@ var _player: Node
 var _slots: Array[InventorySlot] = []
 var _base_style: StyleBoxFlat
 var _highlight: int = 0
-# Empty if nothing equipped
-var _equipped: StringName = &""
+# Item id per hand. No entry for empty hand
+var _equipped: Dictionary[StringName, StringName] = {}
 
 ## First bag slot shown on bar
 static func first_slot() -> int:
@@ -74,16 +76,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 
-## Equip what slot i holds. Already equipped or empty? Unequip
+## Toggle what slot i holds. Empty? Clear main hand, off-hand stays
 func _toggle(i: int) -> void:
 	var entry := Inventory.slot(_slots[i].index)
-	if entry.is_empty() or entry["id"] == _equipped:
-		if _equipped != &"":
-			_player.unequip()
+	if entry.is_empty():
+		for hand in _equipped.keys():
+			if hand != OFF_HAND:
+				_player.unequip_item(_equipped[hand])
 	elif _player.has_method(&"equip"):
 		_player.equip(entry["id"])
-	else:
-		pass
 	_redraw()
 
 ## Step highlight, wrap at either end
@@ -91,46 +92,52 @@ func _move_highlight(step: int) -> void:
 	_highlight = posmod(_highlight + step, SIZE)
 	_redraw()
 
-## Remember what is equipped. Highlight not on it? Move it there
-func _on_equipped_changed(item_id: StringName) -> void:
-	_equipped = item_id
-	var marked := _marked_slot()
-	if marked != -1:
-		_highlight = marked
+## Remember what each hand holds, then move highlight to new item
+func _on_equipped_changed(hand: StringName, item_id: StringName) -> void:
+	if item_id == &"":
+		_equipped.erase(hand)
+	else:
+		_equipped[hand] = item_id
+		var marked := _slot_of(item_id)
+		if marked != -1:
+			_highlight = marked
 	_redraw()
 
 ## Last copy gone? Unequip it. Then redraw
 func _on_inventory_changed() -> void:
-	if _equipped != &"" and Inventory.count(_equipped) == 0:
-		_player.unequip()
+	for id in _equipped.values():
+		if Inventory.count(id) == 0:
+			_player.unequip_item(id)
 	_redraw()
 
 ## Fade bar while player carries something
 func _on_held_item_changed(_item) -> void:
 	_margin.modulate.a = CARRYING_ALPHA if _player.is_holding() else 1.0
 
-## Draw each stack, fill equipped slot, then outline highlighted one
+## Draw each stack, fill equipped slots, then outline highlighted one
 func _redraw() -> void:
-	var marked := _marked_slot()
+	var fills := {}
+	for hand in _equipped:
+		var marked := _slot_of(_equipped[hand])
+		if marked != -1:
+			fills[marked] = OFF_HAND_FILL if hand == OFF_HAND else EQUIPPED_FILL
 	for i in SIZE:
 		var slot := _slots[i]
 		slot.show_stack(Inventory.slot(slot.index))
 		var style := _base_style.duplicate() as StyleBoxFlat
-		if i == marked:
-			style.bg_color = EQUIPPED_FILL
+		if fills.has(i):
+			style.bg_color = fills[i]
 		if i == _highlight:
 			style.border_color = HIGHLIGHT_BORDER
 			style.set_border_width_all(2)
 		slot.add_theme_stylebox_override(&"normal", style)
 
-## Bar slot holding equipped item, highlighted one first. -1 if none
-func _marked_slot() -> int:
-	if _equipped == &"":
-		return -1
-	if Inventory.slot(_slots[_highlight].index).get("id") == _equipped:
+## Find bar slot holding item_id, highlighted first. -1 if none
+func _slot_of(item_id: StringName) -> int:
+	if Inventory.slot(_slots[_highlight].index).get("id") == item_id:
 		return _highlight
 	for i in SIZE:
-		if Inventory.slot(_slots[i].index).get("id") == _equipped:
+		if Inventory.slot(_slots[i].index).get("id") == item_id:
 			return i
 	return -1
 
