@@ -55,7 +55,7 @@ func _ready() -> void:
 	Inventory.add(&"sword", 1)
 	Inventory.add(&"torch", 1)
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("quit"):
+	if event.is_action_pressed("quit"):
 		get_tree().quit()
 
 	if is_talking:
