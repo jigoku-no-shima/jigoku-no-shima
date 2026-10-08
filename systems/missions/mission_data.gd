@@ -5,9 +5,7 @@ extends Resource
 @export var title: String = "Mission"
 @export_multiline var description: String = ""
 
-@export var objective: String = ""
-
-@export var talk_to: StringName = &""
+@export var steps: Array[MissionStep] = []
 
 @export_multiline var complete_text: String = ""
 

@@ -12,10 +12,12 @@ var _by_id: Dictionary = {}
 var _active: Array[StringName] = []
 var _done: Array[StringName] = []
 var _popups: Array[Dictionary] = []
+var _step: Dictionary = {}
 
 func _ready() -> void:
 	for mission: MissionData in _MISSIONS:
 		_by_id[mission.id] = mission
+	Inventory.changed.connect(_check_items)
 	Save.register("missions", self)
 
 func get_mission(id: StringName) -> MissionData:
@@ -30,25 +32,68 @@ func done() -> Array[StringName]:
 func is_done(id: StringName) -> bool:
 	return id in _done
 
+func step_number(id: StringName) -> int:
+	if is_done(id):
+		return get_mission(id).steps.size()
+	return _step.get(id, 0)
+
+func current_step(id: StringName) -> MissionStep:
+	if not id in _active:
+		return null
+	return get_mission(id).steps[_step[id]]
+	
 func start(id: StringName) -> void:
 	if id in _active or id in _done:
 		return
 	var mission := get_mission(id)
-	if mission == null:
-		push_error("Missions.start: unknown id %s" % id)
+	if mission == null or mission.steps.is_empty():
+		push_error("Missions.start: unknown id or no steps: %s" % id)
 		return
 	_active.append(id)
+	_step[id] = 0
 	_popups.append({"speaker": "New Mission", "text": "%s\n\n%s\n\n(Press M to see your missions)" % [mission.title, mission.description]})
 	changed.emit()
+	_check_items()
 
 func talked_to(npc_id: StringName) -> void:
+	_step_done(MissionStep.Kind.TALK, npc_id)
+
+func reached(area_id: StringName) -> void:
+	_step_done(MissionStep.Kind.GO_TO, area_id)
+
+func picked_up(item_id: StringName) -> void:
+	_step_done(MissionStep.Kind.PICK_UP, item_id)
+
+func _step_done(kind: MissionStep.Kind, target: StringName) -> void:
 	for id in active():
-		if get_mission(id).talk_to == npc_id:
-			_finish(id)
+		var step := current_step(id)
+		if step != null and step.kind == kind and step.target == target:
+			_next_step(id)
+
+func _check_items() -> void:
+	for id in active():
+		var step := current_step(id)
+		if step != null and step.kind == MissionStep.Kind.PICK_UP and _has_item(step.target):
+			_next_step(id)
+
+func _has_item(item_id: StringName) -> bool:
+	if Inventory.count(item_id) > 0:
+		return true
+	var player := get_tree().get_first_node_in_group("player") as Player
+	return player != null and player.is_holding() and player.held_item.item_id == item_id
+
+func _next_step(id: StringName) -> void:
+	_step[id] += 1
+	if _step[id] >= get_mission(id).steps.size():
+		_finish(id)
+	else:
+		changed.emit()
+		_check_items()
 
 func _finish(id: StringName) -> void:
 	var mission := get_mission(id)
 	_active.erase(id)
+	_step.erase(id)
 	_done.append(id)
 	_popups.append({"speaker": "Mission Complete", "text": "%s\n\n%s" % [mission.title, mission.complete_text]})
 	changed.emit()
@@ -72,24 +117,31 @@ func _on_popup_closed(_index: int, player: Player) -> void:
 
 func save_state() -> Dictionary:
 	var active_ids := []
+	var steps := {}
 	for id in _active:
 		active_ids.append(String(id))
+		steps[String(id)] = _step[id]
 	var done_ids := []
 	for id in _done:
 		done_ids.append(String(id))
-	return {"active": active_ids, "done": done_ids}
+	return {"active": active_ids, "done": done_ids, "steps": steps}
 
 func load_state(data: Dictionary) -> void:
 	_active.clear()
 	_done.clear()
+	_step.clear()
 	_popups.clear()
 	if data.is_empty():
 		start(FIRST_MISSION)
 		return
+	var steps: Dictionary = data.get("steps", {})
 	for id in data.get("active", []):
-		if _by_id.has(StringName(id)):
+		var mission := get_mission(StringName(id))
+		if mission != null:
 			_active.append(StringName(id))
+			_step[StringName(id)] = clampi(int(steps.get(id, 0)), 0, mission.steps.size() - 1)
 	for id in data.get("done", []):
 		if _by_id.has(StringName(id)):
 			_done.append(StringName(id))
 	changed.emit()
+	_check_items()

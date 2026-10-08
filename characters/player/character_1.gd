@@ -127,6 +127,7 @@ func pick_up(item: CarryItem) -> bool:
 	held_item = item
 	item.pick_up(self, _hold_point)
 	held_item_changed.emit(held_item)
+	Missions.picked_up(item.item_id)
 	return true
 
 func drop_held_item() -> void:

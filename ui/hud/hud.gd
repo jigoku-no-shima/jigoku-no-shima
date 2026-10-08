@@ -38,6 +38,5 @@ func _on_missions_changed() -> void:
 	mission_tracker.visible = not active.is_empty()
 	if active.is_empty():
 		return
-	var mission := Missions.get_mission(active[0])
-	mission_title.text = mission.title
-	mission_objective.text = "> %s" % mission.objective
+	mission_title.text = Missions.get_mission(active[0]).title
+	mission_objective.text = "> %s" % Missions.current_step(active[0]).text

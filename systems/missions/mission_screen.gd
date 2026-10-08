@@ -7,7 +7,7 @@ const DONE_COLOR := Color(0.45, 1.0, 0.45)
 @onready var _list: VBoxContainer = $Dim/Panel/Margin/VBox/Body/Scroll/List
 @onready var _name: Label = $Dim/Panel/Margin/VBox/Body/Detail/Name
 @onready var _description: Label = $Dim/Panel/Margin/VBox/Body/Detail/Description
-@onready var _objective: Label = $Dim/Panel/Margin/VBox/Body/Detail/Objective
+@onready var _steps: VBoxContainer = $Dim/Panel/Margin/VBox/Body/Detail/Steps
 
 var _rows: Array[Button] = []
 var _mouse_mode_before: Input.MouseMode
@@ -82,14 +82,25 @@ func _add_row(id: StringName) -> void:
 	_rows.append(row)
 
 func _show_mission(id: StringName) -> void:
+	for child in _steps.get_children():
+		_steps.remove_child(child)
+		child.queue_free()
 	if id == &"":
 		_name.text = "No missions yet"
 		_description.text = ""
-		_objective.text = ""
 		return
 	var mission := Missions.get_mission(id)
-	var done := Missions.is_done(id)
 	_name.text = mission.title
 	_description.text = mission.description
-	_objective.text = ("[x]  " if done else "[  ]  ") + mission.objective
-	_objective.modulate = DONE_COLOR if done else Color.WHITE
+
+	var current := Missions.step_number(id)
+	for i in mini(current + 1, mission.steps.size()):
+		var label := Label.new()
+		label.add_theme_font_size_override("font_size", 18)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if i < current:
+			label.text = "[x]  " + mission.steps[i].text
+			label.modulate = DONE_COLOR
+		else:
+			label.text = "[  ]  " + mission.steps[i].text
+		_steps.add_child(label)
