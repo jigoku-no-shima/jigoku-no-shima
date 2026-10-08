@@ -334,6 +334,7 @@ shape = SubResource("CylinderShape3D_ostoq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7988895, 0.1, -0.8440604)
 
 [node name="WorldMusic" type="AudioStreamPlayer" parent="." unique_id=1178877185]
+process_mode = 3
 stream = ExtResource("8_6qp4l")
 volume_db = -4.023
 autoplay = true
