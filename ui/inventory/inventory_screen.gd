@@ -127,8 +127,7 @@ func close() -> void:
 	get_viewport().gui_release_focus()
 	visible = false
 	Input.set_mouse_mode(_mouse_mode_before)
-	# Unpause after this frame's input. Escape is also the quit key the player polls
-	get_tree().set_deferred(&"paused", false)
+	get_tree().paused = false
 
 ## Redraw every slot and the mission list from the bag. Picked slot shows what is left
 func _redraw() -> void:
