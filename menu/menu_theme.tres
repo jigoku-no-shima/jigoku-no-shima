@@ -1,0 +1,90 @@
+[gd_resource type="Theme" format=3 uid="uid://o5i576xv5bvx"]
+
+[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="1_semi"]
+[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="2_bold"]
+[ext_resource type="FontFile" uid="uid://c7m16v36wao7h" path="res://menu/fonts/OpenSans-Regular.ttf" id="3_regular"]
+[ext_resource type="Texture2D" uid="uid://bt8723wa0dgjc" path="res://menu/slider_grabber.svg" id="4_grabber"]
+[ext_resource type="Texture2D" uid="uid://khi0mv527fdm" path="res://menu/slider_grabber_lit.svg" id="5_grabber_lit"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+content_margin_left = 36.0
+content_margin_top = 28.0
+content_margin_right = 36.0
+content_margin_bottom = 24.0
+bg_color = Color(0.047, 0.047, 0.059, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.14)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_button"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lit"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
+content_margin_top = 1.0
+content_margin_bottom = 1.0
+bg_color = Color(1, 1, 1, 0.25)
+
+[sub_resource type="FontVariation" id="FontVariation_title"]
+base_font = ExtResource("2_bold")
+spacing_glyph = 16
+
+[resource]
+default_font = ExtResource("1_semi")
+default_font_size = 16
+AcceptDialog/constants/buttons_min_height = 44
+AcceptDialog/constants/buttons_min_width = 140
+AcceptDialog/constants/buttons_separation = 12
+AcceptDialog/styles/panel = SubResource("StyleBoxFlat_dialog")
+Button/colors/font_color = Color(1, 1, 1, 0.62)
+Button/colors/font_disabled_color = Color(1, 1, 1, 0.3)
+Button/colors/font_focus_color = Color(0.067, 0.067, 0.078, 1)
+Button/colors/font_hover_color = Color(0.067, 0.067, 0.078, 1)
+Button/colors/font_hover_pressed_color = Color(0.067, 0.067, 0.078, 1)
+Button/colors/font_pressed_color = Color(0.067, 0.067, 0.078, 1)
+Button/font_sizes/font_size = 19
+Button/styles/disabled = SubResource("StyleBoxEmpty_button")
+Button/styles/focus = SubResource("StyleBoxFlat_lit")
+Button/styles/hover = SubResource("StyleBoxFlat_lit")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_lit")
+Button/styles/normal = SubResource("StyleBoxEmpty_button")
+Button/styles/pressed = SubResource("StyleBoxFlat_lit")
+HSlider/icons/grabber = ExtResource("4_grabber")
+HSlider/icons/grabber_highlight = ExtResource("5_grabber_lit")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_fill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill")
+HSlider/styles/slider = SubResource("StyleBoxFlat_track")
+Label/colors/font_color = Color(1, 1, 1, 1)
+MenuLabel/base_type = &"Label"
+MenuLabel/colors/font_color = Color(1, 1, 1, 0.72)
+MenuNote/base_type = &"Label"
+MenuNote/colors/font_color = Color(1, 1, 1, 0.62)
+MenuNote/font_sizes/font_size = 13
+MenuNote/fonts/font = ExtResource("3_regular")
+MenuTitle/base_type = &"Label"
+MenuTitle/font_sizes/font_size = 40
+MenuTitle/fonts/font = SubResource("FontVariation_title")
