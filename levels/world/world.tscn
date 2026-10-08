@@ -358,8 +358,12 @@ light_energy = 3.482
 [node name="Villagers" type="Node3D" parent="." unique_id=1543859658]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5, 0, -2)
 
-[node name="Test" parent="Villagers" unique_id=1734548894 instance=ExtResource("9_dlib7")]
+[node name="Villager" parent="Villagers" unique_id=1734548894 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.471033, 0.059081554, 0.26568794)
+item_prompt = "You found it! Here you go, take my old sword."
+item_options = Array[String](["Thank you."])
+accept_item_once = true
+npc_id = &"villager"
 
 [node name="Hisako" parent="Villagers" unique_id=1761487178 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.126915, -0.051820517, -9.043268)

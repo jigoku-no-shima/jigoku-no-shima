@@ -67,6 +67,7 @@ var _bark_cooldown_left: float = 0.0
 var _pages: Array[String] = []
 var _page: int = 0
 var _heard_conversation: bool = false
+var _mission_talk: bool = false
 
 func _ready() -> void:
 	home_position = global_position
@@ -180,7 +181,14 @@ func start_dialogue(player: Player) -> void:
 	if _talking or Dialogue.active or not interactable:
 		return
 
-	if conversation.is_empty():
+	var mission_line := Missions.talk_line(npc_id) if npc_id != &"" else ""
+	_mission_talk = mission_line != ""
+	if _mission_talk:
+		_mode = TalkMode.CONVERSATION
+		_pages.clear()
+		_pages.append(mission_line)
+		_page = 0
+	elif conversation.is_empty():
 		_mode = TalkMode.NORMAL
 	else:
 		_mode = TalkMode.CONVERSATION
@@ -224,17 +232,21 @@ func _on_choice_made(index: int) -> void:
 
 	var mode := _mode
 	_mode = TalkMode.NORMAL
-	if mode == TalkMode.CONVERSATION:
+	if mode == TalkMode.CONVERSATION and not _mission_talk:
 		_heard_conversation = true
 	_end_dialogue()
 	if npc_id != &"":
 		Missions.talked_to(npc_id)
 	if mode == TalkMode.ITEM:
+		if npc_id != &"":
+			Missions.gave(npc_id, _received_item_id)
 		_handle_item_choice(index)
 	elif mode == TalkMode.NORMAL:
 		_handle_choice(index)
 
 func accepts_item(item: CarryItem) -> bool:
+	if item != null and npc_id != &"" and Missions.wants_item(npc_id, item.item_id):
+		return true
 	if item == null or accepted_item_id == &"":
 		return false
 	if accept_item_once and has_received_item:

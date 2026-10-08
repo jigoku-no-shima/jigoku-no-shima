@@ -16,4 +16,5 @@ title = "Where Am I?"
 description = "You awaken in a random place. You are confused. Find someone who knows where you are..."
 steps = Array[ExtResource("2_88hj8")]([SubResource("Resource_0jpuw")])
 complete_text = "Old Hisako says you're on Jigoku No Shima, or \"Hell's Island\"."
+next_mission = &"villager_sword"
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

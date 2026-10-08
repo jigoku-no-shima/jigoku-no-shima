@@ -4,6 +4,7 @@ signal changed
 
 const _MISSIONS: Array = [
 	preload("res://systems/missions/where_am_i.tres"),
+	preload("res://systems/missions/villager_sword.tres"),
 ]
 
 const FIRST_MISSION := &"where_am_i"
@@ -64,6 +65,28 @@ func reached(area_id: StringName) -> void:
 func picked_up(item_id: StringName) -> void:
 	_step_done(MissionStep.Kind.PICK_UP, item_id)
 
+func talk_line(npc_id: StringName) -> String:
+	for id in active():
+		var step := current_step(id)
+		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.line != "":
+			return step.line
+	return ""
+	
+func gave(npc_id: StringName, item_id: StringName) -> void:
+	for id in active():
+		if _wants(id, npc_id, item_id):
+			_next_step(id)
+
+func wants_item(npc_id: StringName, item_id: StringName) -> bool:
+	for id in active():
+		if _wants(id, npc_id, item_id):
+			return true
+	return false
+
+func _wants(id: StringName, npc_id: StringName, item_id: StringName) -> bool:
+	var step := current_step(id)
+	return step != null and step.kind == MissionStep.Kind.GIVE and step.target == npc_id and step.item == item_id
+	
 func _step_done(kind: MissionStep.Kind, target: StringName) -> void:
 	for id in active():
 		var step := current_step(id)
@@ -95,7 +118,13 @@ func _finish(id: StringName) -> void:
 	_active.erase(id)
 	_step.erase(id)
 	_done.append(id)
-	_popups.append({"speaker": "Mission Complete", "text": "%s\n\n%s" % [mission.title, mission.complete_text]})
+	var text := "%s\n\n%s" % [mission.title, mission.complete_text]
+	if mission.reward_item != &"":
+		if Inventory.add(mission.reward_item, 1):
+			text += "\n\nReceived: %s" % Items.get_item(mission.reward_item).display_name
+		else:
+			text += "\n\nYour bag is full, so you couldn't take the %s." % Items.get_item(mission.reward_item).display_name
+	_popups.append({"speaker": "Mission Complete", "text": text})
 	changed.emit()
 	if mission.next_mission != &"":
 		start(mission.next_mission)
@@ -143,5 +172,8 @@ func load_state(data: Dictionary) -> void:
 	for id in data.get("done", []):
 		if _by_id.has(StringName(id)):
 			_done.append(StringName(id))
+	for id in done():
+		if get_mission(id).next_mission != &"":
+			start(get_mission(id).next_mission)
 	changed.emit()
 	_check_items()

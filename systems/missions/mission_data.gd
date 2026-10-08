@@ -9,4 +9,5 @@ extends Resource
 
 @export_multiline var complete_text: String = ""
 
+@export var reward_item: StringName = &""
 @export var next_mission: StringName = &""

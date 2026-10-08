@@ -52,7 +52,6 @@ func _ready() -> void:
 	Save.register("player", self)
 
 	## TEMP Starting gear for testing
-	Inventory.add(&"sword", 1)
 	Inventory.add(&"torch", 1)
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quit"):
