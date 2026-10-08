@@ -41,11 +41,12 @@ func _ready() -> void:
 		slot.mouse_released.connect(_on_slot_mouse_released)
 		slot.pressed.connect(_press.bind(i, false))
 		slot.focus_entered.connect(_move_preview)
-		var on_bar := i >= Hotbar.first_slot()
-		(_hotbar_row if on_bar else _grid).add_child(slot)
-		if on_bar:
+		if i >= Hotbar.first_slot():
+			_hotbar_row.add_child(slot)
 			slot.theme_type_variation = &"BarSlot"
 			slot.show_key(i - Hotbar.first_slot() + 1)
+		else:
+			_grid.add_child(slot)
 		_slots.append(slot)
 	Inventory.changed.connect(_redraw)
 	visible = false
