@@ -53,6 +53,10 @@ func picked_copy(amount: int) -> Control:
 	copy.mouse_filter = MOUSE_FILTER_IGNORE
 	copy.size = size
 	copy.modulate.a = 0.85
+	var style := get_theme_stylebox(&"normal").duplicate() as StyleBoxFlat
+	# Lay slot look over panel colour so copy hides text under it
+	style.bg_color = (get_theme_stylebox(&"panel", &"PanelContainer") as StyleBoxFlat).bg_color.blend(style.bg_color)
+	copy.add_theme_stylebox_override(&"normal", style)
 	(copy.get_node(^"Count") as Label).text = str(amount) if amount > 1 else ""
 	copy.get_node(^"Key").hide()
 	copy.get_node(^"Hands").hide()
