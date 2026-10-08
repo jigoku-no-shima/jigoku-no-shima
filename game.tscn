@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dkys40qec28lb" path="res://ui/inventory/inventory_screen.tscn" id="2_inv"]
 [ext_resource type="PackedScene" uid="uid://r0bo861iejil" path="res://ui/hotbar/hotbar.tscn" id="3_bar"]
 [ext_resource type="PackedScene" uid="uid://d1uthh1wxm5xk" path="res://systems/missions/mission_screen.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://h0fy7apvgcji" path="res://menu/pause_menu.tscn" id="5_7jktm"]
 
 [node name="Game" type="Node3D" unique_id=966275410]
 
@@ -14,3 +15,5 @@
 [node name="Hotbar" parent="." unique_id=2079818602 instance=ExtResource("3_bar")]
 
 [node name="MissionScreen" parent="." unique_id=195472003 instance=ExtResource("3_feb5d")]
+
+[node name="PauseMenu" parent="." unique_id=786562134 instance=ExtResource("5_7jktm")]
