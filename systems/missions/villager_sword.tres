@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://ko10nyjxc2q7"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_mduss"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_17xw4"]
+
+[sub_resource type="Resource" id="Resource_4o0xk"]
+script = ExtResource("2_17xw4")
+target = &"villager"
+line = "You don't have a weapon on you, kid. I have an old sword, but nothing is free around here. Bring me that strange cube and it's yours."
+text = "Talk to the villager"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_0jpuw"]
+script = ExtResource("2_17xw4")
+kind = 2
+target = &"temp_cube"
+text = "Find the strange cube."
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_mduss"]
+script = ExtResource("2_17xw4")
+kind = 3
+target = &"villager"
+item = &"temp_cube"
+text = "Bring the cube to the villager."
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_mduss")
+id = &"villager_sword"
+title = "Arm Yourself"
+description = "Hisako warned you about the monsters here on the island. Maybe one of the villagers can help you in exchange for the strange cube."
+steps = Array[ExtResource("2_17xw4")]([SubResource("Resource_4o0xk"), SubResource("Resource_0jpuw"), SubResource("Resource_mduss")])
+complete_text = "You found a way to defending yourself from the monsters. Now you can explore the world without danger of your life."
+reward_item = &"sword"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

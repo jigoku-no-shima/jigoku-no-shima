@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://crgt648h14c4r"]
+
+[node name="MenuRule" type="MarginContainer" unique_id=618914199]
+mouse_filter = 2
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_bottom = 28
+
+[node name="Line" type="HBoxContainer" parent="." unique_id=1221783567]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Left" type="ColorRect" parent="Line" unique_id=1211744238]
+custom_minimum_size = Vector2(64, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(1, 1, 1, 0.4)
+
+[node name="Diamond" type="Control" parent="Line" unique_id=1697760072]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Square" type="ColorRect" parent="Line/Diamond" unique_id=2142093741]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 7.0
+offset_bottom = 7.0
+rotation = 0.7853982
+pivot_offset = Vector2(3, 3)
+mouse_filter = 2
+color = Color(1, 1, 1, 0.7)
+
+[node name="Right" type="ColorRect" parent="Line" unique_id=684404819]
+custom_minimum_size = Vector2(64, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(1, 1, 1, 0.4)

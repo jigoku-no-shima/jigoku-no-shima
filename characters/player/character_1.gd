@@ -2,6 +2,7 @@ class_name Player
 extends CharacterBody3D
 
 signal held_item_changed(item: CarryItem)
+signal equipped_changed(hand: StringName, item_id: StringName)
 
 @onready var armature: Node3D = $Armature
 @onready var spring_arm_pivot: Node3D = $SpringArmPivot
@@ -12,6 +13,7 @@ signal held_item_changed(item: CarryItem)
 @onready var hitbox: HitboxComponent = $Armature/HitboxComponent
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var state_machine: StateMachine = $StateMachine
+@onready var equipment: EquipmentComponent = $EquipmentComponent
 
 @export var walk_speed: float = 3.0
 @export var run_speed: float = 6.5
@@ -45,17 +47,22 @@ func _ready() -> void:
 		_hold_point.name = "HoldPoint"
 		_hold_point.position = Vector3(0.0, 0.55, -0.5)
 		armature.add_child(_hold_point)
-		
+	equipment.equipment_changed.connect(_on_equipment_changed)
+	# Never rename: id is key in every save file
+	Save.register("player", self)
+
+	## TEMP Starting gear for testing
+	Inventory.add(&"torch", 1)
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("quit"):
+	if event.is_action_pressed("quit"):
 		get_tree().quit()
 
 	if is_talking:
 		return
 
 	if event is InputEventMouseMotion:
-		spring_arm_pivot.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
-		spring_arm.rotate_x(-event.relative.y * MOUSE_SENSITIVITY)
+		spring_arm_pivot.rotate_y(-event.screen_relative.x * MOUSE_SENSITIVITY)
+		spring_arm.rotate_x(-event.screen_relative.y * MOUSE_SENSITIVITY)
 		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PI/4, PI/4)
 
 func enter_dialogue() -> void:
@@ -67,15 +74,59 @@ func exit_dialogue() -> void:
 	camera.current = true
 	state_machine.change_state(&"Idle")
 
+## Called by the hotbar with an item id
+## Pressing an already equipped item unequips
+func equip(id: StringName) -> void:
+	var item := Items.get_item(id) as EquipmentData
+	if item == null:
+		return
+	if equipment.is_equipped(item):
+		equipment.unequip(item.slot)
+	else:
+		equipment.equip(item)
+
+## Empty both hands
+func unequip() -> void:
+	equipment.unequip_all()
+
+## Take one item out of its hand. Nothing if not in hand
+func unequip_item(id: StringName) -> void:
+	var item := Items.get_item(id) as EquipmentData
+	if equipment.is_equipped(item):
+		equipment.unequip(item.slot)
+
+func _on_equipment_changed(slot: StringName, item: EquipmentData) -> void:
+	equipped_changed.emit(slot, item.id if item != null else &"")
+
+## List ids in hand for Save
+func save_state() -> Dictionary:
+	var ids: Array[String] = []
+	for item in equipment.equipped_items():
+		ids.append(String(item.id))
+	return {"equipped": ids}
+
+## Empty hands, then re-equip saved ids still in bag
+func load_state(data: Dictionary) -> void:
+	equipment.unequip_all()
+	for saved in data.get("equipped", []):
+		var id := StringName(str(saved))
+		# Inventory registers first, so bag is loaded by now
+		if not Items.exists(id) or Inventory.count(id) == 0:
+			push_error("Player: saved item %s is not in the bag, left unequipped" % id)
+			continue
+		equipment.equip(Items.get_item(id) as EquipmentData)
+
 func is_holding() -> bool:
 	return held_item != null and is_instance_valid(held_item)
 
 func pick_up(item: CarryItem) -> bool:
 	if is_holding() or item == null or item.is_held:
 		return false
+	unequip()
 	held_item = item
 	item.pick_up(self, _hold_point)
 	held_item_changed.emit(held_item)
+	Missions.picked_up(item.item_id)
 	return true
 
 func drop_held_item() -> void:
@@ -95,7 +146,7 @@ func give_held_item_to(npc: NPC) -> bool:
 	held_item_changed.emit(null)
 	npc.receive_item(self, item)
 	return true
-	
+
 func get_move_direction() -> Vector3:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()

@@ -3,34 +3,55 @@ extends CanvasLayer
 
 const SLOT_SCENE := preload("res://ui/inventory/inventory_slot.tscn")
 ## Keys that mean the player is on keyboard or controller
-const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
+const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept", "take_half"]
+## Mission list pixels per second at full stick tilt
+const STICK_SCROLL_SPEED := 600.0
+## Carried copy shift off highlighted slot, in slot sizes
+const CARRY_OFFSET := Vector2(0.3, -0.3)
 
-@onready var _grid: GridContainer = $Dim/Panel/Margin/VBox/Grid
-@onready var _mission_list: VBoxContainer = $Dim/Panel/Margin/VBox/MissionList
+@onready var _dim: ColorRect = $Dim
+@onready var _grid: GridContainer = $Dim/Center/Panel/VBox/Body/Slots/Grid
+@onready var _hotbar_row: HBoxContainer = $Dim/Center/Panel/VBox/Body/Slots/Bar/HotbarRow
+@onready var _mission_rule: VSeparator = $Dim/Center/Panel/VBox/Body/Rule
+@onready var _missions: VBoxContainer = $Dim/Center/Panel/VBox/Body/Missions
+@onready var _mission_scroll: ScrollContainer = $Dim/Center/Panel/VBox/Body/Missions/Scroll
+@onready var _mission_list: VBoxContainer = $Dim/Center/Panel/VBox/Body/Missions/Scroll/MissionList
 
+var _player: Player
 var _slots: Array[InventorySlot] = []
 # Slot the carried stack came from. -1 if nothing is carried
 var _carry_from: int = -1
 # Copies carried
 var _carry_amount: int = 0
-# Copy of the picked slot riding the cursor
+# Copy of picked slot riding pointer or highlight
 var _carry_preview: Control
 var _mouse_mode_before: Input.MouseMode
+# Keyboard or controller used last. Pointer hidden, carried copy rides highlight
+var _nav: bool = false
+# Right stick tilt on mission list, -1 up to 1 down
+var _scroll_tilt: float = 0.0
 
-## Build every slot then listen to the bag. Starts hidden
+## Build every slot, fill and number bar row, then listen to bag. Starts hidden
 func _ready() -> void:
+	_player = get_tree().get_first_node_in_group("player") as Player
 	for i in Inventory.capacity():
 		var slot: InventorySlot = SLOT_SCENE.instantiate()
 		slot.index = i
 		slot.mouse_pressed.connect(_on_slot_mouse_pressed)
 		slot.mouse_released.connect(_on_slot_mouse_released)
-		slot.pressed.connect(_on_slot_activated.bind(i))
-		_grid.add_child(slot)
+		slot.pressed.connect(_press.bind(i, false))
+		slot.focus_entered.connect(_move_preview)
+		if i >= Hotbar.first_slot():
+			_hotbar_row.add_child(slot)
+			slot.theme_type_variation = &"BarSlot"
+			slot.show_key(i - Hotbar.first_slot() + 1)
+		else:
+			_grid.add_child(slot)
 		_slots.append(slot)
 	Inventory.changed.connect(_redraw)
 	visible = false
 
-## Toggle key opens or closes, cancel closes. Mouse moved? Drop the highlight, carry the stack along
+## Toggle opens or closes, cancel puts carried stack back or closes. Note last input device
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		if visible:
@@ -38,31 +59,62 @@ func _input(event: InputEvent) -> void:
 		else:
 			open()
 		get_viewport().set_input_as_handled()
-	elif visible and event.is_action_pressed("ui_cancel"):
-		close()
+		return
+	if not visible:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		if _carry_from != -1:
+			_drop_carry()
+			_redraw()
+		else:
+			close()
 		get_viewport().set_input_as_handled()
-	elif visible and event is InputEventMouseMotion:
+	elif event is InputEventMouseMotion:
+		# No movement? Not player input, so keep highlight
+		if (event as InputEventMouseMotion).screen_relative == Vector2.ZERO:
+			return
+		_set_nav(false)
 		if get_viewport().gui_get_focus_owner() != null:
 			get_viewport().gui_release_focus()
-		if _carry_preview != null:
-			_carry_preview.position = get_viewport().get_mouse_position() - _carry_preview.size / 2
+		_move_preview()
+	elif event is InputEventMouseButton:
+		_set_nav(false)
+	elif NAV_ACTIONS.any(event.is_action_pressed):
+		_set_nav(true)
 
-## Keyboard or controller pressed with nothing highlighted? Highlight first slot
+## Scroll mission list. Nothing highlighted? Highlight slot. Else take half
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or get_viewport().gui_get_focus_owner() != null:
+	if not visible:
 		return
-	for action in NAV_ACTIONS:
-		if event.is_action_pressed(action):
-			_slots[0].grab_focus()
-			get_viewport().set_input_as_handled()
-			return
+	var focused := _focused_slot()
+	if event is InputEventJoypadMotion and (event.is_action("mission_scroll_up") or event.is_action("mission_scroll_down")):
+		_scroll_tilt = event.get_action_strength("mission_scroll_down") - event.get_action_strength("mission_scroll_up")
+	elif event.is_action_pressed("mission_scroll_up", true):
+		_scroll_page(-1)
+	elif event.is_action_pressed("mission_scroll_down", true):
+		_scroll_page(1)
+	elif focused == -1 and NAV_ACTIONS.any(event.is_action_pressed):
+		_slots[0 if _carry_from == -1 else _carry_from].grab_focus()
+	elif focused != -1 and event.is_action_pressed("take_half"):
+		_press(focused, true)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+## Scroll mission list by stick tilt
+func _process(delta: float) -> void:
+	if visible and _scroll_tilt != 0.0:
+		_mission_scroll.get_v_scroll_bar().value += _scroll_tilt * STICK_SCROLL_SPEED * delta
 
 ## Freeze the game, free the mouse, then show the bag. Nothing while a dialogue is up
 func open() -> void:
-	if visible or Dialogue.active:
+	if visible or Dialogue.active or get_tree().paused:
 		return
 	_redraw()
+	_mission_scroll.scroll_vertical = 0
+	_scroll_tilt = 0.0
 	_mouse_mode_before = Input.get_mouse_mode()
+	_set_nav(false)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	visible = true
@@ -75,13 +127,15 @@ func close() -> void:
 	get_viewport().gui_release_focus()
 	visible = false
 	Input.set_mouse_mode(_mouse_mode_before)
-	# Unpause after this frame's input. Escape is also the quit key the player polls
-	get_tree().set_deferred(&"paused", false)
+	get_tree().paused = false
 
 ## Redraw every slot and the mission list from the bag. Picked slot shows what is left
 func _redraw() -> void:
+	var hands := _hands()
 	for i in _slots.size():
-		_slots[i].show_stack(Inventory.slot(i), _carry_amount if i == _carry_from else 0)
+		var entry := Inventory.slot(i)
+		_slots[i].show_stack(entry, _carry_amount if i == _carry_from else 0)
+		_slots[i].mark(hands.get(entry.get("id", &""), &""), false)
 	for child in _mission_list.get_children():
 		_mission_list.remove_child(child)
 		child.queue_free()
@@ -89,10 +143,42 @@ func _redraw() -> void:
 	var ids := pocket.keys()
 	ids.sort()
 	for id in ids:
-		var row := Label.new()
-		row.add_theme_font_size_override("font_size", 18)
-		row.text = "%s x%d" % [Items.get_item(id).display_name, pocket[id]]
-		_mission_list.add_child(row)
+		_add_mission_row("%s x%d" % [Items.get_item(id).display_name, pocket[id]])
+	_missions.visible = not ids.is_empty()
+	_mission_rule.visible = _missions.visible
+
+## Add row to mission list
+func _add_mission_row(text: String) -> void:
+	var row := Label.new()
+	row.text = text
+	row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_mission_list.add_child(row)
+
+## Scroll mission list one page. -1 up, 1 down
+func _scroll_page(direction: int) -> void:
+	var bar := _mission_scroll.get_v_scroll_bar()
+	bar.value += direction * bar.page
+
+## Hide pointer and mouse hover for keyboard or controller, bring both back for mouse
+func _set_nav(on: bool) -> void:
+	if on == _nav:
+		return
+	_nav = on
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN if on else Input.MOUSE_MODE_VISIBLE)
+	# Ignoring mouse ends hover on slot under hidden pointer
+	for slot in _slots:
+		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE if on else Control.MOUSE_FILTER_STOP
+
+## Map each equipped id to its hand. Empty if no player
+func _hands() -> Dictionary:
+	var hands := {}
+	if _player == null:
+		return hands
+	for hand in EquipmentComponent.SLOTS:
+		var item := _player.equipment.get_equipped(hand)
+		if item != null:
+			hands[item.id] = hand
+	return hands
 
 ## Left picks up the stack, right picks up half, double click gathers the item first. Carrying? Place it here
 func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> void:
@@ -103,12 +189,7 @@ func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> vo
 		if gathered > 0:
 			_pick(index, gathered)
 		return
-	if _carry_from != -1:
-		_place(index)
-		return
-	var held: int = Inventory.slot(index).get("count", 0)
-	if held > 0:
-		_pick(index, ceili(held / 2.0) if button == MOUSE_BUTTON_RIGHT else held)
+	_press(index, button == MOUSE_BUTTON_RIGHT)
 
 ## Let go over another slot? Place it. Same slot? Keep carrying. Off the grid? Put it back
 func _on_slot_mouse_released(_index: int, _button: MouseButton) -> void:
@@ -118,23 +199,35 @@ func _on_slot_mouse_released(_index: int, _button: MouseButton) -> void:
 	if under != _carry_from:
 		_place(under)
 
-## Accept key picks up the stack or places what is carried
-func _on_slot_activated(index: int) -> void:
+## Carrying? Place it here. Else pick up whole stack, or half
+func _press(index: int, half: bool) -> void:
 	if _carry_from != -1:
 		_place(index)
 		return
 	var held: int = Inventory.slot(index).get("count", 0)
 	if held > 0:
-		_pick(index, held)
+		_pick(index, ceili(held / 2.0) if half else held)
 
 ## Lift amount copies out of a slot onto the cursor
 func _pick(index: int, amount: int) -> void:
 	_carry_from = index
 	_carry_amount = amount
 	_carry_preview = _slots[index].picked_copy(amount)
-	add_child(_carry_preview)
-	_carry_preview.position = get_viewport().get_mouse_position() - _carry_preview.size / 2
+	# Under Dim, not layer, so theme reaches it
+	_dim.add_child(_carry_preview)
+	_move_preview()
 	_redraw()
+
+## Move carried copy beside highlighted slot on keyboard or controller, else onto pointer
+func _move_preview() -> void:
+	if _carry_preview == null:
+		return
+	var focused := _focused_slot()
+	if _nav and focused != -1:
+		var slot := _slots[focused]
+		_carry_preview.position = slot.global_position + slot.size * CARRY_OFFSET
+	else:
+		_carry_preview.position = get_viewport().get_mouse_position() - _carry_preview.size / 2
 
 ## Put the carried stack into a slot. Own slot, no slot, or refused? Back where it was
 func _place(index: int) -> void:
@@ -152,6 +245,11 @@ func _drop_carry() -> void:
 	if _carry_preview != null:
 		_carry_preview.queue_free()
 		_carry_preview = null
+
+## Highlighted slot. -1 if none
+func _focused_slot() -> int:
+	var slot := get_viewport().gui_get_focus_owner() as InventorySlot
+	return slot.index if slot != null else -1
 
 ## Slot under the mouse. -1 if none
 func _slot_under_mouse() -> int:

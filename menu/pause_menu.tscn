@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://h0fy7apvgcji"]
+
+[ext_resource type="Script" uid="uid://ojjkaqqliq66" path="res://menu/pause_menu.gd" id="1_pause"]
+[ext_resource type="PackedScene" uid="uid://cvkyjd36urg40" path="res://menu/settings_menu.tscn" id="2_settings"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="3_theme"]
+[ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="4_blur"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="5_rule"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("4_blur")
+shader_parameter/blur = 3.0
+shader_parameter/brightness = 0.3
+shader_parameter/saturation = 0.75
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=786562134]
+process_mode = 3
+layer = 30
+script = ExtResource("1_pause")
+
+[node name="Screen" type="Control" parent="." unique_id=1173452593]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+
+[node name="Blur" type="ColorRect" parent="Screen" unique_id=1334431794]
+material = SubResource("ShaderMaterial_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Saved" type="Label" parent="Screen" unique_id=1084580930]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 400.0
+offset_bottom = 52.0
+theme_type_variation = &"MenuNote"
+
+[node name="Main" type="VBoxContainer" parent="Screen" unique_id=1857571966]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_top = 150.0
+offset_right = 210.0
+offset_bottom = 500.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Screen/Main" unique_id=1016527867]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+text = "Paused"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Rule" parent="Screen/Main" unique_id=534896838 instance=ExtResource("5_rule")]
+layout_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Screen/Main" unique_id=1762599668]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 4
+
+[node name="Resume" type="Button" parent="Screen/Main/Buttons" unique_id=2101264558]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Resume"
+
+[node name="Save" type="Button" parent="Screen/Main/Buttons" unique_id=1397417572]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Save"
+
+[node name="Settings" type="Button" parent="Screen/Main/Buttons" unique_id=1379702326]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitToTitle" type="Button" parent="Screen/Main/Buttons" unique_id=1053492869]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Quit to Title"
+
+[node name="QuitGame" type="Button" parent="Screen/Main/Buttons" unique_id=2050709827]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Quit Game"
+
+[node name="SettingsMenu" parent="Screen" unique_id=2071817546 instance=ExtResource("2_settings")]
+visible = false
+layout_mode = 1

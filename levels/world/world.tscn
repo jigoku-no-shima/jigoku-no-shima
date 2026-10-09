@@ -369,6 +369,7 @@ shape = SubResource("CylinderShape3D_ostoq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7988895, 0.1, -0.8440604)
 
 [node name="WorldMusic" type="AudioStreamPlayer" parent="." unique_id=1178877185]
+process_mode = 3
 stream = ExtResource("8_6qp4l")
 volume_db = -4.023
 autoplay = true
@@ -392,8 +393,12 @@ light_energy = 3.482
 [node name="Villagers" type="Node3D" parent="." unique_id=1543859658]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5, 0, -2)
 
-[node name="Test" parent="Villagers" unique_id=1734548894 instance=ExtResource("9_dlib7")]
+[node name="Villager" parent="Villagers" unique_id=1734548894 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.471033, 0.059081554, 0.26568794)
+item_prompt = "You found it! Here you go, take my old sword."
+item_options = Array[String](["Thank you."])
+accept_item_once = true
+npc_id = &"villager"
 
 [node name="Hisako" parent="Villagers" unique_id=1761487178 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.126915, -0.051820517, -9.043268)
@@ -402,6 +407,7 @@ prompt = ""
 bark_lines = Array[String](["Mind your step, young one.", "The fountain is the center of the village."])
 conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima\". Also known as \"Hell Island\". That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
 repeat_line = "俺のちんちんは大きくない？"
+npc_id = &"hisako"
 
 [node name="BossMusicTrigger" type="Area3D" parent="." unique_id=541148441]
 

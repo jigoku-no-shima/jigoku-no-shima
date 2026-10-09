@@ -1,18 +1,7 @@
 [gd_scene format=3 uid="uid://dkys40qec28lb"]
 
 [ext_resource type="Script" uid="uid://dip0s7yni15db" path="res://ui/inventory/inventory_screen.gd" id="1_screen"]
-
-[sub_resource type="StyleBoxFlat" id="panel"]
-bg_color = Color(0.09, 0.09, 0.11, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.36, 0.36, 0.42, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_theme"]
 
 [node name="InventoryScreen" type="CanvasLayer" unique_id=195472003]
 process_mode = 3
@@ -25,53 +14,78 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_theme")
 color = Color(0, 0, 0, 0.6)
 
-[node name="Panel" type="PanelContainer" parent="Dim" unique_id=1385442740]
+[node name="Center" type="CenterContainer" parent="Dim" unique_id=780615794]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 1
-theme_override_styles/panel = SubResource("panel")
+mouse_filter = 2
 
-[node name="Margin" type="MarginContainer" parent="Dim/Panel" unique_id=397159221]
+[node name="Panel" type="PanelContainer" parent="Dim/Center" unique_id=1385442740]
 layout_mode = 2
-theme_override_constants/margin_left = 28
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 28
-theme_override_constants/margin_bottom = 20
+mouse_filter = 1
 
-[node name="VBox" type="VBoxContainer" parent="Dim/Panel/Margin" unique_id=1381149252]
+[node name="VBox" type="VBoxContainer" parent="Dim/Center/Panel" unique_id=1381149252]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Dim/Panel/Margin/VBox" unique_id=1301817765]
+[node name="Title" type="Label" parent="Dim/Center/Panel/VBox" unique_id=1301817765]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_type_variation = &"HeaderLabel"
 text = "Inventory"
-horizontal_alignment = 1
 
-[node name="Grid" type="GridContainer" parent="Dim/Panel/Margin/VBox" unique_id=1953151326]
+[node name="Body" type="HBoxContainer" parent="Dim/Center/Panel/VBox" unique_id=919121785]
 layout_mode = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
+theme_override_constants/separation = 20
+
+[node name="Slots" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body" unique_id=176047411]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Grid" type="GridContainer" parent="Dim/Center/Panel/VBox/Body/Slots" unique_id=1953151326]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
 columns = 5
 
-[node name="Separator" type="HSeparator" parent="Dim/Panel/Margin/VBox" unique_id=1591336306]
+[node name="Bar" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body/Slots" unique_id=297879781]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BarRule" type="HSeparator" parent="Dim/Center/Panel/VBox/Body/Slots/Bar" unique_id=673863787]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 9
+
+[node name="HotbarRow" type="HBoxContainer" parent="Dim/Center/Panel/VBox/Body/Slots/Bar" unique_id=1967900115]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Rule" type="VSeparator" parent="Dim/Center/Panel/VBox/Body" unique_id=480685752]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="MissionTitle" type="Label" parent="Dim/Panel/Margin/VBox" unique_id=1960867529]
+[node name="Missions" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body" unique_id=1437715516]
+custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_constants/separation = 8
+
+[node name="MissionTitle" type="Label" parent="Dim/Center/Panel/VBox/Body/Missions" unique_id=1960867529]
+layout_mode = 2
+theme_type_variation = &"SubheaderLabel"
 text = "Mission items"
 
-[node name="MissionList" type="VBoxContainer" parent="Dim/Panel/Margin/VBox" unique_id=1114758457]
+[node name="Scroll" type="ScrollContainer" parent="Dim/Center/Panel/VBox/Body/Missions" unique_id=1490305820]
 layout_mode = 2
-theme_override_constants/separation = 4
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MissionList" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body/Missions/Scroll" unique_id=1114758457]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

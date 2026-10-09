@@ -1,0 +1,179 @@
+extends Node
+
+signal changed
+
+const _MISSIONS: Array = [
+	preload("res://systems/missions/where_am_i.tres"),
+	preload("res://systems/missions/villager_sword.tres"),
+]
+
+const FIRST_MISSION := &"where_am_i"
+
+var _by_id: Dictionary = {}
+var _active: Array[StringName] = []
+var _done: Array[StringName] = []
+var _popups: Array[Dictionary] = []
+var _step: Dictionary = {}
+
+func _ready() -> void:
+	for mission: MissionData in _MISSIONS:
+		_by_id[mission.id] = mission
+	Inventory.changed.connect(_check_items)
+	Save.register("missions", self)
+
+func get_mission(id: StringName) -> MissionData:
+	return _by_id.get(id)
+
+func active() -> Array[StringName]:
+	return _active.duplicate()
+
+func done() -> Array[StringName]:
+	return _done.duplicate()
+
+func is_done(id: StringName) -> bool:
+	return id in _done
+
+func step_number(id: StringName) -> int:
+	if is_done(id):
+		return get_mission(id).steps.size()
+	return _step.get(id, 0)
+
+func current_step(id: StringName) -> MissionStep:
+	if not id in _active:
+		return null
+	return get_mission(id).steps[_step[id]]
+	
+func start(id: StringName) -> void:
+	if id in _active or id in _done:
+		return
+	var mission := get_mission(id)
+	if mission == null or mission.steps.is_empty():
+		push_error("Missions.start: unknown id or no steps: %s" % id)
+		return
+	_active.append(id)
+	_step[id] = 0
+	_popups.append({"speaker": "New Mission", "text": "%s\n\n%s\n\n(Press M to see your missions)" % [mission.title, mission.description]})
+	changed.emit()
+	_check_items()
+
+func talked_to(npc_id: StringName) -> void:
+	_step_done(MissionStep.Kind.TALK, npc_id)
+
+func reached(area_id: StringName) -> void:
+	_step_done(MissionStep.Kind.GO_TO, area_id)
+
+func picked_up(item_id: StringName) -> void:
+	_step_done(MissionStep.Kind.PICK_UP, item_id)
+
+func talk_line(npc_id: StringName) -> String:
+	for id in active():
+		var step := current_step(id)
+		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.line != "":
+			return step.line
+	return ""
+	
+func gave(npc_id: StringName, item_id: StringName) -> void:
+	for id in active():
+		if _wants(id, npc_id, item_id):
+			_next_step(id)
+
+func wants_item(npc_id: StringName, item_id: StringName) -> bool:
+	for id in active():
+		if _wants(id, npc_id, item_id):
+			return true
+	return false
+
+func _wants(id: StringName, npc_id: StringName, item_id: StringName) -> bool:
+	var step := current_step(id)
+	return step != null and step.kind == MissionStep.Kind.GIVE and step.target == npc_id and step.item == item_id
+	
+func _step_done(kind: MissionStep.Kind, target: StringName) -> void:
+	for id in active():
+		var step := current_step(id)
+		if step != null and step.kind == kind and step.target == target:
+			_next_step(id)
+
+func _check_items() -> void:
+	for id in active():
+		var step := current_step(id)
+		if step != null and step.kind == MissionStep.Kind.PICK_UP and _has_item(step.target):
+			_next_step(id)
+
+func _has_item(item_id: StringName) -> bool:
+	if Inventory.count(item_id) > 0:
+		return true
+	var player := get_tree().get_first_node_in_group("player") as Player
+	return player != null and player.is_holding() and player.held_item.item_id == item_id
+
+func _next_step(id: StringName) -> void:
+	_step[id] += 1
+	if _step[id] >= get_mission(id).steps.size():
+		_finish(id)
+	else:
+		changed.emit()
+		_check_items()
+
+func _finish(id: StringName) -> void:
+	var mission := get_mission(id)
+	_active.erase(id)
+	_step.erase(id)
+	_done.append(id)
+	var text := "%s\n\n%s" % [mission.title, mission.complete_text]
+	if mission.reward_item != &"":
+		if Inventory.add(mission.reward_item, 1):
+			text += "\n\nReceived: %s" % Items.get_item(mission.reward_item).display_name
+		else:
+			text += "\n\nYour bag is full, so you couldn't take the %s." % Items.get_item(mission.reward_item).display_name
+	_popups.append({"speaker": "Mission Complete", "text": text})
+	changed.emit()
+	if mission.next_mission != &"":
+		start(mission.next_mission)
+
+func _process(_delta: float) -> void:
+	if _popups.is_empty() or Dialogue.active:
+		return
+	var player := get_tree().get_first_node_in_group("player") as Player
+	if player == null or player.is_talking:
+		return
+	var popup: Dictionary = _popups.pop_front()
+	var options: Array[String] = ["OK"]
+	player.enter_dialogue()
+	Dialogue.choice_made.connect(_on_popup_closed.bind(player), CONNECT_ONE_SHOT)
+	Dialogue.show_dialogue(popup["text"], options, popup["speaker"])
+
+func _on_popup_closed(_index: int, player: Player) -> void:
+	player.exit_dialogue()
+
+func save_state() -> Dictionary:
+	var active_ids := []
+	var steps := {}
+	for id in _active:
+		active_ids.append(String(id))
+		steps[String(id)] = _step[id]
+	var done_ids := []
+	for id in _done:
+		done_ids.append(String(id))
+	return {"active": active_ids, "done": done_ids, "steps": steps}
+
+func load_state(data: Dictionary) -> void:
+	_active.clear()
+	_done.clear()
+	_step.clear()
+	_popups.clear()
+	if data.is_empty():
+		start(FIRST_MISSION)
+		return
+	var steps: Dictionary = data.get("steps", {})
+	for id in data.get("active", []):
+		var mission := get_mission(StringName(id))
+		if mission != null:
+			_active.append(StringName(id))
+			_step[StringName(id)] = clampi(int(steps.get(id, 0)), 0, mission.steps.size() - 1)
+	for id in data.get("done", []):
+		if _by_id.has(StringName(id)):
+			_done.append(StringName(id))
+	for id in done():
+		if get_mission(id).next_mission != &"":
+			start(get_mission(id).next_mission)
+	changed.emit()
+	_check_items()

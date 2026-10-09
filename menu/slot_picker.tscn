@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bhjkymvy5olmi"]
 
 [ext_resource type="Script" uid="uid://n7kr5v3owh8j" path="res://menu/slot_picker.gd" id="1_picker"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_rule"]
 
 [node name="SlotPicker" type="Control" unique_id=720318631]
 layout_mode = 3
@@ -11,90 +12,155 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_picker")
 
-[node name="Title" type="Label" parent="." unique_id=1674799445]
+[node name="Column" type="VBoxContainer" parent="." unique_id=12283184]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -300.0
-offset_top = 96.0
-offset_right = 300.0
-offset_bottom = 160.0
+offset_left = -244.0
+offset_top = 150.0
+offset_right = 244.0
+offset_bottom = 520.0
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 36
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Column" unique_id=1674799445]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
 text = "Load Game"
 horizontal_alignment = 1
+uppercase = true
+
+[node name="Rule" parent="Column" unique_id=1314378212 instance=ExtResource("2_rule")]
+layout_mode = 2
+
+[node name="Rows" type="VBoxContainer" parent="Column" unique_id=177052566]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Row1" type="HBoxContainer" parent="Column/Rows" unique_id=334530551]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Slot1" type="Button" parent="Column/Rows/Row1" unique_id=2052254579]
+custom_minimum_size = Vector2(400, 46)
+layout_mode = 2
+text = "Slot 1"
+alignment = 0
+
+[node name="Date" type="Label" parent="Column/Rows/Row1/Slot1" unique_id=659027921]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = -18.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = &"MenuNote"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Rows" type="VBoxContainer" parent="." unique_id=177052566]
+[node name="Delete1" type="Button" parent="Column/Rows/Row1" unique_id=155661173]
+custom_minimum_size = Vector2(84, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Delete"
+
+[node name="Row2" type="HBoxContainer" parent="Column/Rows" unique_id=1279804457]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Slot2" type="Button" parent="Column/Rows/Row2" unique_id=632504129]
+custom_minimum_size = Vector2(400, 46)
+layout_mode = 2
+text = "Slot 2"
+alignment = 0
+
+[node name="Date" type="Label" parent="Column/Rows/Row2/Slot2" unique_id=963680906]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -210.0
-offset_top = -110.0
-offset_right = 210.0
-offset_bottom = 110.0
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = -18.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = &"MenuNote"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Delete2" type="Button" parent="Column/Rows/Row2" unique_id=386685100]
+custom_minimum_size = Vector2(84, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Delete"
+
+[node name="Row3" type="HBoxContainer" parent="Column/Rows" unique_id=1013342647]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Slot3" type="Button" parent="Column/Rows/Row3" unique_id=279669097]
+custom_minimum_size = Vector2(400, 46)
+layout_mode = 2
+text = "Slot 3"
+alignment = 0
+
+[node name="Date" type="Label" parent="Column/Rows/Row3/Slot3" unique_id=1528358964]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_right = -18.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_type_variation = &"MenuNote"
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Delete3" type="Button" parent="Column/Rows/Row3" unique_id=781916736]
+custom_minimum_size = Vector2(84, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Delete"
+
+[node name="Gap" type="Control" parent="Column" unique_id=429958961]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Column" unique_id=461552043]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1883856359]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
-
-[node name="Row1" type="HBoxContainer" parent="Rows" unique_id=334530551]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Slot1" type="Button" parent="Rows/Row1" unique_id=2052254579]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Slot 1"
-
-[node name="Delete1" type="Button" parent="Rows/Row1" unique_id=155661173]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-text = "Delete"
-
-[node name="Row2" type="HBoxContainer" parent="Rows" unique_id=1279804457]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Slot2" type="Button" parent="Rows/Row2" unique_id=632504129]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Slot 2"
-
-[node name="Delete2" type="Button" parent="Rows/Row2" unique_id=386685100]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-text = "Delete"
-
-[node name="Row3" type="HBoxContainer" parent="Rows" unique_id=1013342647]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Slot3" type="Button" parent="Rows/Row3" unique_id=279669097]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Slot 3"
-
-[node name="Delete3" type="Button" parent="Rows/Row3" unique_id=781916736]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-text = "Delete"
-
-[node name="Back" type="Button" parent="Rows" unique_id=461552043]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-text = "Back"
+color = Color(0, 0, 0, 0.5)
 
 [node name="Confirm" type="ConfirmationDialog" parent="." unique_id=150248173]
 title = "Overwrite Save"
+borderless = true
 ok_button_text = "Overwrite"
 
 [node name="DeleteConfirm" type="ConfirmationDialog" parent="." unique_id=932221416]
 title = "Delete Save"
+borderless = true
 ok_button_text = "Delete"
