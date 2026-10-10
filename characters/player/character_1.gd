@@ -30,6 +30,7 @@ signal equipped_changed(hand: StringName, item_id: StringName)
 
 const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
+const PITCH_LIMIT := PI/4
 
 var _spawn_position: Vector3
 var _spawn_facing: Vector3
@@ -65,7 +66,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		spring_arm_pivot.rotate_y(-event.screen_relative.x * MOUSE_SENSITIVITY)
 		spring_arm.rotate_x(-event.screen_relative.y * MOUSE_SENSITIVITY)
-		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PI/4, PI/4)
+		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PITCH_LIMIT, PITCH_LIMIT)
 
 func enter_dialogue() -> void:
 	is_talking = true
@@ -135,7 +136,7 @@ func load_state(data: Dictionary) -> void:
 	var facing := _saved_vector(data, "facing", _spawn_facing)
 	armature.rotation.y = facing.x
 	spring_arm_pivot.rotation.y = facing.y
-	spring_arm.rotation.x = clampf(facing.z, -PI/4, PI/4)
+	spring_arm.rotation.x = clampf(facing.z, -PITCH_LIMIT, PITCH_LIMIT)
 	# After equip, so an item's max health bonus raises the cap
 	var max_health := stats.get_stat(StatNames.MAX_HEALTH)
 	var health := _saved_number(data, "health", max_health)

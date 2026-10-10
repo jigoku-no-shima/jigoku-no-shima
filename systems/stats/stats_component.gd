@@ -90,7 +90,7 @@ func try_spend_stamina(amount: float) -> bool:
 	stamina_changed.emit(current_stamina, get_stat(StatNames.MAX_STAMINA))
 	return true
 
-## Set health and stamina, capped at max.
+## Set health and stamina, capped at max. Never fires died
 func set_current(health: float, stamina: float) -> void:
 	current_health = clampf(health, 0.0, get_stat(StatNames.MAX_HEALTH))
 	current_stamina = clampf(stamina, 0.0, get_stat(StatNames.MAX_STAMINA))
