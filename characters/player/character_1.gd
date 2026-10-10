@@ -32,6 +32,7 @@ const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
 
 var _spawn_position: Vector3
+var _spawn_facing: Vector3
 var is_talking: bool = false
 var held_item: CarryItem = null
 var _hold_point: Node3D
@@ -39,6 +40,7 @@ var _hold_point: Node3D
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	_spawn_position = global_position
+	_spawn_facing = Vector3(armature.rotation.y, spring_arm_pivot.rotation.y, spring_arm.rotation.x)
 	hurtbox.hit_received.connect(_on_hit_received)
 	stats.died.connect(_on_died)
 	_hold_point = get_node_or_null(^"Armature/HoldPoint")
@@ -98,23 +100,71 @@ func unequip_item(id: StringName) -> void:
 func _on_equipment_changed(slot: StringName, item: EquipmentData) -> void:
 	equipped_changed.emit(slot, item.id if item != null else &"")
 
-## List ids in hand for Save
+## List items in hand, position, facing, health, stamina for Save
 func save_state() -> Dictionary:
 	var ids: Array[String] = []
 	for item in equipment.equipped_items():
 		ids.append(String(item.id))
-	return {"equipped": ids}
+	var spot := global_position
+	var health := stats.current_health
+	var stamina := stats.current_stamina
+	if health <= 0.0:
+		spot = _respawn_position()
+		health = stats.get_stat(StatNames.MAX_HEALTH)
+		stamina = stats.get_stat(StatNames.MAX_STAMINA)
+	return {
+		"equipped": ids,
+		"position": [spot.x, spot.y, spot.z],
+		"facing": [armature.rotation.y, spring_arm_pivot.rotation.y, spring_arm.rotation.x],
+		"health": health,
+		"stamina": stamina,
+	}
 
-## Empty hands, then re-equip saved ids still in bag
+## Re-equip saved items still in bag, then restore position, facing, and bars
 func load_state(data: Dictionary) -> void:
 	equipment.unequip_all()
 	for saved in data.get("equipped", []):
 		var id := StringName(str(saved))
-		# Inventory registers first, so bag is loaded by now
+		# Inventory registers first, so inventory is loaded by now
 		if not Items.exists(id) or Inventory.count(id) == 0:
 			push_error("Player: saved item %s is not in the bag, left unequipped" % id)
 			continue
 		equipment.equip(Items.get_item(id) as EquipmentData)
+	velocity = Vector3.ZERO
+	global_position = _saved_vector(data, "position", _spawn_position)
+	var facing := _saved_vector(data, "facing", _spawn_facing)
+	armature.rotation.y = facing.x
+	spring_arm_pivot.rotation.y = facing.y
+	spring_arm.rotation.x = clampf(facing.z, -PI/4, PI/4)
+	# After equip, so an item's max health bonus raises the cap
+	var max_health := stats.get_stat(StatNames.MAX_HEALTH)
+	var health := _saved_number(data, "health", max_health)
+	# At 0 the player would never die or respawn
+	if health <= 0.0:
+		health = max_health
+	stats.set_current(health, _saved_number(data, "stamina", stats.get_stat(StatNames.MAX_STAMINA)))
+
+## Read three saved numbers. Fallback if missing or bad
+func _saved_vector(data: Dictionary, key: String, fallback: Vector3) -> Vector3:
+	if not data.has(key):
+		return fallback
+	var saved = data[key]
+	if not (saved is Array and saved.size() == 3 and saved.all(_is_number)):
+		push_error("Player: saved %s is not three numbers, using default" % key)
+		return fallback
+	return Vector3(saved[0], saved[1], saved[2])
+
+## Read one saved number. Fallback if missing or bad
+func _saved_number(data: Dictionary, key: String, fallback: float) -> float:
+	if not data.has(key):
+		return fallback
+	if not _is_number(data[key]):
+		push_error("Player: saved %s is not a number, using default" % key)
+		return fallback
+	return float(data[key])
+
+func _is_number(value: Variant) -> bool:
+	return value is float or value is int
 
 func is_holding() -> bool:
 	return held_item != null and is_instance_valid(held_item)
@@ -172,10 +222,13 @@ func play_attack() -> void:
 	anim_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 func respawn() -> void:
 	velocity = Vector3.ZERO
-	global_position = respawn_point.global_position if respawn_point != null else _spawn_position
+	global_position = _respawn_position()
 	stats.heal(stats.get_stat(StatNames.MAX_HEALTH))
 	stats.restore_stamina(stats.get_stat(StatNames.MAX_STAMINA))
 	print("%s respawned" % name)
+
+func _respawn_position() -> Vector3:
+	return respawn_point.global_position if respawn_point != null else _spawn_position
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
