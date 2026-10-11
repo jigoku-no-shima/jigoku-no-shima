@@ -5,6 +5,9 @@ const LAST_SLOT_PATH := "user://saves/last_slot"
 const SAVE_VERSION := 1
 const SLOT_COUNT := 3
 const GAME_SCENE := "res://game.tscn"
+const BACKUP_MIN_AGE_SEC := 60 # Trust saves this old to be on disk
+const RENAME_RETRY_MSEC := 100 # Retry this long, since antivirus briefly locks fresh files
+const SLOW_SAVE_USEC := 16667 # Warn past one frame at 60 fps
 
 var _systems: Dictionary = {}
 var _slot: int = 0
@@ -29,11 +32,15 @@ func register(id: String, system: Object) -> void:
 func slot_path(slot: int) -> String:
 	return "%s/slot_%d.json" % [SAVE_DIR, slot]
 
-## Check if slot file exists
-func slot_exists(slot: int) -> bool:
-	return FileAccess.file_exists(slot_path(slot))
+## Builds backup path
+func backup_path(slot: int) -> String:
+	return "%s/slot_%d.bak" % [SAVE_DIR, slot]
 
-## Check if any slot file exists
+## Check if slot has save or backup
+func slot_exists(slot: int) -> bool:
+	return FileAccess.file_exists(slot_path(slot)) or FileAccess.file_exists(backup_path(slot))
+
+## Check if any slot has save or backup
 func has_any_slot() -> bool:
 	for slot in range(1, SLOT_COUNT + 1):
 		if slot_exists(slot):
@@ -56,6 +63,10 @@ func last_slot() -> int:
 ## Reset slot to defaults then enter game fresh
 func start_new_game(slot: int) -> bool:
 	if not _valid_slot(slot):
+		return false
+	# Clear old game first, so it never becomes backup
+	if slot_exists(slot) and not delete_slot(slot):
+		push_error("Save.start_new_game: cannot clear slot %d" % slot)
 		return false
 	_slot = slot
 	_apply_systems({})
@@ -91,6 +102,7 @@ func save_game() -> bool:
 	if _slot == 0: # No slot is open?
 		push_error("Save.save_game: no active slot")
 		return false
+	var started := Time.get_ticks_usec()
 	var systems := {}
 	for id in _live_systems(): # Get all registered systems
 		systems[id] = _systems[id].save_state()
@@ -98,18 +110,16 @@ func save_game() -> bool:
 	if err != OK: # If failed to create folders.
 		push_error("Save.save_game: cannot create %s (%s)" % [SAVE_DIR, error_string(err)])
 		return false
-	var path := slot_path(_slot)
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	if file == null:
-		push_error("Save.save_game: cannot open %s (%s)" % [path, error_string(FileAccess.get_open_error())])
-		return false
-	file.store_string(JSON.stringify({
+	var text := JSON.stringify({
 		"version": SAVE_VERSION,
 		"saved_at": int(Time.get_unix_time_from_system()),
 		"systems": systems,
-	}, "\t"))
-	file.close()
-	return true
+	}, "\t")
+	var saved := _keep_backup(_slot) and _write_slot(_slot, text)
+	var took := Time.get_ticks_usec() - started
+	if took > SLOW_SAVE_USEC: # Slower than one frame?
+		push_warning("Save.save_game: took %.1f ms" % (took / 1000.0))
+	return saved
 
 ## Applies the active slot to the systems registered right now (used when already in the game)
 func load_game() -> bool:
@@ -122,11 +132,15 @@ func load_game() -> bool:
 	_apply_systems(data["systems"])
 	return true
 
-## Delete slot file. False if slot is empty
+## Delete slot save and backup. False if slot is empty or any file stays
 func delete_slot(slot: int) -> bool:
 	if not _valid_slot(slot) or not slot_exists(slot):
 		return false
-	return DirAccess.remove_absolute(slot_path(slot)) == OK
+	# Remove backup first, so failure never leaves only older save
+	for path in [backup_path(slot), slot_path(slot)]:
+		if FileAccess.file_exists(path) and DirAccess.remove_absolute(path) != OK:
+			return false
+	return true
 
 ## Check if slot is 1 to 3. Errors if not
 func _valid_slot(slot: int) -> bool:
@@ -135,9 +149,17 @@ func _valid_slot(slot: int) -> bool:
 		return false
 	return true
 
-## {} when the slot is empty or unreadable
+## Reads slot save, or its backup if save is missing or broken. {} if neither reads
 func _read_slot(slot: int) -> Dictionary:
-	var path := slot_path(slot)
+	var data := _read_file(slot_path(slot))
+	if data.is_empty():
+		data = _read_file(backup_path(slot))
+		if not data.is_empty():
+			push_error("Save: slot %d save is missing or broken, using its backup" % slot)
+	return data
+
+## Reads one save file. {} if missing or not a save
+func _read_file(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -145,6 +167,38 @@ func _read_slot(slot: int) -> Dictionary:
 		push_error("Save: %s is not a valid save file" % path)
 		return {}
 	return data
+
+## Move valid save to backup, unless too new and good backup exists. False if stuck
+func _keep_backup(slot: int) -> bool:
+	var path := slot_path(slot)
+	var backup := backup_path(slot)
+	var current := _read_file(path)
+	if current.is_empty(): # Missing or broken? Keep old backup
+		return true
+	var age := int(Time.get_unix_time_from_system()) - int(current.get("saved_at", 0))
+	if age < BACKUP_MIN_AGE_SEC and not _read_file(backup).is_empty(): # Too new to replace good backup?
+		return true
+	var give_up := Time.get_ticks_msec() + RENAME_RETRY_MSEC
+	while DirAccess.rename_absolute(path, backup) != OK:
+		if Time.get_ticks_msec() >= give_up:
+			push_error("Save.save_game: cannot move %s to %s" % [path, backup])
+			return false
+		OS.delay_msec(1)
+	return true
+
+## Write slot file then read it back. False if it did not land whole
+func _write_slot(slot: int, text: String) -> bool:
+	var path := slot_path(slot)
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("Save.save_game: cannot open %s (%s)" % [path, error_string(FileAccess.get_open_error())])
+		return false
+	file.store_string(text)
+	file.close()
+	if FileAccess.get_file_as_string(path) != text: # Close reports no write errors, so read it back
+		push_error("Save.save_game: %s was not written whole" % path)
+		return false
+	return true
 
 ## Write slot number to last_slot file
 func _write_last_slot(slot: int) -> void:
