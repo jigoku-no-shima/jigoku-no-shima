@@ -110,7 +110,7 @@ func _on_delete_pressed(slot: int) -> void:
 	_pending_slot = slot
 	_ask(_delete_confirm, "Delete slot %d? This cannot be undone." % slot)
 
-## Player said Delete. Remove the slot file then redraw the rows
+## Player said Delete. Remove slot save and backup then redraw the rows
 func _on_delete_confirmed() -> void:
 	Save.delete_slot(_pending_slot)
 	open(_mode)

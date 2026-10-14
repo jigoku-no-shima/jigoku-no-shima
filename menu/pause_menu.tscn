@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cvkyjd36urg40" path="res://menu/settings_menu.tscn" id="2_settings"]
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="3_theme"]
 [ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="4_blur"]
+[ext_resource type="Texture2D" uid="uid://7w77vmqavltj" path="res://menu/save_diamond.svg" id="5_cdtl2"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="5_rule"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
@@ -34,14 +35,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Saved" type="Label" parent="Screen" unique_id=1084580930]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 32.0
-offset_right = 400.0
-offset_bottom = 52.0
-theme_type_variation = &"MenuNote"
 
 [node name="Main" type="VBoxContainer" parent="Screen" unique_id=1857571966]
 layout_mode = 1
@@ -95,6 +88,54 @@ text = "Quit to Title"
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 text = "Quit Game"
+
+[node name="SaveStatus" type="MarginContainer" parent="Screen/Main" unique_id=761891754]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 24
+
+[node name="Row" type="HBoxContainer" parent="Screen/Main/SaveStatus" unique_id=1795252743]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Diamond" type="Control" parent="Screen/Main/SaveStatus/Row" unique_id=694273868]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Screen/Main/SaveStatus/Row/Diamond" unique_id=1084666254]
+self_modulate = Color(1, 1, 1, 0.7)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("5_cdtl2")
+stretch_mode = 3
+
+[node name="Words" type="MarginContainer" parent="Screen/Main/SaveStatus/Row" unique_id=70178864]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Saving" type="Label" parent="Screen/Main/SaveStatus/Row/Words" unique_id=1956580434]
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Saving"
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="Screen/Main/SaveStatus/Row/Words" unique_id=1077632142]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Saved"
+horizontal_alignment = 1
 
 [node name="SettingsMenu" parent="Screen" unique_id=2071817546 instance=ExtResource("2_settings")]
 visible = false

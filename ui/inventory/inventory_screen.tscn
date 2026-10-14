@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dip0s7yni15db" path="res://ui/inventory/inventory_screen.gd" id="1_screen"]
 [ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_gnmoy"]
 
 [node name="InventoryScreen" type="CanvasLayer" unique_id=195472003]
 process_mode = 3
@@ -32,12 +33,19 @@ mouse_filter = 1
 
 [node name="VBox" type="VBoxContainer" parent="Dim/Center/Panel" unique_id=1381149252]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 0
 
 [node name="Title" type="Label" parent="Dim/Center/Panel/VBox" unique_id=1301817765]
 layout_mode = 2
 theme_type_variation = &"HeaderLabel"
 text = "Inventory"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="TitleRule" parent="Dim/Center/Panel/VBox" unique_id=618914199 instance=ExtResource("3_gnmoy")]
+layout_mode = 2
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_bottom = 22
 
 [node name="Body" type="HBoxContainer" parent="Dim/Center/Panel/VBox" unique_id=919121785]
 layout_mode = 2
@@ -73,12 +81,13 @@ mouse_filter = 2
 [node name="Missions" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body" unique_id=1437715516]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
 
 [node name="MissionTitle" type="Label" parent="Dim/Center/Panel/VBox/Body/Missions" unique_id=1960867529]
 layout_mode = 2
 theme_type_variation = &"SubheaderLabel"
 text = "Mission items"
+uppercase = true
 
 [node name="Scroll" type="ScrollContainer" parent="Dim/Center/Panel/VBox/Body/Missions" unique_id=1490305820]
 layout_mode = 2
