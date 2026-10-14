@@ -1,7 +1,7 @@
 ## Show pause screen over the game. Every quit saves first
 extends CanvasLayer
 
-const TITLE_SCENE := "res://menu/start_menu.tscn"
+const TITLE_SCENE := "res://intro/intro.tscn"
 const TURN_TIME := 0.8
 const MIN_SAVING_TIME := 0.5
 const SETTLE_TIME := 0.3

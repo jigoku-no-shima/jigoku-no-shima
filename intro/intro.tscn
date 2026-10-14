@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dtlt5ma6xmgdg"]
+
+[ext_resource type="Script" uid="uid://cqciuwoo66kic" path="res://intro/intro.gd" id="1"]
+[ext_resource type="Shader" uid="uid://d0o04rmlmdfm3" path="res://intro/cloud_fog.gdshader" id="2"]
+[ext_resource type="Shader" uid="uid://bpp5jug4n1bir" path="res://intro/island_form.gdshader" id="3"]
+[ext_resource type="PackedScene" uid="uid://hnvs3q5k7na0" path="res://assets/3dMesh/island.glb" id="4"]
+[ext_resource type="Shader" uid="uid://c5uvvs6lk7l6w" path="res://levels/world/water.gdshader" id="5"]
+[ext_resource type="AudioStream" uid="uid://ctr20m6tgfyvp" path="res://assets/music/hush.mp3" id="6"]
+
+[sub_resource type="FastNoiseLite" id="fn2"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="nt2"]
+noise = SubResource("fn2")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="islandmat"]
+render_priority = 0
+shader = ExtResource("3")
+shader_parameter/progress = 1.0
+shader_parameter/min_height = -2.5
+shader_parameter/max_height = 11.0
+shader_parameter/noise_tex = SubResource("nt2")
+shader_parameter/noise_scale = 0.08
+shader_parameter/noise_strength = 0.3
+shader_parameter/edge_color = Color(1, 0.35, 0.05, 1)
+shader_parameter/edge_width = 0.05
+shader_parameter/edge_glow = 6.0
+shader_parameter/sand_color = Color(0.62, 0.55, 0.4, 1)
+shader_parameter/grass_color = Color(0.2, 0.3, 0.16, 1)
+shader_parameter/rock_color = Color(0.22, 0.19, 0.19, 1)
+shader_parameter/sand_line = 0.5
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.12, 0.12, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 3
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 120.0
+
+[sub_resource type="FastNoiseLite" id="fn3"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture3D" id="nt3"]
+noise = SubResource("fn3")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="cloudmat"]
+shader = ExtResource("2")
+shader_parameter/noise_tex = SubResource("nt3")
+shader_parameter/coverage = 0.0
+shader_parameter/density = 0.6
+shader_parameter/noise_scale = 0.04
+shader_parameter/wind = Vector3(0.02, 0.004, 0.01)
+shader_parameter/cloud_color = Color(0.75, 0.72, 0.75, 1)
+shader_parameter/glow_color = Color(0.35, 0.03, 0.02, 1)
+shader_parameter/glow_strength = 0.15
+
+[sub_resource type="ShaderMaterial" id="watermat"]
+render_priority = 0
+shader = ExtResource("5")
+shader_parameter/water_blue = Color(0.05, 0.35, 0.75, 1)
+shader_parameter/light_blue = Color(0.12, 0.6, 0.9, 1)
+shader_parameter/foam_color = Color(0.75, 0.95, 1, 1)
+shader_parameter/water_speed = 0.7
+shader_parameter/water_scale = 5.0
+shader_parameter/current_speed = 0.45
+shader_parameter/jelly_blue = Color(0.25, 0.85, 1, 1)
+shader_parameter/jelly_pink = Color(1, 0.35, 0.7, 1)
+shader_parameter/jelly_purple = Color(0.65, 0.3, 1, 1)
+
+[sub_resource type="PlaneMesh" id="waterplane"]
+material = SubResource("watermat")
+size = Vector2(300, 300)
+
+[node name="Intro" type="Node3D" unique_id=767960494 node_paths=PackedStringArray("camera_end", "look_target")]
+script = ExtResource("1")
+island_material = SubResource("islandmat")
+camera_end = NodePath("CameraEnd")
+look_target = NodePath("LookTarget")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1776242955]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2107479557]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 20, 0)
+light_color = Color(1, 0.88, 0.8, 1)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1018604039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 58)
+fov = 50.0
+
+[node name="CameraEnd" type="Marker3D" parent="." unique_id=679704787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 32)
+
+[node name="LookTarget" type="Marker3D" parent="." unique_id=469782346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="Clouds" type="FogVolume" parent="." unique_id=845202399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+size = Vector3(110, 12, 110)
+material = SubResource("cloudmat")
+
+[node name="Island" parent="." unique_id=442700727 instance=ExtResource("4")]
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=827660386]
+mesh = SubResource("waterplane")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2067535145]
+stream = ExtResource("6")
+autoplay = true
+bus = &"Music"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1053176014]
+
+[node name="Title" type="Label" parent="UI" unique_id=166400630]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fade" type="ColorRect" parent="UI" unique_id=425848116]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
