@@ -2,7 +2,6 @@
 class_name Hotbar
 extends CanvasLayer
 
-const SIZE := 5
 const SLOT_SCENE := preload("res://ui/inventory/inventory_slot.tscn")
 const KEY_ACTIONS: Array[StringName] = [&"hotbar_1", &"hotbar_2", &"hotbar_3", &"hotbar_4", &"hotbar_5"]
 const CARRYING_ALPHA := 0.4
@@ -22,7 +21,7 @@ var _equipped: Dictionary[StringName, StringName] = {}
 
 ## First bag slot shown on bar
 static func first_slot() -> int:
-	return Inventory.capacity() - SIZE
+	return Inventory.capacity() - Inventory.hotbar_size()
 
 ## Find player, build slots, then listen to player and bag. Hidden if no player
 func _ready() -> void:
@@ -30,7 +29,7 @@ func _ready() -> void:
 	if _player == null:
 		hide()
 		return
-	for i in SIZE:
+	for i in Inventory.hotbar_size():
 		var slot: InventorySlot = SLOT_SCENE.instantiate()
 		slot.index = first_slot() + i
 		slot.focus_mode = Control.FOCUS_NONE
@@ -54,7 +53,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if Dialogue.active or _player.is_holding():
 		return
-	for i in SIZE:
+	for i in Inventory.hotbar_size():
 		if event.is_action_pressed(KEY_ACTIONS[i]):
 			_highlight = i
 			_toggle(i)
@@ -83,7 +82,7 @@ func _toggle(i: int) -> void:
 
 ## Step highlight, wrap at either end
 func _move_highlight(step: int) -> void:
-	_highlight = posmod(_highlight + step, SIZE)
+	_highlight = posmod(_highlight + step, Inventory.hotbar_size())
 	_redraw()
 
 ## Remember what each hand holds, then move highlight to new item
@@ -115,7 +114,7 @@ func _redraw() -> void:
 		var marked := _slot_of(_equipped[hand])
 		if marked != -1:
 			hands[marked] = hand
-	for i in SIZE:
+	for i in Inventory.hotbar_size():
 		var slot := _slots[i]
 		slot.show_stack(Inventory.slot(slot.index))
 		slot.mark(hands.get(i, &""), i == _highlight)
@@ -124,7 +123,7 @@ func _redraw() -> void:
 func _slot_of(item_id: StringName) -> int:
 	if Inventory.slot(_slots[_highlight].index).get("id") == item_id:
 		return _highlight
-	for i in SIZE:
+	for i in Inventory.hotbar_size():
 		if Inventory.slot(_slots[i].index).get("id") == item_id:
 			return i
 	return -1

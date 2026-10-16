@@ -4,6 +4,7 @@ extends Node
 signal changed
 
 const CAPACITY := 20
+const HOTBAR_SIZE := 5
 
 # Each entry {} or {"id": StringName, "count": int}
 var _slots: Array[Dictionary] = []
@@ -17,6 +18,10 @@ func _ready() -> void:
 ## Number of slots in the grid
 func capacity() -> int:
 	return CAPACITY
+
+## Number of slots in the hotbar row, the last ones in the grid
+func hotbar_size() -> int:
+	return HOTBAR_SIZE
 
 ## Copy of one slot. {} if empty or out of range
 func slot(index: int) -> Dictionary:
@@ -67,7 +72,7 @@ func add(id: StringName, amount: int) -> bool:
 	changed.emit()
 	return true
 
-## Takes from the highest stacks down, or from the pocket. False and untouched if not enough held
+## Takes from grid then hotbar row, last slot first, or from the pocket. False and untouched if not enough held
 func remove(id: StringName, amount: int) -> bool:
 	if amount < 1:
 		push_error("Inventory.remove expects a positive amount")
@@ -81,7 +86,9 @@ func remove(id: StringName, amount: int) -> bool:
 			_mission.erase(id)
 	else:
 		var left := amount
-		for i in range(CAPACITY - 1, -1, -1):
+		var grid_end := CAPACITY - HOTBAR_SIZE
+		# Hotbar row last, so the copy on the bar goes last
+		for i in range(grid_end - 1, -1, -1) + range(CAPACITY - 1, grid_end - 1, -1):
 			if left == 0:
 				break
 			var entry := _slots[i]
