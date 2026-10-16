@@ -405,8 +405,8 @@ npc_id = &"villager"
 
 [node name="Hisako" parent="Villagers" unique_id=1761487178 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.126915, -0.051820517, -9.043268)
-display_name = "Old Hisako"
 prompt = ""
+display_name = "Old Hisako"
 bark_lines = Array[String](["Mind your step, young one.", "The fountain is the center of the village."])
 conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima\". Also known as \"Hell Island\". That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
 repeat_line = "俺のちんちんは大きくない？"

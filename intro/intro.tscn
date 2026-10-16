@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://d0o04rmlmdfm3" path="res://intro/cloud_fog.gdshader" id="2"]
 [ext_resource type="Shader" uid="uid://bpp5jug4n1bir" path="res://intro/island_form.gdshader" id="3"]
 [ext_resource type="PackedScene" uid="uid://hnvs3q5k7na0" path="res://assets/3dMesh/island.glb" id="4"]
-[ext_resource type="Shader" uid="uid://c5uvvs6lk7l6w" path="res://levels/world/water.gdshader" id="5"]
+[ext_resource type="Shader" uid="uid://bw2vpikxqtkd6" path="res://intro/intro_water.gdshader" id="5_1q7h5"]
 [ext_resource type="AudioStream" uid="uid://ctr20m6tgfyvp" path="res://assets/music/hush.mp3" id="6"]
 
 [sub_resource type="FastNoiseLite" id="fn2"]
@@ -62,16 +62,11 @@ shader_parameter/glow_strength = 0.15
 
 [sub_resource type="ShaderMaterial" id="watermat"]
 render_priority = 0
-shader = ExtResource("5")
-shader_parameter/water_blue = Color(0.05, 0.35, 0.75, 1)
-shader_parameter/light_blue = Color(0.12, 0.6, 0.9, 1)
-shader_parameter/foam_color = Color(0.75, 0.95, 1, 1)
-shader_parameter/water_speed = 0.7
-shader_parameter/water_scale = 5.0
-shader_parameter/current_speed = 0.45
-shader_parameter/jelly_blue = Color(0.25, 0.85, 1, 1)
-shader_parameter/jelly_pink = Color(1, 0.35, 0.7, 1)
-shader_parameter/jelly_purple = Color(0.65, 0.3, 1, 1)
+shader = ExtResource("5_1q7h5")
+shader_parameter/water_color = Color(0.03, 0.2, 0.55, 0.92)
+shader_parameter/speed = 0.18
+shader_parameter/scale = 3.5
+shader_parameter/strength = 0.035
 
 [sub_resource type="PlaneMesh" id="waterplane"]
 material = SubResource("watermat")
