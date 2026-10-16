@@ -12,6 +12,9 @@
 [ext_resource type="AudioStream" uid="uid://c6i15psgets47" path="res://assets/music/fighting.mp3" id="10_4o0xk"]
 [ext_resource type="PackedScene" uid="uid://uecbgwek186e" path="res://assets/3dMesh/fence.tscn" id="11_olo67"]
 [ext_resource type="PackedScene" uid="uid://cle3jdqmbhlt5" path="res://campfire.tscn" id="12_vvn61"]
+[ext_resource type="PackedScene" uid="uid://dfloirigkmeqh" path="res://assets/3dMesh/hut_red.glb" id="13_wefgv"]
+[ext_resource type="PackedScene" uid="uid://npt48rm155r6" path="res://assets/3dMesh/hut_green.glb" id="14_taqs3"]
+[ext_resource type="PackedScene" uid="uid://cw0r5kotkrrjx" path="res://assets/3dMesh/hut_blue.glb" id="15_qb57a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -406,8 +409,8 @@ npc_id = &"villager"
 
 [node name="Hisako" parent="Villagers" unique_id=1761487178 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.126915, -0.051820517, -9.043268)
-prompt = ""
 display_name = "Old Hisako"
+prompt = ""
 bark_lines = Array[String](["Mind your step, young one.", "The fountain is the center of the village."])
 conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima\". Also known as \"Hell Island\". That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
 repeat_line = "俺のちんちんは大きくない？"
@@ -501,10 +504,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.551968, -0.9863436, -0.07
 shape = SubResource("CylinderShape3D_ketxm")
 
 [node name="Campfire" parent="." unique_id=2120302710 instance=ExtResource("12_vvn61")]
-transform = Transform3D(1.2011666, 0, 0, 0, 0.8631528, 0, 0, 0, 1.347887, -13.181184, 0.17000023, -15.28821)
+transform = Transform3D(1.2011666, 0, 0, 0, 0.8631528, 0, 0, 0, 1.347887, -12.241, 0.17, -20.128)
 
 [node name="Campfire2" parent="." unique_id=850799085 instance=ExtResource("12_vvn61")]
 transform = Transform3D(1.5906336, 0, 0, 0, 1.236465, 0, 0, 0, 1.2248961, -23.229074, 0.17000023, -15.28821)
+
+[node name="hut_red" parent="." unique_id=679874646 instance=ExtResource("13_wefgv")]
+transform = Transform3D(0.318712, 0, 0.38525662, 0, 0.5, 0, -0.38525662, 0, 0.318712, -14.01, 0, -24.63)
+
+[node name="hut_green" parent="." unique_id=652014975 instance=ExtResource("14_taqs3")]
+transform = Transform3D(0.4698463, 0, -0.17101006, 0, 0.5, 0, 0.17101006, 0, 0.4698463, -8.45, 0.07, -27.71)
+
+[node name="hut_blue" parent="." unique_id=1075760167 instance=ExtResource("15_qb57a")]
+transform = Transform3D(0.08682411, 0, -0.49240386, 0, 0.5, 0, 0.49240386, 0, 0.08682411, -7.93, 0, -21.46)
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]
