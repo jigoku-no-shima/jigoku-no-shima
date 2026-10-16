@@ -5,7 +5,8 @@ extends Node
 const _ITEMS: Array = [
 	preload("res://systems/items/temp_cube.tres"),
 	preload("res://systems/items/data/sword.tres"),
-	preload("res://systems/items/data/torch.tres")
+	preload("res://systems/items/data/torch.tres"),
+	preload("res://systems/items/data/hat.tres"),
 ]
 
 var _by_id: Dictionary = {}

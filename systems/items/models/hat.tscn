@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cv1lo238hcs5n"]
+
+[ext_resource type="PackedScene" uid="uid://dd0fba7d781uw" path="res://assets/3dMesh/hat.glb" id="1_wbyfc"]
+
+[node name="Hat" type="Node3D" unique_id=2113241696]
+
+[node name="hat" parent="." unique_id=1539148669 instance=ExtResource("1_wbyfc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.377, 0)

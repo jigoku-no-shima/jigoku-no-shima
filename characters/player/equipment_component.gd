@@ -8,13 +8,13 @@ extends Node
 signal equipment_changed(slot: StringName, item: EquipmentData)
 
 ## Match slot dropdown in EquipmentData
-const SLOTS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands"]
+const SLOTS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands", &"head"]
 
 ## Modifiers
 @export var stats: StatsComponent
 @export var right_hand: Node3D
 @export var left_hand: Node3D
-
+@export var head: Node3D
 ## maps a slot name with what is currently in hand
 var _equipped: Dictionary = {}
 var _models: Dictionary = {}
@@ -86,4 +86,6 @@ func _hand_for(slot: StringName) -> Node3D:
 			return right_hand
 		&"left_hand":
 			return left_hand
+		&"head":
+			return head
 	return null

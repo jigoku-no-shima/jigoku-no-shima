@@ -56,6 +56,8 @@ func _ready() -> void:
 
 	## TEMP Starting gear for testing
 	Inventory.add(&"torch", 1)
+	Inventory.add(&"hat", 1)
+	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quit"):
 		get_tree().quit()

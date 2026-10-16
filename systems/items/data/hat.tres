@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://crcuhevfn3116"]
+
+[ext_resource type="PackedScene" uid="uid://cv1lo238hcs5n" path="res://systems/items/models/hat.tscn" id="1_7awsp"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="1_odlt8"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="2_7awsp"]
+
+[sub_resource type="Resource" id="Resource_q23ek"]
+script = ExtResource("1_odlt8")
+stat_name = "max_health"
+value = 40.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[resource]
+script = ExtResource("2_7awsp")
+slot = &"head"
+modifiers = Array[ExtResource("1_odlt8")]([SubResource("Resource_q23ek")])
+id = &"hat"
+display_name = "Hat"
+category = 4
+max_stack = 1
+model = ExtResource("1_7awsp")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"
