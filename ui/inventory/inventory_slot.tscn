@@ -8,6 +8,8 @@ theme_type_variation = &"SlotButton"
 text_overrun_behavior = 3
 autowrap_mode = 3
 clip_text = true
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("1_uirqe")
 
 [node name="Count" type="Label" parent="." unique_id=1099699062]
