@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://h0fy7apvgcji"]
 
-[ext_resource type="Script" uid="uid://ojjkaqqliq66" path="res://menu/pause_menu.gd" id="1_pause"]
-[ext_resource type="PackedScene" uid="uid://cvkyjd36urg40" path="res://menu/settings_menu.tscn" id="2_settings"]
-[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="3_theme"]
-[ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="4_blur"]
+[ext_resource type="Script" uid="uid://ojjkaqqliq66" path="res://menu/pause_menu.gd" id="1_nnw87"]
+[ext_resource type="PackedScene" uid="uid://cvkyjd36urg40" path="res://menu/settings_menu.tscn" id="2_s0gvb"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="3_mmyvm"]
+[ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="4_67uil"]
 [ext_resource type="Texture2D" uid="uid://7w77vmqavltj" path="res://menu/save_diamond.svg" id="5_cdtl2"]
-[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="5_rule"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="5_cgttw"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
-shader = ExtResource("4_blur")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pqbpo"]
+shader = ExtResource("4_67uil")
 shader_parameter/blur = 3.0
 shader_parameter/brightness = 0.3
 shader_parameter/saturation = 0.75
@@ -16,7 +16,7 @@ shader_parameter/saturation = 0.75
 [node name="PauseMenu" type="CanvasLayer" unique_id=786562134]
 process_mode = 3
 layer = 30
-script = ExtResource("1_pause")
+script = ExtResource("1_nnw87")
 
 [node name="Screen" type="Control" parent="." unique_id=1173452593]
 layout_mode = 3
@@ -25,10 +25,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("3_theme")
+theme = ExtResource("3_mmyvm")
 
 [node name="Blur" type="ColorRect" parent="Screen" unique_id=1334431794]
-material = SubResource("ShaderMaterial_blur")
+material = SubResource("ShaderMaterial_pqbpo")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -55,7 +55,7 @@ text = "Paused"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Rule" parent="Screen/Main" unique_id=534896838 instance=ExtResource("5_rule")]
+[node name="Rule" parent="Screen/Main" unique_id=534896838 instance=ExtResource("5_cgttw")]
 layout_mode = 2
 
 [node name="Buttons" type="VBoxContainer" parent="Screen/Main" unique_id=1762599668]
@@ -137,6 +137,6 @@ theme_type_variation = &"MenuLabel"
 text = "Saved"
 horizontal_alignment = 1
 
-[node name="SettingsMenu" parent="Screen" unique_id=2071817546 instance=ExtResource("2_settings")]
+[node name="SettingsMenu" parent="Screen" unique_id=2071817546 instance=ExtResource("2_s0gvb")]
 visible = false
 layout_mode = 1

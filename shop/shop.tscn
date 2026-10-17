@@ -1,0 +1,299 @@
+[gd_scene format=3 uid="uid://e3uoe3vhu76s"]
+
+[ext_resource type="Script" uid="uid://6phwmts8bglr" path="res://shop/shop.gd" id="1_j3ied"]
+[ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_15ruq"]
+[ext_resource type="Theme" uid="uid://dphrpuutu1ppj" path="res://shop/shop_theme.tres" id="3_0b35m"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="4_yvkeu"]
+[ext_resource type="Texture2D" uid="uid://cqob1tk6ai015" path="res://shop/seigaiha.svg" id="5_ymcq1"]
+[ext_resource type="Texture2D" uid="uid://c8f2t8coyg358" path="res://shop/coin.svg" id="6_jpfco"]
+
+[sub_resource type="Gradient" id="Gradient_rl0y4"]
+offsets = PackedFloat32Array(0, 0.34, 0.64, 1)
+colors = PackedColorArray(0, 0, 0, 0.06, 0, 0, 0, 0.18, 0, 0, 0, 0.66, 0, 0, 0, 0.82)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_saay1"]
+gradient = SubResource("Gradient_rl0y4")
+width = 256
+height = 1
+
+[sub_resource type="Gradient" id="Gradient_i1c6n"]
+offsets = PackedFloat32Array(0, 0.58, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.6)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2abrm"]
+gradient = SubResource("Gradient_i1c6n")
+width = 1
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_eg3a3"]
+colors = PackedColorArray(1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7loky"]
+gradient = SubResource("Gradient_eg3a3")
+width = 128
+height = 1
+
+[sub_resource type="Gradient" id="Gradient_kduo5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2t6de"]
+gradient = SubResource("Gradient_kduo5")
+width = 1
+fill_to = Vector2(0, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_5r0cx"]
+
+[node name="Shop" type="CanvasLayer" unique_id=1466482929 groups=["shop"]]
+process_mode = 3
+layer = 20
+script = ExtResource("1_j3ied")
+
+[node name="Screen" type="Control" parent="." unique_id=1602442429]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_15ruq")
+
+[node name="Dim" type="TextureRect" parent="Screen" unique_id=2107760604]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_saay1")
+expand_mode = 1
+
+[node name="Fade" type="TextureRect" parent="Screen" unique_id=1812918089]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_2abrm")
+expand_mode = 1
+
+[node name="NameCard" type="VBoxContainer" parent="Screen" unique_id=1392192695]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -64.0
+offset_bottom = -64.0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("4_yvkeu")
+theme_override_constants/separation = 16
+
+[node name="Name" type="Label" parent="Screen/NameCard" unique_id=1799845692]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 8
+uppercase = true
+
+[node name="Rule" type="HBoxContainer" parent="Screen/NameCard" unique_id=151828024]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Left" type="ColorRect" parent="Screen/NameCard/Rule" unique_id=1455100978]
+custom_minimum_size = Vector2(64, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(1, 1, 1, 0.5)
+
+[node name="Diamond" type="Control" parent="Screen/NameCard/Rule" unique_id=698106776]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Square" type="ColorRect" parent="Screen/NameCard/Rule/Diamond" unique_id=530207621]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 7.0
+offset_bottom = 7.0
+rotation = 0.7853982
+pivot_offset = Vector2(3, 3)
+mouse_filter = 2
+color = Color(1, 1, 1, 0.8)
+
+[node name="Right" type="TextureRect" parent="Screen/NameCard/Rule" unique_id=1070794394]
+custom_minimum_size = Vector2(140, 1)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_7loky")
+expand_mode = 1
+
+[node name="Panel" type="PanelContainer" parent="Screen" unique_id=1417545647]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -476.0
+offset_right = -56.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("3_0b35m")
+theme_type_variation = &"ShopPanel"
+
+[node name="VBox" type="VBoxContainer" parent="Screen/Panel" unique_id=996056114]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="Control" parent="Screen/Panel/VBox" unique_id=713587040]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PatternMask" type="TextureRect" parent="Screen/Panel/VBox/Header" unique_id=1442394839]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_2t6de")
+expand_mode = 1
+
+[node name="Pattern" type="TextureRect" parent="Screen/Panel/VBox/Header/PatternMask" unique_id=782615595]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_ymcq1")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Line" type="ColorRect" parent="Screen/Panel/VBox/Header" unique_id=498899305]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.08)
+
+[node name="Bar" type="HBoxContainer" parent="Screen/Panel/VBox/Header" unique_id=1465558002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Switch" type="PanelContainer" parent="Screen/Panel/VBox/Header/Bar" unique_id=747159026]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ShopSwitch"
+
+[node name="Tabs" type="HBoxContainer" parent="Screen/Panel/VBox/Header/Bar/Switch" unique_id=643982892]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Buy" type="Button" parent="Screen/Panel/VBox/Header/Bar/Switch/Tabs" unique_id=39434544]
+custom_minimum_size = Vector2(104, 32)
+layout_mode = 2
+theme_type_variation = &"ShopTab"
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_5r0cx")
+text = "BUY"
+
+[node name="Sell" type="Button" parent="Screen/Panel/VBox/Header/Bar/Switch/Tabs" unique_id=1034278957]
+custom_minimum_size = Vector2(104, 32)
+layout_mode = 2
+theme_type_variation = &"ShopTab"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5r0cx")
+text = "SELL"
+
+[node name="Gap" type="Control" parent="Screen/Panel/VBox/Header/Bar" unique_id=1268096679]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Chip" type="PanelContainer" parent="Screen/Panel/VBox/Header/Bar" unique_id=1276359328]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ShopChip"
+
+[node name="Balance" type="HBoxContainer" parent="Screen/Panel/VBox/Header/Bar/Chip" unique_id=1526675671]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Change" type="Label" parent="Screen/Panel/VBox/Header/Bar/Chip/Balance" unique_id=191419600]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_type_variation = &"ShopChange"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Money" type="HBoxContainer" parent="Screen/Panel/VBox/Header/Bar/Chip/Balance" unique_id=992274789]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Coin" type="TextureRect" parent="Screen/Panel/VBox/Header/Bar/Chip/Balance/Money" unique_id=485505913]
+modulate = Color(0.898, 0.376, 0.29, 1)
+custom_minimum_size = Vector2(17, 17)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("6_jpfco")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="Screen/Panel/VBox/Header/Bar/Chip/Balance/Money" unique_id=285342729]
+layout_mode = 2
+theme_type_variation = &"ShopBalance"
+
+[node name="Body" type="MarginContainer" parent="Screen/Panel/VBox" unique_id=2098719325]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="List" type="VBoxContainer" parent="Screen/Panel/VBox/Body" unique_id=1920822059]
+custom_minimum_size = Vector2(0, 264)
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Note" type="MarginContainer" parent="Screen/Panel/VBox" unique_id=1455167622]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 16
+
+[node name="Message" type="Label" parent="Screen/Panel/VBox/Note" unique_id=971808215]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_type_variation = &"ShopMessage"
+horizontal_alignment = 1
+vertical_alignment = 1

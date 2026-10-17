@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://r0bo861iejil"]
 
-[ext_resource type="Script" uid="uid://7ylsu2mx4b8a" path="res://ui/hotbar/hotbar.gd" id="1_bar"]
-[ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://7ylsu2mx4b8a" path="res://ui/hotbar/hotbar.gd" id="1_7xt0j"]
+[ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_dkkw0"]
 
 [node name="Hotbar" type="CanvasLayer" unique_id=1384451603]
-script = ExtResource("1_bar")
+script = ExtResource("1_7xt0j")
 
 [node name="Tray" type="PanelContainer" parent="." unique_id=1504179901]
 anchors_preset = 7
@@ -19,7 +19,7 @@ offset_bottom = -68.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
-theme = ExtResource("2_theme")
+theme = ExtResource("2_dkkw0")
 theme_type_variation = &"HotbarTray"
 
 [node name="Row" type="HBoxContainer" parent="Tray" unique_id=1184797567]

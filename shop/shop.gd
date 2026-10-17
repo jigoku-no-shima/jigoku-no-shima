@@ -1,0 +1,445 @@
+## Merchant's screen over game: buy from its stock, sell from bag
+extends CanvasLayer
+
+signal closed
+
+const COIN := preload("res://shop/coin.svg")
+const COIN_COLOR := Color(0.898, 0.376, 0.29)
+## Hand slots that get IN HAND tag. Head is worn, not held
+const HANDS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands"]
+const ROW_HEIGHT := 48
+const ROW_PADDING := 14
+const COIN_SIZE := 14
+## Widest name before it trims to "…"
+const NAME_MAX_WIDTH := 170
+## Rows that fit on screen at 648 px base height
+const MAX_ROWS := 9
+## Seconds money change or message stays before fading
+const NOTE_TIME := 1.6
+const FADE_TIME := 0.5
+## Text opacity on sold out and not buying rows
+const CLOSED_ALPHA := 0.3
+## Text opacity on sell rows player has none of
+const NONE_HELD_ALPHA := 0.55
+## Price opacity when player can't afford it
+const SHORT_ALPHA := 0.4
+
+@onready var _switch: Control = $Screen/Panel/VBox/Header/Bar/Switch
+@onready var _buy_tab: Button = $Screen/Panel/VBox/Header/Bar/Switch/Tabs/Buy
+@onready var _sell_tab: Button = $Screen/Panel/VBox/Header/Bar/Switch/Tabs/Sell
+@onready var _balance: Label = $Screen/Panel/VBox/Header/Bar/Chip/Balance/Money/Amount
+@onready var _change: Label = $Screen/Panel/VBox/Header/Bar/Chip/Balance/Change
+@onready var _list: VBoxContainer = $Screen/Panel/VBox/Body/List
+@onready var _message: Label = $Screen/Panel/VBox/Note/Message
+@onready var _title: Label = $Screen/NameCard/Name
+
+var _player: Player
+var _stock: ShopStock
+# Rows to buy from, then rows to sell to. Each has item, price, limit
+var _for_sale: Array[Dictionary] = []
+var _wanted: Array[Dictionary] = []
+# Buy side shown, else sell side
+var _buying := true
+var _rows: Array[Button] = []
+# Copies of limited entries traded so far, by stock id then item id
+var _sold: Dictionary = {}
+var _bought: Dictionary = {}
+var _mouse_mode_before: Input.MouseMode
+var _camera_before: Camera3D
+var _balance_shown := 0
+# Money change shown beside balance, summed until it fades
+var _change_total := 0
+var _change_tween: Tween
+var _message_tween: Tween
+# Copies just bought from each row, summed until its +N fades
+var _gains: Array[int] = []
+var _gain_tweens: Array[Tween] = []
+
+func _ready() -> void:
+	_buy_tab.pressed.connect(_on_tab_pressed.bind(true))
+	_sell_tab.pressed.connect(_on_tab_pressed.bind(false))
+	Inventory.changed.connect(_refresh)
+	Money.balance_changed.connect(_on_balance_changed)
+	Save.register("shop", self)
+	visible = false
+
+## Close on Escape or B. Drop highlight on mouse move
+func _input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		close()
+		get_viewport().set_input_as_handled()
+	else:
+		MenuFocus.on_input(event, get_viewport())
+
+## Highlight first open row on first key or button press
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible or get_viewport().gui_get_focus_owner() != null:
+		return
+	if MenuFocus.NAV_ACTIONS.any(event.is_action_pressed):
+		_focus_near(0)
+		get_viewport().set_input_as_handled()
+
+## Show stock, freeze game, use camera if given. Nothing if paused or talking
+func open(stock: ShopStock, title: String, camera: Camera3D = null) -> void:
+	if visible or Dialogue.active or get_tree().paused:
+		return
+	if stock == null or stock.id == &"":
+		push_error("Shop.open: needs a stock with an id")
+		return
+	var for_sale := stock.sell_rows()
+	var wanted := stock.buy_rows()
+	if for_sale.is_empty() and wanted.is_empty():
+		push_error("Shop.open: %s has nothing to trade" % stock.id)
+		return
+	_stock = stock
+	_for_sale = for_sale
+	_wanted = wanted
+	_player = get_tree().get_first_node_in_group("player") as Player
+	_title.text = title
+	_switch.visible = not for_sale.is_empty() and not wanted.is_empty()
+	_balance_shown = Money.balance
+	_balance.text = str(_balance_shown)
+	_hide_notes()
+	_camera_before = null
+	if camera != null:
+		_camera_before = get_viewport().get_camera_3d()
+		camera.current = true
+	_mouse_mode_before = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	get_tree().paused = true
+	visible = true
+	_show_side(not for_sale.is_empty())
+
+## Hide shop, give camera and mouse back, then unfreeze game
+func close() -> void:
+	if not visible:
+		return
+	get_viewport().gui_release_focus()
+	visible = false
+	if is_instance_valid(_camera_before):
+		_camera_before.current = true
+	_camera_before = null
+	Input.set_mouse_mode(_mouse_mode_before)
+	# Unpause after this frame's input. Escape is also player's quit key
+	get_tree().set_deferred(&"paused", false)
+	closed.emit()
+
+func save_state() -> Dictionary:
+	return {"sold": _counts_to_save(_sold), "bought": _counts_to_save(_bought)}
+
+## Restore counts, keeping unseen stocks and items. {} clears both
+func load_state(data: Dictionary) -> void:
+	_sold = _counts_from_save(data.get("sold", {}), "sold")
+	_bought = _counts_from_save(data.get("bought", {}), "bought")
+	_refresh()
+
+## Switch side unless already on it
+func _on_tab_pressed(buying: bool) -> void:
+	if buying != _buying:
+		_show_side(buying)
+
+## Rebuild list for side, then draw it
+func _show_side(buying: bool) -> void:
+	_buying = buying
+	_buy_tab.set_pressed_no_signal(buying)
+	_sell_tab.set_pressed_no_signal(not buying)
+	for row in _rows:
+		_list.remove_child(row)
+		row.queue_free()
+	_rows.clear()
+	for tween in _gain_tweens:
+		if tween != null:
+			tween.kill()
+	_gain_tweens.clear()
+	_gains.clear()
+	for i in _entries().size():
+		_rows.append(_add_row(i))
+		_gains.append(0)
+		_gain_tweens.append(null)
+	_refresh()
+
+## Get entries on shown side
+func _entries() -> Array[Dictionary]:
+	return _for_sale if _buying else _wanted
+
+## Build row i: name and notes on left, coin and price on right
+func _add_row(i: int) -> Button:
+	var row := Button.new()
+	row.theme_type_variation = &"ShopRow"
+	row.custom_minimum_size.y = ROW_HEIGHT
+	row.pressed.connect(_trade.bind(i))
+	var line := _box(12)
+	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	line.offset_left = ROW_PADDING
+	line.offset_right = -ROW_PADDING
+	row.add_child(line)
+	var who := _box(10)
+	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(who)
+	var name_label := _new_label("Name", &"")
+	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	who.add_child(name_label)
+	who.add_child(_new_label("Meta", &"ShopMeta"))
+	var gain := _new_label("Gain", &"ShopChange")
+	gain.modulate.a = 0.0
+	who.add_child(gain)
+	var tag := _new_label("Tag", &"ShopTag")
+	tag.text = "IN HAND"
+	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	who.add_child(tag)
+	var price := _box(6)
+	line.add_child(price)
+	var coin := TextureRect.new()
+	coin.name = "Coin"
+	coin.texture = COIN
+	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	coin.custom_minimum_size = Vector2(COIN_SIZE, COIN_SIZE)
+	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	price.add_child(coin)
+	price.add_child(_new_label("Amount", &"ShopPrice"))
+	_list.add_child(row)
+	return row
+
+## Make box with parts gap px apart, letting mouse through
+func _box(gap: int) -> HBoxContainer:
+	var box := HBoxContainer.new()
+	box.add_theme_constant_override(&"separation", gap)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return box
+
+## Make row label in theme style, centered on line
+func _new_label(part: String, style: StringName) -> Label:
+	var label := Label.new()
+	label.name = part
+	label.theme_type_variation = style
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return label
+
+## Redraw every row from counts, bag, and money. Nothing if hidden
+func _refresh() -> void:
+	if not visible:
+		return
+	var hands := _in_hand()
+	var entries := _entries()
+	for i in _rows.size():
+		if _buying:
+			_draw_buy_row(_rows[i], entries[i])
+		else:
+			_draw_sell_row(_rows[i], entries[i], hands)
+
+## Draw buy row: copies left, dim price if short. SOLD OUT once gone
+func _draw_buy_row(row: Button, entry: Dictionary) -> void:
+	var left := _left(_sold, entry)
+	var meta := _label_of(row, "Meta")
+	meta.text = "%d left" % left
+	meta.visible = left > 0
+	_label_of(row, "Tag").visible = false
+	_draw_name_and_price(row, entry, left == 0, "SOLD OUT")
+	if left != 0 and not Money.can_afford(entry["price"]):
+		_label_of(row, "Amount").modulate.a = SHORT_ALPHA
+		_coin_of(row).modulate = Color(1, 1, 1, SHORT_ALPHA)
+
+## Draw sell row: count and IN HAND, dim if none. NOT BUYING at limit
+func _draw_sell_row(row: Button, entry: Dictionary, hands: Dictionary) -> void:
+	var item: ItemData = entry["item"]
+	var out := _left(_bought, entry) == 0
+	var held := Inventory.count(item.id)
+	var meta := _label_of(row, "Meta")
+	meta.text = "×%d" % held
+	meta.visible = not out
+	_label_of(row, "Tag").visible = not out and held > 0 and hands.has(item.id)
+	_draw_name_and_price(row, entry, out, "NOT BUYING")
+	if not out and held == 0:
+		_label_of(row, "Name").modulate.a = NONE_HELD_ALPHA
+		_label_of(row, "Amount").modulate.a = NONE_HELD_ALPHA
+
+## Draw name and price, or grey out closed row and skip it on keys
+func _draw_name_and_price(row: Button, entry: Dictionary, out: bool, closed_text: String) -> void:
+	var item: ItemData = entry["item"]
+	var name_label := _label_of(row, "Name")
+	var amount := _label_of(row, "Amount")
+	name_label.text = item.display_name
+	# Trimming drops label's natural width, so set it by hand
+	var font := name_label.get_theme_font(&"font")
+	var width := font.get_string_size(item.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, name_label.get_theme_font_size(&"font_size")).x
+	name_label.custom_minimum_size.x = minf(ceilf(width), NAME_MAX_WIDTH)
+	amount.text = closed_text if out else str(entry["price"])
+	amount.theme_type_variation = &"ShopClosedPrice" if out else &"ShopPrice"
+	name_label.modulate.a = CLOSED_ALPHA if out else 1.0
+	amount.modulate.a = CLOSED_ALPHA if out else 1.0
+	var coin := _coin_of(row)
+	coin.visible = not out
+	coin.modulate = COIN_COLOR
+	MenuFocus.set_enabled(row, not out)
+
+## Find row's label by name
+func _label_of(row: Button, part: String) -> Label:
+	return row.find_child(part, true, false) as Label
+
+## Find row's coin
+func _coin_of(row: Button) -> TextureRect:
+	return row.find_child("Coin", true, false) as TextureRect
+
+## Buy or sell one of row i's item, then keep highlight on open row
+func _trade(i: int) -> void:
+	var row := _rows[i]
+	var had_focus := row.has_focus()
+	if _buying:
+		if _buy(_for_sale[i]):
+			_show_gain(i)
+	else:
+		_sell(_wanted[i])
+	_refresh()
+	if had_focus and not row.has_focus():
+		_focus_near(i)
+
+## Take money then give one. False if sold out, short, or bag full
+func _buy(entry: Dictionary) -> bool:
+	var item: ItemData = entry["item"]
+	var price: int = entry["price"]
+	if _left(_sold, entry) == 0:
+		return false
+	if not Money.can_afford(price):
+		_say("Not enough money")
+		return false
+	if not Inventory.can_add(item.id, 1):
+		_say("Bag full")
+		return false
+	if not Money.spend(price):
+		return false
+	if not Inventory.add(item.id, 1):
+		Money.add(price)
+		push_error("Shop: could not add %s after taking the money, refunded" % item.id)
+		return false
+	if entry["limit"] > 0:
+		_count(_sold, item.id)
+	return true
+
+## Add one to row i's +N, then show it and fade it
+func _show_gain(i: int) -> void:
+	_gains[i] += 1
+	var gain := _label_of(_rows[i], "Gain")
+	gain.text = "+%d" % _gains[i]
+	_gain_tweens[i] = _flash(gain, _gain_tweens[i])
+	_gain_tweens[i].finished.connect(func() -> void: _gains[i] = 0)
+
+## Take one from bag then pay for it. Nothing if not buying or none held
+func _sell(entry: Dictionary) -> void:
+	var item: ItemData = entry["item"]
+	if _left(_bought, entry) == 0:
+		return
+	if not Inventory.has(item.id):
+		_say("None to sell")
+		return
+	if not Inventory.remove(item.id, 1):
+		return
+	Money.add(entry["price"])
+	if entry["limit"] > 0:
+		_count(_bought, item.id)
+
+## Count copies left before entry's limit. -1 if unlimited
+func _left(counts: Dictionary, entry: Dictionary) -> int:
+	var limit: int = entry["limit"]
+	if limit == 0:
+		return -1
+	var item: ItemData = entry["item"]
+	var traded: int = counts.get(_stock.id, {}).get(item.id, 0)
+	return maxi(0, limit - traded)
+
+## Count one trade of id under open stock
+func _count(counts: Dictionary, id: StringName) -> void:
+	var per_item: Dictionary = counts.get_or_add(_stock.id, {})
+	per_item[id] = per_item.get(id, 0) + 1
+
+## Collect ids in player's hands. Empty if no player
+func _in_hand() -> Dictionary:
+	var ids := {}
+	if _player == null:
+		return ids
+	for hand in HANDS:
+		var item := _player.equipment.get_equipped(hand)
+		if item != null:
+			ids[item.id] = true
+	return ids
+
+## Highlight nearest open row to i, looking down first. Else shown tab
+func _focus_near(i: int) -> void:
+	for j in range(i, _rows.size()) + range(i - 1, -1, -1):
+		if _rows[j].focus_mode != Control.FOCUS_NONE:
+			_rows[j].grab_focus()
+			return
+	if _switch.visible:
+		(_buy_tab if _buying else _sell_tab).grab_focus()
+
+## Show new balance, add change to its note, then redraw prices
+func _on_balance_changed(new_balance: int) -> void:
+	var change := new_balance - _balance_shown
+	_balance_shown = new_balance
+	_balance.text = str(new_balance)
+	if not visible:
+		return
+	_change_total += change
+	_change.text = "%+d" % _change_total
+	_change_tween = _flash(_change, _change_tween)
+	_change_tween.finished.connect(func() -> void: _change_total = 0)
+	_refresh()
+
+## Show text on message line, then fade it
+func _say(text: String) -> void:
+	_message.text = text
+	_message_tween = _flash(_message, _message_tween)
+
+## Show label, hold, then fade it. Replaces its running fade
+func _flash(label: Label, running: Tween) -> Tween:
+	if running != null:
+		running.kill()
+	label.modulate.a = 1.0
+	var tween := create_tween()
+	tween.tween_interval(NOTE_TIME)
+	tween.tween_property(label, ^"modulate:a", 0.0, FADE_TIME)
+	return tween
+
+## Clear money change and message
+func _hide_notes() -> void:
+	for tween in [_change_tween, _message_tween]:
+		if tween != null:
+			tween.kill()
+	_change_total = 0
+	_change.modulate.a = 0.0
+	_message.modulate.a = 0.0
+
+## Copy counts with text ids for saving
+func _counts_to_save(counts: Dictionary) -> Dictionary:
+	var saved := {}
+	for stock_id in counts:
+		var per_item := {}
+		for item_id in counts[stock_id]:
+			per_item[String(item_id)] = counts[stock_id][item_id]
+		saved[String(stock_id)] = per_item
+	return saved
+
+## Read counts from save. Drop bad map or count with error
+func _counts_from_save(raw, list: String) -> Dictionary:
+	var counts := {}
+	if not (raw is Dictionary):
+		push_error("Shop.load_state: %s is not a map" % list)
+		return counts
+	for stock_key in raw:
+		var saved = raw[stock_key]
+		if not (saved is Dictionary):
+			push_error("Shop.load_state: %s of %s is not a map, dropped" % [list, stock_key])
+			continue
+		var per_item := {}
+		for item_key in saved:
+			var value = saved[item_key]
+			if not (value is int or value is float) or value < 0:
+				push_error("Shop.load_state: bad %s count for %s at %s, dropped" % [list, item_key, stock_key])
+				continue
+			per_item[StringName(str(item_key))] = int(value)
+		if not per_item.is_empty():
+			counts[StringName(str(stock_key))] = per_item
+	return counts

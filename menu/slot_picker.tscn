@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhjkymvy5olmi"]
 
-[ext_resource type="Script" uid="uid://n7kr5v3owh8j" path="res://menu/slot_picker.gd" id="1_picker"]
-[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_rule"]
+[ext_resource type="Script" uid="uid://n7kr5v3owh8j" path="res://menu/slot_picker.gd" id="1_c1o60"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_vsqul"]
 
 [node name="SlotPicker" type="Control" unique_id=720318631]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_picker")
+script = ExtResource("1_c1o60")
 
 [node name="Column" type="VBoxContainer" parent="." unique_id=12283184]
 layout_mode = 1
@@ -31,7 +31,7 @@ text = "Load Game"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Rule" parent="Column" unique_id=1314378212 instance=ExtResource("2_rule")]
+[node name="Rule" parent="Column" unique_id=1314378212 instance=ExtResource("2_vsqul")]
 layout_mode = 2
 
 [node name="Rows" type="VBoxContainer" parent="Column" unique_id=177052566]

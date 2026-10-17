@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dkys40qec28lb"]
 
-[ext_resource type="Script" uid="uid://dip0s7yni15db" path="res://ui/inventory/inventory_screen.gd" id="1_screen"]
-[ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://dip0s7yni15db" path="res://ui/inventory/inventory_screen.gd" id="1_aep7w"]
+[ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_m8vvc"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_gnmoy"]
 
 [node name="InventoryScreen" type="CanvasLayer" unique_id=195472003]
 process_mode = 3
 layer = 20
-script = ExtResource("1_screen")
+script = ExtResource("1_aep7w")
 
 [node name="Dim" type="ColorRect" parent="." unique_id=1267076763]
 anchors_preset = 15
@@ -15,7 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_theme")
+theme = ExtResource("2_m8vvc")
 color = Color(0, 0, 0, 0.6)
 
 [node name="Center" type="CenterContainer" parent="Dim" unique_id=780615794]

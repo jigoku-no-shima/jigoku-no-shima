@@ -10,6 +10,10 @@ enum Category { UNSET, WEAPON, CROP, MISSION, TOOL, ENEMY_DROP }
 @export var category: Category = Category.UNSET
 @export var buy_price: int = 0
 @export var sell_price: int = 0
+## Off means no merchant sells it
+@export var buyable: bool = true
+## Off means no merchant buys it
+@export var sellable: bool = true
 @export_range(1, 999) var max_stack: int = 99
 @export var icon: Texture2D
 @export var model: PackedScene

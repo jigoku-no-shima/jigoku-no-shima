@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://bq6q3ehkg45wb"]
 
-[ext_resource type="Script" uid="uid://bbw14v1i44n3f" path="res://menu/start_menu.gd" id="1_menu"]
-[ext_resource type="PackedScene" uid="uid://bhjkymvy5olmi" path="res://menu/slot_picker.tscn" id="2_picker"]
-[ext_resource type="PackedScene" uid="uid://cvkyjd36urg40" path="res://menu/settings_menu.tscn" id="3_settings"]
+[ext_resource type="Script" uid="uid://bbw14v1i44n3f" path="res://menu/start_menu.gd" id="1_xf70g"]
+[ext_resource type="PackedScene" uid="uid://bhjkymvy5olmi" path="res://menu/slot_picker.tscn" id="2_2l2yd"]
+[ext_resource type="PackedScene" uid="uid://cvkyjd36urg40" path="res://menu/settings_menu.tscn" id="3_6a2xi"]
 [ext_resource type="AudioStream" uid="uid://bb8pbsl2ebvxp" path="res://assets/music/start.mp3" id="4_qfafo"]
-[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="5_theme"]
-[ext_resource type="Texture2D" uid="uid://dh7yw0ejpvpoq" path="res://menu/title_bg.png" id="6_bg"]
-[ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="7_blur"]
-[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="8_rule"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="5_hnq4d"]
+[ext_resource type="Texture2D" uid="uid://dh7yw0ejpvpoq" path="res://menu/title_bg.png" id="6_3835p"]
+[ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="7_vtyi8"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="8_ucye2"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
-shader = ExtResource("7_blur")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aj0eo"]
+shader = ExtResource("7_vtyi8")
 shader_parameter/blur = 2.5
 shader_parameter/brightness = 0.5
 shader_parameter/saturation = 0.8
@@ -22,8 +22,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("5_theme")
-script = ExtResource("1_menu")
+theme = ExtResource("5_hnq4d")
+script = ExtResource("1_xf70g")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1505872436]
 layout_mode = 1
@@ -32,12 +32,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("6_bg")
+texture = ExtResource("6_3835p")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="Blur" type="ColorRect" parent="." unique_id=28538572]
-material = SubResource("ShaderMaterial_blur")
+material = SubResource("ShaderMaterial_aj0eo")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,7 +74,7 @@ text = "Jigoku No Shima"
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Rule" parent="Main/Column" unique_id=630553159 instance=ExtResource("8_rule")]
+[node name="Rule" parent="Main/Column" unique_id=630553159 instance=ExtResource("8_ucye2")]
 layout_mode = 2
 
 [node name="Buttons" type="VBoxContainer" parent="Main/Column" unique_id=1813017152]
@@ -108,11 +108,11 @@ custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 text = "Quit"
 
-[node name="SlotPicker" parent="." unique_id=1730381307 instance=ExtResource("2_picker")]
+[node name="SlotPicker" parent="." unique_id=1730381307 instance=ExtResource("2_2l2yd")]
 visible = false
 layout_mode = 1
 
-[node name="SettingsMenu" parent="." unique_id=477920967 instance=ExtResource("3_settings")]
+[node name="SettingsMenu" parent="." unique_id=477920967 instance=ExtResource("3_6a2xi")]
 visible = false
 layout_mode = 1
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btmdkdfu2bmpq"]
 
-[ext_resource type="Script" uid="uid://cdykfnptmmlqg" path="res://ui/inventory/inventory_slot.gd" id="1_slot"]
+[ext_resource type="Script" uid="uid://cdykfnptmmlqg" path="res://ui/inventory/inventory_slot.gd" id="1_uirqe"]
 
 [node name="InventorySlot" type="Button" unique_id=1912240733]
 custom_minimum_size = Vector2(64, 64)
@@ -8,7 +8,7 @@ theme_type_variation = &"SlotButton"
 text_overrun_behavior = 3
 autowrap_mode = 3
 clip_text = true
-script = ExtResource("1_slot")
+script = ExtResource("1_uirqe")
 
 [node name="Count" type="Label" parent="." unique_id=1099699062]
 layout_mode = 1

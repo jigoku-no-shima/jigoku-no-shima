@@ -1,10 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://cg0hamf086agy"]
 
-[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="1_semi"]
-[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="2_bold"]
-[ext_resource type="FontFile" uid="uid://c7m16v36wao7h" path="res://menu/fonts/OpenSans-Regular.ttf" id="3_regular"]
+[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="1_8h6v1"]
+[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="2_k06hd"]
+[ext_resource type="FontFile" uid="uid://c7m16v36wao7h" path="res://menu/fonts/OpenSans-Regular.ttf" id="3_n2tr5"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_hover"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thoav"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -15,7 +15,7 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_886vh"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -26,16 +26,16 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sep_h"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n332b"]
 bg_color = Color(1, 1, 1, 0)
 border_width_top = 1
 border_color = Color(1, 1, 1, 0.12)
 
-[sub_resource type="FontVariation" id="FontVariation_header"]
-base_font = ExtResource("2_bold")
+[sub_resource type="FontVariation" id="FontVariation_2ho5n"]
+base_font = ExtResource("2_k06hd")
 spacing_glyph = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tray"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfabd"]
 content_margin_left = 6.0
 content_margin_top = 6.0
 content_margin_right = 6.0
@@ -62,7 +62,7 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km02g"]
 bg_color = Color(1, 1, 1, 0)
 draw_center = false
 border_width_left = 2
@@ -75,7 +75,7 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot_hover"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qydvv"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -91,7 +91,7 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slot"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b61r6"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -107,28 +107,28 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="FontVariation" id="FontVariation_subheader"]
-base_font = ExtResource("1_semi")
+[sub_resource type="FontVariation" id="FontVariation_th8fo"]
+base_font = ExtResource("1_8h6v1")
 spacing_glyph = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sep_v"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8pjb0"]
 bg_color = Color(1, 1, 1, 0)
 border_width_left = 1
 border_color = Color(1, 1, 1, 0.12)
 
 [resource]
-default_font = ExtResource("1_semi")
+default_font = ExtResource("1_8h6v1")
 BarSlot/base_type = &"SlotButton"
-BarSlot/styles/hover = SubResource("StyleBoxFlat_bar_hover")
-BarSlot/styles/hover_pressed = SubResource("StyleBoxFlat_bar_hover")
-BarSlot/styles/normal = SubResource("StyleBoxFlat_bar")
-BarSlot/styles/pressed = SubResource("StyleBoxFlat_bar_hover")
-HSeparator/styles/separator = SubResource("StyleBoxFlat_sep_h")
+BarSlot/styles/hover = SubResource("StyleBoxFlat_thoav")
+BarSlot/styles/hover_pressed = SubResource("StyleBoxFlat_thoav")
+BarSlot/styles/normal = SubResource("StyleBoxFlat_886vh")
+BarSlot/styles/pressed = SubResource("StyleBoxFlat_thoav")
+HSeparator/styles/separator = SubResource("StyleBoxFlat_n332b")
 HeaderLabel/base_type = &"Label"
 HeaderLabel/font_sizes/font_size = 26
-HeaderLabel/fonts/font = SubResource("FontVariation_header")
+HeaderLabel/fonts/font = SubResource("FontVariation_2ho5n")
 HotbarTray/base_type = &"PanelContainer"
-HotbarTray/styles/panel = SubResource("StyleBoxFlat_tray")
+HotbarTray/styles/panel = SubResource("StyleBoxFlat_yfabd")
 Label/font_sizes/font_size = 15
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_denks")
 SlotButton/base_type = &"Button"
@@ -139,23 +139,23 @@ SlotButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 SlotButton/colors/font_pressed_color = Color(1, 1, 1, 1)
 SlotButton/colors/highlight_border = Color(1, 1, 1, 1)
 SlotButton/font_sizes/font_size = 13
-SlotButton/styles/focus = SubResource("StyleBoxFlat_focus")
-SlotButton/styles/hover = SubResource("StyleBoxFlat_slot_hover")
-SlotButton/styles/hover_pressed = SubResource("StyleBoxFlat_slot_hover")
-SlotButton/styles/normal = SubResource("StyleBoxFlat_slot")
-SlotButton/styles/pressed = SubResource("StyleBoxFlat_slot_hover")
+SlotButton/styles/focus = SubResource("StyleBoxFlat_km02g")
+SlotButton/styles/hover = SubResource("StyleBoxFlat_qydvv")
+SlotButton/styles/hover_pressed = SubResource("StyleBoxFlat_qydvv")
+SlotButton/styles/normal = SubResource("StyleBoxFlat_b61r6")
+SlotButton/styles/pressed = SubResource("StyleBoxFlat_qydvv")
 SlotCount/base_type = &"Label"
 SlotCount/colors/font_color = Color(1, 1, 1, 1)
 SlotCount/colors/font_outline_color = Color(0, 0, 0, 1)
 SlotCount/constants/outline_size = 4
 SlotCount/font_sizes/font_size = 15
-SlotCount/fonts/font = ExtResource("2_bold")
+SlotCount/fonts/font = ExtResource("2_k06hd")
 SlotKey/base_type = &"Label"
 SlotKey/colors/font_color = Color(1, 1, 1, 0.72)
 SlotKey/font_sizes/font_size = 11
-SlotKey/fonts/font = ExtResource("3_regular")
+SlotKey/fonts/font = ExtResource("3_n2tr5")
 SubheaderLabel/base_type = &"Label"
 SubheaderLabel/colors/font_color = Color(1, 1, 1, 0.55)
 SubheaderLabel/font_sizes/font_size = 11
-SubheaderLabel/fonts/font = SubResource("FontVariation_subheader")
-VSeparator/styles/separator = SubResource("StyleBoxFlat_sep_v")
+SubheaderLabel/fonts/font = SubResource("FontVariation_th8fo")
+VSeparator/styles/separator = SubResource("StyleBoxFlat_8pjb0")
