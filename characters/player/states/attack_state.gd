@@ -23,6 +23,7 @@ func physics_update(delta: float) -> void:
 	if not _hit_started and elapsed >= actor.attack_hit_start:
 		_hit_started = true
 		actor.hitbox.activate()
+		actor.slash_effect.play()
 	if _hit_started and not _hit_ended and elapsed >= actor.attack_hit_end:
 		_hit_ended = true
 		actor.hitbox.deactivate()

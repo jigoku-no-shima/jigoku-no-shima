@@ -14,8 +14,15 @@ extends CharacterBody3D
 @export var waypoints: Array[Node3D] = []
 @export var waypoint_reach_distance: float = 0.5
 @export var attack_cooldown: float = 0.8
-@export var knockback_force: float = 6.0
 @export var hurt_duration: float = 0.25
+
+@export_group("Knockback")
+@export var knockback_force: float = 9.0
+@export var knockback_friction: float = 10.0
+@export var knockback_lift: float = 1.2
+
+@export_group("Death")
+@export var death_sounds: Array[AudioStream] = []
 
 const LERP_VAL := 0.15
 
@@ -74,3 +81,13 @@ func _on_hit_received(damage: float) -> void:
 	
 func _on_died() -> void:
 	state_machine.change_state(&"Dead")
+
+func play_death_sounds() -> void:
+	for sound in death_sounds:
+		var player := AudioStreamPlayer3D.new()
+		player.stream = sound
+		player.bus = &"SFX"
+		get_parent().add_child(player)
+		player.global_position = global_position + Vector3.UP
+		player.finished.connect(player.queue_free)
+		player.play()

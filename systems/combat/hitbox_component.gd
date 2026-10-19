@@ -1,6 +1,8 @@
 class_name HitboxComponent
 extends Area3D
 
+signal hit_landed(direction: Vector3, killed: bool)
+
 @export var stats: StatsComponent
 
 var _targets_hit: Array[HurtboxComponent] = []
@@ -22,3 +24,7 @@ func _on_area_entered(area: Area3D) -> void:
 			return
 		_targets_hit.append(area)
 		area.take_hit(stats.get_stat(StatNames.ATTACK_POWER))
+		var direction: Vector3 = area.global_position - global_position
+		direction.y = 0.0
+		var killed: bool = area.stats.current_health <= 0.0
+		hit_landed.emit(direction.normalized(), killed)

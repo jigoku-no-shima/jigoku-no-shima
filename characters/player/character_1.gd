@@ -14,6 +14,7 @@ signal equipped_changed(hand: StringName, item_id: StringName)
 @onready var hurtbox: HurtboxComponent = $HurtboxComponent
 @onready var state_machine: StateMachine = $StateMachine
 @onready var equipment: EquipmentComponent = $EquipmentComponent
+@onready var slash_effect: SlashEffect = $Armature/SlashEffect
 
 @export var walk_speed: float = 3.0
 @export var run_speed: float = 6.5
@@ -27,6 +28,7 @@ signal equipped_changed(hand: StringName, item_id: StringName)
 @export var attack_hit_start: float = 0.12
 @export var attack_hit_end: float = 0.30
 @export var combo_window: float = 0.15
+@export var attack_recoil: float = 2.5
 
 const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
@@ -43,6 +45,7 @@ func _ready() -> void:
 	_spawn_position = global_position
 	_spawn_facing = Vector3(armature.rotation.y, spring_arm_pivot.rotation.y, spring_arm.rotation.x)
 	hurtbox.hit_received.connect(_on_hit_received)
+	hitbox.hit_landed.connect(_on_hit_landed)
 	stats.died.connect(_on_died)
 	_hold_point = get_node_or_null(^"Armature/HoldPoint")
 	if _hold_point == null:
@@ -235,6 +238,12 @@ func _respawn_position() -> Vector3:
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
+
+
+func _on_hit_landed(direction: Vector3, killed: bool) -> void:
+	velocity.x -= direction.x * attack_recoil
+	velocity.z -= direction.z * attack_recoil
+	slash_effect.play_hit(killed)
 
 func _on_died() -> void:
 	drop_held_item()

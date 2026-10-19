@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cee3kcvbu0d17" path="res://characters/enemies/enemy_1.gd" id="1_sw221"]
 [ext_resource type="PackedScene" uid="uid://blgtgtwjyx8fp" path="res://characters/npcs/character2.glb" id="2_urx4y"]
+[ext_resource type="AudioStream" uid="uid://d1cne3aelph6n" path="res://assets/sfx/sword-slash-4.mp3" id="2_yo3sh"]
 [ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://systems/stats/stats_component.gd" id="3_7ypmt"]
+[ext_resource type="AudioStream" uid="uid://b1ljvyctwjpjy" path="res://assets/sfx/blood-splatter.mp3" id="3_y17mf"]
 [ext_resource type="Resource" uid="uid://4v337yk8kgb8" path="res://characters/enemies/enemy_stats.tres" id="4_jqeeg"]
 [ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://systems/combat/hurtbox_component.gd" id="5_urx4y"]
 [ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://systems/state_machine/state_machine.gd" id="6_jqeeg"]
@@ -13,6 +15,7 @@
 [ext_resource type="Script" uid="uid://jbu32snw4m8" path="res://characters/enemies/states/enemy_dead_state.gd" id="11_43p8p"]
 [ext_resource type="Script" uid="uid://b1k58m6ambcvp" path="res://characters/enemies/states/enemy_patrol_state.gd" id="12_ahre8"]
 [ext_resource type="Script" uid="uid://blkh533uu3jv2" path="res://characters/enemies/states/enemy_hurt_state.gd" id="13_fncnh"]
+[ext_resource type="Script" uid="uid://caq0ho7omy33r" path="res://systems/combat/hit_flash_component.gd" id="16_7i3c6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
 radius = 0.46435547
@@ -24,6 +27,7 @@ radius = 0.464
 
 [node name="Enemy" type="CharacterBody3D" unique_id=342421787]
 script = ExtResource("1_sw221")
+death_sounds = Array[AudioStream]([ExtResource("2_yo3sh"), ExtResource("3_y17mf")])
 
 [node name="character2" parent="." unique_id=1185948977 instance=ExtResource("2_urx4y")]
 
@@ -80,3 +84,7 @@ script = ExtResource("12_ahre8")
 
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=912353325]
 script = ExtResource("13_fncnh")
+
+[node name="HitFlashComponent" type="Node" parent="." unique_id=290331017 node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("16_7i3c6")
+hurtbox = NodePath("../HurtboxComponent")

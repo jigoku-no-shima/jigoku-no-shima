@@ -6,6 +6,7 @@ func enter(_previous_state: State) -> void:
 	_time_left = actor.death_linger
 	actor.hurtbox.set_deferred("monitorable", false)
 	actor.hitbox.deactivate()
+	actor.play_death_sounds()
 	print("%s died" % actor.name)
 	
 func physics_update(delta: float) -> void:

@@ -11,9 +11,14 @@ func enter(_previous_state: State) -> void:
 		away = away.normalized()
 		actor.velocity.x = away.x * actor.knockback_force
 		actor.velocity.z = away.z * actor.knockback_force
-		
+	if actor.is_on_floor():
+		actor.velocity.y = actor.knockback_lift
+	
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
+	var keep := exp(-actor.knockback_friction * delta)
+	actor.velocity.x *= keep
+	actor.velocity.z *= keep
 	actor.move_and_slide()
 	_time_left -= delta
 	
