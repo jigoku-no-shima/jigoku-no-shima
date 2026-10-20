@@ -23,7 +23,7 @@ func _on_area_entered(area: Area3D) -> void:
 		if area.stats == stats:
 			return
 		_targets_hit.append(area)
-		area.take_hit(stats.get_stat(StatNames.ATTACK_POWER))
+		area.take_hit(stats.get_stat(StatNames.ATTACK_POWER), global_position)
 		var direction: Vector3 = area.global_position - global_position
 		direction.y = 0.0
 		var killed: bool = area.stats.current_health <= 0.0

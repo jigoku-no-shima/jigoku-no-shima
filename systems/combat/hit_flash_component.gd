@@ -3,6 +3,7 @@ extends Node
 
 @export var hurtbox: HurtboxComponent
 @export var flash_duration: float = 0.08
+@export var flash_color: Color = Color.WHITE
 
 var _white: StandardMaterial3D
 var _flash_count: int = 0
@@ -10,7 +11,9 @@ var _flash_count: int = 0
 func _ready() -> void:
 	_white = StandardMaterial3D.new()
 	_white.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_white.albedo_color = Color.WHITE
+	_white.albedo_color = flash_color
+	if flash_color.a < 1.0:
+		_white.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	hurtbox.hit_received.connect(_on_hit_received)
 
 func _on_hit_received(_damage: float) -> void:

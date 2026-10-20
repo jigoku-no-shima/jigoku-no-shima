@@ -30,6 +30,15 @@ signal equipped_changed(hand: StringName, item_id: StringName)
 @export var combo_window: float = 0.15
 @export var attack_recoil: float = 2.5
 
+@export_group("Knockback")
+@export var hurt_duration: float = 0.3
+@export var knockback_force: float = 2.0
+@export var knockback_friction: float = 10.0
+@export var knockback_lift: float = 0.5
+
+@export_group("Death")
+@export var death_pop_delay: float = 0.1
+
 const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
 const PITCH_LIMIT := PI/4
@@ -238,7 +247,12 @@ func _respawn_position() -> Vector3:
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
-
+	if stats.current_health <= 0.0 or is_talking:
+		return
+	if state_machine.current_state.name == &"Hurt":
+		state_machine.current_state.enter(null)
+	else:
+		state_machine.change_state(&"Hurt")
 
 func _on_hit_landed(direction: Vector3, killed: bool) -> void:
 	velocity.x -= direction.x * attack_recoil

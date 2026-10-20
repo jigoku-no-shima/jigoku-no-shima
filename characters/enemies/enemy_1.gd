@@ -23,6 +23,7 @@ extends CharacterBody3D
 
 @export_group("Death")
 @export var death_sounds: Array[AudioStream] = []
+@export var death_pop_delay: float = 0.1
 
 const LERP_VAL := 0.15
 
