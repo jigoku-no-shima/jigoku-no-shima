@@ -35,6 +35,7 @@ func spend(amount: int) -> bool:
 	balance_changed.emit(_balance)
 	return true
 
+## Restore from save. Skips can_afford
 func set_balance(value: int) -> void:
 	if value < 0:
 		push_error("Money.set_balance expects a non negative balance")
