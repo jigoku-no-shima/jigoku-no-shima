@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ntvyjrlodskc"
-path="res://.godot/imported/sword.glb-fa371ac28b2843adae0fe180c17b41d7.scn"
+uid="uid://b1if7k140joy4"
+path="res://.godot/imported/shield_item.glb-d8ea272e4c9b0d3c297963e644e38371.scn"
 
 [deps]
 
-source_file="res://assets/3dMesh/sword.glb"
-dest_files=["res://.godot/imported/sword.glb-fa371ac28b2843adae0fe180c17b41d7.scn"]
+source_file="res://assets/3dMesh/shield_item.glb"
+dest_files=["res://.godot/imported/shield_item.glb-d8ea272e4c9b0d3c297963e644e38371.scn"]
 
 [params]
 

@@ -29,6 +29,10 @@ signal equipped_changed(hand: StringName, item_id: StringName)
 @export var attack_hit_end: float = 0.30
 @export var combo_window: float = 0.15
 @export var attack_recoil: float = 2.5
+@export var block_speed: float = 1.5
+@export var block_damage_multiplier: float = 0.25
+@export var block_stamina_per_second: float = 2.0
+@export var block_blend_time: float = 0.12
 
 @export_group("Knockback")
 @export var hurt_duration: float = 0.3
@@ -48,6 +52,8 @@ var _spawn_facing: Vector3
 var is_talking: bool = false
 var held_item: CarryItem = null
 var _hold_point: Node3D
+var is_blocking: bool = false
+var _block_tween: Tween
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -235,6 +241,18 @@ func update_run_blend() -> void:
 
 func play_attack() -> void:
 	anim_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func set_blocking(on: bool)-> void:
+	is_blocking = on
+	hurtbox.damage_multiplier = block_damage_multiplier if on else 1.0
+	if _block_tween != null:
+		_block_tween.kill()
+	_block_tween = create_tween()
+	_block_tween.tween_property(anim_tree, "parameters/Block/blend_amount", 1.0 if on else 0.0, block_blend_time)
+
+func play_hurt() -> void:
+	anim_tree.set("parameters/Hurt/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
 func respawn() -> void:
 	velocity = Vector3.ZERO
 	global_position = _respawn_position()
@@ -247,6 +265,8 @@ func _respawn_position() -> Vector3:
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
+	if not is_blocking:
+		play_hurt()
 	if stats.current_health <= 0.0 or is_talking:
 		return
 	if state_machine.current_state.name == &"Hurt":

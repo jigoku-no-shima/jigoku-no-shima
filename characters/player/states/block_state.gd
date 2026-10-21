@@ -1,0 +1,22 @@
+extends State
+## Hold to block, slow walk, guard pose on upper body, 25% damage
+## Drains stamina while held
+
+func enter(_previous_state: State) -> void:
+	actor.set_blocking(true)
+	
+func exit() -> void:
+	actor.set_blocking(false)
+	
+func physics_update(delta: float) -> void:
+	actor.apply_gravity(delta)
+	actor.apply_movement(actor.get_move_direction(), actor.block_speed)
+	actor.update_run_blend()
+	actor.move_and_slide()
+	
+	if not actor.is_on_floor():
+		state_machine.change_state(&"Fall")
+	elif not Input.is_action_pressed("block"):
+		state_machine.change_state(&"Idle")
+	elif not actor.stats.try_spend_stamina(actor.block_stamina_per_second * delta):
+		state_machine.change_state(&"Idle")
