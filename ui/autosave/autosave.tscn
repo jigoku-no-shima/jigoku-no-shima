@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://8aj6vo200h18"]
+
+[ext_resource type="Script" uid="uid://dhls41v5upbmf" path="res://ui/autosave/autosave.gd" id="1_qxur0"]
+[ext_resource type="PackedScene" uid="uid://bk5emv5fjr2rr" path="res://menu/save_status.tscn" id="2_ely4v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxruq"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Autosave" type="CanvasLayer" unique_id=1251934272]
+script = ExtResource("1_qxur0")
+
+[node name="Status" parent="." unique_id=1731794405 instance=ExtResource("2_ely4v")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -16.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wxruq")
+saved_hold_time = 3.0

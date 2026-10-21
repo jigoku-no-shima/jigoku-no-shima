@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bk5emv5fjr2rr"]
+
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="1_ad7p3"]
+[ext_resource type="Script" uid="uid://ds0dcn468eao3" path="res://menu/save_status.gd" id="2_y0e50"]
+[ext_resource type="Texture2D" uid="uid://7w77vmqavltj" path="res://menu/save_diamond.svg" id="3_y0e50"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_53h7b"]
+
+[node name="SaveStatus" type="PanelContainer" unique_id=1731794405]
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2
+theme = ExtResource("1_ad7p3")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_53h7b")
+script = ExtResource("2_y0e50")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=503607754]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Diamond" type="Control" parent="Row" unique_id=1210327878]
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Row/Diamond" unique_id=899476475]
+self_modulate = Color(1, 1, 1, 0.7)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("3_y0e50")
+stretch_mode = 3
+
+[node name="Words" type="MarginContainer" parent="Row" unique_id=1299454894]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Saving" type="Label" parent="Row/Words" unique_id=1148378246]
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Saving"
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="Row/Words" unique_id=488179834]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Saved"
+horizontal_alignment = 1

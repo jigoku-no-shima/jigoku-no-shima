@@ -2,10 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://8aqy8os4oxat" path="res://levels/world/world.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://dkys40qec28lb" path="res://ui/inventory/inventory_screen.tscn" id="2_nnpeh"]
-[ext_resource type="PackedScene" uid="uid://r0bo861iejil" path="res://ui/hotbar/hotbar.tscn" id="3_jnody"]
 [ext_resource type="PackedScene" uid="uid://d1uthh1wxm5xk" path="res://systems/missions/mission_screen.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://r0bo861iejil" path="res://ui/hotbar/hotbar.tscn" id="3_jnody"]
 [ext_resource type="PackedScene" uid="uid://h0fy7apvgcji" path="res://menu/pause_menu.tscn" id="5_7jktm"]
 [ext_resource type="PackedScene" uid="uid://e3uoe3vhu76s" path="res://shop/shop.tscn" id="6_mry11"]
+[ext_resource type="PackedScene" uid="uid://8aj6vo200h18" path="res://ui/autosave/autosave.tscn" id="7_eow3j"]
 
 [node name="Game" type="Node3D" unique_id=966275410]
 
@@ -20,3 +21,5 @@
 [node name="Shop" parent="." unique_id=2139741784 instance=ExtResource("6_mry11")]
 
 [node name="PauseMenu" parent="." unique_id=786562134 instance=ExtResource("5_7jktm")]
+
+[node name="Autosave" parent="." unique_id=1251934272 instance=ExtResource("7_eow3j")]

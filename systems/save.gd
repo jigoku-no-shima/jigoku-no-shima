@@ -9,13 +9,24 @@ const BACKUP_MIN_AGE_SEC := 60 # Trust saves this old to be on disk
 const RENAME_RETRY_MSEC := 100 # Retry this long, since antivirus briefly locks fresh files
 const SLOW_SAVE_USEC := 16667 # Warn past one frame at 60 fps
 
+## Fires after each save, true if it worked. Background saves fire once written
+signal saved(ok: bool)
+
 var _systems: Dictionary = {}
 var _slot: int = 0
 var _pending: Dictionary = {}
+var _failed: bool = false
+var _task: int = -1 # Background write under way. -1 if none
+var _task_ok: bool = false # Set by worker, read once its task is done
 
 var active_slot: int:
 	get:
 		return _slot
+
+## True after failed save, until one works or slot starts
+var last_save_failed: bool:
+	get:
+		return _failed
 
 ## Register a system by id. Needs save_state() and load_state(data)
 ## load_state receives {} on New Game. A missing key must mean the default.
@@ -64,6 +75,7 @@ func last_slot() -> int:
 func start_new_game(slot: int) -> bool:
 	if not _valid_slot(slot):
 		return false
+	_wait_for_write()
 	# Clear old game first, so it never becomes backup
 	if slot_exists(slot) and not delete_slot(slot):
 		push_error("Save.start_new_game: cannot clear slot %d" % slot)
@@ -81,10 +93,13 @@ func start_new_game(slot: int) -> bool:
 func start_slot(slot: int) -> bool:
 	if not _valid_slot(slot):
 		return false
+	_wait_for_write()
 	var data := _read_slot(slot)
 	if data.is_empty():
 		return false
 	_slot = slot
+	# Flag outlives game scene, so last game's failure never shows in this one
+	_failed = false
 	_write_last_slot(slot)
 	_pending = data["systems"]
 	_enter_game.call_deferred(true)
@@ -97,35 +112,89 @@ func start_last_slot() -> bool:
 		return false
 	return start_slot(slot)
 
-## Ask every system for what to save then save it.
+## Wait for background write, then gather and write slot. False if it failed
 func save_game() -> bool:
+	_wait_for_write()
+	var started := Time.get_ticks_usec()
+	var text := _save_text()
+	var ok := not text.is_empty() and _keep_backup(_slot) and _write_slot(_slot, text)
+	_warn_if_slow("save_game", started)
+	_report(ok)
+	return ok
+
+## Gather now, write on worker, report through saved. False if failed early
+func save_in_background() -> bool:
+	_wait_for_write()
+	var started := Time.get_ticks_usec()
+	var text := _save_text()
+	if text.is_empty():
+		_report(false)
+		return false
+	# Only slot number and finished text cross threads, so nothing is shared
+	_task = WorkerThreadPool.add_task(_write_on_worker.bind(_slot, text))
+	_warn_if_slow("save_in_background", started)
+	return true
+
+## Gather every system into save text. Empty if it failed
+func _save_text() -> String:
 	if _slot == 0: # No slot is open?
 		push_error("Save.save_game: no active slot")
-		return false
-	var started := Time.get_ticks_usec()
+		return ""
 	var systems := {}
-	for id in _live_systems(): # Get all registered systems
+	for id in _live_systems():
 		systems[id] = _systems[id].save_state()
-	var err := DirAccess.make_dir_recursive_absolute(SAVE_DIR) # Folder structure creation
-	if err != OK: # If failed to create folders.
+	var err := DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	if err != OK:
 		push_error("Save.save_game: cannot create %s (%s)" % [SAVE_DIR, error_string(err)])
-		return false
-	var text := JSON.stringify({
+		return ""
+	return JSON.stringify({
 		"version": SAVE_VERSION,
 		"saved_at": int(Time.get_unix_time_from_system()),
 		"systems": systems,
 	}, "\t")
-	var saved := _keep_backup(_slot) and _write_slot(_slot, text)
+
+## Warn if save took main thread over one frame
+func _warn_if_slow(caller: String, started: int) -> void:
 	var took := Time.get_ticks_usec() - started
 	if took > SLOW_SAVE_USEC: # Slower than one frame?
-		push_warning("Save.save_game: took %.1f ms" % (took / 1000.0))
-	return saved
+		push_warning("Save.%s: took %.1f ms" % [caller, took / 1000.0])
+
+## Run on worker thread, so touch only arguments and _task_ok
+func _write_on_worker(slot: int, text: String) -> void:
+	_task_ok = _keep_backup(slot) and _write_slot(slot, text)
+	_on_write_done.call_deferred(WorkerThreadPool.get_caller_task_id())
+
+## Report worker's result on main thread. Nothing if already reported
+func _on_write_done(task: int) -> void:
+	if task == _task:
+		_wait_for_write()
+
+## Wait for background write then report it. Nothing if none
+func _wait_for_write() -> void:
+	if _task == -1:
+		return
+	WorkerThreadPool.wait_for_task_completion(_task)
+	_task = -1
+	_report(_task_ok)
+
+## Keep result then tell listeners
+func _report(ok: bool) -> void:
+	_failed = not ok
+	saved.emit(ok)
+
+## Finish background write as game closes, or file is cut off mid-write
+func _exit_tree() -> void:
+	# Nothing left to show result, so wait without reporting
+	if _task != -1:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
 
 ## Applies the active slot to the systems registered right now (used when already in the game)
 func load_game() -> bool:
 	if _slot == 0:
 		push_error("Save.load_game: no active slot")
 		return false
+	_wait_for_write()
 	var data := _read_slot(_slot)
 	if data.is_empty():
 		return false
@@ -134,7 +203,10 @@ func load_game() -> bool:
 
 ## Delete slot save and backup. False if slot is empty or any file stays
 func delete_slot(slot: int) -> bool:
-	if not _valid_slot(slot) or not slot_exists(slot):
+	if not _valid_slot(slot):
+		return false
+	_wait_for_write()
+	if not slot_exists(slot):
 		return false
 	# Remove backup first, so failure never leaves only older save
 	for path in [backup_path(slot), slot_path(slot)]:
