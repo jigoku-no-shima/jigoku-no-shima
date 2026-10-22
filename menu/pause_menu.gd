@@ -20,12 +20,10 @@ func _ready() -> void:
 	Save.saved.connect(_on_saved)
 	visible = false
 
-## Save game and open settings on window close. Closes even if save fails
+## Save game on window close. Closes even if save fails
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_WM_CLOSE_REQUEST:
 		return
-	if _settings.visible:
-		Settings.save()
 	if Save.active_slot != 0:
 		Save.save_game()
 

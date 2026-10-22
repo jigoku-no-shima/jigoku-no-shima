@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwxw3jdolpu0f" path="res://menu/settings_menu.gd" id="1_kmtxt"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_nmwxq"]
+[ext_resource type="PackedScene" uid="uid://mhdb50e1s4p6" path="res://menu/option_picker.tscn" id="3_ctk4e"]
 
 [node name="SettingsMenu" type="Control" unique_id=941044491]
 layout_mode = 3
@@ -124,6 +125,27 @@ theme_override_font_sizes/font_size = 14
 text = "100%"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="Display" type="HBoxContainer" parent="Column/Rows" unique_id=1723602535]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Rows/Display" unique_id=1958013748]
+custom_minimum_size = Vector2(92, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Display"
+vertical_alignment = 1
+
+[node name="Picker" parent="Column/Rows/Display" unique_id=1261848038 instance=ExtResource("3_ctk4e")]
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Display mode"
+
+[node name="Gap" type="Control" parent="Column/Rows/Display" unique_id=1426877273]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
 
 [node name="Gap" type="Control" parent="Column" unique_id=109221114]
 custom_minimum_size = Vector2(0, 28)
