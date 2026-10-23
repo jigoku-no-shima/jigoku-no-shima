@@ -42,6 +42,12 @@ signal equipped_changed(hand: StringName, item_id: StringName)
 
 @export_group("Death")
 @export var death_pop_delay: float = 0.1
+@export var death_sound: AudioStream = preload("res://assets/sfx/player-death.mp3")
+@export var death_sound_volume_db: float = 0.0
+
+@export_group("Hurt")
+@export var hurt_sound: AudioStream = preload("res://assets/sfx/player-hurt.mp3")
+@export var hurt_sound_volume_db: float = 0.0
 
 const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
@@ -54,6 +60,8 @@ var held_item: CarryItem = null
 var _hold_point: Node3D
 var is_blocking: bool = false
 var _block_tween: Tween
+var _death_audio: AudioStreamPlayer
+var _hurt_audio: AudioStreamPlayer
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -267,6 +275,8 @@ func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
 	if not is_blocking:
 		play_hurt()
+	if stats.current_health > 0.0:
+		play_hurt_sound()
 	if stats.current_health <= 0.0 or is_talking:
 		return
 	if state_machine.current_state.name == &"Hurt":
@@ -281,4 +291,27 @@ func _on_hit_landed(direction: Vector3, killed: bool) -> void:
 
 func _on_died() -> void:
 	drop_held_item()
+	play_death_sound()
 	state_machine.change_state(&"Dead")
+
+func play_death_sound() -> void:
+	if death_sound == null:
+		return
+	if _death_audio == null:
+		_death_audio = AudioStreamPlayer.new()
+		_death_audio.bus = &"SFX"
+		add_child(_death_audio)
+	_death_audio.stream = death_sound
+	_death_audio.volume_db = death_sound_volume_db
+	_death_audio.play()
+
+func play_hurt_sound() -> void:
+	if hurt_sound == null:
+		return
+	if _hurt_audio == null:
+		_hurt_audio = AudioStreamPlayer.new()
+		_hurt_audio.bus = &"SFX"
+		add_child(_hurt_audio)
+	_hurt_audio.stream = hurt_sound
+	_hurt_audio.volume_db = hurt_sound_volume_db
+	_hurt_audio.play()

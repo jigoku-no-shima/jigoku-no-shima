@@ -36,6 +36,10 @@ Missions="*uid://rmmnxyq16mxc"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[filesystem]
+
+import/blender/enabled=false
+
 [input]
 
 ui_accept={
