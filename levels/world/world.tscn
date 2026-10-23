@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="9_dlib7"]
 [ext_resource type="AudioStream" uid="uid://c6i15psgets47" path="res://assets/music/fighting.mp3" id="10_4o0xk"]
 [ext_resource type="PackedScene" uid="uid://uecbgwek186e" path="res://assets/3dMesh/fence.tscn" id="11_olo67"]
-[ext_resource type="PackedScene" uid="uid://cle3jdqmbhlt5" path="res://campfire.tscn" id="12_vvn61"]
+[ext_resource type="PackedScene" uid="uid://cle3jdqmbhlt5" path="res://assets/3dMesh/campfire.tscn" id="12_vvn61"]
 [ext_resource type="PackedScene" uid="uid://dfloirigkmeqh" path="res://assets/3dMesh/hut_red.glb" id="13_wefgv"]
 [ext_resource type="PackedScene" uid="uid://npt48rm155r6" path="res://assets/3dMesh/hut_green.glb" id="14_taqs3"]
 [ext_resource type="PackedScene" uid="uid://cw0r5kotkrrjx" path="res://assets/3dMesh/hut_blue.glb" id="15_qb57a"]
