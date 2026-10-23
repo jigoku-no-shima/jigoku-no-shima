@@ -28,6 +28,8 @@ var _carry_preview: Control
 var _mouse_mode_before: Input.MouseMode
 # Keyboard or controller used last. Pointer hidden, carried copy rides highlight
 var _nav: bool = false
+# Mouse moved or clicked since bag opened, so pointer marks chosen slot
+var _pointed: bool = false
 # Right stick tilt on mission list, -1 up to 1 down
 var _scroll_tilt: float = 0.0
 
@@ -73,20 +75,26 @@ func _input(event: InputEvent) -> void:
 		# No movement? Not player input, so keep highlight
 		if (event as InputEventMouseMotion).screen_relative == Vector2.ZERO:
 			return
+		_pointed = true
 		_set_nav(false)
 		if get_viewport().gui_get_focus_owner() != null:
 			get_viewport().gui_release_focus()
 		_move_preview()
 	elif event is InputEventMouseButton:
 		_set_nav(false)
+		# Wheel or release held over from play picks no slot
+		var mb := event as InputEventMouseButton
+		if mb.pressed and mb.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
+			_pointed = true
 	elif NAV_ACTIONS.any(event.is_action_pressed):
 		_set_nav(true)
 
-## Scroll mission list. Nothing highlighted? Highlight slot. Else take half
+## Scroll mission list. Nothing highlighted? Highlight slot. Else take half. Number key sends stack to bar
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 	var focused := _focused_slot()
+	var bar := _bar_slot(event)
 	if event is InputEventJoypadMotion and (event.is_action("mission_scroll_up") or event.is_action("mission_scroll_down")):
 		_scroll_tilt = event.get_action_strength("mission_scroll_down") - event.get_action_strength("mission_scroll_up")
 	elif event.is_action_pressed("mission_scroll_up", true):
@@ -97,6 +105,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_slots[0 if _carry_from == -1 else _carry_from].grab_focus()
 	elif focused != -1 and event.is_action_pressed("take_half"):
 		_press(focused, true)
+	elif bar != -1:
+		_send_to_bar(bar)
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -113,6 +123,7 @@ func open() -> void:
 	_redraw()
 	_mission_scroll.scroll_vertical = 0
 	_scroll_tilt = 0.0
+	_pointed = false
 	_mouse_mode_before = Input.get_mouse_mode()
 	_set_nav(false)
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -246,6 +257,25 @@ func _drop_carry() -> void:
 		_carry_preview.queue_free()
 		_carry_preview = null
 
+## Move pointed stack into bar slot: swap, pour, or take bar stack out. Carrying or pointing nowhere? Nothing
+func _send_to_bar(bar: int) -> void:
+	var from := _pointed_slot()
+	if _carry_from != -1 or from == -1:
+		return
+	# Two empties would still swap and send changed
+	if Inventory.slot(from).is_empty() and Inventory.slot(bar).is_empty():
+		return
+	if Inventory.move(from, bar):
+		_recheck_tooltip()
+
+## Send still pointer move, since Godot rechecks shown tooltip only on mouse motion
+func _recheck_tooltip() -> void:
+	var still := InputEventMouseMotion.new()
+	still.position = get_viewport().get_mouse_position()
+	still.global_position = still.position
+	# Deferred, since nested push_input clears handled flag of key press
+	get_viewport().push_input.call_deferred(still, true)
+
 ## Highlighted slot. -1 if none
 func _focused_slot() -> int:
 	var slot := get_viewport().gui_get_focus_owner() as InventorySlot
@@ -257,4 +287,17 @@ func _slot_under_mouse() -> int:
 	for i in _slots.size():
 		if _slots[i].get_global_rect().has_point(pos):
 			return i
+	return -1
+
+## Highlight on keyboard or controller, else slot under pointer once it moved or clicked. -1 if none
+func _pointed_slot() -> int:
+	if _nav:
+		return _focused_slot()
+	return _slot_under_mouse() if _pointed else -1
+
+## Bar slot a number key press names. -1 if none
+func _bar_slot(event: InputEvent) -> int:
+	for i in Inventory.hotbar_size():
+		if event.is_action_pressed(Hotbar.KEY_ACTIONS[i]):
+			return Hotbar.first_slot() + i
 	return -1
