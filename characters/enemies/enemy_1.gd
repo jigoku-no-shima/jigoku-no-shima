@@ -30,6 +30,7 @@ const LERP_VAL := 0.15
 var _player: Node3D
 
 func _ready() -> void:
+	add_to_group(LockOnComponent.GROUP)
 	stats.died.connect(_on_died)
 	hurtbox.hit_received.connect(_on_hit_received)
 	
@@ -51,6 +52,9 @@ func horizontal_distance_to(point: Vector3) -> float:
 	
 func is_alive() -> bool:
 	return stats.current_health > 0.0
+
+func can_be_locked_on() -> bool:
+	return is_alive()
 	
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():

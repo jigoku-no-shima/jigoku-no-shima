@@ -15,6 +15,7 @@ signal equipped_changed(hand: StringName, item_id: StringName)
 @onready var state_machine: StateMachine = $StateMachine
 @onready var equipment: EquipmentComponent = $EquipmentComponent
 @onready var slash_effect: SlashEffect = $Armature/SlashEffect
+@onready var lock_on: LockOnComponent = $LockOnComponent
 
 @export var walk_speed: float = 3.0
 @export var run_speed: float = 6.5
@@ -91,7 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_talking:
 		return
 
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and not lock_on.is_locked():
 		spring_arm_pivot.rotate_y(-event.screen_relative.x * MOUSE_SENSITIVITY)
 		spring_arm.rotate_x(-event.screen_relative.y * MOUSE_SENSITIVITY)
 		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PITCH_LIMIT, PITCH_LIMIT)
@@ -239,10 +240,18 @@ func apply_movement(direction: Vector3, move_speed: float) -> void:
 	if direction:
 		velocity.x = lerp(velocity.x, direction.x * move_speed, LERP_VAL)
 		velocity.z = lerp(velocity.z, direction.z * move_speed, LERP_VAL)
-		armature.rotation.y = lerp_angle(armature.rotation.y, atan2(-velocity.x, -velocity.z), LERP_VAL)
 	else:
 		velocity.x = lerp(velocity.x, 0.0, LERP_VAL)
 		velocity.z = lerp(velocity.z, 0.0, LERP_VAL)
+	if lock_on.is_locked():
+		armature.rotation.y = lerp_angle(armature.rotation.y, yaw_toward(lock_on.get_aim_point()), LERP_VAL)
+	elif direction:
+		armature.rotation.y = lerp_angle(armature.rotation.y, atan2(-velocity.x, -velocity.z), LERP_VAL)
+
+## Armature yaw that faces a world point
+func yaw_toward(point: Vector3) -> float:
+	var local := global_transform.affine_inverse() * point
+	return atan2(-local.x, -local.z)
 
 func update_run_blend() -> void:
 	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed)

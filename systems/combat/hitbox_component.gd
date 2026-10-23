@@ -18,6 +18,9 @@ func activate() -> void:
 func deactivate() -> void:
 	set_deferred("monitoring", false)
 	
+func strike(area: HurtboxComponent) -> void:
+	_on_area_entered(area)
+	
 func _on_area_entered(area: Area3D) -> void:
 	if area is HurtboxComponent and area not in _targets_hit:
 		if area.stats == stats:

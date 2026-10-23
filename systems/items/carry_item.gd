@@ -19,10 +19,14 @@ var _world_layer: int
 var _world_mask: int
 
 func _ready() -> void:
+	add_to_group(LockOnComponent.GROUP)
 	_world_layer = collision_layer
 	_world_mask = collision_mask
 	if not Items.exists(item_id):
 		push_error("CarryItem: unknown item_id %s on %s" % [item_id, name])
+
+func can_be_locked_on() -> bool:
+	return not is_held
 
 func pick_up(holder: Node3D, hold_point: Node3D) -> void:
 	if is_held:
