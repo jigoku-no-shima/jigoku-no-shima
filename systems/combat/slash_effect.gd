@@ -7,6 +7,9 @@ extends Node3D
 @export var start_angle: float = 90.0
 @export var end_angle: float = 0.0
 
+@export_group("Punch")
+@export var punch_hit_sound: AudioStream
+
 @export_group("Hit Marker")
 @export var hit_marker_sound: AudioStream = preload("res://assets/sfx/hit-marker.mp3")
 @export var hit_marker_volume_db: float = 0.0
@@ -49,6 +52,10 @@ func play_hit(killed: bool) -> void:
 		_play_sound(hit_sound)
 	_play_hit_marker(killed)
 
+func play_punch_hit(killed: bool) -> void:
+	_play_sound(punch_hit_sound)
+	_play_hit_marker(killed)
+	
 func _play_hit_marker(killed: bool) -> void:
 	if hit_marker_sound == null:
 		return

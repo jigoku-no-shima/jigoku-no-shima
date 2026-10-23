@@ -29,7 +29,8 @@ func physics_update(delta: float) -> void:
 	if not _hit_started and elapsed >= actor.attack_hit_start:
 		_hit_started = true
 		actor.hitbox.activate()
-		actor.slash_effect.play()
+		if actor.is_armed():
+			actor.slash_effect.play()
 		# Locked on: the hit lands no matter what the hitbox is touching
 		actor.lock_on.land_assured_hit(actor.hitbox)
 	if _hit_started and not _hit_ended and elapsed >= actor.attack_hit_end:

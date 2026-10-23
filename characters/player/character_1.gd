@@ -296,7 +296,16 @@ func _on_hit_received(damage: float) -> void:
 func _on_hit_landed(direction: Vector3, killed: bool) -> void:
 	velocity.x -= direction.x * attack_recoil
 	velocity.z -= direction.z * attack_recoil
-	slash_effect.play_hit(killed)
+	if is_armed():
+		slash_effect.play_hit(killed)
+	else:
+		slash_effect.play_punch_hit(killed)
+
+func is_armed() -> bool:
+	for item in equipment.equipped_items():
+		if item.category == ItemData.Category.WEAPON:
+			return true
+	return false
 
 func _on_died() -> void:
 	drop_held_item()
