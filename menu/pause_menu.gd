@@ -9,6 +9,10 @@ const TITLE_SCENE := "res://intro/intro.tscn"
 @onready var _status: SaveStatus = $Screen/Main/SaveStatus/Status
 
 var _mouse_mode_before: Input.MouseMode
+# Skip focus pause in editor runs, so clicking into editor never pauses game
+var _debugger := EngineDebugger.is_active()
+# Last frame where click only brings window back. -1 if none
+var _ignore_clicks_until := -1
 
 func _ready() -> void:
 	$Screen/Main/Buttons/Resume.pressed.connect(close)
@@ -19,13 +23,21 @@ func _ready() -> void:
 	_settings.closed.connect(_main.show)
 	Save.saved.connect(_on_saved)
 	visible = false
+	# Lost focus during load? Menu missed that message, so pause now
+	if not get_window().has_focus():
+		_on_focus_lost()
 
-## Save game on window close. Closes even if save fails
+## Save game on window close, pause on focus loss. Closes even if save fails
 func _notification(what: int) -> void:
-	if what != NOTIFICATION_WM_CLOSE_REQUEST:
-		return
-	if Save.active_slot != 0:
-		Save.save_game()
+	match what:
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			if Save.active_slot != 0:
+				Save.save_game()
+		NOTIFICATION_APPLICATION_FOCUS_OUT:
+			_on_focus_lost()
+		NOTIFICATION_APPLICATION_FOCUS_IN:
+			# Click that brought window back lands this frame or next
+			_ignore_clicks_until = Engine.get_process_frames() + 1
 
 func _input(event: InputEvent) -> void:
 	if not visible:
@@ -34,6 +46,10 @@ func _input(event: InputEvent) -> void:
 			open()
 			# Take key even if open refuses, or player's quit gets Escape
 			get_viewport().set_input_as_handled()
+		return
+	# Click that brought window back? Never press button with it
+	if event is InputEventMouseButton and event.is_pressed() and Engine.get_process_frames() <= _ignore_clicks_until:
+		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("ui_cancel"):
 		_back()
@@ -73,6 +89,11 @@ func close() -> void:
 	visible = false
 	Input.set_mouse_mode(_mouse_mode_before)
 	get_tree().paused = false
+
+## Pause once focus message is handled
+func _on_focus_lost() -> void:
+	if not _debugger:
+		open.call_deferred()
 
 func _back() -> void:
 	if _settings.visible:
