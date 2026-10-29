@@ -7,6 +7,7 @@ func enter(_previous_state: State) -> void:
 	_time_left = actor.attack_duration + actor.attack_cooldown
 	_swinging = true
 	actor.hitbox.activate()
+	actor.play_anim(&"attack")
 	
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)

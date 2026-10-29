@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dfloirigkmeqh" path="res://assets/3dMesh/hut_red.glb" id="13_wefgv"]
 [ext_resource type="PackedScene" uid="uid://npt48rm155r6" path="res://assets/3dMesh/hut_green.glb" id="14_taqs3"]
 [ext_resource type="PackedScene" uid="uid://cw0r5kotkrrjx" path="res://assets/3dMesh/hut_blue.glb" id="15_qb57a"]
+[ext_resource type="PackedScene" uid="uid://mi02ixrxmksn" path="res://characters/enemies/gaki/gaki.tscn" id="16_taqs3"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -640,6 +641,9 @@ mesh = SubResource("BoxMesh_8rgdl")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/Wall10" unique_id=1454484038]
 transform = Transform3D(0.02703619, 0, 0.99963444, 0, 1, 0, -0.99963444, 0, 0.02703619, -5.865406, 1.025713, -22.040155)
 shape = SubResource("BoxShape3D_qpf8w")
+
+[node name="Gaki" parent="." unique_id=1219405300 instance=ExtResource("16_taqs3")]
+transform = Transform3D(-0.859021, 0, -0.5119401, 0, 1, 0, 0.5119401, 0, -0.859021, -22.834644, 0.05000019, -13.239634)
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]

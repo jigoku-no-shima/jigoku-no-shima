@@ -13,6 +13,7 @@ func enter(_previous_state: State) -> void:
 		actor.velocity.z = away.z * actor.knockback_force
 	if actor.is_on_floor():
 		actor.velocity.y = actor.knockback_lift
+	actor.play_anim(&"hurt")
 	
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)

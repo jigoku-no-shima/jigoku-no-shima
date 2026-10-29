@@ -4,6 +4,7 @@ var _time_left: float = 0.0
 
 func enter(_previous_state: State) -> void:
 	_time_left = actor.idle_duration
+	actor.play_anim(&"idle")
 	
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)

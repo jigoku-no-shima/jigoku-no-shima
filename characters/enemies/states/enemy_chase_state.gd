@@ -1,5 +1,8 @@
 extends State
 
+func enter(_previous_state: State) -> void:
+	actor.play_anim(&"run")
+
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	

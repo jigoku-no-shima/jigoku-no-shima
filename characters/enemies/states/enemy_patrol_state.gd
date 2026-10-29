@@ -2,6 +2,9 @@ extends State
 
 var _index: int = 0
 
+func enter(_previous_state: State) -> void:
+	actor.play_anim(&"walk")
+
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	
