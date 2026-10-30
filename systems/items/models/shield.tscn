@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://il4ttu2u75b4"]
+
+[ext_resource type="PackedScene" uid="uid://dvclkil531c6" path="res://assets/3dMesh/shield_item.glb" id="1_nqb7w"]
+
+[node name="Shield" type="Node3D" unique_id=2091300028]
+
+[node name="shield_item" parent="." unique_id=501580030 instance=ExtResource("1_nqb7w")]
+transform = Transform3D(-0.7456348, -0.21751565, 0.6298536, 0.10365406, 0.89585584, 0.43208575, -0.6582434, 0.38746506, -0.645435, 0.025, 0.021, -0.024)

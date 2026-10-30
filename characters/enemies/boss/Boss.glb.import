@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dw2x73bmqs6hg"
-path="res://.godot/imported/Boss.glb-2971b39ef1a8fcbcceb9527ca29d434e.scn"
+path="res://.godot/imported/Boss.glb-3ca436eb25216353d9eb9cafe6c3599b.scn"
 
 [deps]
 
-source_file="res://assets/3dMesh/Boss.glb"
-dest_files=["res://.godot/imported/Boss.glb-2971b39ef1a8fcbcceb9527ca29d434e.scn"]
+source_file="res://characters/enemies/boss/Boss.glb"
+dest_files=["res://.godot/imported/Boss.glb-3ca436eb25216353d9eb9cafe6c3599b.scn"]
 
 [params]
 

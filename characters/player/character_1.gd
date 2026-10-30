@@ -84,6 +84,7 @@ func _ready() -> void:
 	## TEMP Starting gear for testing
 	Inventory.add(&"torch", 1)
 	Inventory.add(&"hat", 1)
+	Inventory.add(&"shield", 1)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quit"):
@@ -282,12 +283,13 @@ func _respawn_position() -> Vector3:
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
-	if not is_blocking:
-		play_hurt()
 	if stats.current_health > 0.0:
 		play_hurt_sound()
 	if stats.current_health <= 0.0 or is_talking:
 		return
+	if is_blocking:
+		return
+	play_hurt()
 	if state_machine.current_state.name == &"Hurt":
 		state_machine.current_state.enter(null)
 	else:

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b08bkqf8ax8mg"]
+
+[ext_resource type="PackedScene" uid="uid://il4ttu2u75b4" path="res://systems/items/models/shield.tscn" id="1_rc04q"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="1_uhu58"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="2_rc04q"]
+
+[resource]
+script = ExtResource("2_rc04q")
+slot = &"left_hand"
+id = &"shield"
+display_name = "Shield"
+category = 4
+max_stack = 1
+model = ExtResource("1_rc04q")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

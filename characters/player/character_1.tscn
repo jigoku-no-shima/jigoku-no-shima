@@ -70,7 +70,7 @@ fadein_time = 0.05
 fadeout_time = 0.05
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3t8gh"]
-graph_offset = Vector2(-95.741356, 1.2969239)
+graph_offset = Vector2(-115.20815, -12.139917)
 nodes/output/position = Vector2(880, 160)
 nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_pw62m")
 nodes/BlendSpace1D/position = Vector2(-176, 80)
@@ -203,30 +203,30 @@ hurtbox = NodePath("../HurtboxComponent")
 flash_color = Color(1, 0.3491902, 0.3491902, 0.70000005)
 metadata/_custom_type_script = "uid://caq0ho7omy33r"
 
-[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(986951702) index="0" unique_id=852454296]
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1683733825) index="0" unique_id=1107531059]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-1.0775504e-11, 0.37114048, 5.7825947e-08)
+bones/0/position = Vector3(-2.1702269e-12, 0.377941, 5.784751e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634706e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.0010791494, 0.0024246392, -0.9135611, 0.40669298)
+bones/2/rotation = Quaternion(0.000943348, 0.002480629, -0.9346652, 0.35551932)
 bones/3/rotation = Quaternion(2.8999298e-07, 2.5356937e-07, -0.18578564, 0.9825904)
-bones/4/rotation = Quaternion(0.0027321365, 0.09349727, 0.9954909, -0.01576854)
-bones/5/rotation = Quaternion(-0.24035238, 2.288355e-05, -0.03143048, 0.97017676)
-bones/6/rotation = Quaternion(0.61534137, 0.011208493, 0.012782137, 0.7880774)
-bones/7/rotation = Quaternion(0.0010789315, -0.002424736, 0.9135611, 0.40669298)
+bones/4/rotation = Quaternion(0.0028482182, 0.04114301, 0.9991113, -0.008703384)
+bones/5/rotation = Quaternion(-0.10715769, 2.345131e-05, -0.014012833, 0.9941433)
+bones/6/rotation = Quaternion(0.5480585, 0.0055303373, 0.0033642936, 0.83641505)
+bones/7/rotation = Quaternion(0.000943125, -0.0024807139, 0.9346652, 0.35551932)
 bones/8/rotation = Quaternion(2.8987395e-07, -2.535424e-07, 0.18578564, 0.9825904)
-bones/9/rotation = Quaternion(-0.0027323756, 0.093497075, 0.9954909, 0.01576851)
-bones/10/rotation = Quaternion(-0.24035184, -2.2857937e-05, 0.03143036, 0.9701769)
-bones/11/rotation = Quaternion(0.61534095, -0.011208465, -0.012782062, 0.78807783)
+bones/9/rotation = Quaternion(-0.0028484587, 0.041142493, 0.99911135, 0.008703312)
+bones/10/rotation = Quaternion(-0.10715629, -2.3421919e-05, 0.01401263, 0.9941435)
+bones/11/rotation = Quaternion(0.54805773, -0.005530285, -0.0033641763, 0.83641547)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
 
-[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=1781516257]
+[node name="Cube" parent="Armature/Skeleton3D" index="0" unique_id=558445717]
 surface_material_override/0 = SubResource("StandardMaterial3D_w0e3c")
 
 [node name="RightHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1" unique_id=145316701]
-transform = Transform3D(-0.8943039, -0.4474597, 8.643275e-08, 0.44745964, -0.8943039, -2.7156665e-07, 1.98864e-07, -2.0421945e-07, 1, -0.18447755, 0.5922184, -5.9972095e-08)
+transform = Transform3D(-0.9382706, -0.3459013, 1.0017982e-07, 0.34590122, -0.9382707, -1.8493094e-07, 1.5791454e-07, -1.3964157e-07, 1, -0.1701763, 0.5848059, -5.1721045e-08)
 bone_name = "lowerarm.r"
 bone_idx = 8
 
@@ -234,7 +234,7 @@ bone_idx = 8
 transform = Transform3D(0.9615314, 0.27469504, -2.6199672e-08, -0.27469507, 0.9615316, 2.2125776e-07, 8.7892346e-08, -2.0899346e-07, 1, -0.0022627115, 0.16310939, -0.0025654028)
 
 [node name="LeftHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=10809067]
-transform = Transform3D(-0.8943039, 0.4474597, -8.6859416e-08, -0.44745964, -0.8943039, -2.7187556e-07, -1.9939478e-07, -2.0416556e-07, 1, 0.18447755, 0.5922184, -5.997212e-08)
+transform = Transform3D(-0.9382706, 0.3459013, -1.0070448e-07, -0.34590122, -0.9382707, -1.8382318e-07, -1.5835184e-07, -1.3855063e-07, 1, 0.1701763, 0.5848059, -5.1551382e-08)
 bone_name = "lowerarm.l"
 bone_idx = 3
 
@@ -242,13 +242,13 @@ bone_idx = 3
 transform = Transform3D(0.9869444, -0.16106173, 2.2324649e-08, 0.16106153, 0.9869442, 1.2438441e-07, -4.1624688e-08, -1.2073417e-07, 1, 0.008613169, 0.18862206, 2.4017638e-08)
 
 [node name="Head" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="3" unique_id=1454350361]
-transform = Transform3D(1, -2.6645353e-15, 2.3841858e-07, 1.3600622e-08, 0.99837136, -0.057045132, -2.3803035e-07, 0.057045124, 0.9983715, -1.0777499e-11, 0.7355015, -0.0019337973)
+transform = Transform3D(1, -2.6645353e-15, 2.3841858e-07, 1.3600622e-08, 0.99837136, -0.057045132, -2.3803035e-07, 0.057045124, 0.9983715, -2.1722218e-12, 0.74230206, -0.0019337973)
 bone_name = "head"
 bone_idx = 1
 
 [node name="Grip" type="Node3D" parent="Armature/Skeleton3D/Head" index="0" unique_id=1834946119]
 
-[node name="HitboxComponent" type="Area3D" parent="Armature" parent_id_path=PackedInt32Array(986951702) index="1" unique_id=937313198 node_paths=PackedStringArray("stats")]
+[node name="HitboxComponent" type="Area3D" parent="Armature" parent_id_path=PackedInt32Array(1683733825) index="1" unique_id=937313198 node_paths=PackedStringArray("stats")]
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_ailor")
@@ -259,10 +259,10 @@ metadata/_custom_type_script = "uid://dkqn4mn83pps"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.55)
 shape = SubResource("BoxShape3D_3t8gh")
 
-[node name="HoldPoint" type="Marker3D" parent="Armature" parent_id_path=PackedInt32Array(986951702) index="2" unique_id=1167940363]
+[node name="HoldPoint" type="Marker3D" parent="Armature" parent_id_path=PackedInt32Array(1683733825) index="2" unique_id=1167940363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
 
-[node name="SlashEffect" type="Node3D" parent="Armature" parent_id_path=PackedInt32Array(986951702) index="3" unique_id=1606994586]
+[node name="SlashEffect" type="Node3D" parent="Armature" parent_id_path=PackedInt32Array(1683733825) index="3" unique_id=1606994586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.45, 0)
 script = ExtResource("5_11ehh")
 swing_sound = ExtResource("6_lrxwe")
