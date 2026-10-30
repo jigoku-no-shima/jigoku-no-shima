@@ -1,25 +1,26 @@
 extends State
 
-var _time_left: float = 0.0
-var _swinging: bool = false
+var _elapsed: float = 0.0
+var _hit_active: bool = false
 
 func enter(_previous_state: State) -> void:
-	_time_left = actor.attack_duration + actor.attack_cooldown
-	_swinging = true
-	actor.hitbox.activate()
+	_elapsed = 0.0
+	_hit_active = false
 	actor.play_anim(&"attack")
 	
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	actor.stop_moving()
 	actor.move_and_slide()
-	_time_left -= delta
+	_elapsed += delta
 	
-	if _swinging and _time_left <= actor.attack_cooldown:
-		_swinging = false
-		actor.hitbox.deactivate()
-		
-	if _time_left <= 0.0:
+	if not _hit_active and _elapsed >= actor.attack_hit_start and _elapsed < actor.attack_hit_end:
+		_hit_active = true
+		actor.hitbox.activate()
+	elif _hit_active and _elapsed >= actor.attack_hit_end:
+		_hit_active = false
+		actor.hitbox.deactivate()		
+	if _elapsed >= actor.attack_duration + actor.attack_cooldown:
 		state_machine.change_state(&"Chase")
 
 func exit() -> void:

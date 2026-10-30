@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://b1k58m6ambcvp" path="res://characters/enemies/states/enemy_patrol_state.gd" id="12_ahre8"]
 [ext_resource type="Script" uid="uid://blkh533uu3jv2" path="res://characters/enemies/states/enemy_hurt_state.gd" id="13_fncnh"]
 [ext_resource type="Script" uid="uid://caq0ho7omy33r" path="res://systems/combat/hit_flash_component.gd" id="16_7i3c6"]
+[ext_resource type="Script" uid="uid://ncpprk471rvg" path="res://characters/enemies/states/enemy_alert_state.gd" id="16_y17mf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3t8gh"]
 radius = 0.46435547
@@ -84,6 +85,9 @@ script = ExtResource("12_ahre8")
 
 [node name="Hurt" type="Node" parent="StateMachine" unique_id=912353325]
 script = ExtResource("13_fncnh")
+
+[node name="Alert" type="Node" parent="StateMachine" unique_id=1505730482]
+script = ExtResource("16_y17mf")
 
 [node name="HitFlashComponent" type="Node" parent="." unique_id=290331017 node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("16_7i3c6")

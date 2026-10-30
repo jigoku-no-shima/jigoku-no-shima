@@ -13,6 +13,6 @@ func physics_update(delta: float) -> void:
 	_time_left -= delta
 	
 	if actor.distance_to_player() <= actor.aggro_range:
-		state_machine.change_state(&"Chase")
+		state_machine.change_state(&"Alert")
 	elif _time_left <= 0.0 and not actor.waypoints.is_empty():
 		state_machine.change_state(&"Patrol")

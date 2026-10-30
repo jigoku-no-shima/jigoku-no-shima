@@ -1,0 +1,19 @@
+extends State
+
+var _time_left: float = 0.0
+
+func enter(_previous_state: State) -> void:
+	_time_left = actor.alert_duration
+	actor.play_anim(&"alert")
+	
+func physics_update(delta: float) -> void:
+	actor.apply_gravity(delta)
+	actor.stop_moving()
+	var player: Node3D = actor.get_player()
+	if player != null:
+		actor.face_toward(player.global_position)
+	actor.move_and_slide()
+	_time_left -= delta
+
+	if _time_left <= 0.0:
+		state_machine.change_state(&"Chase")

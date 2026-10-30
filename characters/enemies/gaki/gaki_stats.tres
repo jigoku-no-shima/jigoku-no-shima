@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://eqmu5k1qjjn5"]
+
+[ext_resource type="Script" uid="uid://dq7ot2q2osxfw" path="res://systems/stats/character_stats.gd" id="1_t4a1q"]
+
+[resource]
+script = ExtResource("1_t4a1q")
+display_name = "Enemy"
+max_health = 30.0
+attack_power = 10.0
+move_speed = 3.0
+metadata/_custom_type_script = "uid://dq7ot2q2osxfw"

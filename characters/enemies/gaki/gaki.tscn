@@ -2,13 +2,24 @@
 
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_i6wst"]
 [ext_resource type="PackedScene" uid="uid://c1c5kr7c36t03" path="res://characters/enemies/gaki/gaki.glb" id="2_h8mke"]
+[ext_resource type="Resource" uid="uid://eqmu5k1qjjn5" path="res://characters/enemies/gaki/gaki_stats.tres" id="2_nkefs"]
 
 [node name="Gaki" unique_id=342421787 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_i6wst")]
+attack_duration = 1.25
+hurt_duration = 0.42
 anim_player = NodePath("gaki/AnimationPlayer")
+patrol_speed = 1.0
+alert_duration = 1.29
+attack_hit_start = 0.8
+attack_hit_end = 0.95
+run_anim_speed = 2.0
 death_pop_delay = 1.0
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false
+
+[node name="StatsComponent" parent="." index="2" unique_id=1682929582]
+base_stats = ExtResource("2_nkefs")
 
 [node name="CollisionShape3D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(527959227) index="0" unique_id=30144347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72443783, 0)
@@ -16,33 +27,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72443783, 0)
 [node name="gaki" parent="." index="7" unique_id=842236670 instance=ExtResource("2_h8mke")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="gaki/Armature" parent_id_path=PackedInt32Array(842236670, 504370350) index="0" unique_id=1576985608]
-bones/0/position = Vector3(0.010807529, 0.27166343, -0.18434396)
-bones/0/rotation = Quaternion(0.052327994, 0.0009133883, 0.017428488, 0.9984775)
-bones/1/rotation = Quaternion(-0.023710795, -0.00013929243, 0.0058728894, 0.9997016)
-bones/2/rotation = Quaternion(-0.017444972, -1.6737248e-10, -4.8365187e-09, 0.9998479)
-bones/3/rotation = Quaternion(-0.09709079, -0.1323906, 0.6486392, 0.74317783)
-bones/4/rotation = Quaternion(0.11800398, 0.20296381, -0.4859844, 0.8418432)
-bones/5/rotation = Quaternion(0.02378475, -0.00082307967, -0.04261194, 0.99880826)
-bones/6/rotation = Quaternion(0.11599511, -0.005033112, -0.069358885, 0.9908124)
-bones/7/rotation = Quaternion(0.008846732, 0.0021318644, -0.16896553, 0.98558)
+[node name="Skeleton3D" parent="gaki/Armature" parent_id_path=PackedInt32Array(842236670, 1075157926) index="0" unique_id=386406287]
+bones/0/position = Vector3(0.010807529, 0.2579568, -0.04685597)
+bones/0/rotation = Quaternion(0.07947801, 0.00043880666, 0.017446889, 0.99668384)
+bones/1/rotation = Quaternion(-0.0040476196, -0.00025475273, 0.0058690184, 0.9999746)
+bones/2/rotation = Quaternion(-0.011171496, -6.152524e-11, -1.2868717e-09, 0.99993765)
+bones/3/rotation = Quaternion(-0.097090796, -0.1323906, 0.6486392, 0.74317783)
+bones/4/rotation = Quaternion(0.031941336, 0.17643699, -0.21593201, 0.95980364)
+bones/5/rotation = Quaternion(0.06459803, -0.04627536, 0.037451066, 0.9961341)
+bones/6/rotation = Quaternion(0.27993903, -0.04744457, -0.16639872, 0.9442959)
+bones/7/rotation = Quaternion(0.13584012, -0.019915303, -0.3541232, 0.92506635)
 bones/8/rotation = Quaternion(-0.10959983, 0.07729703, -0.592223, 0.79453444)
-bones/9/rotation = Quaternion(0.11145482, -0.0503743, 0.29211095, 0.9485312)
-bones/10/rotation = Quaternion(-0.018767415, -0.001786317, 0.10475674, 0.99431926)
-bones/11/rotation = Quaternion(-0.022551613, -0.003804885, 0.14486511, 0.9891871)
-bones/12/rotation = Quaternion(-0.011287976, -0.00024238149, 0.01526949, 0.9998197)
+bones/9/rotation = Quaternion(0.18018907, 0.0442019, -0.10922328, 0.9765493)
+bones/10/rotation = Quaternion(0.01520442, 0.012845312, 0.10121625, 0.9946654)
+bones/11/rotation = Quaternion(-0.02175743, 0.004144086, 0.37819815, 0.92545974)
+bones/12/rotation = Quaternion(-0.020606318, 0.0017210603, 0.20747115, 0.9780226)
 bones/13/rotation = Quaternion(-0.49758822, 0.11974225, 0.559608, 0.65184873)
-bones/14/rotation = Quaternion(0.01380446, -0.0118911145, 0.2920303, 0.9562355)
-bones/15/rotation = Quaternion(0.4972082, 0.0032248236, -0.23968174, 0.83386225)
-bones/16/rotation = Quaternion(-0.5923118, 0.02377516, 0.45159796, 0.666829)
-bones/17/rotation = Quaternion(-0.039097883, 0.20026514, 0.7455984, 0.63438815)
-bones/18/rotation = Quaternion(0.14612909, 0.013717871, -0.22416219, 0.96343625)
-bones/19/rotation = Quaternion(0.035604935, -0.1233609, 0.78480494, 0.60629666)
-bones/20/rotation = Quaternion(0.5477912, 0.4841323, 0.5031497, -0.4608484)
-bones/21/rotation = Quaternion(0.16901043, 0.011935681, -0.3894671, 0.9053224)
-bones/22/rotation = Quaternion(-0.47291332, -0.06556094, -0.01311877, 0.87856853)
-bones/24/rotation = Quaternion(0.5497366, 0.014129186, 0.7043795, -0.44882017)
-bones/25/rotation = Quaternion(0.5188136, -0.15964152, -0.31798208, 0.77732533)
-bones/26/rotation = Quaternion(-0.5122304, -0.0027320902, 0.4243058, 0.746711)
+bones/14/rotation = Quaternion(-0.009829998, -0.011782341, 0.25316954, 0.96730024)
+bones/15/rotation = Quaternion(0.48058152, -0.00954025, -0.26939577, 0.83449167)
+bones/16/rotation = Quaternion(-0.61047876, 0.0013655666, 0.4411653, 0.6577895)
+bones/17/rotation = Quaternion(-0.039097898, 0.20026515, 0.7455984, 0.63438815)
+bones/18/rotation = Quaternion(0.11716995, -0.005130069, -0.26713416, 0.9564959)
+bones/19/rotation = Quaternion(0.017351385, -0.14876361, 0.7738881, 0.6153581)
+bones/20/rotation = Quaternion(0.54779124, 0.48413232, 0.5031496, -0.46084836)
+bones/21/rotation = Quaternion(0.23803012, -0.007835986, -0.3610145, 0.9016367)
+bones/22/rotation = Quaternion(-0.5736346, -0.05492269, -0.0013688654, 0.8172668)
+bones/24/rotation = Quaternion(0.54583836, 0.024097579, 0.6861467, -0.48029423)
+bones/25/rotation = Quaternion(0.560319, -0.15034658, -0.31407675, 0.751528)
+bones/26/rotation = Quaternion(-0.5567053, 0.009205889, 0.47931919, 0.67841554)
 
 [editable path="gaki"]

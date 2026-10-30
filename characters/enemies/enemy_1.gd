@@ -16,6 +16,11 @@ extends CharacterBody3D
 @export var attack_cooldown: float = 0.8
 @export var hurt_duration: float = 0.25
 @export var anim_player: AnimationPlayer
+@export var patrol_speed: float = 1.5
+@export var alert_duration: float = 0.0
+@export var attack_hit_start: float = 0.0
+@export var attack_hit_end: float = 0.4
+@export var run_anim_speed: float = 1.0
 
 @export_group("Knockback")
 @export var knockback_force: float = 9.0
@@ -80,9 +85,9 @@ func face_toward(point: Vector3) -> void:
 		return
 	rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), LERP_VAL)
 
-func play_anim(anim: StringName, blend: float = 0.15) -> void:
+func play_anim(anim: StringName, blend: float = 0.15, speed: float = 1.0) -> void:
 	if anim_player != null and anim_player.has_animation(anim):
-		anim_player.play(anim, blend)
+		anim_player.play(anim, blend, speed)
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
