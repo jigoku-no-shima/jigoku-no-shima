@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://b3vv3ggg85s6q"]
+
+[ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_j7i0v"]
+[ext_resource type="PackedScene" uid="uid://dw2x73bmqs6hg" path="res://characters/enemies/boss/Boss.glb" id="2_opu11"]
+[ext_resource type="Script" uid="uid://b2c0a4qutaw0h" path="res://characters/enemies/boss/boss.gd" id="2_rohoe"]
+[ext_resource type="Resource" uid="uid://pbgde57p82ia" path="res://characters/enemies/boss/boss_stats.tres" id="2_uhwqo"]
+[ext_resource type="Script" uid="uid://c5jwltgxb867w" path="res://characters/enemies/boss/boss_chase_state.gd" id="4_fi2ex"]
+[ext_resource type="Script" uid="uid://dvgp34rlsnt8y" path="res://characters/enemies/boss/boss_charge_state.gd" id="5_u1ecq"]
+[ext_resource type="Script" uid="uid://caydoo8jgb264" path="res://characters/enemies/boss/boss_retreat_state.gd" id="6_duhj2"]
+
+[node name="Boss" unique_id=342421787 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_j7i0v")]
+script = ExtResource("2_rohoe")
+scratch_duration = 0.5
+scratch_hit_start = 0.22
+scratch_hit_end = 0.47
+upper_duration = 0.583
+upper_hit_start = 0.34
+upper_hit_end = 0.48
+charge_range = 6.0
+charge_cooldown = 5.0
+charge_speed = 5.0
+charge_duration = 2.0
+charge_hit_start = 0.1
+charge_hit_end = 2.0
+hits_before_retreat = 3
+retreat_duration = 2.0
+retreat_speed = 4.0
+attack_range = 2.0
+attack_cooldown = 0.6
+hurt_duration = 0.0
+anim_player = NodePath("Boss/AnimationPlayer")
+patrol_speed = 2.0
+stun_duration = 2.0
+walk_anim = &"run"
+knockback_force = 0.0
+death_pop_delay = 0.5
+
+[node name="character2" parent="." index="0" unique_id=1185948977]
+visible = false
+
+[node name="StatsComponent" parent="." index="2" unique_id=1682929582]
+base_stats = ExtResource("2_uhwqo")
+
+[node name="Chase" parent="StateMachine" parent_id_path=PackedInt32Array(152406274) index="1" unique_id=2144682807]
+script = ExtResource("4_fi2ex")
+
+[node name="Charge" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(152406274) index="8" unique_id=1917980424]
+script = ExtResource("5_u1ecq")
+
+[node name="Retreat" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(152406274) index="9" unique_id=1765481977]
+script = ExtResource("6_duhj2")
+
+[node name="Boss" parent="." index="7" unique_id=1942975106 instance=ExtResource("2_opu11")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Boss/Armature" parent_id_path=PackedInt32Array(1942975106, 1887132886) index="0" unique_id=1357452014]
+bones/0/rotation = Quaternion(0.047106937, 1.18896025e-07, -8.636721e-09, 0.9988899)
+bones/1/rotation = Quaternion(0.019637344, -1.0628966e-14, 4.6819078e-09, 0.9998072)
+bones/2/rotation = Quaternion(-0.293107, -0.66356426, -0.65928686, 0.19776681)
+bones/3/rotation = Quaternion(-0.019992279, -0.004314071, -0.290576, 0.9566334)
+bones/4/rotation = Quaternion(-0.000115481205, 0.14464341, 0.98948383, 0.00024266585)
+bones/5/rotation = Quaternion(-0.0020930958, -7.372242e-06, 1.2298009e-05, 0.9999978)
+bones/6/rotation = Quaternion(0.60987204, 4.847214e-06, 0.00024429162, 0.7924999)
+bones/7/rotation = Quaternion(-0.23733139, 0.66503143, 0.67949826, 0.19922137)
+bones/8/rotation = Quaternion(-0.019992268, 0.004314069, 0.290576, 0.9566333)
+bones/9/rotation = Quaternion(-0.0002835367, -0.10152513, 0.9948317, -0.0015853541)
+bones/10/rotation = Quaternion(-0.49822232, 6.39225e-06, -0.0029272751, 0.8670445)
+bones/11/rotation = Quaternion(0.53294533, 0.0006356271, 0.0015491901, 0.8461481)
+
+[editable path="Boss"]

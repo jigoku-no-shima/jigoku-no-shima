@@ -22,6 +22,8 @@ extends CharacterBody3D
 @export var attack_hit_end: float = 0.4
 @export var run_anim_speed: float = 1.0
 @export var stun_duration: float = 1.0
+@export var walk_anim: StringName = &"walk"
+@export var attack_anim: StringName = &"attack"
 
 @export_group("Knockback")
 @export var knockback_force: float = 9.0

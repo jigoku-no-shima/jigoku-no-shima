@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://c0x5wu46vwym7" path="res://assets/3dMesh/grass_platform.glb" id="18_qpf8w"]
 [ext_resource type="PackedScene" uid="uid://yp7rbca34slv" path="res://assets/3dMesh/grass_Big_platform.glb" id="19_yjx64"]
 [ext_resource type="PackedScene" uid="uid://cnbiua7w4ofh0" path="res://characters/enemies/akaname/akaname.tscn" id="21_p5a4l"]
+[ext_resource type="PackedScene" uid="uid://b3vv3ggg85s6q" path="res://characters/enemies/boss/boss.tscn" id="22_8rgdl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -768,6 +769,9 @@ transform = Transform3D(-7.237465e-08, 0, 4.004992, 0, 8.877204, 0, -1.655739, 0
 
 [node name="Akaname" parent="." unique_id=12418304 instance=ExtResource("21_p5a4l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.470724, 0.049999952, -5.2347407)
+
+[node name="Boss" parent="." unique_id=632291404 instance=ExtResource("22_8rgdl")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 26.37432, 3.000309, -21.648308)
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]
