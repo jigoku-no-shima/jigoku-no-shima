@@ -21,6 +21,7 @@ extends CharacterBody3D
 @export var attack_hit_start: float = 0.0
 @export var attack_hit_end: float = 0.4
 @export var run_anim_speed: float = 1.0
+@export var stun_duration: float = 1.0
 
 @export_group("Knockback")
 @export var knockback_force: float = 9.0
@@ -39,6 +40,7 @@ func _ready() -> void:
 	add_to_group(LockOnComponent.GROUP)
 	stats.died.connect(_on_died)
 	hurtbox.hit_received.connect(_on_hit_received)
+	hitbox.hit_parried.connect(_on_hit_parried)
 	
 func get_player() -> Node3D:
 	if _player == null or not is_instance_valid(_player):
@@ -89,10 +91,17 @@ func play_anim(anim: StringName, blend: float = 0.15, speed: float = 1.0) -> voi
 	if anim_player != null and anim_player.has_animation(anim):
 		anim_player.play(anim, blend, speed)
 
+func has_anim(anim: StringName) -> bool:
+	return anim_player != null and anim_player.has_animation(anim)
+
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
 	if is_alive():
 		state_machine.change_state(&"Hurt")
+
+func _on_hit_parried(_by: HurtboxComponent) -> void:
+	if is_alive():
+		state_machine.change_state(&"Stunned")
 	
 func _on_died() -> void:
 	state_machine.change_state(&"Dead")

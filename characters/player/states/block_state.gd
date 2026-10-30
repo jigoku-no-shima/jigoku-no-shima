@@ -9,6 +9,7 @@ func exit() -> void:
 	actor.set_blocking(false)
 	
 func physics_update(delta: float) -> void:
+	actor.hurtbox.parry_active = actor.is_parry_open()
 	actor.apply_gravity(delta)
 	actor.apply_movement(actor.get_move_direction(), actor.block_speed)
 	actor.update_run_blend()

@@ -11,6 +11,7 @@ anim_player = NodePath("akaname/AnimationPlayer")
 patrol_speed = 1.0
 attack_hit_start = 0.47
 attack_hit_end = 0.96
+stun_duration = 2.0
 death_pop_delay = 1.0
 
 [node name="character2" parent="." index="0" unique_id=1185948977]

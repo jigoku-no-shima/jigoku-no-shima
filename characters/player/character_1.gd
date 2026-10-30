@@ -63,6 +63,7 @@ var is_blocking: bool = false
 var _block_tween: Tween
 var _death_audio: AudioStreamPlayer
 var _hurt_audio: AudioStreamPlayer
+var _block_started_msec: int = 0
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -70,6 +71,7 @@ func _ready() -> void:
 	_spawn_facing = Vector3(armature.rotation.y, spring_arm_pivot.rotation.y, spring_arm.rotation.x)
 	hurtbox.hit_received.connect(_on_hit_received)
 	hitbox.hit_landed.connect(_on_hit_landed)
+	hurtbox.parried.connect(_on_parried)
 	stats.died.connect(_on_died)
 	_hold_point = get_node_or_null(^"Armature/HoldPoint")
 	if _hold_point == null:
@@ -262,11 +264,27 @@ func play_attack() -> void:
 
 func set_blocking(on: bool)-> void:
 	is_blocking = on
+	if on:
+		_block_started_msec = Time.get_ticks_msec()
+	hurtbox.parry_active = is_parry_open()
 	hurtbox.damage_multiplier = block_damage_multiplier if on else 1.0
 	if _block_tween != null:
 		_block_tween.kill()
 	_block_tween = create_tween()
 	_block_tween.tween_property(anim_tree, "parameters/Block/blend_amount", 1.0 if on else 0.0, block_blend_time)
+
+func parry_window() -> float:
+	var item: EquipmentData = equipment.get_equipped(&"left_hand")
+	return item.parry_window if item != null else 0.0
+	
+func is_parry_open() -> bool:
+	if not is_blocking:
+		return false
+	var held: float = (Time.get_ticks_msec() - _block_started_msec) / 1000.0
+	return held <= parry_window()
+	
+func _on_parried(_source_position: Vector3) -> void:
+	print("%s parried!" % name)
 
 func play_hurt() -> void:
 	anim_tree.set("parameters/Hurt/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
