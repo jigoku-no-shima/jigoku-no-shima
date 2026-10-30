@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bdvg1p8ktvswu" path="res://characters/player/character_1.tscn" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://bb6c0xqic88i8" path="res://levels/world/world.gd" id="1_le7ry"]
 [ext_resource type="MeshLibrary" uid="uid://d3dgpw6uiq1hm" path="res://levels/tilesets/indoor/indoor_tileset.tres" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://d2uu1cjchoi0f" path="res://characters/enemies/akaname/akaname.glb" id="2_k4gs0"]
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="3_b8p08"]
 [ext_resource type="PackedScene" uid="uid://dmmbw2eu8dwjn" path="res://characters/npcs/npc.tscn" id="4_8gvdk"]
 [ext_resource type="PackedScene" uid="uid://cgq4b1d86v40s" path="res://ui/hud/hud.tscn" id="5_h0il2"]
@@ -19,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://vqk6hvpi85eq" path="res://assets/3dMesh/mountain_demo.glb" id="17_qb57a"]
 [ext_resource type="PackedScene" uid="uid://c0x5wu46vwym7" path="res://assets/3dMesh/grass_platform.glb" id="18_qpf8w"]
 [ext_resource type="PackedScene" uid="uid://yp7rbca34slv" path="res://assets/3dMesh/grass_Big_platform.glb" id="19_yjx64"]
+[ext_resource type="PackedScene" uid="uid://cnbiua7w4ofh0" path="res://characters/enemies/akaname/akaname.tscn" id="21_p5a4l"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -282,6 +284,9 @@ mesh = SubResource("PlaneMesh_3t8gh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=1144962566]
 shape = SubResource("ConcavePolygonShape3D_tlwt5")
+
+[node name="akaname" parent="Ground" unique_id=1152103607 instance=ExtResource("2_k4gs0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.66074, 0.05000019, -6.8712206)
 
 [node name="character1" parent="." unique_id=1738031119 instance=ExtResource("1_f3sb7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1392529, 0, 0)
@@ -760,6 +765,9 @@ transform = Transform3D(-4.053127e-08, 0, 1.0073473, 0, 1.604013, 0, -0.92724746
 
 [node name="grass_Big24" parent="Platforms" unique_id=1114979398 instance=ExtResource("19_yjx64")]
 transform = Transform3D(-7.237465e-08, 0, 4.004992, 0, 8.877204, 0, -1.655739, 0, -1.7506375e-07, -78.85523, -0.4453776, -11.342148)
+
+[node name="Akaname" parent="." unique_id=12418304 instance=ExtResource("21_p5a4l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.470724, 0.049999952, -5.2347407)
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]
