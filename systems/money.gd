@@ -2,6 +2,9 @@ extends Node
 
 signal balance_changed(new_balance: int)
 
+## Coins a new game starts with
+const START_BALANCE := 100
+
 var _balance: int = 0
 
 var balance: int:
@@ -48,5 +51,6 @@ func set_balance(value: int) -> void:
 func save_state() -> Dictionary:
 	return {"balance": _balance}
 
+## New Game passes {}, so no balance means a fresh start
 func load_state(data: Dictionary) -> void:
-	set_balance(int(data.get("balance", 0)))
+	set_balance(int(data.get("balance", START_BALANCE)))

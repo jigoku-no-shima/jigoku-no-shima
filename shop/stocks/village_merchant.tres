@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="ShopStock" format=3 uid="uid://bxmya7c6a14ar"]
+
+[ext_resource type="Script" uid="uid://ck32r4icbl8vp" path="res://shop/stock_entry.gd" id="1_mym07"]
+[ext_resource type="Script" uid="uid://c3l5wi7hsb6h0" path="res://shop/shop_stock.gd" id="2_7javw"]
+
+[sub_resource type="Resource" id="Resource_m471y"]
+script = ExtResource("1_mym07")
+item_id = &"torch"
+price = 5
+
+[sub_resource type="Resource" id="Resource_6nvaq"]
+script = ExtResource("1_mym07")
+item_id = &"hat"
+price = 15
+
+[sub_resource type="Resource" id="Resource_0og3s"]
+script = ExtResource("1_mym07")
+item_id = &"sword"
+price = 20
+
+[sub_resource type="Resource" id="Resource_nh41y"]
+script = ExtResource("1_mym07")
+item_id = &"shield"
+price = 25
+
+[sub_resource type="Resource" id="Resource_wto85"]
+script = ExtResource("1_mym07")
+item_id = &"axe"
+price = 35
+
+[sub_resource type="Resource" id="Resource_ucqgs"]
+script = ExtResource("1_mym07")
+item_id = &"torch"
+price = 15
+
+[sub_resource type="Resource" id="Resource_npo2f"]
+script = ExtResource("1_mym07")
+item_id = &"hat"
+price = 40
+
+[sub_resource type="Resource" id="Resource_68hei"]
+script = ExtResource("1_mym07")
+item_id = &"sword"
+price = 50
+
+[sub_resource type="Resource" id="Resource_rg47y"]
+script = ExtResource("1_mym07")
+item_id = &"shield"
+price = 60
+
+[sub_resource type="Resource" id="Resource_0kbt8"]
+script = ExtResource("1_mym07")
+item_id = &"axe"
+price = 90
+limit = 1
+
+[resource]
+script = ExtResource("2_7javw")
+id = &"village_merchant"
+sells = Array[ExtResource("1_mym07")]([SubResource("Resource_ucqgs"), SubResource("Resource_npo2f"), SubResource("Resource_68hei"), SubResource("Resource_rg47y"), SubResource("Resource_0kbt8")])
+buys = Array[ExtResource("1_mym07")]([SubResource("Resource_m471y"), SubResource("Resource_6nvaq"), SubResource("Resource_0og3s"), SubResource("Resource_nh41y"), SubResource("Resource_wto85")])
