@@ -55,6 +55,8 @@ const MOUSE_SENSITIVITY := 0.005
 const PITCH_LIMIT := PI/4
 const CAMERA_RADIUS := 0.2
 const CAMERA_EASE := 6.0
+const STICK_LOOK_SPEED := 3.0
+const STICK_DEADZONE := 0.2
 
 var _spawn_position: Vector3
 var _spawn_facing: Vector3
@@ -69,6 +71,7 @@ var _block_started_msec: int = 0
 var _arm_length: float = 0.0
 var _shoulder: float = 0.0
 var _camera_query: PhysicsShapeQueryParameters3D
+var _look_stick: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -104,13 +107,38 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quit"):
 		get_tree().quit()
 
+	if event is InputEventJoypadMotion:
+		_read_look_stick(event as InputEventJoypadMotion)
+
 	if is_talking:
 		return
 
 	if event is InputEventMouseMotion and not lock_on.is_locked():
-		spring_arm_pivot.rotate_y(-event.screen_relative.x * MOUSE_SENSITIVITY)
-		spring_arm.rotate_x(-event.screen_relative.y * MOUSE_SENSITIVITY)
-		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PITCH_LIMIT, PITCH_LIMIT)
+		_turn_camera(-event.screen_relative.x * MOUSE_SENSITIVITY, -event.screen_relative.y * MOUSE_SENSITIVITY)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		_look_stick = Vector2.ZERO
+
+func _process(delta: float) -> void:
+	if is_talking or lock_on.is_locked():
+		return
+	var push := _look_stick.length()
+	if push < STICK_DEADZONE:
+		return
+	var turn := _look_stick / push * inverse_lerp(STICK_DEADZONE, 1.0, minf(push, 1.0)) * STICK_LOOK_SPEED * delta
+	_turn_camera(-turn.x, -turn.y)
+
+func _read_look_stick(event: InputEventJoypadMotion) -> void:
+	if event.axis == JOY_AXIS_RIGHT_X:
+		_look_stick.x = event.axis_value
+	elif event.axis == JOY_AXIS_RIGHT_Y:
+		_look_stick.y = event.axis_value
+
+func _turn_camera(yaw: float, pitch: float) -> void:
+	spring_arm_pivot.rotate_y(yaw)
+	spring_arm.rotate_x(pitch)
+	spring_arm.rotation.x = clampf(spring_arm.rotation.x, -PITCH_LIMIT, PITCH_LIMIT)
 
 func _physics_process(delta: float) -> void:
 	_fit_camera(delta)
