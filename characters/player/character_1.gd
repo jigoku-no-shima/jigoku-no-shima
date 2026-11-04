@@ -78,11 +78,9 @@ func _ready() -> void:
 	_shoulder = camera.h_offset
 	var ball := SphereShape3D.new()
 	ball.radius = CAMERA_RADIUS
-	var exclude: Array[RID] = [get_rid()]
 	_camera_query = PhysicsShapeQueryParameters3D.new()
 	_camera_query.shape = ball
 	_camera_query.collision_mask = spring_arm.collision_mask
-	_camera_query.exclude = exclude
 	hurtbox.hit_received.connect(_on_hit_received)
 	hitbox.hit_landed.connect(_on_hit_landed)
 	hurtbox.parried.connect(_on_parried)
@@ -118,6 +116,7 @@ func _physics_process(delta: float) -> void:
 	_fit_camera(delta)
 
 func _fit_camera(delta: float) -> void:
+	_ignore_enemies()
 	var origin := spring_arm.global_position
 	var back := spring_arm.global_basis.z
 	var reach := _arm_length * _free_part(origin, back * _arm_length)
@@ -125,6 +124,16 @@ func _fit_camera(delta: float) -> void:
 	var eye := origin + back * spring_arm.spring_length
 	var side := _shoulder * _free_part(eye, spring_arm.global_basis.x * _shoulder)
 	camera.h_offset = _ease_camera(camera.h_offset, side, delta)
+
+func _ignore_enemies() -> void:
+	var ignore: Array[RID] = [get_rid()]
+	spring_arm.clear_excluded_objects()
+	for node in get_tree().get_nodes_in_group(LockOnComponent.GROUP):
+		var body := node as CollisionObject3D
+		if body != null:
+			ignore.append(body.get_rid())
+			spring_arm.add_excluded_object(body.get_rid())
+	_camera_query.exclude = ignore
 
 func _ease_camera(current: float, target: float, delta: float) -> float:
 	if absf(target) < absf(current):
