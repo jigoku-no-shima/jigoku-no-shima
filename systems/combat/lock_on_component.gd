@@ -6,32 +6,29 @@ signal target_changed(target: Node3D)
 const GROUP := &"lock_on_target"
 
 @export_group("Targeting")
-
 @export var lock_range: float = 12.0
 @export var break_range: float = 16.0
-@export var npc_item_lock_range: float = 4.0
-@export var npc_item_break_range: float = 6.0
 @export var acquire_angle_degrees: float = 60.0
-
 @export var lose_sight_time: float = 1.5
 @export_flags_3d_physics var sight_mask: int = 1
 @export var auto_retarget_on_kill: bool = true
-@export var enemies_take_over_lock: bool = true
+
+@export_group("Switching")
+@export var switch_mouse_distance: float = 80.0
+@export var switch_flick_time: float = 0.25
+@export var switch_stick_threshold: float = 0.6
+@export var switch_cooldown: float = 0.25
 
 @export_group("Camera")
 @export var camera_follow_speed: float = 10.0
 @export var camera_pitch_offset: float = -0.25
 
-@export_group("Assured Hit")
+@export_group("Attack Step")
 @export var strike_distance: float = 1.0
-@export var lunge_max_distance: float = 3.0
-# Push on locked items (like the cube) when hit. 
-# 0 = no push
-@export var item_hit_impulse: float = 1.5
+@export var step_max_distance: float = 0.75
 
 @export_group("Reticle")
-@export var reticle_color: Color = Color(1.0, 0.92, 0.7, 0.95)
-@export var reticle_enemy_color: Color = Color(1.0, 0.35, 0.3, 0.95)
+@export var reticle_color: Color = Color(1.0, 0.35, 0.3, 0.95)
 @export var reticle_size: float = 14.0
 
 var target: Node3D = null
@@ -39,7 +36,9 @@ var target: Node3D = null
 @onready var player: Player = get_parent() as Player
 
 var _unseen_time: float = 0.0
-var _target_is_enemy: bool = false
+var _switch_push: float = 0.0
+var _switch_wait: float = 0.0
+var _stick_centred: bool = true
 var _reticle_layer: CanvasLayer
 var _reticle: Control
 var _reticle_visible: bool = false
@@ -72,19 +71,45 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("lock_on"):
 		get_viewport().set_input_as_handled()
 		toggle()
+	elif is_locked():
+		_read_switch(event)
+
+func _read_switch(event: InputEvent) -> void:
+	var mouse := event as InputEventMouseMotion
+	if mouse != null:
+		_switch_push += mouse.screen_relative.x
+		if absf(_switch_push) >= switch_mouse_distance:
+			_switch(signf(_switch_push))
+		return
+	var stick := event as InputEventJoypadMotion
+	if stick == null or stick.axis != JOY_AXIS_RIGHT_X:
+		return
+	if absf(stick.axis_value) < switch_stick_threshold * 0.5:
+		_stick_centred = true
+	elif _stick_centred and absf(stick.axis_value) >= switch_stick_threshold:
+		_stick_centred = false
+		_switch(signf(stick.axis_value))
+
+func _switch(direction: float) -> void:
+	_switch_push = 0.0
+	if _switch_wait > 0.0:
+		return
+	var next := _find_side_target(direction)
+	if next != null:
+		_set_target(next)
+		_switch_wait = switch_cooldown
 
 func _physics_process(delta: float) -> void:
 	if get_tree().paused or not is_locked():
 		return
 	if not _is_lockable(target):
-		if _target_is_enemy and auto_retarget_on_kill:
-			_set_target(_find_nearest_enemy())
+		if auto_retarget_on_kill:
+			_set_target(_find_nearest_target())
 		else:
 			release()
 		return
 	var point := get_aim_point()
-	var max_distance := break_range if _target_is_enemy else npc_item_break_range
-	if player.global_position.distance_to(point) > max_distance:
+	if player.global_position.distance_to(point) > break_range:
 		release()
 		return
 	if _has_line_of_sight(target, point):
@@ -94,19 +119,15 @@ func _physics_process(delta: float) -> void:
 		if _unseen_time >= lose_sight_time:
 			release()
 			return
-	if player.is_talking:
-		return
-	if not _target_is_enemy and enemies_take_over_lock:
-		var enemy := _find_best_in_tier(true)
-		if enemy != null:
-			_set_target(enemy)
-			point = get_aim_point()
-	_steer_camera(point, delta)
+	if not player.is_talking:
+		_steer_camera(point, delta)
 
 func _process(delta: float) -> void:
 	if not player.is_node_ready():
 		return
 	_pulse_time += delta
+	_switch_wait = maxf(_switch_wait - delta, 0.0)
+	_switch_push = move_toward(_switch_push, 0.0, switch_mouse_distance / switch_flick_time * delta)
 	var show: bool = is_locked() and not get_tree().paused and not Dialogue.active \
 			and player.camera.current
 	if show:
@@ -130,91 +151,81 @@ func aim_point_of(node: Node3D) -> Vector3:
 			return child.global_position
 	return node.global_position + Vector3.UP * 0.5
 
-# Flat velocity that closes the gap to target
-# Zero if not locked or the target can't be hit
-func lunge_velocity(windup: float) -> Vector3:
-	if not is_locked() or windup <= 0.0 or not _is_hittable(target):
+func step_velocity(windup: float) -> Vector3:
+	if not is_locked() or windup <= 0.0:
 		return Vector3.ZERO
 	var to := target.global_position - player.global_position
 	to.y = 0.0
-	var gap := clampf(to.length() - strike_distance, 0.0, lunge_max_distance)
-	if gap <= 0.0:
+	var gap := to.length() - strike_distance
+	if gap <= 0.0 or gap > step_max_distance:
 		return Vector3.ZERO
 	return to.normalized() * (gap / windup)
-
-func land_assured_hit(hitbox: HitboxComponent) -> void:
-	if not is_locked():
-		return
-	var hurtbox := _find_hurtbox(target)
-	if hurtbox != null:
-		hitbox.strike(hurtbox)
-		return
-	var body := target as RigidBody3D
-	if body != null and item_hit_impulse > 0.0:
-		var direction := body.global_position - player.global_position
-		direction.y = 0.0
-		direction = direction.normalized()
-		body.apply_central_impulse((direction + Vector3.UP * 0.5) * item_hit_impulse)
-		hitbox.hit_landed.emit(direction, false)
 
 func _set_target(new_target: Node3D) -> void:
 	if new_target == target:
 		return
 	target = new_target
-	_target_is_enemy = target != null and _find_hurtbox(target) != null
 	_unseen_time = 0.0
+	_switch_push = 0.0
 	target_changed.emit(target)
 
-func _find_nearest_enemy() -> Node3D:
-	var best: Node3D = null
-	var best_distance := INF
-	for node in get_tree().get_nodes_in_group(GROUP):
-		var candidate := node as Node3D
-		if candidate == null or not _is_lockable(candidate) or _find_hurtbox(candidate) == null:
-			continue
-		var point := aim_point_of(candidate)
-		var distance := player.global_position.distance_to(point)
-		if distance > lock_range or distance >= best_distance:
-			continue
-		if not _has_line_of_sight(candidate, point):
-			continue
-		best_distance = distance
-		best = candidate
-	return best
-
-## Enemies always win. NPCs and items are only picked when no enemy is lockable
 func _find_best_target() -> Node3D:
-	var enemy := _find_best_in_tier(true)
-	return enemy if enemy != null else _find_best_in_tier(false)
-
-func _find_best_in_tier(enemies: bool) -> Node3D:
 	var camera := player.camera
-	var camera_forward := -camera.global_basis.z
+	var forward := -camera.global_basis.z
 	var max_angle := deg_to_rad(acquire_angle_degrees)
-	var reach := lock_range if enemies else npc_item_lock_range
 	var best: Node3D = null
 	var best_score := INF
-	for node in get_tree().get_nodes_in_group(GROUP):
-		var candidate := node as Node3D
-		if candidate == null or not _is_lockable(candidate):
-			continue
-		if (_find_hurtbox(candidate) != null) != enemies:
-			continue
+	for candidate in _lockable_in_range():
 		var point := aim_point_of(candidate)
-		var distance := player.global_position.distance_to(point)
-		if distance > reach:
-			continue
-		if not _has_line_of_sight(candidate, point):
-			continue
-		var angle := camera_forward.angle_to(point - camera.global_position)
+		var angle := forward.angle_to(point - camera.global_position)
 		# Lower is better. Off-screen targets still count, but only if nothing is in view
-		var score := angle / max_angle + distance / reach
+		var score := angle / max_angle + player.global_position.distance_to(point) / lock_range
 		if angle > max_angle:
 			score += 10.0
 		if score < best_score:
 			best_score = score
 			best = candidate
 	return best
+
+func _find_nearest_target() -> Node3D:
+	var best: Node3D = null
+	var best_distance := INF
+	for candidate in _lockable_in_range():
+		var distance := player.global_position.distance_to(aim_point_of(candidate))
+		if distance < best_distance:
+			best_distance = distance
+			best = candidate
+	return best
+
+func _find_side_target(direction: float) -> Node3D:
+	var from_angle := _view_angle(get_aim_point())
+	var best: Node3D = null
+	var best_turn := INF
+	for candidate in _lockable_in_range():
+		if candidate == target:
+			continue
+		var turn := (_view_angle(aim_point_of(candidate)) - from_angle) * direction
+		if turn > 0.0 and turn < best_turn:
+			best_turn = turn
+			best = candidate
+	return best
+
+func _view_angle(point: Vector3) -> float:
+	var camera := player.camera
+	var right := camera.global_basis.x
+	var to := point - camera.global_position
+	return atan2(to.dot(right), to.dot(Vector3.UP.cross(right)))
+
+func _lockable_in_range() -> Array[Node3D]:
+	var found: Array[Node3D] = []
+	for node in get_tree().get_nodes_in_group(GROUP):
+		var candidate := node as Node3D
+		if candidate == null or not _is_lockable(candidate):
+			continue
+		var point := aim_point_of(candidate)
+		if player.global_position.distance_to(point) <= lock_range and _has_line_of_sight(candidate, point):
+			found.append(candidate)
+	return found
 
 func _is_lockable(node: Node3D) -> bool:
 	if not is_instance_valid(node) or node.is_queued_for_deletion() or not node.is_inside_tree():
@@ -224,16 +235,6 @@ func _is_lockable(node: Node3D) -> bool:
 	if node.has_method(&"can_be_locked_on") and not node.can_be_locked_on():
 		return false
 	return true
-
-func _is_hittable(node: Node3D) -> bool:
-	return _find_hurtbox(node) != null or (node is RigidBody3D and item_hit_impulse > 0.0)
-
-func _find_hurtbox(node: Node3D) -> HurtboxComponent:
-	for child in node.get_children():
-		var hurtbox := child as HurtboxComponent
-		if hurtbox != null and hurtbox.monitorable and hurtbox.stats.current_health > 0.0:
-			return hurtbox
-	return null
 
 func _has_line_of_sight(node: Node3D, point: Vector3) -> bool:
 	var exclude: Array[RID] = [player.get_rid()]
@@ -251,7 +252,7 @@ func _has_line_of_sight(node: Node3D, point: Vector3) -> bool:
 			continue
 		return false
 	return true
-	
+
 func _steer_camera(point: Vector3, delta: float) -> void:
 	var pivot := player.spring_arm_pivot
 	var arm := player.spring_arm
@@ -279,12 +280,11 @@ func _build_reticle() -> void:
 func _draw_reticle() -> void:
 	if not _reticle_visible:
 		return
-	var color := reticle_enemy_color if _find_hurtbox(target) != null else reticle_color
-	var shadow := Color(0.0, 0.0, 0.0, color.a * 0.45)
+	var shadow := Color(0.0, 0.0, 0.0, reticle_color.a * 0.45)
 	var r := reticle_size * (1.0 + 0.08 * sin(_pulse_time * 6.0))
 	var p := _reticle_pos
 	var diamond := PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0), p + Vector2(0, -r)])
 	_reticle.draw_polyline(diamond, shadow, 4.0, true)
-	_reticle.draw_polyline(diamond, color, 2.0, true)
+	_reticle.draw_polyline(diamond, reticle_color, 2.0, true)
 	_reticle.draw_circle(p, 3.0, shadow)
-	_reticle.draw_circle(p, 2.0, color)
+	_reticle.draw_circle(p, 2.0, reticle_color)

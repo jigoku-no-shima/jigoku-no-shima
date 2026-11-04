@@ -4,7 +4,7 @@ var _time_left: float = 0.0
 var _queued: bool = false
 var _hit_started: bool = false
 var _hit_ended: bool = false
-var _lunge: Vector3 = Vector3.ZERO
+var _step: Vector3 = Vector3.ZERO
 
 func enter(_previous_state: State) -> void:
 	_start_swing()
@@ -16,9 +16,13 @@ func handle_input(event: InputEvent) -> void:
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	var elapsed: float = actor.attack_duration - _time_left
-	if _lunge != Vector3.ZERO and elapsed < actor.attack_hit_start:
-		actor.velocity.x = _lunge.x
-		actor.velocity.z = _lunge.z
+	if _step != Vector3.ZERO and elapsed >= actor.attack_hit_start:
+		_step = Vector3.ZERO
+		actor.velocity.x = 0.0
+		actor.velocity.z = 0.0
+	if _step != Vector3.ZERO:
+		actor.velocity.x = _step.x
+		actor.velocity.z = _step.z
 	else:
 		actor.apply_movement(Vector3.ZERO, actor.walk_speed)
 	actor.update_run_blend()
@@ -31,8 +35,6 @@ func physics_update(delta: float) -> void:
 		actor.hitbox.activate()
 		if actor.is_armed():
 			actor.slash_effect.play()
-		# Locked on: the hit lands no matter what the hitbox is touching
-		actor.lock_on.land_assured_hit(actor.hitbox)
 	if _hit_started and not _hit_ended and elapsed >= actor.attack_hit_end:
 		_hit_ended = true
 		actor.hitbox.deactivate()
@@ -44,14 +46,14 @@ func physics_update(delta: float) -> void:
 
 func exit() -> void:
 	actor.hitbox.deactivate()
-	_lunge = Vector3.ZERO
+	_step = Vector3.ZERO
 
 func _start_swing() -> void:
 	if actor.lock_on.is_locked():
 		actor.armature.rotation.y = actor.yaw_toward(actor.lock_on.get_aim_point())
 	else:
 		actor.armature.rotation.y = actor.spring_arm_pivot.rotation.y
-	_lunge = actor.lock_on.lunge_velocity(actor.attack_hit_start)
+	_step = actor.lock_on.step_velocity(actor.attack_hit_start)
 	actor.play_attack()
 	_time_left = actor.attack_duration
 	_queued = false

@@ -76,7 +76,6 @@ var _heard_conversation: bool = false
 var _mission_talk: bool = false
 
 func _ready() -> void:
-	add_to_group(LockOnComponent.GROUP)
 	home_position = global_position
 	home_yaw = rotation.y
 	if accepted_item_id != &"" and not Items.exists(accepted_item_id):
