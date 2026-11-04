@@ -116,6 +116,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7697315, 0)
 spring_length = 3.0
 
 [node name="Camera3D" type="Camera3D" parent="SpringArmPivot/SpringArm3D" index="0" unique_id=1105388876]
+transform = Transform3D(1, 0, 0, 0, 0.99280864, 0.11971221, 0, -0.11971221, 0.99280864, 0, 0, 0)
+h_offset = 0.5
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="4" unique_id=573575354]
 tree_root = SubResource("AnimationNodeBlendTree_3t8gh")

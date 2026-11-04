@@ -53,6 +53,8 @@ signal equipped_changed(hand: StringName, item_id: StringName)
 const LERP_VAL := 0.15
 const MOUSE_SENSITIVITY := 0.005
 const PITCH_LIMIT := PI/4
+const CAMERA_RADIUS := 0.2
+const CAMERA_EASE := 6.0
 
 var _spawn_position: Vector3
 var _spawn_facing: Vector3
@@ -64,11 +66,23 @@ var _block_tween: Tween
 var _death_audio: AudioStreamPlayer
 var _hurt_audio: AudioStreamPlayer
 var _block_started_msec: int = 0
+var _arm_length: float = 0.0
+var _shoulder: float = 0.0
+var _camera_query: PhysicsShapeQueryParameters3D
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	_spawn_position = global_position
 	_spawn_facing = Vector3(armature.rotation.y, spring_arm_pivot.rotation.y, spring_arm.rotation.x)
+	_arm_length = spring_arm.spring_length
+	_shoulder = camera.h_offset
+	var ball := SphereShape3D.new()
+	ball.radius = CAMERA_RADIUS
+	var exclude: Array[RID] = [get_rid()]
+	_camera_query = PhysicsShapeQueryParameters3D.new()
+	_camera_query.shape = ball
+	_camera_query.collision_mask = spring_arm.collision_mask
+	_camera_query.exclude = exclude
 	hurtbox.hit_received.connect(_on_hit_received)
 	hitbox.hit_landed.connect(_on_hit_landed)
 	hurtbox.parried.connect(_on_parried)
@@ -99,6 +113,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		spring_arm_pivot.rotate_y(-event.screen_relative.x * MOUSE_SENSITIVITY)
 		spring_arm.rotate_x(-event.screen_relative.y * MOUSE_SENSITIVITY)
 		spring_arm.rotation.x = clamp(spring_arm.rotation.x, -PITCH_LIMIT, PITCH_LIMIT)
+
+func _physics_process(delta: float) -> void:
+	_fit_camera(delta)
+
+func _fit_camera(delta: float) -> void:
+	var origin := spring_arm.global_position
+	var back := spring_arm.global_basis.z
+	var reach := _arm_length * _free_part(origin, back * _arm_length)
+	spring_arm.spring_length = _ease_camera(spring_arm.spring_length, reach, delta)
+	var eye := origin + back * spring_arm.spring_length
+	var side := _shoulder * _free_part(eye, spring_arm.global_basis.x * _shoulder)
+	camera.h_offset = _ease_camera(camera.h_offset, side, delta)
+
+func _ease_camera(current: float, target: float, delta: float) -> float:
+	if absf(target) < absf(current):
+		return target
+	return lerpf(current, target, 1.0 - exp(-CAMERA_EASE * delta))
+
+func _free_part(from: Vector3, motion: Vector3) -> float:
+	_camera_query.transform = Transform3D(Basis.IDENTITY, from)
+	_camera_query.motion = motion
+	return get_world_3d().direct_space_state.cast_motion(_camera_query)[0]
 
 func enter_dialogue() -> void:
 	is_talking = true

@@ -258,7 +258,7 @@ func _steer_camera(point: Vector3, delta: float) -> void:
 	var weight := 1.0 - exp(-camera_follow_speed * delta)
 	# Work in the player's local space, same space the pivot rotates in
 	var local := player.global_transform.affine_inverse() * point
-	var origin := player.global_transform.affine_inverse() * arm.global_position
+	var origin := player.global_transform.affine_inverse() * (arm.global_position + arm.global_basis.x * player.camera.h_offset)
 	var to := local - origin
 	var flat := Vector2(to.x, to.z).length()
 	if flat > 0.3:
