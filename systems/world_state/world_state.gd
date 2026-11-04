@@ -1,0 +1,92 @@
+extends Node
+
+var _npcs: Dictionary[String, NPC] = {}
+var _items: Dictionary[String, CarryItem] = {}
+var _gone: Array[String] = []
+
+func _ready() -> void:
+	var game := get_parent()
+	for node in game.find_children("*", "CharacterBody3D", true, false):
+		var npc := node as NPC
+		if npc != null:
+			_npcs[String(game.get_path_to(npc))] = npc
+	for node in game.find_children("*", "RigidBody3D", true, false):
+		var item := node as CarryItem
+		if item != null:
+			var key := String(game.get_path_to(item))
+			_items[key] = item
+			item.delivered.connect(_on_delivered.bind(key))
+	Save.register("world", self)
+
+func save_state() -> Dictionary:
+	var npcs := {}
+	for key in _npcs:
+		npcs[key] = _npcs[key].save_state()
+	var items := {}
+	for key in _items:
+		var item := _items[key]
+		var at := item.global_position
+		var turn := item.global_rotation
+		items[key] = {
+			"position": [at.x, at.y, at.z],
+			"rotation": [turn.x, turn.y, turn.z],
+			"held": item.is_held,
+		}
+	return {"npcs": npcs, "items": items, "gone": _gone}
+
+func load_state(data: Dictionary) -> void:
+	var npcs: Dictionary = _part(data, "npcs", {})
+	_report_unknown(npcs, _npcs, "NPC")
+	for key in _npcs:
+		_npcs[key].load_state(_part(npcs, key, {}))
+	for key in _part(data, "gone", []):
+		var id := str(key)
+		if _items.has(id):
+			_items[id].queue_free()
+			_items.erase(id)
+			_gone.append(id)
+		elif not _gone.has(id):
+			push_error("WorldState: no carry item at %s, so it is not removed" % id)
+	var items: Dictionary = _part(data, "items", {})
+	_report_unknown(items, _items, "carry item")
+	var player := get_tree().get_first_node_in_group("player") as Player
+	for key in _items:
+		if items.has(key):
+			_place(_items[key], _part(items, key, {}), player)
+
+func _on_delivered(_receiver: Node3D, key: String) -> void:
+	_items.erase(key)
+	_gone.append(key)
+
+func _place(item: CarryItem, spot: Dictionary, player: Player) -> void:
+	var at := _vector(spot, "position", item.global_position)
+	var turn := _vector(spot, "rotation", item.global_rotation)
+	item.linear_velocity = Vector3.ZERO
+	item.angular_velocity = Vector3.ZERO
+	item.global_transform = Transform3D(Basis.from_euler(turn), at)
+	if spot.get("held", false) == true and player != null:
+		player.pick_up(item)
+
+func _report_unknown(saved: Dictionary, known: Dictionary, what: String) -> void:
+	for key in saved:
+		if not known.has(key):
+			push_error("WorldState: no %s at %s, its saved state is dropped" % [what, key])
+
+func _part(data: Dictionary, key: Variant, fallback: Variant) -> Variant:
+	var value: Variant = data.get(key, fallback)
+	if typeof(value) != typeof(fallback):
+		push_error("WorldState: saved %s has the wrong type, using default" % key)
+		return fallback
+	return value
+
+func _vector(spot: Dictionary, key: String, fallback: Vector3) -> Vector3:
+	if not spot.has(key):
+		return fallback
+	var saved: Variant = spot[key]
+	if not (saved is Array and saved.size() == 3 and saved.all(_is_number)):
+		push_error("WorldState: saved %s is not three numbers, using default" % key)
+		return fallback
+	return Vector3(saved[0], saved[1], saved[2])
+
+func _is_number(value: Variant) -> bool:
+	return value is float or value is int

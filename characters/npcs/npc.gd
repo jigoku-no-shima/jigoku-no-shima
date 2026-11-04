@@ -308,3 +308,10 @@ func _open_shop() -> void:
 func _handle_item_choice(index: int) -> void:
 	item_received.emit(_received_item_id, index)
 	_received_item_id = &""
+
+func save_state() -> Dictionary:
+	return {"received_item": has_received_item, "heard_conversation": _heard_conversation}
+
+func load_state(data: Dictionary) -> void:
+	has_received_item = data.get("received_item", false) == true
+	_heard_conversation = data.get("heard_conversation", false) == true

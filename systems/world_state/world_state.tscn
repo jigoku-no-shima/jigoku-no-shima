@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bgbeoi4gsualj"]
+
+[ext_resource type="Script" uid="uid://f5fu6eqnrvlc" path="res://systems/world_state/world_state.gd" id="1_lonct"]
+
+[node name="WorldState" type="Node" unique_id=1518486660]
+script = ExtResource("1_lonct")
