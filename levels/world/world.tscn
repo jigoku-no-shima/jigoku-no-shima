@@ -197,9 +197,6 @@ size = Vector3(20.544403, 2.3217773, 25.998169)
 background_energy_multiplier = 0.05
 ambient_light_color = Color(0.12941177, 0, 0, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ajtct"]
-size = Vector3(3.1740723, 1.4082031, 2.2183838)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jlj7e"]
 albedo_color = Color(0.4745098, 0.32156864, 0.21960784, 1)
 
@@ -459,13 +456,8 @@ conversation = Array[String](["You're not from here. I can tell because you look
 repeat_line = "俺のちんちんは大きくない？"
 npc_id = &"hisako"
 
-[node name="BossMusicTrigger" type="Area3D" parent="." unique_id=541148441]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BossMusicTrigger" unique_id=1047598694]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.762743, 3.7167058, -1.3835852)
-shape = SubResource("BoxShape3D_ajtct")
-
 [node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=1236125304]
+process_mode = 3
 stream = ExtResource("10_4o0xk")
 volume_db = 0.149
 bus = &"Music"
@@ -1159,6 +1151,5 @@ transform = Transform3D(-0.61270124, 0, 0.09485352, 0, 0.62, 0, -0.09485352, 0, 
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]
-[connection signal="body_entered" from="BossMusicTrigger" to="." method="_on_boss_music_trigger_body_entered"]
 
 [editable path="NPC"]

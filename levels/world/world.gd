@@ -73,6 +73,8 @@ func _on_boss_trigger_room_body_entered(body: Node3D) -> void:
 		$WorldEnvironment.environment = $BossEnvironment.environment
 		$DirectionalLight3D.visible = false
 		$BossLight.visible = true
+		world_music.stop()
+		boss_music.play()
 
 
 func _on_boss_trigger_room_body_exited(body: Node3D) -> void:
@@ -80,13 +82,5 @@ func _on_boss_trigger_room_body_exited(body: Node3D) -> void:
 		$WorldEnvironment.environment = normal_environment
 		$DirectionalLight3D.visible = true
 		$BossLight.visible = false
-
-
-func _on_boss_music_trigger_body_entered(body: Node3D) -> void:
-	if body.name == "character1":
-		if boss_music.playing:
-			boss_music.stop()
-			world_music.play()
-		else:
-			world_music.stop()
-			boss_music.play()
+		boss_music.stop()
+		world_music.play()

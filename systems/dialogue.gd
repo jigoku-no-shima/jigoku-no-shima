@@ -15,8 +15,12 @@ var active: bool = false
 
 var _options: Array[String] = []
 var _selected: int = 0
+# Set when this box paused the game, so it never undoes another screen's pause
+var _paused_game: bool = false
 
 func _ready() -> void:
+	# Keep reading choice keys while the game is paused
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	panel.visible = false
 	prompt_panel.visible = false
 
@@ -55,10 +59,18 @@ func show_dialogue(prompt: String, options: Array[String], speaker: String = "")
 	_refresh()
 	panel.visible = true
 	active = true
+	# Freeze the world while talking, so enemies cannot attack
+	if not get_tree().paused:
+		get_tree().paused = true
+		_paused_game = true
 
+## Hide box then unpause, before any choice handler opens another screen
 func hide_dialogue() -> void:
 	panel.visible = false
 	active = false
+	if _paused_game:
+		_paused_game = false
+		get_tree().paused = false
 
 func _refresh() -> void:
 	var labels := option_box.get_children()
