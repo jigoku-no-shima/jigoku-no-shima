@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://cf3gb6rcj8kf1" path="res://assets/3dMesh/mountain_gray_platform.glb" id="26_pncmm"]
 [ext_resource type="PackedScene" uid="uid://c0xwilj1p5xpa" path="res://assets/3dMesh/mountain_blue.glb" id="28_48km8"]
 [ext_resource type="PackedScene" uid="uid://b2ee0gyy8pfuq" path="res://assets/3dMesh/mountain_blue_platform.glb" id="29_m0m1q"]
+[ext_resource type="PackedScene" uid="uid://b8kl164u125ns" path="res://shop/merchant.tscn" id="29_pncmm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -1152,6 +1153,9 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -30.501621, 4.2939787, 36.978
 
 [node name="Boss" parent="EnemyStack" unique_id=632291404 instance=ExtResource("22_8rgdl")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 26.37432, 3.000309, -21.648308)
+
+[node name="Genzo" parent="." unique_id=929435363 instance=ExtResource("29_pncmm")]
+transform = Transform3D(-0.61270124, 0, 0.09485352, 0, 0.62, 0, -0.09485352, 0, -0.61270124, -11.5, 0, -16.5)
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]
