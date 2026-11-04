@@ -18,7 +18,11 @@ func _ready() -> void:
 
 func _on_dialogue_closed(_index: int) -> void:
 	await get_tree().process_frame
-	_update_prompt()
+	# A choice can open a pausing screen, like the shop
+	while is_inside_tree() and get_tree().paused:
+		await get_tree().process_frame
+	if is_inside_tree():
+		_update_prompt()
 
 func _on_held_item_changed(item: CarryItem) -> void:
 	if item != null:
