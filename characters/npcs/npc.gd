@@ -47,11 +47,17 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export_group("Missions")
 @export var npc_id: StringName = &""
 
+@export_group("Shop")
+## Sold and bought when the player picks the Shop option
+@export var shop_stock: ShopStock
+
 @onready var dialogue_camera: Camera3D = $DialogueCamera
 @onready var state_machine: StateMachine = $StateMachine
 @onready var bubble: SpeechBubble = get_node_or_null(^"SpeechBubble") as SpeechBubble
 
 const lerp_value := 0.15
+## Option text that opens the shop
+const SHOP_OPTION := "Shop"
 
 var _player: Player
 var _talking: bool = false
@@ -75,6 +81,12 @@ func _ready() -> void:
 	home_yaw = rotation.y
 	if accepted_item_id != &"" and not Items.exists(accepted_item_id):
 		push_error("NPC: unknown accepted_item_id %s on %s" % [accepted_item_id, name])
+	if shop_stock != null and not options.has(SHOP_OPTION):
+		push_error("NPC: %s has a shop stock but no Shop option" % name)
+	elif shop_stock == null and options.has(SHOP_OPTION):
+		push_error("NPC: %s has a Shop option but no shop stock" % name)
+	if shop_stock != null and not conversation.is_empty():
+		push_error("NPC: %s has conversation lines, so its Shop option never shows" % name)
 
 func get_player() -> Node3D:
 	if _player == null or not is_instance_valid(_player):
@@ -284,6 +296,15 @@ func _handle_choice(index: int) -> void:
 		"No":
 			following = false
 			state_machine.change_state(&"Return")
+		SHOP_OPTION:
+			_open_shop()
+
+func _open_shop() -> void:
+	var shop := get_tree().get_first_node_in_group(&"shop")
+	if shop == null:
+		push_error("NPC: no shop in the scene for %s" % name)
+		return
+	shop.open(shop_stock, display_name, dialogue_camera)
 
 func _handle_item_choice(index: int) -> void:
 	item_received.emit(_received_item_id, index)
