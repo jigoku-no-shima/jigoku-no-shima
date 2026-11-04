@@ -84,3 +84,12 @@ func _on_boss_trigger_room_body_exited(body: Node3D) -> void:
 		$BossLight.visible = false
 		boss_music.stop()
 		world_music.play()
+
+
+func _on_kill_floor_body_entered(body: Node3D) -> void:
+	if body is CarryItem:
+		body.return_home.call_deferred()
+		return
+	var stats := body.get_node_or_null(^"StatsComponent") as StatsComponent
+	if stats != null:
+		stats.take_damage.call_deferred(stats.current_health)

@@ -271,6 +271,9 @@ size = Vector3(25.0088, 2.1004639, 0.1)
 [sub_resource type="BoxMesh" id="BoxMesh_8rgdl"]
 size = Vector3(4.934785, 2.1004639, 0.1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_pncmm"]
+size = Vector3(400, 2, 400)
+
 [node name="World" type="Node" unique_id=577348182]
 script = ExtResource("1_le7ry")
 
@@ -1149,7 +1152,14 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 26.37432, 3.000309, -21
 [node name="Genzo" parent="." unique_id=929435363 instance=ExtResource("29_pncmm")]
 transform = Transform3D(-0.61270124, 0, 0.09485352, 0, 0.62, 0, -0.09485352, 0, -0.61270124, -11.5, 0, -16.5)
 
+[node name="KillFloor" type="Area3D" parent="." unique_id=369414965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KillFloor" unique_id=355287263]
+shape = SubResource("BoxShape3D_pncmm")
+
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]
+[connection signal="body_entered" from="KillFloor" to="." method="_on_kill_floor_body_entered"]
 
 [editable path="NPC"]

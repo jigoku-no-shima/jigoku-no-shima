@@ -17,11 +17,13 @@ var display_name: String:
 
 var _world_layer: int
 var _world_mask: int
+var _home: Transform3D
 
 func _ready() -> void:
 	add_to_group(LockOnComponent.GROUP)
 	_world_layer = collision_layer
 	_world_mask = collision_mask
+	_home = global_transform
 	if not Items.exists(item_id):
 		push_error("CarryItem: unknown item_id %s on %s" % [item_id, name])
 
@@ -55,6 +57,13 @@ func drop(world_parent: Node, carry_velocity: Vector3 = Vector3.ZERO) -> void:
 	freeze = false
 	linear_velocity = carry_velocity + forward.normalized() * drop_push
 	dropped.emit()
+
+func return_home() -> void:
+	if is_held:
+		return
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	global_transform = _home
 
 func consume(receiver: Node3D) -> void:
 	is_held = false
