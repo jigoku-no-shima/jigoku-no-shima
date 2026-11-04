@@ -7,7 +7,8 @@ const _ITEMS: Array = [
 	preload("res://systems/items/data/sword.tres"),
 	preload("res://systems/items/data/torch.tres"),
 	preload("res://systems/items/data/hat.tres"),
-	preload("res://systems/items/data/shield.tres")
+	preload("res://systems/items/data/shield.tres"),
+	preload("res://systems/items/data/axe.tres")
 ]
 
 var _by_id: Dictionary = {}
