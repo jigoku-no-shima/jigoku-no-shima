@@ -322,9 +322,8 @@ func apply_movement(direction: Vector3, move_speed: float) -> void:
 	if lock_on.is_locked():
 		armature.rotation.y = lerp_angle(armature.rotation.y, yaw_toward(lock_on.get_aim_point()), LERP_VAL)
 	elif direction:
-		armature.rotation.y = lerp_angle(armature.rotation.y, atan2(-velocity.x, -velocity.z), LERP_VAL)
+		armature.rotation.y = lerp_angle(armature.rotation.y, yaw_toward(global_position + velocity), LERP_VAL)
 
-## Armature yaw that faces a world point
 func yaw_toward(point: Vector3) -> float:
 	var local := global_transform.affine_inverse() * point
 	return atan2(-local.x, -local.z)
