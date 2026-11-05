@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://dmmbw2eu8dwjn" path="res://characters/npcs/npc.tscn" id="4_8gvdk"]
 [ext_resource type="PackedScene" uid="uid://cgq4b1d86v40s" path="res://ui/hud/hud.tscn" id="5_h0il2"]
 [ext_resource type="PackedScene" uid="uid://cxxj8lsqopnow" path="res://systems/items/temp_cube.tscn" id="7_cjrbv"]
-[ext_resource type="AudioStream" uid="uid://dsh1wlt33b3y0" path="res://assets/music/island_come_on.mp3" id="8_6qp4l"]
+[ext_resource type="AudioStream" uid="uid://cotcdlrw6uiq6" path="res://assets/music/funky.mp3" id="7_pncmm"]
+[ext_resource type="AudioStream" uid="uid://ci3ojl135rhp2" path="res://assets/music/what_is_this_place.mp3" id="9_62m2a"]
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="9_dlib7"]
-[ext_resource type="AudioStream" uid="uid://c6i15psgets47" path="res://assets/music/fighting.mp3" id="10_4o0xk"]
 [ext_resource type="PackedScene" uid="uid://uecbgwek186e" path="res://assets/3dMesh/fence.tscn" id="11_olo67"]
 [ext_resource type="PackedScene" uid="uid://cle3jdqmbhlt5" path="res://assets/3dMesh/campfire.tscn" id="12_vvn61"]
 [ext_resource type="PackedScene" uid="uid://dfloirigkmeqh" path="res://assets/3dMesh/hut_red.glb" id="13_wefgv"]
@@ -416,11 +416,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.678539, 1.0791202, -4.808
 shape = SubResource("CylinderShape3D_ostoq")
 
 [node name="TempCube" parent="." unique_id=1810886360 instance=ExtResource("7_cjrbv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.627283, 7.5168753, -49.563625)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.627283, 5.4594913, -49.563625)
 
 [node name="WorldMusic" type="AudioStreamPlayer" parent="." unique_id=1178877185]
 process_mode = 3
-stream = ExtResource("8_6qp4l")
+stream = ExtResource("7_pncmm")
 volume_db = -4.023
 autoplay = true
 bus = &"Music"
@@ -461,7 +461,7 @@ npc_id = &"hisako"
 
 [node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=1236125304]
 process_mode = 3
-stream = ExtResource("10_4o0xk")
+stream = ExtResource("9_62m2a")
 volume_db = 0.149
 bus = &"Music"
 
@@ -881,7 +881,7 @@ transform = Transform3D(0.11962967, 0, 0, 0, 0.13917848, 0, 0, 0, 0.15287755, -3
 transform = Transform3D(0.11962967, 0, 0, 0, 0.13917848, 0, 0, 0, 0.15287755, -30.455933, -3.692678, -43.581203)
 
 [node name="mountain_blue_platform5" parent="Mountain" unique_id=1684829167 instance=ExtResource("29_m0m1q")]
-transform = Transform3D(0.11962967, 0, 0, 0, 0.17571017, 0, 0, 0, 0.15287755, -25.420206, -0.5147886, -48.177334)
+transform = Transform3D(0.11962967, 0, 0, 0, 0.17571017, 0, 0, 0, 0.15287755, -25.420206, -2.6044059, -48.177334)
 
 [node name="mountain_blue_platform7" parent="Mountain" unique_id=737297813 instance=ExtResource("29_m0m1q")]
 transform = Transform3D(0.11962967, 0, 0, 0, 0.17571017, 0, 0, 0, 0.15287755, -18.286678, -5.3669095, -45.96373)
