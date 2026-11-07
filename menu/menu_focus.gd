@@ -18,6 +18,8 @@ static func on_input(event: InputEvent, viewport: Viewport) -> void:
 	# No movement? Not player input, so keep highlight
 	if motion.screen_relative == Vector2.ZERO:
 		return
+	if motion.button_mask != 0:
+		return
 	# Same screen spot? Window moved, not pointer, so keep highlight
 	var spot := (Vector2(viewport.get_window().position) + viewport.get_screen_transform() * motion.position).round()
 	if spot == _pointer:
