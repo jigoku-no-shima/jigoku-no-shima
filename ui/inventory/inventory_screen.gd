@@ -32,6 +32,8 @@ var _nav: bool = false
 var _pointed: bool = false
 # Right stick tilt on mission list, -1 up to 1 down
 var _scroll_tilt: float = 0.0
+var _info := ItemInfo.new()
+var _info_slot: int = -1
 
 ## Build every slot, fill and number bar row, then listen to bag. Starts hidden
 func _ready() -> void:
@@ -43,6 +45,7 @@ func _ready() -> void:
 		slot.mouse_released.connect(_on_slot_mouse_released)
 		slot.pressed.connect(_press.bind(i, false))
 		slot.focus_entered.connect(_move_preview)
+		slot.focus_entered.connect(_show_info)
 		if i >= Hotbar.first_slot():
 			_hotbar_row.add_child(slot)
 			slot.theme_type_variation = &"BarSlot"
@@ -50,6 +53,7 @@ func _ready() -> void:
 		else:
 			_grid.add_child(slot)
 		_slots.append(slot)
+	_dim.add_child(_info)
 	Inventory.changed.connect(_redraw)
 	visible = false
 
@@ -80,6 +84,7 @@ func _input(event: InputEvent) -> void:
 		if get_viewport().gui_get_focus_owner() != null:
 			get_viewport().gui_release_focus()
 		_move_preview()
+		_show_info()
 	elif event is InputEventMouseButton:
 		_set_nav(false)
 		# Wheel or release held over from play picks no slot
@@ -138,6 +143,8 @@ func close() -> void:
 		return
 	_drop_carry()
 	get_viewport().gui_release_focus()
+	_info.hide()
+	_info_slot = -1
 	visible = false
 	Input.set_mouse_mode(_mouse_mode_before)
 	get_tree().paused = false
@@ -161,6 +168,17 @@ func _redraw() -> void:
 		_add_mission_row("%s x%d" % [Items.get_item(id).display_name, pocket[id]])
 	_missions.visible = not ids.is_empty()
 	_mission_rule.visible = _missions.visible
+	_show_info(true)
+
+func _show_info(force := false) -> void:
+	var i := -1 if _carry_from != -1 or not visible else _pointed_slot()
+	if i == _info_slot and not force:
+		return
+	_info_slot = i
+	if i == -1 or Inventory.slot(i).is_empty():
+		_info.hide()
+		return
+	_info.show_item(Items.get_item(Inventory.slot(i)["id"]), _slots[i].get_global_rect())
 
 ## Add row to mission list
 func _add_mission_row(text: String) -> void:
@@ -183,6 +201,7 @@ func _set_nav(on: bool) -> void:
 	# Ignoring mouse ends hover on slot under hidden pointer
 	for slot in _slots:
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE if on else Control.MOUSE_FILTER_STOP
+	_show_info()
 
 ## Map each equipped id to its hand. Empty if no player
 func _hands() -> Dictionary:
@@ -288,16 +307,7 @@ func _send_to_bar(bar: int) -> void:
 	# Two empties would still swap and send changed
 	if Inventory.slot(from).is_empty() and Inventory.slot(bar).is_empty():
 		return
-	if Inventory.move(from, bar):
-		_recheck_tooltip()
-
-## Send still pointer move, since Godot rechecks shown tooltip only on mouse motion
-func _recheck_tooltip() -> void:
-	var still := InputEventMouseMotion.new()
-	still.position = get_viewport().get_mouse_position()
-	still.global_position = still.position
-	# Deferred, since nested push_input clears handled flag of key press
-	get_viewport().push_input.call_deferred(still, true)
+	Inventory.move(from, bar)
 
 ## Highlighted slot. -1 if none
 func _focused_slot() -> int:

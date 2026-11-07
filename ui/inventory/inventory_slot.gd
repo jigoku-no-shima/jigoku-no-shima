@@ -25,13 +25,11 @@ func show_stack(entry: Dictionary, carried: int = 0) -> void:
 	if left <= 0:
 		text = ""
 		icon = null
-		tooltip_text = ""
 		_count.text = ""
 		return
 	var item := Items.get_item(entry["id"])
 	icon = item.icon
 	text = "" if item.icon else item.display_name
-	tooltip_text = item.display_name
 	_count.text = str(left) if left > 1 else ""
 
 ## Show key number in top left corner

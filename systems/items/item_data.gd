@@ -7,6 +7,7 @@ enum Category { UNSET, WEAPON, CROP, MISSION, TOOL, ENEMY_DROP, CONSUMABLE }
 
 @export var id: StringName = &""
 @export var display_name: String = "Item"
+@export_multiline var description: String = ""
 @export var category: Category = Category.UNSET
 @export var buy_price: int = 0
 @export var sell_price: int = 0

@@ -34,6 +34,7 @@ const SHORT_ALPHA := 0.4
 @onready var _list: VBoxContainer = $Screen/Panel/VBox/Body/Scroll/List
 @onready var _message: Label = $Screen/Panel/VBox/Note/Message
 @onready var _title: Label = $Screen/NameCard/Name
+@onready var _panel: Control = $Screen/Panel
 
 var _player: Player
 var _stock: ShopStock
@@ -56,8 +57,12 @@ var _message_tween: Tween
 # Copies just bought from each row, summed until its +N fades
 var _gains: Array[int] = []
 var _gain_tweens: Array[Tween] = []
+var _info := ItemInfo.new()
+var _hovered_row: Button
 
 func _ready() -> void:
+	$Screen.add_child(_info)
+	_scroll.get_v_scroll_bar().value_changed.connect(_show_info.unbind(1))
 	_buy_tab.pressed.connect(_on_tab_pressed.bind(true))
 	_sell_tab.pressed.connect(_on_tab_pressed.bind(false))
 	Inventory.changed.connect(_refresh)
@@ -119,6 +124,8 @@ func close() -> void:
 	if not visible:
 		return
 	get_viewport().gui_release_focus()
+	_hovered_row = null
+	_info.hide()
 	visible = false
 	if is_instance_valid(_camera_before):
 		_camera_before.current = true
@@ -147,6 +154,7 @@ func _show_side(buying: bool) -> void:
 	_buying = buying
 	_buy_tab.set_pressed_no_signal(buying)
 	_sell_tab.set_pressed_no_signal(not buying)
+	_hovered_row = null
 	for row in _rows:
 		_list.remove_child(row)
 		row.queue_free()
@@ -180,6 +188,10 @@ func _add_row(i: int) -> Button:
 	row.theme_type_variation = &"ShopRow"
 	row.custom_minimum_size.y = ROW_HEIGHT
 	row.pressed.connect(_trade.bind(i))
+	row.mouse_entered.connect(_on_row_hovered.bind(row, true))
+	row.mouse_exited.connect(_on_row_hovered.bind(row, false))
+	row.focus_entered.connect(_show_info)
+	row.focus_exited.connect(_show_info)
 	var line := _box(12)
 	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	line.offset_left = ROW_PADDING
@@ -246,6 +258,26 @@ func _refresh() -> void:
 			_draw_buy_row(_rows[i], entries[i])
 		else:
 			_draw_sell_row(_rows[i], entries[i], hands)
+	_show_info()
+
+func _on_row_hovered(row: Button, inside: bool) -> void:
+	if inside:
+		_hovered_row = row
+	elif _hovered_row == row:
+		_hovered_row = null
+	_show_info()
+
+func _show_info() -> void:
+	var row := get_viewport().gui_get_focus_owner() as Button
+	if row not in _rows:
+		row = _hovered_row
+	var i := _rows.find(row)
+	if not visible or i == -1 or not row.is_inside_tree():
+		_info.hide()
+		return
+	var panel := _panel.get_global_rect()
+	var at := row.get_global_rect()
+	_info.show_item(_entries()[i]["item"], Rect2(panel.position.x, at.position.y, panel.size.x, at.size.y))
 
 ## Draw buy row: copies left, dim price if short. SOLD OUT once gone
 func _draw_buy_row(row: Button, entry: Dictionary) -> void:
