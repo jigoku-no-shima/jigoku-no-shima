@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://bcjulymxiifli"]
+
+[ext_resource type="Script" uid="uid://l0jkc01yje2m" path="res://systems/items/food_data.gd" id="1_f4d0a"]
+[ext_resource type="PackedScene" uid="uid://w4ogu2becei7" path="res://systems/items/models/rice_ball.tscn" id="3_rk4b2"]
+
+[resource]
+script = ExtResource("1_f4d0a")
+heal = 30.0
+id = &"rice_ball"
+display_name = "Rice Ball"
+category = 6
+sellable = false
+max_stack = 10
+model = ExtResource("3_rk4b2")
+metadata/_custom_type_script = "uid://l0jkc01yje2m"

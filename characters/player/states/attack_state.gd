@@ -10,7 +10,7 @@ func enter(_previous_state: State) -> void:
 	_start_swing()
 
 func handle_input(event: InputEvent) -> void:
-	if event.is_action_pressed("attack"):
+	if event.is_action_pressed("attack") and not actor.holds_food():
 		_queued = true
 
 func physics_update(delta: float) -> void:

@@ -8,6 +8,9 @@ const CARRYING_ALPHA := 0.4
 const SLOT_PX := 52
 const NAME_FONT := 12
 const COUNT_FONT := 13
+const NOTE_FONT := 18
+const NOTE_HOLD := 1.5
+const NOTE_FADE := 0.5
 
 @onready var _tray: PanelContainer = $Tray
 @onready var _row: HBoxContainer = $Tray/Row
@@ -18,6 +21,8 @@ var _slots: Array[InventorySlot] = []
 var _highlight: int = 0
 # Item id per hand. No entry for empty hand
 var _equipped: Dictionary[StringName, StringName] = {}
+var _note := Label.new()
+var _note_tween: Tween
 
 ## First bag slot shown on bar
 static func first_slot() -> int:
@@ -41,13 +46,28 @@ func _ready() -> void:
 		_row.add_child(slot)
 		slot.show_key(i + 1)
 		_slots.append(slot)
+	_add_note()
 	# Player has no equip yet? Bar only moves its highlight
 	if _player.has_signal(&"equipped_changed"):
 		_player.equipped_changed.connect(_on_equipped_changed)
+	if _player.has_signal(&"eat_refused"):
+		_player.eat_refused.connect(say)
 	_player.held_item_changed.connect(_on_held_item_changed)
 	Inventory.changed.connect(_on_inventory_changed)
 	_on_held_item_changed(null)
 	_redraw()
+
+func say(text: String) -> void:
+	_note.text = text
+	_note.modulate.a = 1.0
+	if _note_tween != null:
+		_note_tween.kill()
+	_note_tween = create_tween()
+	_note_tween.tween_interval(NOTE_HOLD)
+	_note_tween.tween_property(_note, "modulate:a", 0.0, NOTE_FADE)
+
+func note_text() -> String:
+	return _note.text if _note.modulate.a > 0.0 else ""
 
 ## Number key equips its slot. Scroll and D-pad move highlight, equip key toggles it
 func _unhandled_input(event: InputEvent) -> void:
@@ -102,6 +122,22 @@ func _on_inventory_changed() -> void:
 		if Inventory.count(id) == 0:
 			_player.unequip_item(id)
 	_redraw()
+
+func _add_note() -> void:
+	_note.name = "Note"
+	_note.theme = _tray.theme
+	_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_note.add_theme_font_size_override(&"font_size", NOTE_FONT)
+	_note.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	_note.add_theme_constant_override(&"outline_size", 6)
+	_note.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_note.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_note.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_note.offset_top = _tray.offset_top - 8
+	_note.offset_bottom = _tray.offset_top - 8
+	_note.modulate.a = 0.0
+	add_child(_note)
 
 ## Fade bar while player carries something
 func _on_held_item_changed(_item) -> void:

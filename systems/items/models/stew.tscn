@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://5vpbkochrwnq"]
+
+[ext_resource type="PackedScene" uid="uid://dgv8xvmpgsr5s" path="res://assets/3dMesh/stew_item.glb" id="1_rjcsl"]
+
+[node name="Stew" type="Node3D" unique_id=1802730143]
+
+[node name="stew_item" parent="." unique_id=930423925 instance=ExtResource("1_rjcsl")]
+transform = Transform3D(0.57750845, 0.2639377, 0.7725418, -0.42524317, -0.7105295, 0.56063896, 0.6968875, -0.6522919, -0.2980991, -0.035, 0.08, 0.038)

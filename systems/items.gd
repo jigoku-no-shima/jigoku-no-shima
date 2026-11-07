@@ -11,7 +11,9 @@ const _ITEMS: Array = [
 	preload("res://systems/items/data/axe.tres"),
 	preload("res://systems/items/data/gaki_tooth.tres"),
 	preload("res://systems/items/data/akaname_tongue.tres"),
-	preload("res://systems/items/data/boss_trophy.tres")
+	preload("res://systems/items/data/boss_trophy.tres"),
+	preload("res://systems/items/data/rice_ball.tres"),
+	preload("res://systems/items/data/stew.tres")
 ]
 
 var _by_id: Dictionary = {}

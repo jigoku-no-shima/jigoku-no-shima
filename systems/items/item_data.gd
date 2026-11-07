@@ -3,7 +3,7 @@ class_name ItemData
 extends Resource
 
 ## Kind of item. Saved as a number in each .tres
-enum Category { UNSET, WEAPON, CROP, MISSION, TOOL, ENEMY_DROP }
+enum Category { UNSET, WEAPON, CROP, MISSION, TOOL, ENEMY_DROP, CONSUMABLE }
 
 @export var id: StringName = &""
 @export var display_name: String = "Item"

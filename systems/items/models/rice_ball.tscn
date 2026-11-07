@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://w4ogu2becei7"]
+
+[ext_resource type="PackedScene" uid="uid://dg7jgppk7ftdb" path="res://assets/3dMesh/rice_ball_item.glb" id="1_05a4s"]
+
+[node name="RiceBall" type="Node3D" unique_id=1183764250]
+
+[node name="rice_ball_item" parent="." unique_id=1865824342 instance=ExtResource("1_05a4s")]
+transform = Transform3D(0.57750845, 0.2639377, 0.7725418, -0.42524317, -0.7105295, 0.56063896, 0.6968875, -0.6522919, -0.2980991, -0.037, 0.088, 0.045)

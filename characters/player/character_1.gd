@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 signal held_item_changed(item: CarryItem)
 signal equipped_changed(hand: StringName, item_id: StringName)
+signal eat_refused(reason: String)
 
 @onready var armature: Node3D = $Armature
 @onready var spring_arm_pivot: Node3D = $SpringArmPivot
@@ -57,6 +58,7 @@ const CAMERA_RADIUS := 0.2
 const CAMERA_EASE := 6.0
 const STICK_LOOK_SPEED := 3.0
 const STICK_DEADZONE := 0.2
+const EAT_COOLDOWN := 0.5
 
 var _spawn_position: Vector3
 var _spawn_facing: Vector3
@@ -72,6 +74,7 @@ var _arm_length: float = 0.0
 var _shoulder: float = 0.0
 var _camera_query: PhysicsShapeQueryParameters3D
 var _look_stick: Vector2 = Vector2.ZERO
+var _next_eat_msec: int = 0
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -197,6 +200,28 @@ func unequip_item(id: StringName) -> void:
 	var item := Items.get_item(id) as EquipmentData
 	if equipment.is_equipped(item):
 		equipment.unequip(item.slot)
+
+func holds_food() -> bool:
+	return equipment.get_equipped(&"right_hand") is FoodData
+
+func eat_held() -> void:
+	var food := equipment.get_equipped(&"right_hand") as FoodData
+	if food == null or Time.get_ticks_msec() < _next_eat_msec:
+		return
+	if eat(food.id):
+		_next_eat_msec = Time.get_ticks_msec() + int(EAT_COOLDOWN * 1000.0)
+
+func eat(id: StringName) -> bool:
+	var food := Items.get_item(id) as FoodData
+	if food == null or stats.current_health <= 0.0:
+		return false
+	if stats.current_health >= stats.get_stat(StatNames.MAX_HEALTH):
+		eat_refused.emit("Health is full")
+		return false
+	if not Inventory.remove(id, 1):
+		return false
+	stats.heal(food.heal)
+	return true
 
 func _on_equipment_changed(slot: StringName, item: EquipmentData) -> void:
 	equipped_changed.emit(slot, item.id if item != null else &"")

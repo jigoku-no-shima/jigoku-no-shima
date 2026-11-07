@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://bg6yr8f58gmfn"]
+
+[ext_resource type="Script" uid="uid://l0jkc01yje2m" path="res://systems/items/food_data.gd" id="1_f4d0a"]
+[ext_resource type="PackedScene" uid="uid://5vpbkochrwnq" path="res://systems/items/models/stew.tscn" id="3_w7xmq"]
+
+[resource]
+script = ExtResource("1_f4d0a")
+heal = 80.0
+id = &"stew"
+display_name = "Stew"
+category = 6
+sellable = false
+max_stack = 10
+model = ExtResource("3_w7xmq")
+metadata/_custom_type_script = "uid://l0jkc01yje2m"
