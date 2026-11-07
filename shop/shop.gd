@@ -12,8 +12,8 @@ const ROW_PADDING := 14
 const COIN_SIZE := 14
 ## Widest name before it trims to "…"
 const NAME_MAX_WIDTH := 170
-## Rows that fit on screen at 648 px base height
-const MAX_ROWS := 9
+## Rows shown at once at 648 px base height. Longer lists scroll
+const VISIBLE_ROWS := 9
 ## Seconds money change or message stays before fading
 const NOTE_TIME := 1.6
 const FADE_TIME := 0.5
@@ -29,7 +29,8 @@ const SHORT_ALPHA := 0.4
 @onready var _sell_tab: Button = $Screen/Panel/VBox/Header/Bar/Switch/Tabs/Sell
 @onready var _balance: Label = $Screen/Panel/VBox/Header/Bar/Chip/Balance/Money/Amount
 @onready var _change: Label = $Screen/Panel/VBox/Header/Bar/Chip/Balance/Change
-@onready var _list: VBoxContainer = $Screen/Panel/VBox/Body/List
+@onready var _scroll: ScrollContainer = $Screen/Panel/VBox/Body/Scroll
+@onready var _list: VBoxContainer = $Screen/Panel/VBox/Body/Scroll/List
 @onready var _message: Label = $Screen/Panel/VBox/Note/Message
 @onready var _title: Label = $Screen/NameCard/Name
 
@@ -158,7 +159,15 @@ func _show_side(buying: bool) -> void:
 		_rows.append(_add_row(i))
 		_gains.append(0)
 		_gain_tweens.append(null)
+	_fit_scroll()
 	_refresh()
+
+## Grow list with its rows up to VISIBLE_ROWS, then scroll. Back to top
+func _fit_scroll() -> void:
+	var shown := mini(_rows.size(), VISIBLE_ROWS)
+	var gaps := maxi(shown - 1, 0) * _list.get_theme_constant(&"separation")
+	_scroll.custom_minimum_size.y = maxf(_list.custom_minimum_size.y, shown * ROW_HEIGHT + gaps)
+	_scroll.scroll_vertical = 0
 
 ## Get entries on shown side
 func _entries() -> Array[Dictionary]:
