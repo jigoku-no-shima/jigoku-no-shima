@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://bcjulymxiifli"]
 
 [ext_resource type="Script" uid="uid://l0jkc01yje2m" path="res://systems/items/food_data.gd" id="1_f4d0a"]
+[ext_resource type="Texture2D" uid="uid://bhsx881r7ogup" path="res://assets/icons/rice_ball.png" id="2_5si1m"]
 [ext_resource type="PackedScene" uid="uid://w4ogu2becei7" path="res://systems/items/models/rice_ball.tscn" id="3_rk4b2"]
 
 [resource]
@@ -11,5 +12,6 @@ display_name = "Rice Ball"
 category = 6
 sellable = false
 max_stack = 10
+icon = ExtResource("2_5si1m")
 model = ExtResource("3_rk4b2")
 metadata/_custom_type_script = "uid://l0jkc01yje2m"

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cdykfnptmmlqg" path="res://ui/inventory/inventory_slot.gd" id="1_uirqe"]
 
 [node name="InventorySlot" type="Button" unique_id=1912240733]
+texture_filter = 4
 custom_minimum_size = Vector2(64, 64)
 theme_type_variation = &"SlotButton"
 text_overrun_behavior = 3

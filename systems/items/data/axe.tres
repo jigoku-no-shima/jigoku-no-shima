@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ct1jqcretcu70" path="res://systems/items/models/axe.tscn" id="1_5e672"]
 [ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_4q261"]
 [ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_obf61"]
+[ext_resource type="Texture2D" uid="uid://ccj36qjvpbf3r" path="res://assets/icons/axe.png" id="4_0orm1"]
 
 [sub_resource type="Resource" id="Resource_5on06"]
 script = ExtResource("2_4q261")
@@ -17,5 +18,6 @@ id = &"axe"
 display_name = "Axe"
 category = 1
 max_stack = 1
+icon = ExtResource("4_0orm1")
 model = ExtResource("1_5e672")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

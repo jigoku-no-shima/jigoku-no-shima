@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bgsqfdxx3awf6" path="res://systems/items/models/samurai_helmet.tscn" id="1_ehxvd"]
 [ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_errj1"]
 [ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_0185l"]
+[ext_resource type="Texture2D" uid="uid://dmev7d3rcyxef" path="res://assets/icons/samurai_helmet.png" id="4_i71cm"]
 
 [sub_resource type="Resource" id="Resource_ljkpv"]
 script = ExtResource("2_errj1")
@@ -18,5 +19,6 @@ id = &"samurai_helmet"
 display_name = "Samurai Helmet"
 category = 4
 max_stack = 1
+icon = ExtResource("4_i71cm")
 model = ExtResource("1_ehxvd")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

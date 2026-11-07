@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bd0srowh12hxc" path="res://systems/items/models/monk_hood.tscn" id="1_utlae"]
 [ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_olboh"]
 [ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_5fuf4"]
+[ext_resource type="Texture2D" uid="uid://c3w64v8qwrk3j" path="res://assets/icons/monk_hood.png" id="4_ybx5s"]
 
 [sub_resource type="Resource" id="Resource_qs6o1"]
 script = ExtResource("2_olboh")
@@ -18,5 +19,6 @@ id = &"monk_hood"
 display_name = "Monk Hood"
 category = 4
 max_stack = 1
+icon = ExtResource("4_ybx5s")
 model = ExtResource("1_utlae")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

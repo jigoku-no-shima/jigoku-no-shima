@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bolwqt25arn2r"]
 
 [ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+[ext_resource type="Texture2D" uid="uid://dvhvn0v07qidi" path="res://assets/icons/akaname_tongue.png" id="2_mr5f8"]
 
 [resource]
 script = ExtResource("1_l0t2e")
@@ -8,4 +9,5 @@ id = &"akaname_tongue"
 display_name = "Akaname Tongue"
 category = 5
 buyable = false
+icon = ExtResource("2_mr5f8")
 metadata/_custom_type_script = "uid://bdbsu88owstdd"

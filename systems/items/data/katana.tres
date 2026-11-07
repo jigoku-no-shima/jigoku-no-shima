@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b4lnof6krgvk0" path="res://systems/items/models/katana.tscn" id="1_wqsof"]
 [ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_f3kdr"]
 [ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_ltk0j"]
+[ext_resource type="Texture2D" uid="uid://b4rmtr85yfhjw" path="res://assets/icons/katana.png" id="4_kp3qr"]
 
 [sub_resource type="Resource" id="Resource_yyf65"]
 script = ExtResource("2_f3kdr")
@@ -16,5 +17,6 @@ id = &"katana"
 display_name = "Katana"
 category = 1
 max_stack = 1
+icon = ExtResource("4_kp3qr")
 model = ExtResource("1_wqsof")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://il4ttu2u75b4" path="res://systems/items/models/shield.tscn" id="1_rc04q"]
 [ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="1_uhu58"]
 [ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="2_rc04q"]
+[ext_resource type="Texture2D" uid="uid://bwf28kksbr1lw" path="res://assets/icons/shield.png" id="4_no8n1"]
 
 [resource]
 script = ExtResource("2_rc04q")
@@ -12,5 +13,6 @@ id = &"shield"
 display_name = "Shield"
 category = 4
 max_stack = 1
+icon = ExtResource("4_no8n1")
 model = ExtResource("1_rc04q")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bj0jn624x24dh"]
 
 [ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+[ext_resource type="Texture2D" uid="uid://jy58se0786n2" path="res://assets/icons/boss_trophy.png" id="2_nbkoy"]
 
 [resource]
 script = ExtResource("1_l0t2e")
@@ -8,4 +9,5 @@ id = &"boss_trophy"
 display_name = "Boss Trophy"
 category = 5
 buyable = false
+icon = ExtResource("2_nbkoy")
 metadata/_custom_type_script = "uid://bdbsu88owstdd"
