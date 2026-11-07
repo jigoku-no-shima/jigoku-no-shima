@@ -30,6 +30,7 @@ Settings="*uid://cedeinnoos0g2"
 Items="*uid://en8d5p6vf3su"
 Inventory="*uid://dovc20f1rjjpa"
 Missions="*uid://rmmnxyq16mxc"
+Cursor="*res://systems/cursor.gd"
 
 [display]
 
