@@ -97,11 +97,6 @@ func _ready() -> void:
 	equipment.equipment_changed.connect(_on_equipment_changed)
 	# Never rename: id is key in every save file
 	Save.register("player", self)
-
-	## TEMP Starting gear for testing
-	Inventory.add(&"torch", 1)
-	Inventory.add(&"hat", 1)
-	Inventory.add(&"shield", 1)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quit"):
