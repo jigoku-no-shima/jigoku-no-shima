@@ -1,8 +1,9 @@
 extends CanvasLayer
 
-## Seconds reward line stays before fading
+## Seconds each reward line stays before fading
 const REWARD_HOLD := 2.0
 const REWARD_FADE := 0.5
+const MAX_REWARD_LINES := 4
 
 @onready var health_bar: ProgressBar = $Margin/Bars/HealthBar
 @onready var stamina_bar: ProgressBar = $Margin/Bars/StaminaBar
@@ -12,13 +13,14 @@ const REWARD_FADE := 0.5
 @onready var mission_title: Label = $MissionTracker/Lines/Title
 @onready var mission_objective: Label = $MissionTracker/Lines/Objective
 @onready var coin_value: Label = $Coins/Lines/Balance/Value
-@onready var reward_line: Label = $Coins/Lines/Reward
+@onready var _reward_template: Label = $Coins/Lines/Reward
 
 var _stats: StatsComponent
-var _reward_tween: Tween
+var _reward_lines: Array[Label] = []
 
 func _ready() -> void:
 	add_to_group(&"hud")
+	_reward_template.hide()
 	Money.balance_changed.connect(_on_balance_changed)
 	_on_balance_changed(Money.balance)
 	Missions.changed.connect(_on_missions_changed)
@@ -64,10 +66,29 @@ func show_reward(coins: int, item_id: StringName, kept: bool) -> void:
 		parts.append("+1 %s" % item_name if kept else "Bag full, lost %s" % item_name)
 	if parts.is_empty():
 		return
-	reward_line.text = "   ".join(parts)
-	reward_line.modulate.a = 1.0
-	if _reward_tween != null:
-		_reward_tween.kill()
-	_reward_tween = create_tween()
-	_reward_tween.tween_interval(REWARD_HOLD)
-	_reward_tween.tween_property(reward_line, "modulate:a", 0.0, REWARD_FADE)
+	say("   ".join(parts))
+
+func say(text: String) -> void:
+	var line := _reward_template.duplicate() as Label
+	line.text = text
+	line.show()
+	var lines := _reward_template.get_parent()
+	lines.add_child(line)
+	lines.move_child(line, coin_value.get_parent().get_index() + 1)
+	_reward_lines.push_front(line)
+	while _reward_lines.size() > MAX_REWARD_LINES:
+		_reward_lines.pop_back().queue_free()
+	var tween := line.create_tween()
+	tween.tween_interval(REWARD_HOLD)
+	tween.tween_property(line, "modulate:a", 0.0, REWARD_FADE)
+	tween.tween_callback(_drop_reward_line.bind(line))
+
+func reward_texts() -> PackedStringArray:
+	var texts := PackedStringArray()
+	for line in _reward_lines:
+		texts.append(line.text)
+	return texts
+
+func _drop_reward_line(line: Label) -> void:
+	_reward_lines.erase(line)
+	line.queue_free()
