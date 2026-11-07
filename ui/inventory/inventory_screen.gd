@@ -193,14 +193,17 @@ func _hands() -> Dictionary:
 			hands[item.id] = hand
 	return hands
 
-## Left picks up the stack, right picks up half, double click gathers the item first. Carrying? Place it here
+## Left picks up the stack, right picks up half, double click gathers more of the item onto it. Carrying? Place it here
 func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> void:
 	if double and button == MOUSE_BUTTON_LEFT and (_carry_from == -1 or _carry_from == index):
+		var carrying := _carry_from != -1
 		_drop_carry()
-		Inventory.gather(index)
-		var gathered: int = Inventory.slot(index).get("count", 0)
-		if gathered > 0:
-			_pick(index, gathered)
+		if Inventory.gather(index):
+			_pick(index, Inventory.slot(index)["count"])
+			return
+		_redraw()
+		if not carrying:
+			_press(index, false)
 		return
 	_press(index, button == MOUSE_BUTTON_RIGHT)
 
