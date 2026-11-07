@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://7x3hnu0ma4sc"]
+
+[ext_resource type="PackedScene" uid="uid://cdlu8w5g4wdre" path="res://assets/3dMesh/oni_mask_item.glb" id="1_fje3d"]
+
+[node name="OniMask" type="Node3D" unique_id=1449705826]
+
+[node name="oni_mask_item" parent="." unique_id=557003867 instance=ExtResource("1_fje3d")]
+transform = Transform3D(1, 0, 0, 0, 0.99837136, 0.057045124, 0, -0.057045124, 0.99837136, 0, 0, 0)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cerov4fw81vjr"]
+
+[ext_resource type="PackedScene" uid="uid://csktlj8iitnxs" path="res://assets/3dMesh/oni_club_item.glb" id="1_gy6sr"]
+
+[node name="OniClub" type="Node3D" unique_id=79366621]
+
+[node name="oni_club_item" parent="." unique_id=1529042332 instance=ExtResource("1_gy6sr")]
+transform = Transform3D(-0.160829, 0.600224, 0.783496, 0.202783, -0.756799, 0.621397, 0.965926, 0.258819, 0, 0, 0, 0)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b4lnof6krgvk0"]
+
+[ext_resource type="PackedScene" uid="uid://dpinjlvhr6xhi" path="res://assets/3dMesh/katana_item.glb" id="1_ehhmw"]
+
+[node name="Katana" type="Node3D" unique_id=1773476252]
+
+[node name="katana_item" parent="." unique_id=1657952749 instance=ExtResource("1_ehhmw")]
+transform = Transform3D(0.57750845, -0.2639377, -0.7725418, -0.42524317, 0.7105295, -0.56063896, 0.6968875, 0.6522919, 0.2980991, -0.02, 0.041, 0.002)

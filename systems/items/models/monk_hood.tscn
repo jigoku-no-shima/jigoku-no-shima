@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bd0srowh12hxc"]
+
+[ext_resource type="PackedScene" uid="uid://dkm8v35f6nm86" path="res://assets/3dMesh/monk_hood_item.glb" id="1_7deon"]
+
+[node name="MonkHood" type="Node3D" unique_id=504204315]
+
+[node name="monk_hood_item" parent="." unique_id=1280605085 instance=ExtResource("1_7deon")]
+transform = Transform3D(1, 0, 0, 0, 0.99837136, 0.057045124, 0, -0.057045124, 0.99837136, 0, 0, 0)

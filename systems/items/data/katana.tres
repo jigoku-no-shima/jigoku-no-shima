@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b4ysrgjpydgli"]
+
+[ext_resource type="PackedScene" uid="uid://b4lnof6krgvk0" path="res://systems/items/models/katana.tscn" id="1_wqsof"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_f3kdr"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_ltk0j"]
+
+[sub_resource type="Resource" id="Resource_yyf65"]
+script = ExtResource("2_f3kdr")
+value = 13.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[resource]
+script = ExtResource("3_ltk0j")
+modifiers = Array[ExtResource("2_f3kdr")]([SubResource("Resource_yyf65")])
+id = &"katana"
+display_name = "Katana"
+category = 1
+max_stack = 1
+model = ExtResource("1_wqsof")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b2bq4rddcptjq"]
+
+[ext_resource type="PackedScene" uid="uid://btxxc1om36mkg" path="res://systems/items/models/iron_shield.tscn" id="1_kl0s8"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="2_drp73"]
+
+[resource]
+script = ExtResource("2_drp73")
+slot = &"left_hand"
+parry_window = 0.9
+id = &"iron_shield"
+display_name = "Iron Shield"
+category = 4
+max_stack = 1
+model = ExtResource("1_kl0s8")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bgsqfdxx3awf6"]
+
+[ext_resource type="PackedScene" uid="uid://c3bv8a6ggghua" path="res://assets/3dMesh/samurai_helmet_item.glb" id="1_poe8f"]
+
+[node name="SamuraiHelmet" type="Node3D" unique_id=338834561]
+
+[node name="samurai_helmet_item" parent="." unique_id=2002938900 instance=ExtResource("1_poe8f")]
+transform = Transform3D(1, 0, 0, 0, 0.99837136, 0.057045124, 0, -0.057045124, 0.99837136, 0, 0, 0)

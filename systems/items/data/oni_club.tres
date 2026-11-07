@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bk5hekwdj63it"]
+
+[ext_resource type="PackedScene" uid="uid://cerov4fw81vjr" path="res://systems/items/models/oni_club.tscn" id="1_xw8vc"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_t24su"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_5gbbf"]
+
+[sub_resource type="Resource" id="Resource_ti40o"]
+script = ExtResource("2_t24su")
+value = 22.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[resource]
+script = ExtResource("3_5gbbf")
+slot = &"both_hands"
+modifiers = Array[ExtResource("2_t24su")]([SubResource("Resource_ti40o")])
+id = &"oni_club"
+display_name = "Oni Club"
+category = 1
+max_stack = 1
+model = ExtResource("1_xw8vc")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"
