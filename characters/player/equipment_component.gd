@@ -8,16 +8,22 @@ extends Node
 signal equipment_changed(slot: StringName, item: EquipmentData)
 
 ## Match slot dropdown in EquipmentData
-const SLOTS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands", &"head"]
+const SLOTS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands", &"head", &"chest", &"legs", &"feet"]
+const BODY_SLOTS: Array[StringName] = [&"chest", &"legs", &"feet"]
 
 ## Modifiers
 @export var stats: StatsComponent
 @export var right_hand: Node3D
 @export var left_hand: Node3D
 @export var head: Node3D
+@export var body: BoneAttachment3D
+@export var left_leg: BoneAttachment3D
+@export var right_leg: BoneAttachment3D
+@export var left_foot: BoneAttachment3D
+@export var right_foot: BoneAttachment3D
 ## maps a slot name with what is currently in hand
 var _equipped: Dictionary = {}
-var _models: Dictionary = {}
+var _models: Dictionary[StringName, Array] = {}
 
 
 func get_equipped(slot: StringName) -> EquipmentData:
@@ -42,11 +48,9 @@ func equip(item: EquipmentData) -> void:
 	_equipped[item.slot] = item
 	for mod in item.modifiers:
 		stats.add_modifier(mod)
-	var hand := _hand_for(item.slot)
-	if item.model != null and hand != null:
-		var model := item.model.instantiate()
-		hand.add_child(model)
-		_models[item.slot] = model
+	var parts := _attach(item)
+	if not parts.is_empty():
+		_models[item.slot] = parts
 	equipment_changed.emit(item.slot, item)
 
 func unequip(slot: StringName) -> void:
@@ -56,7 +60,8 @@ func unequip(slot: StringName) -> void:
 	for mod in item.modifiers:
 		stats.remove_modifier(mod)
 	if _models.has(slot):
-		_models[slot].queue_free()
+		for part: Node3D in _models[slot]:
+			part.queue_free()
 		_models.erase(slot)
 	_equipped.erase(slot)
 	equipment_changed.emit(slot, null)
@@ -79,13 +84,45 @@ func toggle(item: EquipmentData) -> void:
 	else:
 		equip(item)
 
-## Slot name to the grip node
-func _hand_for(slot: StringName) -> Node3D:
+func _attach(item: EquipmentData) -> Array[Node3D]:
+	var parts: Array[Node3D] = []
+	var bones := _bones_for(item.slot)
+	if item.model == null or bones.is_empty() or bones.has(null):
+		return parts
+	var model := item.model.instantiate() as Node3D
+	if bones.size() == 1:
+		bones[0].add_child(model)
+		parts.append(model)
+	else:
+		for side in bones.size():
+			var piece := model.find_child("*_l" if side == 0 else "*_r", true, false) as Node3D
+			if piece == null:
+				push_error("EquipmentComponent: %s has no %s piece" % [item.id, "_l" if side == 0 else "_r"])
+				continue
+			piece.owner = null
+			piece.get_parent().remove_child(piece)
+			bones[side].add_child(piece)
+			parts.append(piece)
+		model.free()
+	if item.slot in BODY_SLOTS:
+		for part in parts:
+			var bone := part.get_parent() as BoneAttachment3D
+			part.transform = bone.get_skeleton().get_bone_global_rest(bone.bone_idx).affine_inverse()
+	return parts
+
+func _bones_for(slot: StringName) -> Array[Node3D]:
+	var bones: Array[Node3D] = []
 	match slot:
 		&"right_hand", &"both_hands":
-			return right_hand
+			bones.append(right_hand)
 		&"left_hand":
-			return left_hand
+			bones.append(left_hand)
 		&"head":
-			return head
-	return null
+			bones.append(head)
+		&"chest":
+			bones.append(body)
+		&"legs":
+			bones.append_array([left_leg, right_leg])
+		&"feet":
+			bones.append_array([left_foot, right_foot])
+	return bones

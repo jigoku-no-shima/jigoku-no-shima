@@ -192,12 +192,17 @@ prompt_text = null
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("SphereShape3D_8whbf")
 
-[node name="EquipmentComponent" type="Node" parent="." index="9" unique_id=303276302 node_paths=PackedStringArray("stats", "right_hand", "left_hand", "head")]
+[node name="EquipmentComponent" type="Node" parent="." index="9" unique_id=303276302 node_paths=PackedStringArray("stats", "right_hand", "left_hand", "head", "body", "left_leg", "right_leg", "left_foot", "right_foot")]
 script = ExtResource("18_k750b")
 stats = NodePath("../StatsComponent")
 right_hand = NodePath("../Armature/Skeleton3D/RightHand/Grip")
 left_hand = NodePath("../Armature/Skeleton3D/LeftHand/Grip")
 head = NodePath("../Armature/Skeleton3D/Head/Grip")
+body = NodePath("../Armature/Skeleton3D/Body")
+left_leg = NodePath("../Armature/Skeleton3D/LeftLeg")
+right_leg = NodePath("../Armature/Skeleton3D/RightLeg")
+left_foot = NodePath("../Armature/Skeleton3D/LeftFoot")
+right_foot = NodePath("../Armature/Skeleton3D/RightFoot")
 
 [node name="HitFlashComponent" type="Node" parent="." index="10" unique_id=2136103449 node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("24_g1hem")
@@ -249,6 +254,31 @@ bone_name = "head"
 bone_idx = 1
 
 [node name="Grip" type="Node3D" parent="Armature/Skeleton3D/Head" index="0" unique_id=1834946119]
+
+[node name="Body" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="4" unique_id=1639949738]
+transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, -5.9139655e-12, 0.37498248, 5.7804055e-08)
+bone_name = "body"
+bone_idx = 0
+
+[node name="LeftLeg" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="5" unique_id=282693744]
+transform = Transform3D(-0.9997437, -0.02222182, 0.0043055564, 0.020881709, -0.97886765, -0.20342515, 0.008735048, -0.20328324, 0.9790811, 0.06979349, 0.1761089, 0.021757044)
+bone_name = "lowerleg.l"
+bone_idx = 5
+
+[node name="RightLeg" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="6" unique_id=1688552884]
+transform = Transform3D(-0.9997436, 0.02222166, -0.0043056374, -0.020881547, -0.97886777, -0.2034241, -0.008735077, -0.20328228, 0.9790815, -0.06979347, 0.17610888, 0.02175691)
+bone_name = "lowerleg.r"
+bone_idx = 10
+
+[node name="LeftFoot" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="7" unique_id=849648122]
+transform = Transform3D(-0.99999994, 3.4924597e-08, 8.912873e-06, 7.630384e-06, -0.51217836, 0.8588791, 4.589092e-06, 0.85887915, 0.51217866, 0.06676955, 0.042904794, -0.0059056953)
+bone_name = "foot.l"
+bone_idx = 6
+
+[node name="RightFoot" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="8" unique_id=1899529775]
+transform = Transform3D(-0.99999976, -5.122274e-08, -8.939765e-06, -7.64709e-06, -0.5121783, 0.85887873, -4.6174973e-06, 0.8588792, 0.51217866, -0.066769555, 0.04290475, -0.0059057027)
+bone_name = "foot.r"
+bone_idx = 11
 
 [node name="HitboxComponent" type="Area3D" parent="Armature" parent_id_path=PackedInt32Array(1683733825) index="1" unique_id=937313198 node_paths=PackedStringArray("stats")]
 collision_layer = 0
