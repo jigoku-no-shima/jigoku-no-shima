@@ -285,6 +285,7 @@ theme_override_constants/margin_bottom = 0
 layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
 
 [node name="List" type="VBoxContainer" parent="Screen/Panel/VBox/Body/Scroll" unique_id=1920822059]
 custom_minimum_size = Vector2(0, 264)

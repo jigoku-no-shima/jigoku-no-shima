@@ -151,7 +151,53 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkiuf"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(1, 1, 1, 0.28)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_orga2"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(1, 1, 1, 0.45)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtv2w"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.898, 0.376, 0.29, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5xlr"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(1, 1, 1, 0.06)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5r4l6"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(1, 1, 1, 0.06)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [resource]
+ScrollContainer/constants/scrollbar_h_separation = 8
 ShopBalance/base_type = &"Label"
 ShopBalance/font_sizes/font_size = 19
 ShopBalance/fonts/font = ExtResource("2_qrvxe")
@@ -203,3 +249,8 @@ ShopTag/colors/font_color = Color(1, 1, 1, 0.72)
 ShopTag/font_sizes/font_size = 10
 ShopTag/fonts/font = SubResource("FontVariation_0tnyj")
 ShopTag/styles/normal = SubResource("StyleBoxFlat_eq82k")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_dkiuf")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_orga2")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_rtv2w")
+VScrollBar/styles/scroll = SubResource("StyleBoxFlat_i5xlr")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_5r4l6")
