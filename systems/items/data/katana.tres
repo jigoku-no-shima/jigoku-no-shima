@@ -15,6 +15,7 @@ script = ExtResource("3_ltk0j")
 modifiers = Array[ExtResource("2_f3kdr")]([SubResource("Resource_yyf65")])
 id = &"katana"
 display_name = "Katana"
+description = "A curved blade, sharper than it looks."
 category = 1
 max_stack = 1
 icon = ExtResource("4_kp3qr")

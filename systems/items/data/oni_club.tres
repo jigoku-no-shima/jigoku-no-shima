@@ -16,6 +16,7 @@ slot = &"both_hands"
 modifiers = Array[ExtResource("2_t24su")]([SubResource("Resource_ti40o")])
 id = &"oni_club"
 display_name = "Oni Club"
+description = "A spiked iron club. Oni fight with these."
 category = 1
 max_stack = 1
 icon = ExtResource("4_3lsvb")

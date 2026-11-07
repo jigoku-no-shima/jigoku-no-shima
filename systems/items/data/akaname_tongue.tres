@@ -7,6 +7,7 @@
 script = ExtResource("1_l0t2e")
 id = &"akaname_tongue"
 display_name = "Akaname Tongue"
+description = "Long, red, and still sticky."
 category = 5
 buyable = false
 icon = ExtResource("2_mr5f8")

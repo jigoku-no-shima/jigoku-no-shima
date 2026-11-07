@@ -10,6 +10,7 @@ script = ExtResource("2_7d88n")
 slot = &"left_hand"
 id = &"torch"
 display_name = "Torch"
+description = "Lights the dark."
 category = 4
 max_stack = 1
 icon = ExtResource("4_1h3q5")

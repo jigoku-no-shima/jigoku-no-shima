@@ -7,6 +7,7 @@
 script = ExtResource("1_l0t2e")
 id = &"gaki_tooth"
 display_name = "Gaki Tooth"
+description = "Pulled from a hungry ghost."
 category = 5
 buyable = false
 icon = ExtResource("2_y5ncd")

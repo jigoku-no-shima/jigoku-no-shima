@@ -10,6 +10,7 @@ slot = &"left_hand"
 parry_window = 0.9
 id = &"iron_shield"
 display_name = "Iron Shield"
+description = "A heavy iron shield."
 category = 4
 max_stack = 1
 icon = ExtResource("3_ddv74")

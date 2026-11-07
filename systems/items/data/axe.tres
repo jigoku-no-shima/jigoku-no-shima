@@ -16,6 +16,7 @@ slot = &"both_hands"
 modifiers = Array[ExtResource("2_4q261")]([SubResource("Resource_5on06")])
 id = &"axe"
 display_name = "Axe"
+description = "A woodcutter's axe, now used for fighting."
 category = 1
 max_stack = 1
 icon = ExtResource("4_0orm1")

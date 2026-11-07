@@ -17,6 +17,7 @@ slot = &"head"
 modifiers = Array[ExtResource("1_odlt8")]([SubResource("Resource_q23ek")])
 id = &"hat"
 display_name = "Hat"
+description = "A simple traveler's hat."
 category = 4
 max_stack = 1
 icon = ExtResource("4_18726")

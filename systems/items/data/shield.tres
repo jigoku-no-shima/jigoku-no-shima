@@ -11,6 +11,7 @@ slot = &"left_hand"
 parry_window = 0.6
 id = &"shield"
 display_name = "Shield"
+description = "A simple wooden shield."
 category = 4
 max_stack = 1
 icon = ExtResource("4_no8n1")

@@ -17,6 +17,7 @@ slot = &"head"
 modifiers = Array[ExtResource("2_errj1")]([SubResource("Resource_ljkpv")])
 id = &"samurai_helmet"
 display_name = "Samurai Helmet"
+description = "A black samurai helmet with a gold moon on top."
 category = 4
 max_stack = 1
 icon = ExtResource("4_i71cm")

@@ -15,6 +15,7 @@ script = ExtResource("2_o0rl7")
 modifiers = Array[ExtResource("1_napam")]([SubResource("Resource_5on06")])
 id = &"sword"
 display_name = "Sword"
+description = "A plain sword that does the job."
 category = 1
 max_stack = 1
 icon = ExtResource("4_sabqu")

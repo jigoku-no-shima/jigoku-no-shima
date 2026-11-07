@@ -16,6 +16,7 @@ slot = &"head"
 modifiers = Array[ExtResource("2_lap6q")]([SubResource("Resource_wlv2c")])
 id = &"oni_mask"
 display_name = "Oni Mask"
+description = "A demon's face. Wearing it makes you hit harder."
 category = 4
 max_stack = 1
 icon = ExtResource("4_pd23l")
