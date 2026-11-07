@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bj0jn624x24dh"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+
+[resource]
+script = ExtResource("1_l0t2e")
+id = &"boss_trophy"
+display_name = "Boss Trophy"
+category = 5
+buyable = false
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

@@ -1,5 +1,9 @@
 extends CanvasLayer
 
+## Seconds reward line stays before fading
+const REWARD_HOLD := 2.0
+const REWARD_FADE := 0.5
+
 @onready var health_bar: ProgressBar = $Margin/Bars/HealthBar
 @onready var stamina_bar: ProgressBar = $Margin/Bars/StaminaBar
 @onready var health_value: Label = $Margin/Bars/HealthBar/Value
@@ -7,10 +11,16 @@ extends CanvasLayer
 @onready var mission_tracker: Control = $MissionTracker
 @onready var mission_title: Label = $MissionTracker/Lines/Title
 @onready var mission_objective: Label = $MissionTracker/Lines/Objective
+@onready var coin_value: Label = $Coins/Lines/Balance/Value
+@onready var reward_line: Label = $Coins/Lines/Reward
 
 var _stats: StatsComponent
+var _reward_tween: Tween
 
 func _ready() -> void:
+	add_to_group(&"hud")
+	Money.balance_changed.connect(_on_balance_changed)
+	_on_balance_changed(Money.balance)
 	Missions.changed.connect(_on_missions_changed)
 	_on_missions_changed()
 	var player := get_tree().get_first_node_in_group("player") as Player
@@ -40,3 +50,24 @@ func _on_missions_changed() -> void:
 		return
 	mission_title.text = Missions.get_mission(active[0]).title
 	mission_objective.text = "> %s" % Missions.current_step(active[0]).text
+
+func _on_balance_changed(balance: int) -> void:
+	coin_value.text = str(balance)
+
+## Show what a kill paid. Empty id means no drop
+func show_reward(coins: int, item_id: StringName, kept: bool) -> void:
+	var parts := PackedStringArray()
+	if coins > 0:
+		parts.append("+%d coins" % coins)
+	if item_id != &"":
+		var item_name := Items.get_item(item_id).display_name
+		parts.append("+1 %s" % item_name if kept else "Bag full, lost %s" % item_name)
+	if parts.is_empty():
+		return
+	reward_line.text = "   ".join(parts)
+	reward_line.modulate.a = 1.0
+	if _reward_tween != null:
+		_reward_tween.kill()
+	_reward_tween = create_tween()
+	_reward_tween.tween_interval(REWARD_HOLD)
+	_reward_tween.tween_property(reward_line, "modulate:a", 0.0, REWARD_FADE)

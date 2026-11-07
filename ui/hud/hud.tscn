@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cgq4b1d86v40s"]
 
 [ext_resource type="Script" uid="uid://bel6nsujxlk5w" path="res://ui/hud/hud.gd" id="1_xmswo"]
+[ext_resource type="Texture2D" uid="uid://c8f2t8coyg358" path="res://shop/coin.svg" id="2_4d6w6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3t8gh"]
 bg_color = Color(0.8, 0.06666667, 0, 1)
@@ -79,3 +80,33 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 horizontal_alignment = 2
 autowrap_mode = 3
+
+[node name="Coins" type="MarginContainer" parent="." unique_id=957259224]
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+
+[node name="Lines" type="VBoxContainer" parent="Coins" unique_id=1639261464]
+layout_mode = 2
+
+[node name="Balance" type="HBoxContainer" parent="Coins/Lines" unique_id=817984898]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Coins/Lines/Balance" unique_id=1124208849]
+modulate = Color(0.898, 0.376, 0.29, 1)
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_4d6w6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Coins/Lines/Balance" unique_id=1214572063]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+
+[node name="Reward" type="Label" parent="Coins/Lines" unique_id=1741032283]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6

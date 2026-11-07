@@ -28,6 +28,21 @@ script = ExtResource("1_mym07")
 item_id = &"axe"
 price = 35
 
+[sub_resource type="Resource" id="Resource_g4t7k"]
+script = ExtResource("1_mym07")
+item_id = &"gaki_tooth"
+price = 4
+
+[sub_resource type="Resource" id="Resource_t2n6w"]
+script = ExtResource("1_mym07")
+item_id = &"akaname_tongue"
+price = 6
+
+[sub_resource type="Resource" id="Resource_b8q3h"]
+script = ExtResource("1_mym07")
+item_id = &"boss_trophy"
+price = 100
+
 [sub_resource type="Resource" id="Resource_ucqgs"]
 script = ExtResource("1_mym07")
 item_id = &"torch"
@@ -58,4 +73,4 @@ limit = 1
 script = ExtResource("2_7javw")
 id = &"village_merchant"
 sells = Array[ExtResource("1_mym07")]([SubResource("Resource_ucqgs"), SubResource("Resource_npo2f"), SubResource("Resource_68hei"), SubResource("Resource_rg47y"), SubResource("Resource_0kbt8")])
-buys = Array[ExtResource("1_mym07")]([SubResource("Resource_m471y"), SubResource("Resource_6nvaq"), SubResource("Resource_0og3s"), SubResource("Resource_nh41y"), SubResource("Resource_wto85")])
+buys = Array[ExtResource("1_mym07")]([SubResource("Resource_m471y"), SubResource("Resource_6nvaq"), SubResource("Resource_0og3s"), SubResource("Resource_nh41y"), SubResource("Resource_wto85"), SubResource("Resource_g4t7k"), SubResource("Resource_t2n6w"), SubResource("Resource_b8q3h")])

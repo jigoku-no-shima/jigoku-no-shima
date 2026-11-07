@@ -15,6 +15,9 @@ attack_hit_end = 0.95
 run_anim_speed = 2.0
 stun_duration = 2.0
 death_pop_delay = 1.0
+coin_reward = 2
+drop_item_id = &"gaki_tooth"
+drop_chance = 0.5
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false

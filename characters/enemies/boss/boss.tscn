@@ -34,6 +34,8 @@ stun_duration = 2.0
 walk_anim = &"run"
 knockback_force = 0.0
 death_pop_delay = 0.5
+coin_reward = 50
+drop_item_id = &"boss_trophy"
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false

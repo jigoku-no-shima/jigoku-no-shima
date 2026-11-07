@@ -13,6 +13,9 @@ attack_hit_start = 0.47
 attack_hit_end = 0.96
 stun_duration = 2.0
 death_pop_delay = 1.0
+coin_reward = 3
+drop_item_id = &"akaname_tongue"
+drop_chance = 0.5
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false

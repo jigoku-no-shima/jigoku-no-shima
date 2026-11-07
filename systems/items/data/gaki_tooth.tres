@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bgnmt3qha7dfb"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+
+[resource]
+script = ExtResource("1_l0t2e")
+id = &"gaki_tooth"
+display_name = "Gaki Tooth"
+category = 5
+buyable = false
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

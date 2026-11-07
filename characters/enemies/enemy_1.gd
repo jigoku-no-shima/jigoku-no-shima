@@ -34,6 +34,11 @@ extends CharacterBody3D
 @export var death_sounds: Array[AudioStream] = []
 @export var death_pop_delay: float = 0.1
 
+@export_group("Reward")
+@export var coin_reward: int = 0
+@export var drop_item_id: StringName = &""
+@export_range(0.0, 1.0) var drop_chance: float = 1.0
+
 const LERP_VAL := 0.15
 
 var _player: Node3D
@@ -43,6 +48,8 @@ func _ready() -> void:
 	stats.died.connect(_on_died)
 	hurtbox.hit_received.connect(_on_hit_received)
 	hitbox.hit_parried.connect(_on_hit_parried)
+	if drop_item_id != &"" and not Items.exists(drop_item_id):
+		push_error("Enemy: unknown drop_item_id %s on %s" % [drop_item_id, name])
 	
 func get_player() -> Node3D:
 	if _player == null or not is_instance_valid(_player):
@@ -106,7 +113,16 @@ func _on_hit_parried(_by: HurtboxComponent) -> void:
 		state_machine.change_state(&"Stunned")
 	
 func _on_died() -> void:
+	_pay_reward()
 	state_machine.change_state(&"Dead")
+
+func _pay_reward() -> void:
+	Money.add(coin_reward)
+	var dropped := drop_item_id != &"" and randf() < drop_chance
+	var kept := dropped and Inventory.add(drop_item_id, 1)
+	var hud := get_tree().get_first_node_in_group(&"hud")
+	if hud != null:
+		hud.show_reward(coin_reward, drop_item_id if dropped else &"", kept)
 
 func play_death_sounds() -> void:
 	for sound in death_sounds:
