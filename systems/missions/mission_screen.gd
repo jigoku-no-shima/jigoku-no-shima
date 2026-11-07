@@ -4,10 +4,10 @@ const ROW_SCENE := preload("res://systems/missions/mission_row.tscn")
 const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
 const DONE_COLOR := Color(0.45, 1.0, 0.45)
 
-@onready var _list: VBoxContainer = $Dim/Panel/Margin/VBox/Body/Scroll/List
-@onready var _name: Label = $Dim/Panel/Margin/VBox/Body/Detail/Name
-@onready var _description: Label = $Dim/Panel/Margin/VBox/Body/Detail/Description
-@onready var _steps: VBoxContainer = $Dim/Panel/Margin/VBox/Body/Detail/Steps
+@onready var _list: VBoxContainer = $Dim/Panel/VBox/Body/Scroll/List
+@onready var _name: Label = $Dim/Panel/VBox/Body/Detail/Name
+@onready var _description: Label = $Dim/Panel/VBox/Body/Detail/Description
+@onready var _steps: VBoxContainer = $Dim/Panel/VBox/Body/Detail/Steps
 
 var _rows: Array[Button] = []
 var _mouse_mode_before: Input.MouseMode
@@ -54,7 +54,6 @@ func close() -> void:
 	get_viewport().gui_release_focus()
 	visible = false
 	Input.set_mouse_mode(_mouse_mode_before)
-	# Unpause after this frame's input. Escape is also the quit key the player polls
 	get_tree().set_deferred(&"paused", false)
 
 func _redraw() -> void:
@@ -96,7 +95,6 @@ func _show_mission(id: StringName) -> void:
 	var current := Missions.step_number(id)
 	for i in mini(current + 1, mission.steps.size()):
 		var label := Label.new()
-		label.add_theme_font_size_override("font_size", 18)
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if i < current:
 			label.text = "[x]  " + mission.steps[i].text

@@ -46,6 +46,38 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r3vkm"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.45)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w6pxe"]
+content_margin_left = 14.0
+content_margin_top = 4.0
+content_margin_right = 14.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.24)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denks"]
 content_margin_left = 20.0
 content_margin_top = 20.0
@@ -130,6 +162,12 @@ HeaderLabel/fonts/font = SubResource("FontVariation_2ho5n")
 HotbarTray/base_type = &"PanelContainer"
 HotbarTray/styles/panel = SubResource("StyleBoxFlat_yfabd")
 Label/font_sizes/font_size = 15
+MissionRow/base_type = &"SlotButton"
+MissionRow/font_sizes/font_size = 15
+MissionRow/styles/hover = SubResource("StyleBoxFlat_r3vkm")
+MissionRow/styles/hover_pressed = SubResource("StyleBoxFlat_r3vkm")
+MissionRow/styles/normal = SubResource("StyleBoxFlat_w6pxe")
+MissionRow/styles/pressed = SubResource("StyleBoxFlat_r3vkm")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_denks")
 SlotButton/base_type = &"Button"
 SlotButton/colors/font_color = Color(1, 1, 1, 1)

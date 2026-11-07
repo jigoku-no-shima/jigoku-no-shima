@@ -1,50 +1,8 @@
 [gd_scene format=3 uid="uid://e7wigudbu1e6"]
 
-[sub_resource type="StyleBoxFlat" id="normal"]
-content_margin_left = 14.0
-bg_color = Color(0.16, 0.16, 0.19, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.36, 0.36, 0.42, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="hover"]
-content_margin_left = 14.0
-bg_color = Color(0.24, 0.24, 0.28, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.55, 0.55, 0.62, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="focus"]
-content_margin_left = 14.0
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
 [node name="MissionRow" type="Button" unique_id=1912240733]
 custom_minimum_size = Vector2(0, 44)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("normal")
-theme_override_styles/hover = SubResource("hover")
-theme_override_styles/focus = SubResource("focus")
+theme_type_variation = &"MissionRow"
 alignment = 0
 text_overrun_behavior = 3
 clip_text = true
