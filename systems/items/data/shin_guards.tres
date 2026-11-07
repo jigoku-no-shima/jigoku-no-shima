@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bmeo7xf25u2ni"]
+
+[ext_resource type="PackedScene" uid="uid://h6lkquy1xh5n" path="res://assets/3dMesh/shin_guards_item.glb" id="1_euj5v"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_qd07y"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_wvcv8"]
+[ext_resource type="Texture2D" uid="uid://bkcffitw3aldx" path="res://assets/icons/shin_guards.png" id="4_vavvp"]
+
+[sub_resource type="Resource" id="Resource_7mtey"]
+script = ExtResource("2_qd07y")
+stat_name = "max_health"
+value = 40.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[resource]
+script = ExtResource("3_wvcv8")
+slot = &"legs"
+modifiers = Array[ExtResource("2_qd07y")]([SubResource("Resource_7mtey")])
+id = &"shin_guards"
+display_name = "Shin Guards"
+description = "Iron plates that protect your shins."
+category = 4
+max_stack = 1
+icon = ExtResource("4_vavvp")
+model = ExtResource("1_euj5v")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

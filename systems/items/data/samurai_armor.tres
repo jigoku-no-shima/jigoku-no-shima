@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bg256c3fq6tuw"]
+
+[ext_resource type="PackedScene" uid="uid://x37kimekv1vy" path="res://assets/3dMesh/samurai_armor_item.glb" id="1_203p8"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_84ukr"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_lpnno"]
+[ext_resource type="Texture2D" uid="uid://da4vsnkghanf1" path="res://assets/icons/samurai_armor.png" id="4_v6sv2"]
+
+[sub_resource type="Resource" id="Resource_waosj"]
+script = ExtResource("2_84ukr")
+stat_name = "max_health"
+value = 100.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[resource]
+script = ExtResource("3_lpnno")
+slot = &"chest"
+modifiers = Array[ExtResource("2_84ukr")]([SubResource("Resource_waosj")])
+id = &"samurai_armor"
+display_name = "Samurai Armor"
+description = "Black samurai armor tied with gold cord."
+category = 4
+max_stack = 1
+icon = ExtResource("4_v6sv2")
+model = ExtResource("1_203p8")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

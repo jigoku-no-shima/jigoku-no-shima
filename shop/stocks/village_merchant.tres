@@ -28,6 +28,16 @@ script = ExtResource("1_mym07")
 item_id = &"axe"
 price = 35
 
+[sub_resource type="Resource" id="Resource_xbtq6"]
+script = ExtResource("1_mym07")
+item_id = &"travel_boots"
+price = 16
+
+[sub_resource type="Resource" id="Resource_h3tqr"]
+script = ExtResource("1_mym07")
+item_id = &"shin_guards"
+price = 22
+
 [sub_resource type="Resource" id="Resource_6leok"]
 script = ExtResource("1_mym07")
 item_id = &"monk_hood"
@@ -51,6 +61,11 @@ price = 52
 [sub_resource type="Resource" id="Resource_0o50s"]
 script = ExtResource("1_mym07")
 item_id = &"oni_mask"
+price = 60
+
+[sub_resource type="Resource" id="Resource_ooj2d"]
+script = ExtResource("1_mym07")
+item_id = &"samurai_armor"
 price = 60
 
 [sub_resource type="Resource" id="Resource_5grv2"]
@@ -109,6 +124,16 @@ script = ExtResource("1_mym07")
 item_id = &"stew"
 price = 20
 
+[sub_resource type="Resource" id="Resource_xkm5t"]
+script = ExtResource("1_mym07")
+item_id = &"travel_boots"
+price = 40
+
+[sub_resource type="Resource" id="Resource_1pbwf"]
+script = ExtResource("1_mym07")
+item_id = &"shin_guards"
+price = 55
+
 [sub_resource type="Resource" id="Resource_jn2cy"]
 script = ExtResource("1_mym07")
 item_id = &"monk_hood"
@@ -134,6 +159,11 @@ script = ExtResource("1_mym07")
 item_id = &"oni_mask"
 price = 150
 
+[sub_resource type="Resource" id="Resource_nawu1"]
+script = ExtResource("1_mym07")
+item_id = &"samurai_armor"
+price = 150
+
 [sub_resource type="Resource" id="Resource_uh51l"]
 script = ExtResource("1_mym07")
 item_id = &"oni_club"
@@ -142,5 +172,5 @@ price = 200
 [resource]
 script = ExtResource("2_7javw")
 id = &"village_merchant"
-sells = Array[ExtResource("1_mym07")]([SubResource("Resource_ucqgs"), SubResource("Resource_npo2f"), SubResource("Resource_68hei"), SubResource("Resource_rg47y"), SubResource("Resource_0kbt8"), SubResource("Resource_wnhek"), SubResource("Resource_ofaxy"), SubResource("Resource_jn2cy"), SubResource("Resource_w8mcs"), SubResource("Resource_1qd58"), SubResource("Resource_s3732"), SubResource("Resource_tnk1v"), SubResource("Resource_uh51l")])
-buys = Array[ExtResource("1_mym07")]([SubResource("Resource_m471y"), SubResource("Resource_6nvaq"), SubResource("Resource_0og3s"), SubResource("Resource_nh41y"), SubResource("Resource_wto85"), SubResource("Resource_6leok"), SubResource("Resource_6qobx"), SubResource("Resource_uaalb"), SubResource("Resource_0chl4"), SubResource("Resource_0o50s"), SubResource("Resource_5grv2"), SubResource("Resource_g4t7k"), SubResource("Resource_t2n6w"), SubResource("Resource_b8q3h")])
+sells = Array[ExtResource("1_mym07")]([SubResource("Resource_ucqgs"), SubResource("Resource_npo2f"), SubResource("Resource_68hei"), SubResource("Resource_rg47y"), SubResource("Resource_0kbt8"), SubResource("Resource_wnhek"), SubResource("Resource_ofaxy"), SubResource("Resource_xkm5t"), SubResource("Resource_1pbwf"), SubResource("Resource_jn2cy"), SubResource("Resource_w8mcs"), SubResource("Resource_1qd58"), SubResource("Resource_s3732"), SubResource("Resource_tnk1v"), SubResource("Resource_nawu1"), SubResource("Resource_uh51l")])
+buys = Array[ExtResource("1_mym07")]([SubResource("Resource_m471y"), SubResource("Resource_6nvaq"), SubResource("Resource_0og3s"), SubResource("Resource_nh41y"), SubResource("Resource_wto85"), SubResource("Resource_xbtq6"), SubResource("Resource_h3tqr"), SubResource("Resource_6leok"), SubResource("Resource_6qobx"), SubResource("Resource_uaalb"), SubResource("Resource_0chl4"), SubResource("Resource_0o50s"), SubResource("Resource_ooj2d"), SubResource("Resource_5grv2"), SubResource("Resource_g4t7k"), SubResource("Resource_t2n6w"), SubResource("Resource_b8q3h")])
