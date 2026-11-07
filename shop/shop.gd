@@ -10,6 +10,7 @@ const HANDS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands"]
 const ROW_HEIGHT := 48
 const ROW_PADDING := 14
 const COIN_SIZE := 14
+const ICON_SIZE := 30
 ## Widest name before it trims to "…"
 const NAME_MAX_WIDTH := 170
 ## Rows shown at once at 648 px base height. Longer lists scroll
@@ -187,6 +188,9 @@ func _add_row(i: int) -> Button:
 	var who := _box(10)
 	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(who)
+	var icon := _picture("Icon", null, ICON_SIZE)
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	who.add_child(icon)
 	var name_label := _new_label("Name", &"")
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	who.add_child(name_label)
@@ -200,18 +204,21 @@ func _add_row(i: int) -> Button:
 	who.add_child(tag)
 	var price := _box(6)
 	line.add_child(price)
-	var coin := TextureRect.new()
-	coin.name = "Coin"
-	coin.texture = COIN
-	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	coin.custom_minimum_size = Vector2(COIN_SIZE, COIN_SIZE)
-	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	price.add_child(coin)
+	price.add_child(_picture("Coin", COIN, COIN_SIZE))
 	price.add_child(_new_label("Amount", &"ShopPrice"))
 	_list.add_child(row)
 	return row
+
+func _picture(part: String, texture: Texture2D, px: int) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.name = part
+	picture.texture = texture
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.custom_minimum_size = Vector2(px, px)
+	picture.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return picture
 
 ## Make box with parts gap px apart, letting mouse through
 func _box(gap: int) -> HBoxContainer:
@@ -265,12 +272,17 @@ func _draw_sell_row(row: Button, entry: Dictionary, hands: Dictionary) -> void:
 	if not out and held == 0:
 		_label_of(row, "Name").modulate.a = NONE_HELD_ALPHA
 		_label_of(row, "Amount").modulate.a = NONE_HELD_ALPHA
+		_icon_of(row).modulate.a = NONE_HELD_ALPHA
 
-## Draw name and price, or grey out closed row and skip it on keys
+## Draw icon, name and price, or grey out closed row and skip it on keys
 func _draw_name_and_price(row: Button, entry: Dictionary, out: bool, closed_text: String) -> void:
 	var item: ItemData = entry["item"]
 	var name_label := _label_of(row, "Name")
 	var amount := _label_of(row, "Amount")
+	var icon := _icon_of(row)
+	icon.texture = item.icon
+	icon.visible = item.icon != null
+	icon.modulate.a = CLOSED_ALPHA if out else 1.0
 	name_label.text = item.display_name
 	# Trimming drops label's natural width, so set it by hand
 	var font := name_label.get_theme_font(&"font")
@@ -292,6 +304,9 @@ func _label_of(row: Button, part: String) -> Label:
 ## Find row's coin
 func _coin_of(row: Button) -> TextureRect:
 	return row.find_child("Coin", true, false) as TextureRect
+
+func _icon_of(row: Button) -> TextureRect:
+	return row.find_child("Icon", true, false) as TextureRect
 
 ## Buy or sell one of row i's item, then keep highlight on open row
 func _trade(i: int) -> void:
