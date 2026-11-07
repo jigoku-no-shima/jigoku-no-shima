@@ -89,7 +89,7 @@ func _input(event: InputEvent) -> void:
 	elif NAV_ACTIONS.any(event.is_action_pressed):
 		_set_nav(true)
 
-## Scroll mission list. Nothing highlighted? Highlight slot. Else take half. Number key sends stack to bar
+## Scroll mission list. Nothing highlighted? Highlight slot. Else take half. Equip key wears pointed item. Number key sends stack to bar
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -105,6 +105,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_slots[0 if _carry_from == -1 else _carry_from].grab_focus()
 	elif focused != -1 and event.is_action_pressed("take_half"):
 		_press(focused, true)
+	elif _equip_pressed(event) and _carry_from == -1 and _pointed_slot() != -1:
+		_toggle_equip(_pointed_slot())
 	elif bar != -1:
 		_send_to_bar(bar)
 	else:
@@ -205,7 +207,23 @@ func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> vo
 		if not carrying:
 			_press(index, false)
 		return
+	if button == MOUSE_BUTTON_RIGHT and _carry_from == -1 and Inventory.slot(index).get("count", 0) == 1 and _wearable(index):
+		_toggle_equip(index)
+		return
 	_press(index, button == MOUSE_BUTTON_RIGHT)
+
+func _equip_pressed(event: InputEvent) -> bool:
+	return event.is_action_pressed("equip_toggle") or (event is InputEventJoypadButton and event.is_action_pressed("interact"))
+
+func _wearable(index: int) -> bool:
+	var entry := Inventory.slot(index)
+	return _player != null and not entry.is_empty() and Items.get_item(entry["id"]) is EquipmentData
+
+func _toggle_equip(index: int) -> void:
+	if not _wearable(index):
+		return
+	_player.equip(Inventory.slot(index)["id"])
+	_redraw()
 
 ## Let go over another slot? Place it. Same slot? Keep carrying. Off the grid? Put it back
 func _on_slot_mouse_released(_index: int, _button: MouseButton) -> void:
