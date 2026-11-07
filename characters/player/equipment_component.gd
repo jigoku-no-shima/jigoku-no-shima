@@ -36,7 +36,7 @@ func equip(item: EquipmentData) -> void:
 	if item.slot == &"both_hands":
 		unequip(&"right_hand")
 		unequip(&"left_hand")
-	else:
+	elif item.slot in [&"right_hand", &"left_hand"]:
 		unequip(&"both_hands")
 	unequip(item.slot)
 	_equipped[item.slot] = item

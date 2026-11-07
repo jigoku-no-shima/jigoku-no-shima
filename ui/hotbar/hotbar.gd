@@ -94,7 +94,7 @@ func _toggle(i: int) -> void:
 	var entry := Inventory.slot(_slots[i].index)
 	if entry.is_empty():
 		for hand in _equipped.keys():
-			if hand != InventorySlot.OFF_HAND:
+			if hand in [&"right_hand", &"both_hands"]:
 				_player.unequip_item(_equipped[hand])
 	elif _player.has_method(&"equip"):
 		_player.equip(entry["id"])
