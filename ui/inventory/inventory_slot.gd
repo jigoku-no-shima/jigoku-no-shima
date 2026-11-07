@@ -48,7 +48,7 @@ func mark(hand: StringName, highlighted: bool) -> void:
 		style.set_border_width_all(2)
 		add_theme_stylebox_override(state, style)
 
-## Faded copy of this slot showing amount, to ride the cursor
+## Faded copy of this slot showing amount and its hand bars, to ride the cursor
 func picked_copy(amount: int) -> Control:
 	var copy := duplicate(0) as Button
 	copy.focus_mode = FOCUS_NONE
@@ -61,7 +61,6 @@ func picked_copy(amount: int) -> Control:
 	copy.add_theme_stylebox_override(&"normal", style)
 	(copy.get_node(^"Count") as Label).text = str(amount) if amount > 1 else ""
 	copy.get_node(^"Key").hide()
-	copy.get_node(^"Hands").hide()
 	return copy
 
 ## Hand left and right mouse to the screen. Keyboard accept still presses the button

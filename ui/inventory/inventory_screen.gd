@@ -145,8 +145,10 @@ func _redraw() -> void:
 	var hands := _hands()
 	for i in _slots.size():
 		var entry := Inventory.slot(i)
-		_slots[i].show_stack(entry, _carry_amount if i == _carry_from else 0)
-		_slots[i].mark(hands.get(entry.get("id", &""), &""), false)
+		var carried := _carry_amount if i == _carry_from else 0
+		_slots[i].show_stack(entry, carried)
+		var emptied: bool = entry.get("count", 0) - carried <= 0
+		_slots[i].mark(&"" if emptied else hands.get(entry.get("id", &""), &""), false)
 	for child in _mission_list.get_children():
 		_mission_list.remove_child(child)
 		child.queue_free()
