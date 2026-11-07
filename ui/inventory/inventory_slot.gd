@@ -7,11 +7,15 @@ signal mouse_released(index: int, button: MouseButton)
 
 const OFF_HAND := &"left_hand"
 const BOTH_HANDS := &"both_hands"
+const HANDS: Array[StringName] = [&"right_hand", OFF_HAND, BOTH_HANDS]
+const BAR_INSET := 6.0
+const KEY_GAP := 4.0
 
 @onready var _count: Label = $Count
 @onready var _key: Label = $Key
 @onready var _left_bar: ColorRect = $Hands/Left
 @onready var _right_bar: ColorRect = $Hands/Right
+@onready var _worn_bar: ColorRect = $Worn
 
 var index: int = -1
 
@@ -35,10 +39,16 @@ func show_key(number: int) -> void:
 	_key.text = str(number)
 	_key.show()
 
-## Show bar for hand holding slot, outline if highlighted. No hand? No bar
-func mark(hand: StringName, highlighted: bool) -> void:
-	_left_bar.visible = hand == OFF_HAND or hand == BOTH_HANDS
-	_right_bar.visible = hand != &"" and hand != OFF_HAND
+## Show bottom bar for hand holding slot, top bar if worn, outline if highlighted. Not equipped? No bar
+func mark(equip_slot: StringName, highlighted: bool) -> void:
+	_left_bar.visible = equip_slot == OFF_HAND or equip_slot == BOTH_HANDS
+	_right_bar.visible = equip_slot in HANDS and equip_slot != OFF_HAND
+	_worn_bar.visible = equip_slot != &"" and equip_slot not in HANDS
+	_worn_bar.offset_left = BAR_INSET
+	if _key.visible:
+		var key_font := _key.get_theme_font(&"font")
+		var key_width := key_font.get_string_size(_key.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _key.get_theme_font_size(&"font_size")).x
+		_worn_bar.offset_left = _key.offset_left + key_width + KEY_GAP
 	for state: StringName in [&"normal", &"hover"]:
 		remove_theme_stylebox_override(state)
 		if not highlighted:

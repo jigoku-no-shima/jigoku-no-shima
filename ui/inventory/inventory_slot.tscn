@@ -66,3 +66,15 @@ visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
+
+[node name="Worn" type="ColorRect" parent="." unique_id=822777985]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 3.0
+offset_right = -6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+mouse_filter = 2
