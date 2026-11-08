@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/funky.mp3-b8a166fa8bf282cac1c5932ac067eef5.mp
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

@@ -73,6 +73,7 @@ Button/styles/hover = SubResource("StyleBoxFlat_44c3f")
 Button/styles/hover_pressed = SubResource("StyleBoxFlat_44c3f")
 Button/styles/normal = SubResource("StyleBoxEmpty_qsgse")
 Button/styles/pressed = SubResource("StyleBoxFlat_44c3f")
+HSlider/constants/center_grabber = 1
 HSlider/icons/grabber = ExtResource("4_ya8xk")
 HSlider/icons/grabber_highlight = ExtResource("5_b7r7g")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_yovyt")
