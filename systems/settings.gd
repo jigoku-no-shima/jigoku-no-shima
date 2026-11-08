@@ -9,6 +9,9 @@ const _WINDOW_MODES := {
 	"windowed": DisplayServer.WINDOW_MODE_WINDOWED,
 	"fullscreen": DisplayServer.WINDOW_MODE_FULLSCREEN,
 }
+const LOOK_DEVICES := ["mouse", "stick"]
+const LOOK_MIN := 0.1
+const LOOK_MAX := 2.0
 
 var _config := ConfigFile.new()
 # Changed since last write? Window close saves only then
@@ -50,6 +53,16 @@ func set_display_mode(mode: String) -> void:
 	_config.set_value("display", "mode", mode)
 	_changed = true
 	_apply_display(mode)
+
+func get_look_speed(device: String) -> float:
+	return clampf(float(_config.get_value("controls", device, 1.0)), LOOK_MIN, LOOK_MAX)
+
+func set_look_speed(device: String, speed: float) -> void:
+	if device not in LOOK_DEVICES:
+		push_error("Settings: unknown look device '%s'" % device)
+		return
+	_config.set_value("controls", device, clampf(speed, LOOK_MIN, LOOK_MAX))
+	_changed = true
 
 ## Write the file. Errors if it cannot
 func save() -> void:

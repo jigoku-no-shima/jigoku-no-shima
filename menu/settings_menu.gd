@@ -3,10 +3,12 @@ extends Control
 
 signal closed
 
+@onready var _column: VBoxContainer = $Column
 @onready var _rows: VBoxContainer = $Column/Rows
 @onready var _display: OptionPicker = $Column/Rows/Display/Picker
+@onready var _controls: ControlsMenu = $ControlsMenu
 
-## Wire every slider, display picker, and Back
+## Wire every slider, display picker, Controls, and Back
 func _ready() -> void:
 	for bus in Settings.BUSES:
 		_slider(bus).value_changed.connect(_on_volume_changed.bind(bus))
@@ -15,7 +17,9 @@ func _ready() -> void:
 		names.append(mode.capitalize())
 	_display.options = names
 	_display.changed.connect(_on_display_changed)
-	$Column/Back.pressed.connect(close)
+	$Column/Buttons/Controls.pressed.connect(_on_controls_pressed)
+	$Column/Buttons/Back.pressed.connect(close)
+	_controls.closed.connect(_column.show)
 
 ## Move every slider and display picker to saved settings then show
 func open() -> void:
@@ -26,11 +30,19 @@ func open() -> void:
 	_display.select(Settings.DISPLAY_MODES.find(Settings.get_display_mode()))
 	show()
 
-## Write settings file, hide, then emit closed
+## Write settings file, hide, then emit closed. Reopens on main page
 func close() -> void:
+	_controls.hide()
+	_column.show()
 	Settings.save()
 	hide()
 	closed.emit()
+
+func back() -> void:
+	if _controls.visible:
+		_controls.close()
+	else:
+		close()
 
 ## Slider of a bus row
 func _slider(bus: String) -> HSlider:
@@ -47,3 +59,7 @@ func _on_volume_changed(value: float, bus: String) -> void:
 ## Apply picked mode now. Saved on close
 func _on_display_changed(index: int) -> void:
 	Settings.set_display_mode(Settings.DISPLAY_MODES[index])
+
+func _on_controls_pressed() -> void:
+	_column.hide()
+	_controls.open()

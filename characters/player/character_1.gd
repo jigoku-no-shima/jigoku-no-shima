@@ -111,7 +111,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventMouseMotion and not lock_on.is_locked():
-		_turn_camera(-event.screen_relative.x * MOUSE_SENSITIVITY, -event.screen_relative.y * MOUSE_SENSITIVITY)
+		var speed := MOUSE_SENSITIVITY * Settings.get_look_speed("mouse")
+		_turn_camera(-event.screen_relative.x * speed, -event.screen_relative.y * speed)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PAUSED:
@@ -123,7 +124,7 @@ func _process(delta: float) -> void:
 	var push := _look_stick.length()
 	if push < STICK_DEADZONE:
 		return
-	var turn := _look_stick / push * inverse_lerp(STICK_DEADZONE, 1.0, minf(push, 1.0)) * STICK_LOOK_SPEED * delta
+	var turn := _look_stick / push * inverse_lerp(STICK_DEADZONE, 1.0, minf(push, 1.0)) * STICK_LOOK_SPEED * Settings.get_look_speed("stick") * delta
 	_turn_camera(-turn.x, -turn.y)
 
 func _read_look_stick(event: InputEventJoypadMotion) -> void:

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwxw3jdolpu0f" path="res://menu/settings_menu.gd" id="1_kmtxt"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_nmwxq"]
 [ext_resource type="PackedScene" uid="uid://mhdb50e1s4p6" path="res://menu/option_picker.tscn" id="3_ctk4e"]
+[ext_resource type="PackedScene" uid="uid://bieem3qhq4w2s" path="res://menu/controls_menu.tscn" id="4_w2nqd"]
 
 [node name="SettingsMenu" type="Control" unique_id=941044491]
 layout_mode = 3
@@ -152,8 +153,22 @@ custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Back" type="Button" parent="Column" unique_id=1186224429]
+[node name="Buttons" type="VBoxContainer" parent="Column" unique_id=228720612]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Controls" type="Button" parent="Column/Buttons" unique_id=1908980571]
+custom_minimum_size = Vector2(320, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Controls"
+
+[node name="Back" type="Button" parent="Column/Buttons" unique_id=1186224429]
 custom_minimum_size = Vector2(320, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Back"
+
+[node name="ControlsMenu" parent="." unique_id=352730879 instance=ExtResource("4_w2nqd")]
+visible = false
+layout_mode = 1

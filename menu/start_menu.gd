@@ -18,8 +18,11 @@ func _ready() -> void:
 	_settings.closed.connect(_show_main)
 	_show_main()
 
-## Mouse moved? Drop the highlight
+## Escape or B steps back a page. Mouse moved? Drop the highlight
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and _back():
+		get_viewport().set_input_as_handled()
+		return
 	MenuFocus.on_input(event, get_viewport())
 
 ## Highlight open panel's first control on first key or button press
@@ -30,6 +33,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif _settings.visible:
 		panel = _settings
 	MenuFocus.on_unhandled_input(event, panel)
+
+func _back() -> bool:
+	if _picker.visible:
+		return _picker.back()
+	if _settings.visible:
+		_settings.back()
+		return true
+	return false
 
 ## Grey out Continue and Load Game if nothing to load then show title screen
 func _show_main() -> void:

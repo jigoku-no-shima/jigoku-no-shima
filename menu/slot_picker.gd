@@ -115,6 +115,12 @@ func _on_delete_confirmed() -> void:
 	Save.delete_slot(_pending_slot)
 	open(_mode)
 
+func back() -> bool:
+	if _confirm.visible or _delete_confirm.visible:
+		return false
+	_on_back_pressed()
+	return true
+
 ## Hide picker then tell the start menu it closed
 func _on_back_pressed() -> void:
 	hide()

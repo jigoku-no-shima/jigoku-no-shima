@@ -97,7 +97,7 @@ func _on_focus_lost() -> void:
 
 func _back() -> void:
 	if _settings.visible:
-		_settings.close()
+		_settings.back()
 	else:
 		close()
 
