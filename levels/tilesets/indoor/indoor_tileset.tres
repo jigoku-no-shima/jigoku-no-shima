@@ -304,6 +304,9 @@ size = Vector2(1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_aavma"]
 size = Vector3(1, 5, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_w4ll8"]
+size = Vector3(1, 32.5, 1)
+
 [sub_resource type="QuadMesh" id="QuadMesh_opwpm"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_qdp4v"]
@@ -376,7 +379,7 @@ item/4/mesh_cast_shadow = 1
 item/4/shapes = [SubResource("BoxShape3D_h5f2j"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
 item/4/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/4/navigation_layers = 1
-item/5/name = "water_tile"
+item/5/name = "water under cover"
 item/5/mesh = SubResource("PlaneMesh_sxyql")
 item/5/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/5/mesh_cast_shadow = 1
@@ -436,3 +439,10 @@ item/13/mesh_cast_shadow = 1
 item/13/shapes = [SubResource("BoxShape3D_2syhn"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
 item/13/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/13/navigation_layers = 1
+item/14/name = "water open sea"
+item/14/mesh = SubResource("PlaneMesh_sxyql")
+item/14/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/14/mesh_cast_shadow = 1
+item/14/shapes = [SubResource("BoxShape3D_w4ll8"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.75, 0)]
+item/14/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/14/navigation_layers = 1
