@@ -24,6 +24,7 @@ const CLOSED_ALPHA := 0.3
 const NONE_HELD_ALPHA := 0.55
 ## Price opacity when player can't afford it
 const SHORT_ALPHA := 0.4
+const MOST_PER_TRADE := 99
 
 @onready var _switch: Control = $Screen/Panel/VBox/Header/Bar/Switch
 @onready var _buy_tab: Button = $Screen/Panel/VBox/Header/Bar/Switch/Tabs/Buy
@@ -59,9 +60,15 @@ var _gains: Array[int] = []
 var _gain_tweens: Array[Tween] = []
 var _info := ItemInfo.new()
 var _hovered_row: Button
+var _trade_box := TradeBox.new()
+var _asked_row := -1
+var _asked_with_focus := false
 
 func _ready() -> void:
 	$Screen.add_child(_info)
+	$Screen.add_child(_trade_box)
+	_trade_box.follow(_panel)
+	_trade_box.answered.connect(_on_answered)
 	_scroll.get_v_scroll_bar().value_changed.connect(_show_info.unbind(1))
 	_buy_tab.pressed.connect(_on_tab_pressed.bind(true))
 	_sell_tab.pressed.connect(_on_tab_pressed.bind(false))
@@ -72,7 +79,7 @@ func _ready() -> void:
 
 ## Close on Escape or B. Drop highlight on mouse move
 func _input(event: InputEvent) -> void:
-	if not visible:
+	if not visible or _trade_box.visible:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		close()
@@ -82,7 +89,7 @@ func _input(event: InputEvent) -> void:
 
 ## Highlight first open row on first key or button press
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or get_viewport().gui_get_focus_owner() != null:
+	if not visible or _trade_box.visible or get_viewport().gui_get_focus_owner() != null:
 		return
 	if MenuFocus.NAV_ACTIONS.any(event.is_action_pressed):
 		_focus_near(0)
@@ -126,6 +133,7 @@ func close() -> void:
 	get_viewport().gui_release_focus()
 	_hovered_row = null
 	_info.hide()
+	_trade_box.close()
 	visible = false
 	if is_instance_valid(_camera_before):
 		_camera_before.current = true
@@ -187,7 +195,7 @@ func _add_row(i: int) -> Button:
 	var row := Button.new()
 	row.theme_type_variation = &"ShopRow"
 	row.custom_minimum_size.y = ROW_HEIGHT
-	row.pressed.connect(_trade.bind(i))
+	row.pressed.connect(_ask_trade.bind(i))
 	row.mouse_entered.connect(_on_row_hovered.bind(row, true))
 	row.mouse_exited.connect(_on_row_hovered.bind(row, false))
 	row.focus_entered.connect(_show_info)
@@ -340,62 +348,105 @@ func _coin_of(row: Button) -> TextureRect:
 func _icon_of(row: Button) -> TextureRect:
 	return row.find_child("Icon", true, false) as TextureRect
 
-## Buy or sell one of row i's item, then keep highlight on open row
-func _trade(i: int) -> void:
-	var row := _rows[i]
-	var had_focus := row.has_focus()
-	if _buying:
-		if _buy(_for_sale[i]):
-			_show_gain(i)
-	else:
-		_sell(_wanted[i])
-	_refresh()
-	if had_focus and not row.has_focus():
-		_focus_near(i)
+func _ask_trade(i: int) -> void:
+	var entry := _entries()[i]
+	if not (_can_buy(entry) if _buying else _can_sell(entry)):
+		return
+	_asked_row = i
+	_asked_with_focus = _rows[i].has_focus()
+	var item: ItemData = entry["item"]
+	var most := _most_to_buy(entry) if _buying else _most_to_sell(entry)
+	_info.hide()
+	_trade_box.ask(item, _buying, entry["price"], Inventory.count(item.id), most)
 
-## Take money then give one. False if sold out, short, or bag full
-func _buy(entry: Dictionary) -> bool:
+func _on_answered(amount: int) -> void:
+	if amount > 0:
+		_trade(_asked_row, amount)
+	if _asked_with_focus:
+		_focus_near(_asked_row)
+	_show_info()
+
+func _most_to_buy(entry: Dictionary) -> int:
 	var item: ItemData = entry["item"]
 	var price: int = entry["price"]
-	if _left(_sold, entry) == 0:
+	var most := _left(_sold, entry)
+	if most == -1:
+		most = MOST_PER_TRADE
+	if price > 0:
+		most = mini(most, floori(Money.balance / float(price)))
+	while most > 1 and not Inventory.can_add(item.id, most):
+		most -= 1
+	return most
+
+func _most_to_sell(entry: Dictionary) -> int:
+	var held := Inventory.count((entry["item"] as ItemData).id)
+	var left := _left(_bought, entry)
+	return held if left == -1 else mini(held, left)
+
+## Buy or sell amount of row i's item
+func _trade(i: int, amount: int) -> void:
+	if _buying:
+		if _buy(_for_sale[i], amount):
+			_show_gain(i, amount)
+	else:
+		_sell(_wanted[i], amount)
+	_refresh()
+
+## Take money then give amount. False if sold out, short, or bag full
+func _buy(entry: Dictionary, amount: int) -> bool:
+	var item: ItemData = entry["item"]
+	var cost: int = entry["price"] * amount
+	if not _can_buy(entry, amount):
 		return false
-	if not Money.can_afford(price):
-		_say("Not enough money")
+	if not Money.spend(cost):
 		return false
-	if not Inventory.can_add(item.id, 1):
-		_say("Bag full")
-		return false
-	if not Money.spend(price):
-		return false
-	if not Inventory.add(item.id, 1):
-		Money.add(price)
+	if not Inventory.add(item.id, amount):
+		Money.add(cost)
 		push_error("Shop: could not add %s after taking the money, refunded" % item.id)
 		return false
 	if entry["limit"] > 0:
-		_count(_sold, item.id)
+		_count(_sold, item.id, amount)
 	return true
 
-## Add one to row i's +N, then show it and fade it
-func _show_gain(i: int) -> void:
-	_gains[i] += 1
+func _can_buy(entry: Dictionary, amount := 1) -> bool:
+	var left := _left(_sold, entry)
+	if left == 0 or (left != -1 and left < amount):
+		return false
+	if not Money.can_afford(entry["price"] * amount):
+		_say("Not enough money")
+		return false
+	if not Inventory.can_add((entry["item"] as ItemData).id, amount):
+		_say("Bag full")
+		return false
+	return true
+
+## Add amount to row i's +N, then show it and fade it
+func _show_gain(i: int, amount: int) -> void:
+	_gains[i] += amount
 	var gain := _label_of(_rows[i], "Gain")
 	gain.text = "+%d" % _gains[i]
 	_gain_tweens[i] = _flash(gain, _gain_tweens[i])
 	_gain_tweens[i].finished.connect(func() -> void: _gains[i] = 0)
 
-## Take one from bag then pay for it. Nothing if not buying or none held
-func _sell(entry: Dictionary) -> void:
+## Take amount from bag then pay for them. Nothing if not buying or too few held
+func _sell(entry: Dictionary, amount: int) -> void:
 	var item: ItemData = entry["item"]
-	if _left(_bought, entry) == 0:
+	if not _can_sell(entry, amount):
 		return
-	if not Inventory.has(item.id):
-		_say("None to sell")
+	if not Inventory.remove(item.id, amount):
 		return
-	if not Inventory.remove(item.id, 1):
-		return
-	Money.add(entry["price"])
+	Money.add(entry["price"] * amount)
 	if entry["limit"] > 0:
-		_count(_bought, item.id)
+		_count(_bought, item.id, amount)
+
+func _can_sell(entry: Dictionary, amount := 1) -> bool:
+	var left := _left(_bought, entry)
+	if left == 0 or (left != -1 and left < amount):
+		return false
+	if not Inventory.has((entry["item"] as ItemData).id, amount):
+		_say("None to sell")
+		return false
+	return true
 
 ## Count copies left before entry's limit. -1 if unlimited
 func _left(counts: Dictionary, entry: Dictionary) -> int:
@@ -406,10 +457,10 @@ func _left(counts: Dictionary, entry: Dictionary) -> int:
 	var traded: int = counts.get(_stock.id, {}).get(item.id, 0)
 	return maxi(0, limit - traded)
 
-## Count one trade of id under open stock
-func _count(counts: Dictionary, id: StringName) -> void:
+## Count amount traded of id under open stock
+func _count(counts: Dictionary, id: StringName, amount: int) -> void:
 	var per_item: Dictionary = counts.get_or_add(_stock.id, {})
-	per_item[id] = per_item.get(id, 0) + 1
+	per_item[id] = per_item.get(id, 0) + amount
 
 ## Collect ids in player's hands. Empty if no player
 func _in_hand() -> Dictionary:
