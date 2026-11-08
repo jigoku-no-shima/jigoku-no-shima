@@ -212,19 +212,19 @@ metadata/_custom_type_script = "uid://caq0ho7omy33r"
 
 [node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1683733825) index="0" unique_id=1107531059]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-2.1702269e-12, 0.377941, 5.784751e-08)
+bones/0/position = Vector3(-3.5896855e-13, 0.3793724, 5.7887558e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634706e-10, 0.9999965)
 bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.000943348, 0.002480629, -0.9346652, 0.35551932)
+bones/2/rotation = Quaternion(0.00091554073, 0.002491025, -0.93858397, 0.34504083)
 bones/3/rotation = Quaternion(2.8999298e-07, 2.5356937e-07, -0.18578564, 0.9825904)
-bones/4/rotation = Quaternion(0.0028482182, 0.04114301, 0.9991113, -0.008703384)
-bones/5/rotation = Quaternion(-0.10715769, 2.345131e-05, -0.014012833, 0.9941433)
-bones/6/rotation = Quaternion(0.5480585, 0.0055303373, 0.0033642936, 0.83641505)
-bones/7/rotation = Quaternion(0.000943125, -0.0024807139, 0.9346652, 0.35551932)
+bones/4/rotation = Quaternion(0.0029142336, 0.017011546, 0.99983615, -0.005463944)
+bones/5/rotation = Quaternion(-0.045480397, 2.3565142e-05, -0.005947397, 0.99894756)
+bones/6/rotation = Quaternion(0.5161484, 0.0029441407, -0.0009539772, 0.8564936)
+bones/7/rotation = Quaternion(0.00091531686, -0.0024911074, 0.93858397, 0.34504083)
 bones/8/rotation = Quaternion(2.8987395e-07, -2.535424e-07, 0.18578564, 0.9825904)
-bones/9/rotation = Quaternion(-0.0028484587, 0.041142493, 0.99911135, 0.008703312)
-bones/10/rotation = Quaternion(-0.10715629, -2.3421919e-05, 0.01401263, 0.9941435)
-bones/11/rotation = Quaternion(0.54805773, -0.005530285, -0.0033641763, 0.83641547)
+bones/9/rotation = Quaternion(-0.0029144771, 0.017010272, 0.99983615, 0.0054637725)
+bones/10/rotation = Quaternion(-0.045477122, -2.3535169e-05, 0.005946958, 0.9989477)
+bones/11/rotation = Quaternion(0.5161467, -0.0029440145, 0.0009542202, 0.85649467)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
@@ -233,7 +233,7 @@ bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e
 surface_material_override/0 = SubResource("StandardMaterial3D_w0e3c")
 
 [node name="RightHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1" unique_id=145316701]
-transform = Transform3D(-0.9382706, -0.3459013, 1.0017982e-07, 0.34590122, -0.9382707, -1.8493094e-07, 1.5791454e-07, -1.3964157e-07, 1, -0.1701763, 0.5848059, -5.1721045e-08)
+transform = Transform3D(-0.94577485, -0.32482284, 1.01806734e-07, 0.32482278, -0.9457748, -1.6719335e-07, 1.5067675e-07, -1.2429828e-07, 1, -0.16710025, 0.5835624, -4.9559986e-08)
 bone_name = "lowerarm.r"
 bone_idx = 8
 
@@ -241,7 +241,7 @@ bone_idx = 8
 transform = Transform3D(0.9615314, 0.27469504, -2.6199672e-08, -0.27469507, 0.9615316, 2.2125776e-07, 8.7892346e-08, -2.0899346e-07, 1, -0.0022627115, 0.16310939, -0.0025654028)
 
 [node name="LeftHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=10809067]
-transform = Transform3D(-0.9382706, 0.3459013, -1.0070448e-07, -0.34590122, -0.9382707, -1.8382318e-07, -1.5835184e-07, -1.3855063e-07, 1, 0.1701763, 0.5848059, -5.1551382e-08)
+transform = Transform3D(-0.94577485, 0.32482284, -1.0232742e-07, -0.32482278, -0.9457748, -1.6701318e-07, -1.5099076e-07, -1.2415941e-07, 1, 0.16710025, 0.5835624, -4.9560015e-08)
 bone_name = "lowerarm.l"
 bone_idx = 3
 
@@ -249,34 +249,34 @@ bone_idx = 3
 transform = Transform3D(0.9869444, -0.16106173, 2.2324649e-08, 0.16106153, 0.9869442, 1.2438441e-07, -4.1624688e-08, -1.2073417e-07, 1, 0.008613169, 0.18862206, 2.4017638e-08)
 
 [node name="Head" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="3" unique_id=1454350361]
-transform = Transform3D(1, -2.6645353e-15, 2.3841858e-07, 1.3600622e-08, 0.99837136, -0.057045132, -2.3803035e-07, 0.057045124, 0.9983715, -2.1722218e-12, 0.74230206, -0.0019337973)
+transform = Transform3D(1, -2.6645353e-15, 2.3841858e-07, 1.3600622e-08, 0.99837136, -0.057045132, -2.3803035e-07, 0.057045124, 0.9983715, -3.6096343e-13, 0.7437334, -0.0019337973)
 bone_name = "head"
 bone_idx = 1
 
 [node name="Grip" type="Node3D" parent="Armature/Skeleton3D/Head" index="0" unique_id=1834946119]
 
 [node name="Body" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="4" unique_id=1639949738]
-transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, -5.9139655e-12, 0.37498248, 5.7804055e-08)
+transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, -3.5896855e-13, 0.3793724, 5.7887558e-08)
 bone_name = "body"
 bone_idx = 0
 
 [node name="LeftLeg" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="5" unique_id=282693744]
-transform = Transform3D(-0.9997437, -0.02222182, 0.0043055564, 0.020881709, -0.97886765, -0.20342515, 0.008735048, -0.20328324, 0.9790811, 0.06979349, 0.1761089, 0.021757044)
+transform = Transform3D(-0.99998075, -0.0014130019, 0.0060323025, 0.0010998424, -0.998667, -0.051605053, 0.006097179, -0.051597457, 0.9986495, 0.06696186, 0.17862323, 0.0011163591)
 bone_name = "lowerleg.l"
 bone_idx = 5
 
 [node name="RightLeg" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="6" unique_id=1688552884]
-transform = Transform3D(-0.9997436, 0.02222166, -0.0043056374, -0.020881547, -0.97886777, -0.2034241, -0.008735077, -0.20328228, 0.9790815, -0.06979347, 0.17610888, 0.02175691)
+transform = Transform3D(-0.9999806, 0.0014124484, -0.006032372, -0.0010993086, -0.998667, -0.05160105, -0.0060972134, -0.05159348, 0.9986499, -0.066961795, 0.17862321, 0.0011158185)
 bone_name = "lowerleg.r"
 bone_idx = 10
 
 [node name="LeftFoot" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="7" unique_id=849648122]
-transform = Transform3D(-0.99999994, 3.4924597e-08, 8.912873e-06, 7.630384e-06, -0.51217836, 0.8588791, 4.589092e-06, 0.85887915, 0.51217866, 0.06676955, 0.042904794, -0.0059056953)
+transform = Transform3D(-0.99999994, 4.6100467e-08, 8.98866e-06, 7.696683e-06, -0.51217854, 0.85887915, 4.6421774e-06, 0.8588791, 0.5121787, 0.06676958, 0.042724833, -0.0059050117)
 bone_name = "foot.l"
 bone_idx = 6
 
 [node name="RightFoot" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="8" unique_id=1899529775]
-transform = Transform3D(-0.99999976, -5.122274e-08, -8.939765e-06, -7.64709e-06, -0.5121783, 0.85887873, -4.6174973e-06, 0.8588792, 0.51217866, -0.066769555, 0.04290475, -0.0059057027)
+transform = Transform3D(-0.9999998, -7.310882e-08, -9.008916e-06, -7.698312e-06, -0.5121784, 0.85887885, -4.6710484e-06, 0.85887927, 0.51217866, -0.06676959, 0.042724803, -0.0059050117)
 bone_name = "foot.r"
 bone_idx = 11
 

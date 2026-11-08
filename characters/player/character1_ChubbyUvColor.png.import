@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c6gdbl5s1san4"
 path.s3tc="res://.godot/imported/character1_ChubbyUvColor.png-55f8d9802be2ae80f33f3f4299f33847.s3tc.ctex"
+path.etc2="res://.godot/imported/character1_ChubbyUvColor.png-55f8d9802be2ae80f33f3f4299f33847.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/player/character1_ChubbyUvColor.png"
-dest_files=["res://.godot/imported/character1_ChubbyUvColor.png-55f8d9802be2ae80f33f3f4299f33847.s3tc.ctex"]
+dest_files=["res://.godot/imported/character1_ChubbyUvColor.png-55f8d9802be2ae80f33f3f4299f33847.s3tc.ctex", "res://.godot/imported/character1_ChubbyUvColor.png-55f8d9802be2ae80f33f3f4299f33847.etc2.ctex"]
 
 [params]
 

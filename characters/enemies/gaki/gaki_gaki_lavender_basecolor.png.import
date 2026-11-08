@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv1crygft4cii"
 path.s3tc="res://.godot/imported/gaki_gaki_lavender_basecolor.png-3fe16a7252b3df6c420b544c8fa15d7e.s3tc.ctex"
+path.etc2="res://.godot/imported/gaki_gaki_lavender_basecolor.png-3fe16a7252b3df6c420b544c8fa15d7e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/enemies/gaki/gaki_gaki_lavender_basecolor.png"
-dest_files=["res://.godot/imported/gaki_gaki_lavender_basecolor.png-3fe16a7252b3df6c420b544c8fa15d7e.s3tc.ctex"]
+dest_files=["res://.godot/imported/gaki_gaki_lavender_basecolor.png-3fe16a7252b3df6c420b544c8fa15d7e.s3tc.ctex", "res://.godot/imported/gaki_gaki_lavender_basecolor.png-3fe16a7252b3df6c420b544c8fa15d7e.etc2.ctex"]
 
 [params]
 

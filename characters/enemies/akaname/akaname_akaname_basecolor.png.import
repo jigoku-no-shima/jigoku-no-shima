@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b841sxplncwmp"
 path.s3tc="res://.godot/imported/akaname_akaname_basecolor.png-bec12fc713ed5f543f8f0ddd4553e795.s3tc.ctex"
+path.etc2="res://.godot/imported/akaname_akaname_basecolor.png-bec12fc713ed5f543f8f0ddd4553e795.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://characters/enemies/akaname/akaname_akaname_basecolor.png"
-dest_files=["res://.godot/imported/akaname_akaname_basecolor.png-bec12fc713ed5f543f8f0ddd4553e795.s3tc.ctex"]
+dest_files=["res://.godot/imported/akaname_akaname_basecolor.png-bec12fc713ed5f543f8f0ddd4553e795.s3tc.ctex", "res://.godot/imported/akaname_akaname_basecolor.png-bec12fc713ed5f543f8f0ddd4553e795.etc2.ctex"]
 
 [params]
 

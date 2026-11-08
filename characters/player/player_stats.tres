@@ -5,4 +5,6 @@
 [resource]
 script = ExtResource("1_pyv0k")
 display_name = "Player"
+move_speed = 3.0
+jump_velocity = 4.5
 metadata/_custom_type_script = "uid://dq7ot2q2osxfw"

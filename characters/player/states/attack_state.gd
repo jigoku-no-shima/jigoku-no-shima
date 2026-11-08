@@ -24,7 +24,7 @@ func physics_update(delta: float) -> void:
 		actor.velocity.x = _step.x
 		actor.velocity.z = _step.z
 	else:
-		actor.apply_movement(Vector3.ZERO, actor.walk_speed)
+		actor.apply_movement(Vector3.ZERO, actor.walk_speed())
 	actor.update_run_blend()
 	actor.move_and_slide()
 	_time_left -= delta

@@ -3,7 +3,7 @@ extends State
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	var direction : Vector3 = actor.get_move_direction()
-	actor.apply_movement(direction, actor.walk_speed)
+	actor.apply_movement(direction, actor.walk_speed())
 	actor.update_run_blend()
 	actor.move_and_slide()
 	

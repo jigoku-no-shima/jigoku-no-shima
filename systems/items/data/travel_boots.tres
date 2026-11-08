@@ -11,10 +11,16 @@ stat_name = "max_stamina"
 value = 30.0
 metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
+[sub_resource type="Resource" id="Resource_20yp8"]
+script = ExtResource("2_3wbyx")
+stat_name = "move_speed"
+value = 1.2
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
 [resource]
 script = ExtResource("3_1mmyd")
 slot = &"feet"
-modifiers = Array[ExtResource("2_3wbyx")]([SubResource("Resource_wowp2")])
+modifiers = Array[ExtResource("2_3wbyx")]([SubResource("Resource_wowp2"), SubResource("Resource_20yp8")])
 id = &"travel_boots"
 display_name = "Travel Boots"
 description = "Soft boots made for walking far."

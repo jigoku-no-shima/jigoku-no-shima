@@ -2,7 +2,7 @@ extends State
 
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
-	actor.apply_movement(Vector3.ZERO, actor.walk_speed)
+	actor.apply_movement(Vector3.ZERO, actor.walk_speed())
 	actor.update_run_blend()
 	actor.move_and_slide()
 	

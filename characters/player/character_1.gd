@@ -18,9 +18,7 @@ signal eat_refused(reason: String)
 @onready var slash_effect: SlashEffect = $Armature/SlashEffect
 @onready var lock_on: LockOnComponent = $LockOnComponent
 
-@export var walk_speed: float = 3.0
-@export var run_speed: float = 6.5
-@export var jump_velocity: float = 4.5
+@export var run_multiplier: float = 2.17
 @export var death_linger: float = 2.0
 @export var respawn_point: Node3D
 @export var attack_stamina_cost: float = 10.0
@@ -31,7 +29,7 @@ signal eat_refused(reason: String)
 @export var attack_hit_end: float = 0.30
 @export var combo_window: float = 0.15
 @export var attack_recoil: float = 2.5
-@export var block_speed: float = 1.5
+@export var block_multiplier: float = 0.5
 @export var block_damage_multiplier: float = 0.25
 @export var block_stamina_per_second: float = 2.0
 @export var block_blend_time: float = 0.12
@@ -332,6 +330,18 @@ func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
+func walk_speed() -> float:
+	return stats.get_stat(StatNames.MOVE_SPEED)
+
+func run_speed() -> float:
+	return walk_speed() * run_multiplier
+
+func block_speed() -> float:
+	return walk_speed() * block_multiplier
+
+func jump_velocity() -> float:
+	return stats.get_stat(StatNames.JUMP_VELOCITY)
+
 func apply_movement(direction: Vector3, move_speed: float) -> void:
 	if direction:
 		velocity.x = lerp(velocity.x, direction.x * move_speed, LERP_VAL)
@@ -349,7 +359,7 @@ func yaw_toward(point: Vector3) -> float:
 	return atan2(-local.x, -local.z)
 
 func update_run_blend() -> void:
-	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed)
+	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed())
 
 func play_attack() -> void:
 	anim_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
