@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://djlluukdb6elj"
 path.s3tc="res://.godot/imported/grass_platform_green_mountain.png-285476b29ada711ef3f38a740d574506.s3tc.ctex"
+path.etc2="res://.godot/imported/grass_platform_green_mountain.png-285476b29ada711ef3f38a740d574506.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3dMesh/grass_platform_green_mountain.png"
-dest_files=["res://.godot/imported/grass_platform_green_mountain.png-285476b29ada711ef3f38a740d574506.s3tc.ctex"]
+dest_files=["res://.godot/imported/grass_platform_green_mountain.png-285476b29ada711ef3f38a740d574506.s3tc.ctex", "res://.godot/imported/grass_platform_green_mountain.png-285476b29ada711ef3f38a740d574506.etc2.ctex"]
 
 [params]
 

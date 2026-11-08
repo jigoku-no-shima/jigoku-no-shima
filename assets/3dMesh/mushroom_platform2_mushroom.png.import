@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://6brd4lwdco7a"
 path.s3tc="res://.godot/imported/mushroom_platform2_mushroom.png-ddcc4c4472b1df8efd8674740002c3c5.s3tc.ctex"
+path.etc2="res://.godot/imported/mushroom_platform2_mushroom.png-ddcc4c4472b1df8efd8674740002c3c5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3dMesh/mushroom_platform2_mushroom.png"
-dest_files=["res://.godot/imported/mushroom_platform2_mushroom.png-ddcc4c4472b1df8efd8674740002c3c5.s3tc.ctex"]
+dest_files=["res://.godot/imported/mushroom_platform2_mushroom.png-ddcc4c4472b1df8efd8674740002c3c5.s3tc.ctex", "res://.godot/imported/mushroom_platform2_mushroom.png-ddcc4c4472b1df8efd8674740002c3c5.etc2.ctex"]
 
 [params]
 
