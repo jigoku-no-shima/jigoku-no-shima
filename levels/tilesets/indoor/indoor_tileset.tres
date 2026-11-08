@@ -161,6 +161,26 @@ size = Vector2(1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_2syhn"]
 size = Vector3(1, 0.1, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qybtq"]
+render_priority = 0
+shader = ExtResource("1_a5kjr")
+shader_parameter/water_blue = Color(0.05, 0.35, 0.75, 1)
+shader_parameter/light_blue = Color(0.12, 0.6, 0.9, 1)
+shader_parameter/foam_color = Color(0.75, 0.95, 1, 1)
+shader_parameter/water_speed = 0.7
+shader_parameter/water_scale = 5.0
+shader_parameter/current_speed = 0.45
+shader_parameter/jelly_blue = Color(0.25, 0.85, 1, 1)
+shader_parameter/jelly_pink = Color(1, 0.35, 0.7, 1)
+shader_parameter/jelly_purple = Color(0.65, 0.3, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sxyql"]
+material = SubResource("ShaderMaterial_qybtq")
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w4ll8"]
+size = Vector3(1, 32.5, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ordsd"]
 resource_name = "Material.003"
 cull_mode = 2
@@ -284,28 +304,8 @@ size = Vector2(1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_h5f2j"]
 size = Vector3(1, 0.1, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qybtq"]
-render_priority = 0
-shader = ExtResource("1_a5kjr")
-shader_parameter/water_blue = Color(0.05, 0.35, 0.75, 1)
-shader_parameter/light_blue = Color(0.12, 0.6, 0.9, 1)
-shader_parameter/foam_color = Color(0.75, 0.95, 1, 1)
-shader_parameter/water_speed = 0.7
-shader_parameter/water_scale = 5.0
-shader_parameter/current_speed = 0.45
-shader_parameter/jelly_blue = Color(0.25, 0.85, 1, 1)
-shader_parameter/jelly_pink = Color(1, 0.35, 0.7, 1)
-shader_parameter/jelly_purple = Color(0.65, 0.3, 1, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_sxyql"]
-material = SubResource("ShaderMaterial_qybtq")
-size = Vector2(1, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_aavma"]
 size = Vector3(1, 5, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_w4ll8"]
-size = Vector3(1, 32.5, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_opwpm"]
 

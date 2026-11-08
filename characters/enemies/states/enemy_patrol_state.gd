@@ -17,7 +17,7 @@ func physics_update(delta: float) -> void:
 	actor.move_toward_point(target.global_position, speed)
 	actor.move_and_slide()
 	
-	if actor.distance_to_player() <= actor.aggro_range:
+	if actor.can_notice_player():
 		state_machine.change_state(&"Alert")
 	elif actor.horizontal_distance_to(target.global_position) <= actor.waypoint_reach_distance:
 		_index += 1

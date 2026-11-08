@@ -18,5 +18,5 @@ func physics_update(delta: float) -> void:
 	var distance: float = actor.distance_to_player()
 	if distance <= actor.attack_range:
 		state_machine.change_state(&"Attack")
-	elif distance > actor.aggro_range:
-		state_machine.change_state(&"Idle")
+	elif distance > actor.aggro_range or actor.is_player_safe() or actor.is_far_from_home():
+		actor.give_up_chase()

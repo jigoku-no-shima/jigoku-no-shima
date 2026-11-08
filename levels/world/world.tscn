@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://c0xwilj1p5xpa" path="res://assets/3dMesh/mountain_blue.glb" id="28_48km8"]
 [ext_resource type="PackedScene" uid="uid://b2ee0gyy8pfuq" path="res://assets/3dMesh/mountain_blue_platform.glb" id="29_m0m1q"]
 [ext_resource type="PackedScene" uid="uid://b8kl164u125ns" path="res://shop/merchant.tscn" id="29_pncmm"]
+[ext_resource type="Script" uid="uid://ch1cmy2r3xvuq" path="res://characters/enemies/safe_zone.gd" id="30_s4fe8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -259,6 +260,9 @@ size = Vector3(3.9775498, 2.1004639, 0.1)
 [sub_resource type="BoxMesh" id="BoxMesh_k4gs0"]
 size = Vector3(4.9150443, 2.1004639, 0.1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4m2p"]
+size = Vector3(4.9150443, 2.1004639, 0.11035156)
+
 [sub_resource type="BoxMesh" id="BoxMesh_qb57a"]
 size = Vector3(19.961962, 2.1004639, 0.1)
 
@@ -268,20 +272,20 @@ size = Vector3(20.038013, 1.983551, 0.11035156)
 [sub_resource type="BoxMesh" id="BoxMesh_p5a4l"]
 size = Vector3(25.0088, 2.1004639, 0.1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_r7c3x"]
+size = Vector3(25.0088, 2.1004639, 0.11035156)
+
 [sub_resource type="BoxMesh" id="BoxMesh_8rgdl"]
 size = Vector3(4.934785, 2.1004639, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e5n8d"]
+size = Vector3(4.934785, 2.1004639, 0.11035156)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pncmm"]
 size = Vector3(400, 2, 400)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_k4m2p"]
-size = Vector3(4.9150443, 2.1004639, 0.11035156)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_r7c3x"]
-size = Vector3(25.0088, 2.1004639, 0.11035156)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_e5n8d"]
-size = Vector3(4.934785, 2.1004639, 0.11035156)
+[sub_resource type="BoxShape3D" id="BoxShape3D_t2wn5"]
+size = Vector3(10.8, 10, 30.5)
 
 [node name="World" type="Node" unique_id=577348182]
 script = ExtResource("1_le7ry")
@@ -1156,6 +1160,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="KillFloor" unique_id=355287263]
 shape = SubResource("BoxShape3D_pncmm")
+
+[node name="SafeTown" type="Area3D" parent="." unique_id=1668393750]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("30_s4fe8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SafeTown" unique_id=613937672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 3, -14.85)
+shape = SubResource("BoxShape3D_t2wn5")
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]

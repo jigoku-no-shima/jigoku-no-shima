@@ -39,6 +39,9 @@ func choose_melee_attack() -> void:
 		attack_hit_end = scratch_hit_end
 	_use_upper_next = not _use_upper_next
 	
+func can_leash() -> bool:
+	return false
+
 func can_charge() -> bool:
 	return Time.get_ticks_msec() >= _charge_ready_msec
 

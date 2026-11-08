@@ -39,8 +39,17 @@ extends CharacterBody3D
 @export var drop_item_id: StringName = &""
 @export_range(0.0, 1.0) var drop_chance: float = 1.0
 
-const LERP_VAL := 0.15
+@export_group("Awareness")
+@export var leash_distance: float = 15.0
+@export var return_timeout: float = 10.0
+@export var eye_height: float = 1.0
+@export var ledge_drop: float = 6.0
+@export var ledge_look_ahead: float = 0.8
 
+const LERP_VAL := 0.15
+const SafeZone := preload("res://characters/enemies/safe_zone.gd")
+
+var home_position: Vector3
 var _player: Node3D
 
 func _ready() -> void:
@@ -48,6 +57,7 @@ func _ready() -> void:
 	stats.died.connect(_on_died)
 	hurtbox.hit_received.connect(_on_hit_received)
 	hitbox.hit_parried.connect(_on_hit_parried)
+	home_position = global_position
 	if drop_item_id != &"" and not Items.exists(drop_item_id):
 		push_error("Enemy: unknown drop_item_id %s on %s" % [drop_item_id, name])
 	
@@ -66,6 +76,43 @@ func horizontal_distance_to(point: Vector3) -> float:
 	var flat := point - global_position
 	flat.y = 0.0
 	return flat.length()
+
+func can_notice_player() -> bool:
+	if distance_to_player() > aggro_range or is_player_safe():
+		return false
+	return can_see_player()
+
+func can_see_player() -> bool:
+	var player := get_player()
+	if player == null:
+		return false
+	var exclude: Array[RID] = [get_rid()]
+	if player is CollisionObject3D:
+		exclude.append((player as CollisionObject3D).get_rid())
+	var eye := Vector3.UP * eye_height
+	var query := PhysicsRayQueryParameters3D.create(global_position + eye, player.global_position + eye, collision_mask, exclude)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func is_player_safe() -> bool:
+	var player := get_player()
+	return player != null and SafeZone.covers(get_tree(), player.global_position)
+
+func can_leash() -> bool:
+	return true
+
+func is_far_from_home() -> bool:
+	return can_leash() and horizontal_distance_to(home_position) > leash_distance
+
+func give_up_chase() -> void:
+	state_machine.change_state(&"Return" if can_leash() else &"Idle")
+
+func can_step_toward(direction: Vector3) -> bool:
+	var ahead := global_position + direction * ledge_look_ahead
+	if SafeZone.covers(get_tree(), ahead):
+		return false
+	var exclude: Array[RID] = [get_rid()]
+	var query := PhysicsRayQueryParameters3D.create(ahead + Vector3.UP * 2.0, ahead + Vector3.DOWN * ledge_drop, collision_mask, exclude)
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 	
 func is_alive() -> bool:
 	return stats.current_health > 0.0
@@ -81,6 +128,11 @@ func move_toward_point(point: Vector3, speed: float) -> void:
 	var direction := point - global_position
 	direction.y = 0.0
 	direction = direction.normalized()
+	if direction != Vector3.ZERO and not can_step_toward(direction):
+		velocity.x = 0.0
+		velocity.z = 0.0
+		face_toward(point)
+		return
 	velocity.x = lerp(velocity.x, direction.x * speed, LERP_VAL)
 	velocity.z = lerp(velocity.z, direction.z * speed, LERP_VAL)
 	face_toward(point)
