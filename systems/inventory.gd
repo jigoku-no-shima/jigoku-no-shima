@@ -10,6 +10,7 @@ const HOTBAR_SIZE := 5
 var _slots: Array[Dictionary] = []
 # Mission items by id, any count, never a slot
 var _mission: Dictionary = {}
+var _equipped_at: Dictionary[StringName, int] = {}
 
 func _ready() -> void:
 	_reset()
@@ -40,6 +41,18 @@ func count(id: StringName) -> int:
 		if entry.get("id") == id:
 			total += entry["count"]
 	return total
+
+func mark_equipped(index: int) -> void:
+	if not _valid_index(index) or _slots[index].is_empty():
+		return
+	var id: StringName = _slots[index]["id"]
+	if _equipped_at.get(id, -1) != index:
+		_equipped_at[id] = index
+		changed.emit()
+
+func equipped_slot(id: StringName) -> int:
+	var at: int = _equipped_at.get(id, -1)
+	return at if at != -1 and _slots[at].get("id") == id else -1
 
 ## True if at least amount copies are held
 func has(id: StringName, amount: int = 1) -> bool:
@@ -72,7 +85,7 @@ func add(id: StringName, amount: int) -> bool:
 	changed.emit()
 	return true
 
-## Takes from grid then hotbar row, last slot first, or from the pocket. False and untouched if not enough held
+## Takes from grid then hotbar row, last slot first, equipped copy last, or from the pocket. False and untouched if not enough held
 func remove(id: StringName, amount: int) -> bool:
 	if amount < 1:
 		push_error("Inventory.remove expects a positive amount")
@@ -88,7 +101,12 @@ func remove(id: StringName, amount: int) -> bool:
 		var left := amount
 		var grid_end := CAPACITY - HOTBAR_SIZE
 		# Hotbar row last, so the copy on the bar goes last
-		for i in range(grid_end - 1, -1, -1) + range(CAPACITY - 1, grid_end - 1, -1):
+		var order := range(grid_end - 1, -1, -1) + range(CAPACITY - 1, grid_end - 1, -1)
+		var worn := equipped_slot(id)
+		if worn != -1:
+			order.erase(worn)
+			order.append(worn)
+		for i in order:
 			if left == 0:
 				break
 			var entry := _slots[i]
@@ -99,6 +117,8 @@ func remove(id: StringName, amount: int) -> bool:
 			left -= take
 			if entry["count"] == 0:
 				_slots[i] = {}
+				if i == worn:
+					_equipped_at.erase(id)
 	changed.emit()
 	return true
 
@@ -129,8 +149,14 @@ func move(from: int, to: int, amount: int = 0) -> bool:
 	else:
 		_slots[from] = target
 		_slots[to] = moved
+		for id in _equipped_at:
+			if _equipped_at[id] == from:
+				_equipped_at[id] = to
+			elif _equipped_at[id] == to:
+				_equipped_at[id] = from
 	if moved.get("count") == 0:
 		_slots[from] = {}
+		_follow_equipped(from, to)
 	changed.emit()
 	return true
 
@@ -153,10 +179,16 @@ func gather(index: int) -> bool:
 		moved += take
 		if entry["count"] == 0:
 			_slots[i] = {}
+			_follow_equipped(i, index)
 	if moved == 0:
 		return false
 	changed.emit()
 	return true
+
+func _follow_equipped(from: int, to: int) -> void:
+	for id in _equipped_at:
+		if _equipped_at[id] == from:
+			_equipped_at[id] = to
 
 func save_state() -> Dictionary:
 	var slots := []
@@ -168,7 +200,11 @@ func save_state() -> Dictionary:
 	var mission := {}
 	for id in _mission:
 		mission[String(id)] = _mission[id]
-	return {"slots": slots, "mission": mission}
+	var equipped := {}
+	for id in _equipped_at:
+		if equipped_slot(id) != -1:
+			equipped[String(id)] = _equipped_at[id]
+	return {"slots": slots, "mission": mission, "equipped": equipped}
 
 ## Rebuilds grid and pocket from a save. {} empties both. Entries go where the current category says
 func load_state(data: Dictionary) -> void:
@@ -207,6 +243,17 @@ func load_state(data: Dictionary) -> void:
 			var lost := amount - _fill(item, amount)
 			if lost > 0:
 				push_error("Inventory.load_state: no room for %d %s from the mission pocket, dropped" % [lost, item.id])
+	var worn = data.get("equipped", {})
+	if not (worn is Dictionary):
+		push_error("Inventory.load_state: equipped is not a map")
+		worn = {}
+	for key in worn:
+		var id := StringName(str(key))
+		var at = worn[key]
+		if not (at is int or at is float) or at < 0 or at >= CAPACITY or _slots[int(at)].get("id") != id:
+			push_error("Inventory.load_state: equipped %s at %s is not in the bag, dropped" % [id, at])
+			continue
+		_equipped_at[id] = int(at)
 	changed.emit()
 
 ## True if the item goes in the pocket, not the grid
@@ -260,6 +307,7 @@ func _reset() -> void:
 	for _i in CAPACITY:
 		_slots.append({})
 	_mission.clear()
+	_equipped_at.clear()
 
 ## Check if index is 0 to CAPACITY - 1. Errors if not
 func _valid_index(index: int) -> bool:

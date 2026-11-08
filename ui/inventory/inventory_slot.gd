@@ -56,20 +56,20 @@ func mark(equip_slot: StringName, highlighted: bool) -> void:
 		style.set_border_width_all(2)
 		add_theme_stylebox_override(state, style)
 
-## Faded copy of this slot showing amount and its hand bars, to ride the cursor
+## Faded copy of this slot's item showing amount and its hand bars, without the slot box, to ride the cursor
 func picked_copy(amount: int) -> Control:
 	var copy := duplicate(0) as Button
 	copy.focus_mode = FOCUS_NONE
 	copy.mouse_filter = MOUSE_FILTER_IGNORE
 	copy.size = size
 	copy.modulate.a = 0.85
-	var style := get_theme_stylebox(&"normal").duplicate() as StyleBoxFlat
-	# Lay slot look over panel colour so copy hides text under it
-	style.bg_color = (get_theme_stylebox(&"panel", &"PanelContainer") as StyleBoxFlat).bg_color.blend(style.bg_color)
-	copy.add_theme_stylebox_override(&"normal", style)
-	(copy.get_node(^"Count") as Label).text = str(amount) if amount > 1 else ""
+	copy.add_theme_stylebox_override(&"normal", StyleBoxEmpty.new())
+	show_copy_count(copy, amount)
 	copy.get_node(^"Key").hide()
 	return copy
+
+static func show_copy_count(copy: Control, amount: int) -> void:
+	(copy.get_node(^"Count") as Label).text = str(amount) if amount > 1 else ""
 
 ## Hand left and right mouse to the screen. Keyboard accept still presses the button
 func _gui_input(event: InputEvent) -> void:

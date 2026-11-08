@@ -2,6 +2,7 @@
 class_name Hotbar
 extends CanvasLayer
 
+const GROUP := &"hotbar"
 const SLOT_SCENE := preload("res://ui/inventory/inventory_slot.tscn")
 const KEY_ACTIONS: Array[StringName] = [&"hotbar_1", &"hotbar_2", &"hotbar_3", &"hotbar_4", &"hotbar_5"]
 const CARRYING_ALPHA := 0.4
@@ -46,6 +47,7 @@ func _ready() -> void:
 		_row.add_child(slot)
 		slot.show_key(i + 1)
 		_slots.append(slot)
+	add_to_group(GROUP)
 	_add_note()
 	# Player has no equip yet? Bar only moves its highlight
 	if _player.has_signal(&"equipped_changed"):
@@ -89,7 +91,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 
-## Toggle what slot i holds. Empty? Clear main hand, off-hand stays
+## Toggle what slot i holds, or switch to it if another copy is held. Empty? Clear main hand, off-hand stays
 func _toggle(i: int) -> void:
 	var entry := Inventory.slot(_slots[i].index)
 	if entry.is_empty():
@@ -97,7 +99,10 @@ func _toggle(i: int) -> void:
 			if hand in [&"right_hand", &"both_hands"]:
 				_player.unequip_item(_equipped[hand])
 	elif _player.has_method(&"equip"):
-		_player.equip(entry["id"])
+		var other_copy: bool = entry["id"] in _equipped.values() and _slot_of(entry["id"]) != i
+		Inventory.mark_equipped(_slots[i].index)
+		if not other_copy:
+			_player.equip(entry["id"])
 	_redraw()
 
 ## Step highlight, wrap at either end
@@ -155,8 +160,15 @@ func _redraw() -> void:
 		slot.show_stack(Inventory.slot(slot.index))
 		slot.mark(hands.get(i, &""), i == _highlight)
 
-## Find bar slot holding item_id, highlighted first. -1 if none
+func marked_slot(item_id: StringName) -> int:
+	var i := _slot_of(item_id)
+	return -1 if i == -1 else _slots[i].index
+
+## Find bar slot holding the equipped copy of item_id, else highlighted first. -1 if none or equipped copy is off the bar
 func _slot_of(item_id: StringName) -> int:
+	var worn := Inventory.equipped_slot(item_id)
+	if worn != -1:
+		return worn - first_slot() if worn >= first_slot() else -1
 	if Inventory.slot(_slots[_highlight].index).get("id") == item_id:
 		return _highlight
 	for i in Inventory.hotbar_size():

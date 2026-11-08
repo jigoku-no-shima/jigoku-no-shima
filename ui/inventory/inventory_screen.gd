@@ -34,6 +34,7 @@ var _pointed: bool = false
 var _scroll_tilt: float = 0.0
 var _info := ItemInfo.new()
 var _info_slot: int = -1
+var _hold_on_release: bool = false
 
 ## Build every slot, fill and number bar row, then listen to bag. Starts hidden
 func _ready() -> void:
@@ -94,7 +95,7 @@ func _input(event: InputEvent) -> void:
 	elif NAV_ACTIONS.any(event.is_action_pressed):
 		_set_nav(true)
 
-## Scroll mission list. Nothing highlighted? Highlight slot. Else take half. Equip key wears pointed item. Number key sends stack to bar
+## Scroll mission list. Nothing highlighted? Highlight slot. Else take half, or place one while carrying. Equip key wears pointed item. Number key sends stack to bar
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -151,13 +152,13 @@ func close() -> void:
 
 ## Redraw every slot and the mission list from the bag. Picked slot shows what is left
 func _redraw() -> void:
-	var hands := _hands()
+	var marks := _marks()
 	for i in _slots.size():
 		var entry := Inventory.slot(i)
 		var carried := _carry_amount if i == _carry_from else 0
 		_slots[i].show_stack(entry, carried)
 		var emptied: bool = entry.get("count", 0) - carried <= 0
-		_slots[i].mark(&"" if emptied else hands.get(entry.get("id", &""), &""), false)
+		_slots[i].mark(&"" if emptied else marks.get(i, &""), false)
 	for child in _mission_list.get_children():
 		_mission_list.remove_child(child)
 		child.queue_free()
@@ -203,19 +204,44 @@ func _set_nav(on: bool) -> void:
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE if on else Control.MOUSE_FILTER_STOP
 	_show_info()
 
-## Map each equipped id to its hand. Empty if no player
-func _hands() -> Dictionary:
-	var hands := {}
+## Map the one slot showing each equipped item to its hand. Empty if no player
+func _marks() -> Dictionary:
+	var marks := {}
 	if _player == null:
-		return hands
+		return marks
 	for hand in EquipmentComponent.SLOTS:
 		var item := _player.equipment.get_equipped(hand)
-		if item != null:
-			hands[item.id] = hand
-	return hands
+		if item == null:
+			continue
+		var at := _shown_slot(item.id)
+		if at != -1:
+			marks[at] = hand
+	return marks
 
-## Left picks up the stack, right picks up half, double click gathers more of the item onto it. Carrying? Place it here
+func _equipped(id: StringName) -> bool:
+	for hand in EquipmentComponent.SLOTS:
+		var item := _player.equipment.get_equipped(hand)
+		if item != null and item.id == id:
+			return true
+	return false
+
+func _shown_slot(id: StringName) -> int:
+	var at := Inventory.equipped_slot(id)
+	if at != -1:
+		return at
+	var bar := get_tree().get_first_node_in_group(Hotbar.GROUP) as Hotbar
+	if bar != null:
+		at = bar.marked_slot(id)
+	if at != -1:
+		return at
+	for i in Inventory.capacity():
+		if Inventory.slot(i).get("id") == id:
+			return i
+	return -1
+
+## Left picks up the stack, right picks up half, double click gathers more of the item onto it. Carrying? Left places it here, right places one
 func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> void:
+	_hold_on_release = button == MOUSE_BUTTON_RIGHT and _carry_from != -1
 	if double and button == MOUSE_BUTTON_LEFT and (_carry_from == -1 or _carry_from == index):
 		var carrying := _carry_from != -1
 		_drop_carry()
@@ -241,21 +267,30 @@ func _wearable(index: int) -> bool:
 func _toggle_equip(index: int) -> void:
 	if not _wearable(index):
 		return
-	_player.equip(Inventory.slot(index)["id"])
+	var id: StringName = Inventory.slot(index)["id"]
+	var other_copy := _equipped(id) and _shown_slot(id) != index
+	Inventory.mark_equipped(index)
+	if not other_copy:
+		_player.equip(id)
 	_redraw()
 
-## Let go over another slot? Place it. Same slot? Keep carrying. Off the grid? Put it back
+## Let go over another slot? Place it. Same slot, or right press placed one? Keep carrying. Off the grid? Put it back
 func _on_slot_mouse_released(_index: int, _button: MouseButton) -> void:
-	if _carry_from == -1:
+	var hold := _hold_on_release
+	_hold_on_release = false
+	if _carry_from == -1 or hold:
 		return
 	var under := _slot_under_mouse()
 	if under != _carry_from:
 		_place(under)
 
-## Carrying? Place it here. Else pick up whole stack, or half
+## Carrying? Place it here, or one. Else pick up whole stack, or half
 func _press(index: int, half: bool) -> void:
 	if _carry_from != -1:
-		_place(index)
+		if half:
+			_place_one(index)
+		else:
+			_place(index)
 		return
 	var held: int = Inventory.slot(index).get("count", 0)
 	if held > 0:
@@ -289,6 +324,16 @@ func _place(index: int) -> void:
 	_drop_carry()
 	if index != from and index != -1:
 		Inventory.move(from, index, amount)
+	_redraw()
+
+func _place_one(index: int) -> void:
+	if index != _carry_from and not Inventory.move(_carry_from, index, 1):
+		return
+	_carry_amount -= 1
+	if _carry_amount == 0:
+		_drop_carry()
+	else:
+		InventorySlot.show_copy_count(_carry_preview, _carry_amount)
 	_redraw()
 
 ## Forget the carried stack then free its preview
