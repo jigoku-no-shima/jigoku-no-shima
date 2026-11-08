@@ -24,7 +24,7 @@ extends Enemy
 
 var _hits_since_retreat: int = 0
 var _use_upper_next: bool = false
-var _charge_ready_msec: int = 0
+var _charge_wait: float = 0.0
 
 func choose_melee_attack() -> void:
 	if _use_upper_next:
@@ -42,11 +42,14 @@ func choose_melee_attack() -> void:
 func can_leash() -> bool:
 	return false
 
+func _physics_process(delta: float) -> void:
+	_charge_wait = maxf(_charge_wait - delta, 0.0)
+
 func can_charge() -> bool:
-	return Time.get_ticks_msec() >= _charge_ready_msec
+	return _charge_wait <= 0.0
 
 func start_charge_cooldown() -> void:
-	_charge_ready_msec = Time.get_ticks_msec() + int(charge_cooldown * 1000.0)
+	_charge_wait = charge_cooldown
 	
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])

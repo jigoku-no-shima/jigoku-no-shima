@@ -32,6 +32,7 @@ anim_player = NodePath("Boss/AnimationPlayer")
 patrol_speed = 2.0
 stun_duration = 2.0
 walk_anim = &"run"
+death_anim = &"stun"
 knockback_force = 0.0
 death_pop_delay = 0.5
 coin_reward = 50

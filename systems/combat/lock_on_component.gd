@@ -66,7 +66,7 @@ func release() -> void:
 	_set_target(null)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if get_tree().paused or Dialogue.active or player.is_talking:
+	if get_tree().paused or Dialogue.active or player.is_talking or not player.is_alive():
 		return
 	if event.is_action_pressed("lock_on"):
 		get_viewport().set_input_as_handled()

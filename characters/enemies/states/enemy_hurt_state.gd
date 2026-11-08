@@ -20,6 +20,9 @@ func physics_update(delta: float) -> void:
 	var keep := exp(-actor.knockback_friction * delta)
 	actor.velocity.x *= keep
 	actor.velocity.z *= keep
+	if actor.leads_into_safe_zone(Vector3(actor.velocity.x, 0.0, actor.velocity.z).normalized()):
+		actor.velocity.x = 0.0
+		actor.velocity.z = 0.0
 	actor.move_and_slide()
 	_time_left -= delta
 	

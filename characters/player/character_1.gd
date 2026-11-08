@@ -32,6 +32,7 @@ signal eat_refused(reason: String)
 @export var block_multiplier: float = 0.5
 @export var block_damage_multiplier: float = 0.25
 @export var block_stamina_per_second: float = 2.0
+@export var block_min_stamina: float = 10.0
 @export var block_blend_time: float = 0.12
 
 @export_group("Knockback")
@@ -169,14 +170,19 @@ func _free_part(from: Vector3, motion: Vector3) -> float:
 	_camera_query.motion = motion
 	return get_world_3d().direct_space_state.cast_motion(_camera_query)[0]
 
+func is_alive() -> bool:
+	return stats.current_health > 0.0
+
 func enter_dialogue() -> void:
 	is_talking = true
-	state_machine.change_state(&"Talk")
+	if is_alive():
+		state_machine.change_state(&"Talk")
 
 func exit_dialogue() -> void:
 	is_talking = false
 	camera.current = true
-	state_machine.change_state(&"Idle")
+	if is_alive():
+		state_machine.change_state(&"Idle")
 
 ## Called by the hotbar with an item id
 ## Pressing an already equipped item unequips
@@ -364,6 +370,9 @@ func update_run_blend() -> void:
 func play_attack() -> void:
 	anim_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
+func can_block() -> bool:
+	return not is_holding() and stats.current_stamina >= block_min_stamina
+
 func set_blocking(on: bool)-> void:
 	is_blocking = on
 	if on:
@@ -383,7 +392,7 @@ func is_parry_open() -> bool:
 	if not is_blocking:
 		return false
 	var held: float = (Time.get_ticks_msec() - _block_started_msec) / 1000.0
-	return held <= parry_window()
+	return held < parry_window()
 	
 func _on_parried(_source_position: Vector3) -> void:
 	print("%s parried!" % name)

@@ -6,7 +6,7 @@ var _hit_active: bool = false
 func enter(_previous_state: State) -> void:
 	_elapsed = 0.0
 	_hit_active = false
-	actor.play_anim(&"attack")
+	actor.play_anim(actor.attack_anim)
 	
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)

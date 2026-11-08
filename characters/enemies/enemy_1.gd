@@ -24,6 +24,7 @@ extends CharacterBody3D
 @export var stun_duration: float = 1.0
 @export var walk_anim: StringName = &"walk"
 @export var attack_anim: StringName = &"attack"
+@export var death_anim: StringName = &"death"
 
 @export_group("Knockback")
 @export var knockback_force: float = 9.0
@@ -47,6 +48,7 @@ extends CharacterBody3D
 @export var ledge_look_ahead: float = 0.8
 
 const LERP_VAL := 0.15
+const PERCH_REACH := 1.0
 const SafeZone := preload("res://characters/enemies/safe_zone.gd")
 
 var home_position: Vector3
@@ -86,11 +88,8 @@ func can_see_player() -> bool:
 	var player := get_player()
 	if player == null:
 		return false
-	var exclude: Array[RID] = [get_rid()]
-	if player is CollisionObject3D:
-		exclude.append((player as CollisionObject3D).get_rid())
 	var eye := Vector3.UP * eye_height
-	var query := PhysicsRayQueryParameters3D.create(global_position + eye, player.global_position + eye, collision_mask, exclude)
+	var query := PhysicsRayQueryParameters3D.create(global_position + eye, player.global_position + eye, collision_mask, _self_and_player())
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 func is_player_safe() -> bool:
@@ -106,12 +105,14 @@ func is_far_from_home() -> bool:
 func give_up_chase() -> void:
 	state_machine.change_state(&"Return" if can_leash() else &"Idle")
 
+func leads_into_safe_zone(direction: Vector3) -> bool:
+	return SafeZone.covers(get_tree(), global_position + direction * ledge_look_ahead)
+
 func can_step_toward(direction: Vector3) -> bool:
-	var ahead := global_position + direction * ledge_look_ahead
-	if SafeZone.covers(get_tree(), ahead):
+	if leads_into_safe_zone(direction):
 		return false
-	var exclude: Array[RID] = [get_rid()]
-	var query := PhysicsRayQueryParameters3D.create(ahead + Vector3.UP * 2.0, ahead + Vector3.DOWN * ledge_drop, collision_mask, exclude)
+	var ahead := global_position + direction * ledge_look_ahead
+	var query := PhysicsRayQueryParameters3D.create(ahead + Vector3.UP * 2.0, ahead + Vector3.DOWN * ledge_drop, collision_mask, _self_and_player())
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 	
 func is_alive() -> bool:
@@ -120,11 +121,39 @@ func is_alive() -> bool:
 func can_be_locked_on() -> bool:
 	return is_alive()
 	
+func _self_and_player() -> Array[RID]:
+	var exclude: Array[RID] = [get_rid()]
+	var player := get_player() as CollisionObject3D
+	if player != null:
+		exclude.append(player.get_rid())
+	return exclude
+
 func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	elif _is_on_player():
+		_slide_off_player()
+
+func _is_on_player() -> bool:
+	var player := get_player()
+	if player == null or horizontal_distance_to(player.global_position) > PERCH_REACH:
+		return false
+	var hit := KinematicCollision3D.new()
+	return test_move(global_transform, -up_direction * 0.1, hit) and hit.get_collider() == player
+
+func _slide_off_player() -> void:
+	var away := global_position - get_player().global_position
+	away.y = 0.0
+	if away.length_squared() < 0.0001:
+		away = global_basis.z
+	away = away.normalized() * stats.get_stat(StatNames.MOVE_SPEED)
+	velocity.x = away.x
+	velocity.z = away.z
 		
 func move_toward_point(point: Vector3, speed: float) -> void:
+	if not is_on_floor():
+		face_toward(point)
+		return
 	var direction := point - global_position
 	direction.y = 0.0
 	direction = direction.normalized()
@@ -157,7 +186,7 @@ func has_anim(anim: StringName) -> bool:
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
-	if is_alive():
+	if is_alive() and state_machine.current_state.name != &"Stunned":
 		state_machine.change_state(&"Hurt")
 
 func _on_hit_parried(_by: HurtboxComponent) -> void:
