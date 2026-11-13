@@ -5,9 +5,9 @@
 
 [sub_resource type="Resource" id="Resource_4o0xk"]
 script = ExtResource("2_17xw4")
-target = &"villager"
-line = "You don't have a weapon on you, kid. I have an old sword, but nothing is free around here. Bring me that strange cube and it's yours."
-text = "Talk to the villager"
+target = &"hikaru"
+line = "You don't have a weapon on you, kid. I have an old sword, but nothing is free around here. Bring me that strange cube ontop of one of the mountains and it's yours."
+text = "Talk to Hikaru, chief of the village."
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 
 [sub_resource type="Resource" id="Resource_0jpuw"]
@@ -20,16 +20,16 @@ metadata/_custom_type_script = "uid://cnecj72cd6gav"
 [sub_resource type="Resource" id="Resource_mduss"]
 script = ExtResource("2_17xw4")
 kind = 3
-target = &"villager"
+target = &"hikaru"
 item = &"temp_cube"
-text = "Bring the cube to the villager."
+text = "Bring the cube to Hikaru in exchange for his sword."
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 
 [resource]
 script = ExtResource("1_mduss")
 id = &"villager_sword"
 title = "Arm Yourself"
-description = "Hisako warned you about the monsters here on the island. Maybe one of the villagers can help you in exchange for the strange cube."
+description = "Hisako warned you about the monsters here on the island. Talk to the chieftain, Hikaru. He can help you in exchange."
 steps = Array[ExtResource("2_17xw4")]([SubResource("Resource_4o0xk"), SubResource("Resource_0jpuw"), SubResource("Resource_mduss")])
 complete_text = "You found a way to defending yourself from the monsters. Now you can explore the world without danger of your life."
 reward_item = &"sword"

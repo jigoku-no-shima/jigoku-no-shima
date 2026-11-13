@@ -9,6 +9,8 @@
 [ext_resource type="AudioStream" uid="uid://cotcdlrw6uiq6" path="res://assets/music/funky.mp3" id="7_pncmm"]
 [ext_resource type="AudioStream" uid="uid://ci3ojl135rhp2" path="res://assets/music/what_is_this_place.mp3" id="9_62m2a"]
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="9_dlib7"]
+[ext_resource type="PackedScene" uid="uid://iya8yn7s3j1n" path="res://assets/3dMesh/hisako.glb" id="10_m0m1q"]
+[ext_resource type="PackedScene" uid="uid://bv0smr015qnxd" path="res://assets/3dMesh/hikaru.glb" id="10_tlq6e"]
 [ext_resource type="PackedScene" uid="uid://uecbgwek186e" path="res://assets/3dMesh/fence.tscn" id="11_olo67"]
 [ext_resource type="PackedScene" uid="uid://cle3jdqmbhlt5" path="res://assets/3dMesh/campfire.tscn" id="12_vvn61"]
 [ext_resource type="PackedScene" uid="uid://dfloirigkmeqh" path="res://assets/3dMesh/hut_red.glb" id="13_wefgv"]
@@ -462,12 +464,33 @@ light_energy = 3.482
 [node name="Villagers" type="Node3D" parent="." unique_id=1543859658]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5, 0, -2)
 
-[node name="Villager" parent="Villagers" unique_id=1734548894 instance=ExtResource("9_dlib7")]
+[node name="Hikaru" parent="Villagers" unique_id=1734548894 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.471033, 0.059081554, 0.26568794)
-item_prompt = "You found it! Here you go, take my old sword."
+display_name = "Hikaru"
+prompt = "I am the chief, Hikaru. I protect the village with a strong fist."
+item_prompt = "Not bad, kid. Here's my old sword. Use it wisely."
 item_options = Array[String](["Thank you."])
 accept_item_once = true
-npc_id = &"villager"
+npc_id = &"hikaru"
+
+[node name="hikaru" parent="Villagers/Hikaru" unique_id=621989593 instance=ExtResource("10_tlq6e")]
+transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 1.1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Villagers/Hikaru/hikaru/Armature" parent_id_path=PackedInt32Array(621989593, 815664079) index="0" unique_id=2125911748]
+bones/0/position = Vector3(0, 0.92042243, 0)
+bones/0/rotation = Quaternion(0.0006026042, 0.008639897, -5.113522e-06, 0.99996257)
+bones/1/rotation = Quaternion(0.011425392, 0.016034257, -0.0001829024, 0.99980617)
+bones/2/rotation = Quaternion(0.70385146, 0.10451704, 0.69933987, -0.06777322)
+bones/3/rotation = Quaternion(-2.2845423e-09, 2.3842986e-08, -0.10452847, 0.9945219)
+bones/4/rotation = Quaternion(0.70385146, -0.10451704, -0.69933987, -0.06777322)
+bones/5/rotation = Quaternion(1.516139e-09, -2.40771e-08, 0.10452848, 0.9945219)
+bones/6/rotation = Quaternion(0.9999999, -2.6851014e-11, -4.359495e-08, 0.0006026415)
+bones/8/rotation = Quaternion(-0.5819477, -9.4672006e-11, 6.7747606e-11, 0.8132262)
+bones/9/rotation = Quaternion(0.9999999, -2.6851014e-11, -4.359495e-08, 0.0006026415)
+bones/11/rotation = Quaternion(-0.5819477, -9.4672006e-11, 6.7747606e-11, 0.8132262)
+
+[node name="character2" parent="Villagers/Hikaru" index="1" unique_id=1849521488]
+visible = false
 
 [node name="Hisako" parent="Villagers" unique_id=1761487178 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.126915, -0.051820517, -9.043268)
@@ -475,8 +498,29 @@ display_name = "Old Hisako"
 prompt = ""
 bark_lines = Array[String](["Mind your step, young one.", "The fountain is the center of the village."])
 conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima\". Also known as \"Hell Island\". That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
-repeat_line = "俺のちんちんは大きくない？"
+repeat_line = "I would suggest you follow my advice: don't enter the forest."
 npc_id = &"hisako"
+
+[node name="hisako" parent="Villagers/Hisako" unique_id=734658171 instance=ExtResource("10_m0m1q")]
+transform = Transform3D(1.4, 0, 0, 0, 1.2, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Villagers/Hisako/hisako/Armature" parent_id_path=PackedInt32Array(734658171, 423549685) index="0" unique_id=246526834]
+bones/0/position = Vector3(0, 0.60392666, 0)
+bones/0/rotation = Quaternion(0.057870816, 0.005116397, -0.000295904, 0.9983109)
+bones/1/rotation = Quaternion(-0.045394477, 0.00551164, 0.00025045176, 0.99895394)
+bones/2/rotation = Quaternion(-0.7061377, -0.11061588, -0.6984012, 0.037007138)
+bones/3/rotation = Quaternion(-1.4967783e-09, 2.385951e-08, -0.25881907, 0.9659258)
+bones/4/rotation = Quaternion(-0.7061377, 0.11061588, 0.6984012, 0.037007138)
+bones/5/rotation = Quaternion(-3.095578e-09, -2.2094033e-08, 0.25881907, 0.9659258)
+bones/6/rotation = Quaternion(0.99832404, -2.4854283e-09, -4.3467043e-08, 0.057871595)
+bones/7/rotation = Quaternion(-1.9073285e-15, 4.417705e-08, -5.898052e-17, 1)
+bones/8/rotation = Quaternion(-0.5722475, 5.6521326e-11, -1.0801578e-11, 0.820081)
+bones/9/rotation = Quaternion(0.99832404, -2.4854283e-09, -4.3467043e-08, 0.057871595)
+bones/10/rotation = Quaternion(-1.9073285e-15, 4.417705e-08, -5.898052e-17, 1)
+bones/11/rotation = Quaternion(-0.5722475, 5.6521326e-11, -1.0801578e-11, 0.820081)
+
+[node name="character2" parent="Villagers/Hisako" index="1" unique_id=1849521488]
+visible = false
 
 [node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=1236125304]
 process_mode = 3
@@ -1183,3 +1227,9 @@ shape = SubResource("BoxShape3D_t2wn5")
 [connection signal="body_entered" from="KillFloor" to="." method="_on_kill_floor_body_entered"]
 
 [editable path="NPC"]
+[editable path="Villagers/Hikaru"]
+[editable path="Villagers/Hikaru/hikaru"]
+[editable path="Villagers/Hisako"]
+[editable path="Villagers/Hisako/hisako"]
+[editable path="Genzo"]
+[editable path="Genzo/merchant"]
