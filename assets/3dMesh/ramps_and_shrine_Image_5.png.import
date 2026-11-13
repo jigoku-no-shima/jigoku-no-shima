@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://pq1p0yo1n468"
 path.s3tc="res://.godot/imported/ramps_and_shrine_Image_5.png-50e6acc4f3be0a4f83481f52b7bfa913.s3tc.ctex"
+path.etc2="res://.godot/imported/ramps_and_shrine_Image_5.png-50e6acc4f3be0a4f83481f52b7bfa913.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3dMesh/ramps_and_shrine_Image_5.png"
-dest_files=["res://.godot/imported/ramps_and_shrine_Image_5.png-50e6acc4f3be0a4f83481f52b7bfa913.s3tc.ctex"]
+dest_files=["res://.godot/imported/ramps_and_shrine_Image_5.png-50e6acc4f3be0a4f83481f52b7bfa913.s3tc.ctex", "res://.godot/imported/ramps_and_shrine_Image_5.png-50e6acc4f3be0a4f83481f52b7bfa913.etc2.ctex"]
 
 [params]
 

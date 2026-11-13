@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://7ugatw2oq106"
 path.s3tc="res://.godot/imported/shrine_platform_Image_1.png-927cba4112fa2ad4abbae5a0a4a0538a.s3tc.ctex"
+path.etc2="res://.godot/imported/shrine_platform_Image_1.png-927cba4112fa2ad4abbae5a0a4a0538a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/shrine_platform_Image_1.png"
-dest_files=["res://.godot/imported/shrine_platform_Image_1.png-927cba4112fa2ad4abbae5a0a4a0538a.s3tc.ctex"]
+dest_files=["res://.godot/imported/shrine_platform_Image_1.png-927cba4112fa2ad4abbae5a0a4a0538a.s3tc.ctex", "res://.godot/imported/shrine_platform_Image_1.png-927cba4112fa2ad4abbae5a0a4a0538a.etc2.ctex"]
 
 [params]
 

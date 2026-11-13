@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cg4d7rdrvorc2"
 path.s3tc="res://.godot/imported/shrine_obstacle_course_Image_2.png-11fff66cd74142c9ce4517f7b2e7495e.s3tc.ctex"
+path.etc2="res://.godot/imported/shrine_obstacle_course_Image_2.png-11fff66cd74142c9ce4517f7b2e7495e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3dMesh/shrine_obstacle_course_Image_2.png"
-dest_files=["res://.godot/imported/shrine_obstacle_course_Image_2.png-11fff66cd74142c9ce4517f7b2e7495e.s3tc.ctex"]
+dest_files=["res://.godot/imported/shrine_obstacle_course_Image_2.png-11fff66cd74142c9ce4517f7b2e7495e.s3tc.ctex", "res://.godot/imported/shrine_obstacle_course_Image_2.png-11fff66cd74142c9ce4517f7b2e7495e.etc2.ctex"]
 
 [params]
 
