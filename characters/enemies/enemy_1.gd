@@ -50,9 +50,12 @@ extends CharacterBody3D
 const LERP_VAL := 0.15
 const PERCH_REACH := 1.0
 const SafeZone := preload("res://characters/enemies/safe_zone.gd")
+const TARGET_GROUP := &"enemy_target"
+const RETARGET_MARGIN := 1.5
 
 var home_position: Vector3
 var _player: Node3D
+var _target: Node3D
 
 func _ready() -> void:
 	add_to_group(LockOnComponent.GROUP)
@@ -79,6 +82,73 @@ func horizontal_distance_to(point: Vector3) -> float:
 	flat.y = 0.0
 	return flat.length()
 
+func get_target() -> Node3D:
+	if not _is_target(_target):
+		_target = get_player()
+	return _target
+
+func distance_to_target() -> float:
+	var target := get_target()
+	if target == null:
+		return INF
+	return global_position.distance_to(target.global_position)
+
+func is_target_safe() -> bool:
+	var target := get_target()
+	return target != null and SafeZone.covers(get_tree(), target.global_position)
+
+func can_notice_target() -> bool:
+	var best := _closest_noticeable()
+	if best != null:
+		_target = best
+	return best != null
+
+func update_target() -> void:
+	var best := _closest_noticeable()
+	if best == null or best == get_target():
+		return
+	if global_position.distance_to(best.global_position) + RETARGET_MARGIN < distance_to_target():
+		_target = best
+
+func can_target_escorts() -> bool:
+	return true
+
+func _candidates() -> Array[Node3D]:
+	var found: Array[Node3D] = []
+	var player := get_player()
+	if player != null:
+		found.append(player)
+	if can_target_escorts():
+		for node in get_tree().get_nodes_in_group(TARGET_GROUP):
+			if _is_target(node):
+				found.append(node)
+	return found
+
+func _is_target(node: Node) -> bool:
+	if node == null or not is_instance_valid(node):
+		return false
+	if node == get_player():
+		return true
+	return can_target_escorts() and node.is_in_group(TARGET_GROUP) and node.call(&"can_be_attacked")
+
+func _closest_noticeable() -> Node3D:
+	var best: Node3D = null
+	var best_distance := INF
+	for candidate in _candidates():
+		var distance := global_position.distance_to(candidate.global_position)
+		if distance > aggro_range or distance >= best_distance:
+			continue
+		if SafeZone.covers(get_tree(), candidate.global_position) or not _can_see(candidate):
+			continue
+		best = candidate
+		best_distance = distance
+	return best
+
+func _can_see(target: Node3D) -> bool:
+	var eye := Vector3.UP * eye_height
+	var query := PhysicsRayQueryParameters3D.create(global_position + eye, target.global_position + eye, collision_mask, _self_and_player())
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+	
 func can_notice_player() -> bool:
 	if distance_to_player() > aggro_range or is_player_safe():
 		return false
@@ -126,6 +196,9 @@ func _self_and_player() -> Array[RID]:
 	var player := get_player() as CollisionObject3D
 	if player != null:
 		exclude.append(player.get_rid())
+	for node in get_tree().get_nodes_in_group(TARGET_GROUP):
+		if node is CollisionObject3D:
+			exclude.append((node as CollisionObject3D).get_rid())
 	return exclude
 
 func apply_gravity(delta: float) -> void:

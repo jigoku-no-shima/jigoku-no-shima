@@ -10,8 +10,12 @@ func _ready() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		Missions.reached(area_id)
+	elif body is NPC and body.npc_id != &"":
+		Missions.escort_arrived(body.npc_id, area_id)
 
 func _check_player_inside() -> void:
 	for body in get_overlapping_bodies():
 		if body is Player:
 			Missions.reached(area_id)
+		elif body is NPC and body.npc_id != &"":
+			Missions.escort_arrived(body.npc_id, area_id)

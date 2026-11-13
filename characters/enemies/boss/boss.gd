@@ -42,6 +42,9 @@ func choose_melee_attack() -> void:
 func can_leash() -> bool:
 	return false
 
+func can_target_escorts() -> bool:
+	return false
+	
 func _physics_process(delta: float) -> void:
 	_charge_wait = maxf(_charge_wait - delta, 0.0)
 

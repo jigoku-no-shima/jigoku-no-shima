@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dmmbw2eu8dwjn" path="res://characters/npcs/npc.tscn" id="1_npc"]
+[ext_resource type="Script" path="res://characters/npcs/escort_npc.gd" id="2_escort"]
+[ext_resource type="Script" path="res://characters/npcs/states/escort_follow_state.gd" id="3_follow"]
+[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://systems/stats/stats_component.gd" id="4_stats"]
+[ext_resource type="Resource" path="res://characters/npcs/himeko_stats.tres" id="5_himeko_stats"]
+[ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://systems/combat/hurtbox_component.gd" id="6_hurtbox"]
+[ext_resource type="Script" uid="uid://caq0ho7omy33r" path="res://systems/combat/hit_flash_component.gd" id="7_flash"]
+[ext_resource type="PackedScene" path="res://ui/escort_bar/escort_bar.tscn" id="8_bar"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.24
+height = 0.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.3
+height = 0.95
+
+[node name="Himeko" node_paths=PackedStringArray("anim_player") instance=ExtResource("1_npc")]
+script = ExtResource("2_escort")
+faint_text = "Himeko got too scared and ran back into the mountains. Find her and try again."
+player_down_text = "You went down, and Himeko ran back into the mountains to hide. Find her and try again."
+escort_barks = Array[String](["Wait for me!", "Is it much further?", "I want to go home...", "I'm right behind you!"])
+hurt_barks = Array[String](["Ow!", "Help!", "Eek!", "Stay away!"])
+anim_player = NodePath("character2/AnimationPlayer")
+rescued_conversation = Array[String](["You found me! Thank you for bringing me home.", "Papa says I can't go to the mountains anymore... but I saw the prettiest flowers up there."])
+rescued_barks = Array[String](["Thank you for finding me!", "Papa was so worried."])
+display_name = "Himeko"
+prompt = ""
+options = Array[String](["Goodbye"])
+move_speed = 2.0
+track_range = 0.0
+follow_distance = 1.8
+item_prompt = ""
+item_options = Array[String]([])
+accepted_item_id = &""
+accept_item_once = false
+bark_lines = Array[String](["Papa...? Is that you?", "I just wanted to pick flowers...", "I'm scared..."])
+bark_range = 6.0
+give_up_line = ""
+conversation = Array[String](["W-who are you? Papa says I shouldn't talk to strangers...", "I came up here to pick flowers, but now I can't find the way home. There are monsters everywhere..."])
+repeat_line = "I want to go home..."
+npc_id = &"himeko"
+
+[node name="character2" parent="." index="0"]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="DialogueCamera" parent="." index="2"]
+transform = Transform3D(0.633238, 0.107848, -0.766406, -0, 0.990244, 0.139347, 0.773957, -0.0882395, 0.62706, -1.05, 1.15, 1.15)
+
+[node name="Chase" parent="StateMachine" index="1"]
+script = ExtResource("3_follow")
+
+[node name="SpeechBubble" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+
+[node name="StatsComponent" type="Node" parent="."]
+script = ExtResource("4_stats")
+base_stats = ExtResource("5_himeko_stats")
+stamina_regen_per_second = 0.0
+
+[node name="HurtboxComponent" type="Area3D" parent="." node_paths=PackedStringArray("stats")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("6_hurtbox")
+stats = NodePath("../StatsComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="HitFlashComponent" type="Node" parent="." node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("7_flash")
+hurtbox = NodePath("../HurtboxComponent")
+
+[node name="EscortBar" parent="." instance=ExtResource("8_bar")]

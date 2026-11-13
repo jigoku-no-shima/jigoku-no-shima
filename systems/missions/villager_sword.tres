@@ -33,4 +33,5 @@ description = "Hisako warned you about the monsters here on the island. Talk to 
 steps = Array[ExtResource("2_17xw4")]([SubResource("Resource_4o0xk"), SubResource("Resource_0jpuw"), SubResource("Resource_mduss")])
 complete_text = "You found a way to defending yourself from the monsters. Now you can explore the world without danger of your life."
 reward_item = &"sword"
+next_mission = &"lost_himeko"
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

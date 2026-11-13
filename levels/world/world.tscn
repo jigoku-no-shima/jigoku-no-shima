@@ -35,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://dcrjptedu0cvy" path="res://assets/3dMesh/castle.glb" id="31_48km8"]
 [ext_resource type="PackedScene" uid="uid://c3k7e72g1dq83" path="res://assets/3dMesh/shrine_platform.glb" id="30_48km8"]
 [ext_resource type="PackedScene" uid="uid://c381k5u71vgsn" path="res://assets/3dMesh/Volcano.glb" id="30_62m2a"]
+[ext_resource type="PackedScene" path="res://characters/npcs/himeko.tscn" id="99_himeko"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -1231,6 +1232,13 @@ script = ExtResource("30_s4fe8")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SafeTown" unique_id=613937672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 3, -14.85)
 shape = SubResource("BoxShape3D_t2wn5")
+
+[node name="HimekoHomeSpot" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -3.4)
+
+[node name="Himeko" parent="." node_paths=PackedStringArray("rescued_spot") instance=ExtResource("99_himeko")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -27.5, 4.4, 37.5)
+rescued_spot = NodePath("../HimekoHomeSpot")
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]
