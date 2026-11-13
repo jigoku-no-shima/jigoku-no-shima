@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://fagi1ueknmm7"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.12, 0.12, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 3
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 120.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=219895106]
+environment = SubResource("env")

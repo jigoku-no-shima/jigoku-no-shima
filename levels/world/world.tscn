@@ -33,6 +33,8 @@
 [ext_resource type="PackedScene" uid="uid://b8kl164u125ns" path="res://shop/merchant.tscn" id="29_pncmm"]
 [ext_resource type="Script" uid="uid://ch1cmy2r3xvuq" path="res://characters/enemies/safe_zone.gd" id="30_s4fe8"]
 [ext_resource type="PackedScene" uid="uid://dcrjptedu0cvy" path="res://assets/3dMesh/castle.glb" id="31_48km8"]
+[ext_resource type="PackedScene" uid="uid://c3k7e72g1dq83" path="res://assets/3dMesh/shrine_platform.glb" id="30_48km8"]
+[ext_resource type="PackedScene" uid="uid://c381k5u71vgsn" path="res://assets/3dMesh/Volcano.glb" id="30_62m2a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -366,7 +368,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18.764263, 27.761848, -23.01
 mesh = SubResource("SphereMesh_ostoq")
 
 [node name="DayNightTimer" type="Timer" parent="." unique_id=352394641]
-wait_time = 10.0
+wait_time = 240.0
 autostart = true
 
 [node name="Moon" type="MeshInstance3D" parent="." unique_id=201619948]
@@ -564,11 +566,13 @@ material_override = SubResource("StandardMaterial3D_11rk4")
 mesh = SubResource("BoxMesh_ajtct")
 
 [node name="EntranceSign" type="Label3D" parent="FenceEntrance" unique_id=1268070419]
-transform = Transform3D(-0.011449903, 0.023620056, 1.2997348, -0.0062549547, 1.2997692, -0.02367578, -1.2999345, -0.006462203, -0.011334222, -16.099535, 2.599968, -4.837682)
-text = "Jigoku No Shima
+transform = Transform3D(-0.00814193, 0.023656566, 1.3007053, -0.007086955, 1.3006182, -0.023692908, -1.4728796, -0.006388866, -0.007076165, -16.099535, 2.599968, -4.837682)
+modulate = Color(0.2509804, 0.36078432, 0.20784314, 1)
+text = "𝓕𝓸𝓻𝓼𝓪𝓴𝓮𝓷 𝓕𝓸𝓻𝓮𝓼𝓽
 
 "
 font_size = 60
+outline_size = 17
 
 [node name="Tree" type="Node3D" parent="." unique_id=16411439]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8801064, 0)
@@ -1200,7 +1204,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.5374, 2.6796637, 30.61457
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -30.501621, 4.2939787, 36.97802)
 
 [node name="Boss" parent="EnemyStack" unique_id=632291404 instance=ExtResource("22_8rgdl")]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 26.37432, 3.000309, -21.648308)
+transform = Transform3D(-0.88433045, 0, 0.8111471, 0, 1.1999999, 0, -0.8111471, 0, -0.88433045, 21.931795, 3.000309, -21.153149)
+
+[node name="Volcano" parent="." unique_id=1206170441 instance=ExtResource("30_62m2a")]
+transform = Transform3D(1.910593, 0, -1.2863078, 0, 1.9431485, 0, 2.2726223, 0, 1.0813988, -58.160995, -0.18836641, 15.563223)
+
+[node name="shrine_platform" parent="." unique_id=296945085 instance=ExtResource("30_48km8")]
+transform = Transform3D(-1.3272852, 0, 0.003224995, 0, 1, 0, -0.0050057415, 0, -0.85511607, 21.677958, 3.015, -14.833571)
 
 [node name="Genzo" parent="." unique_id=929435363 instance=ExtResource("29_pncmm")]
 transform = Transform3D(-0.61270124, 0, 0.09485352, 0, 0.62, 0, -0.09485352, 0, -0.61270124, -11.5, 0, -16.5)
