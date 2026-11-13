@@ -31,10 +31,10 @@
 [ext_resource type="PackedScene" uid="uid://c0xwilj1p5xpa" path="res://assets/3dMesh/mountain_blue.glb" id="28_48km8"]
 [ext_resource type="PackedScene" uid="uid://b2ee0gyy8pfuq" path="res://assets/3dMesh/mountain_blue_platform.glb" id="29_m0m1q"]
 [ext_resource type="PackedScene" uid="uid://b8kl164u125ns" path="res://shop/merchant.tscn" id="29_pncmm"]
-[ext_resource type="Script" uid="uid://ch1cmy2r3xvuq" path="res://characters/enemies/safe_zone.gd" id="30_s4fe8"]
-[ext_resource type="PackedScene" uid="uid://dcrjptedu0cvy" path="res://assets/3dMesh/castle.glb" id="31_48km8"]
 [ext_resource type="PackedScene" uid="uid://c3k7e72g1dq83" path="res://assets/3dMesh/shrine_platform.glb" id="30_48km8"]
 [ext_resource type="PackedScene" uid="uid://c381k5u71vgsn" path="res://assets/3dMesh/Volcano.glb" id="30_62m2a"]
+[ext_resource type="Script" uid="uid://ch1cmy2r3xvuq" path="res://characters/enemies/safe_zone.gd" id="30_s4fe8"]
+[ext_resource type="PackedScene" uid="uid://dcrjptedu0cvy" path="res://assets/3dMesh/castle.glb" id="31_48km8"]
 [ext_resource type="PackedScene" path="res://characters/npcs/himeko.tscn" id="99_himeko"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
@@ -474,12 +474,16 @@ prompt = "I am the chief, Hikaru. I protect the village with a strong fist."
 item_prompt = "Not bad, kid. Here's my old sword. Use it wisely."
 item_options = Array[String](["Thank you."])
 accept_item_once = true
+bark_lines = Array[String](["I shall protect this village with my might.", "My blade shall strike down anyone who trespasses."])
 npc_id = &"hikaru"
+
+[node name="character2" parent="Villagers/Hikaru" index="0" unique_id=1849521488]
+visible = false
 
 [node name="hikaru" parent="Villagers/Hikaru" unique_id=621989593 instance=ExtResource("10_tlq6e")]
 transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 1.1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Villagers/Hikaru/hikaru/Armature" parent_id_path=PackedInt32Array(621989593, 815664079) index="0" unique_id=2125911748]
+[node name="Skeleton3D" parent="Villagers/Hikaru/hikaru/Armature" parent_id_path=PackedInt32Array(621989593, 2070485352) index="0" unique_id=669848109]
 bones/0/position = Vector3(0, 0.92042243, 0)
 bones/0/rotation = Quaternion(0.0006026042, 0.008639897, -5.113522e-06, 0.99996257)
 bones/1/rotation = Quaternion(0.011425392, 0.016034257, -0.0001829024, 0.99980617)
@@ -492,22 +496,22 @@ bones/8/rotation = Quaternion(-0.5819477, -9.4672006e-11, 6.7747606e-11, 0.81322
 bones/9/rotation = Quaternion(0.9999999, -2.6851014e-11, -4.359495e-08, 0.0006026415)
 bones/11/rotation = Quaternion(-0.5819477, -9.4672006e-11, 6.7747606e-11, 0.8132262)
 
-[node name="character2" parent="Villagers/Hikaru" index="1" unique_id=1849521488]
-visible = false
-
 [node name="Hisako" parent="Villagers" unique_id=1761487178 instance=ExtResource("9_dlib7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.126915, -0.051820517, -9.043268)
 display_name = "Old Hisako"
 prompt = ""
-bark_lines = Array[String](["Mind your step, young one.", "The fountain is the center of the village."])
+bark_lines = Array[String](["Young one, watch where you are going.", "I lived long enough to know that the outside is dangerous."])
 conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima\". Also known as \"Hell Island\". That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
 repeat_line = "I would suggest you follow my advice: don't enter the forest."
 npc_id = &"hisako"
 
+[node name="character2" parent="Villagers/Hisako" index="0" unique_id=1849521488]
+visible = false
+
 [node name="hisako" parent="Villagers/Hisako" unique_id=734658171 instance=ExtResource("10_m0m1q")]
 transform = Transform3D(1.4, 0, 0, 0, 1.2, 0, 0, 0, 1.4, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Villagers/Hisako/hisako/Armature" parent_id_path=PackedInt32Array(734658171, 423549685) index="0" unique_id=246526834]
+[node name="Skeleton3D" parent="Villagers/Hisako/hisako/Armature" parent_id_path=PackedInt32Array(734658171, 1557009015) index="0" unique_id=21644722]
 bones/0/position = Vector3(0, 0.60392666, 0)
 bones/0/rotation = Quaternion(0.057870816, 0.005116397, -0.000295904, 0.9983109)
 bones/1/rotation = Quaternion(-0.045394477, 0.00551164, 0.00025045176, 0.99895394)
@@ -521,9 +525,6 @@ bones/8/rotation = Quaternion(-0.5722475, 5.6521326e-11, -1.0801578e-11, 0.82008
 bones/9/rotation = Quaternion(0.99832404, -2.4854283e-09, -4.3467043e-08, 0.057871595)
 bones/10/rotation = Quaternion(-1.9073285e-15, 4.417705e-08, -5.898052e-17, 1)
 bones/11/rotation = Quaternion(-0.5722475, 5.6521326e-11, -1.0801578e-11, 0.820081)
-
-[node name="character2" parent="Villagers/Hisako" index="1" unique_id=1849521488]
-visible = false
 
 [node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=1236125304]
 process_mode = 3
@@ -1233,12 +1234,23 @@ script = ExtResource("30_s4fe8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 3, -14.85)
 shape = SubResource("BoxShape3D_t2wn5")
 
-[node name="HimekoHomeSpot" type="Marker3D" parent="."]
+[node name="HimekoHomeSpot" type="Marker3D" parent="." unique_id=1038906534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0, -3.4)
 
-[node name="Himeko" parent="." node_paths=PackedStringArray("rescued_spot") instance=ExtResource("99_himeko")]
+[node name="Himeko" parent="." unique_id=1012639770 node_paths=PackedStringArray("rescued_spot") instance=ExtResource("99_himeko")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -27.5, 4.4, 37.5)
+idle_anim = &"idle"
+walk_anim = &"walk"
+run_anim = &"run"
 rescued_spot = NodePath("../HimekoHomeSpot")
+escort_speed = 3.2
+catch_up_speed = 6.5
+run_distance = 5.0
+warp_distance = 16.0
+stuck_time = 2.5
+knockback_force = 5.0
+knockback_friction = 9.0
+stagger_duration = 0.35
 
 [connection signal="body_entered" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_entered"]
 [connection signal="body_exited" from="BossTriggerRoom" to="." method="_on_boss_trigger_room_body_exited"]
