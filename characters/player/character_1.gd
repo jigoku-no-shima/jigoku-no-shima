@@ -372,7 +372,7 @@ func play_attack() -> void:
 	anim_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 func can_block() -> bool:
-	return not is_holding() and stats.current_stamina >= block_min_stamina
+	return not is_holding() and stats.current_stamina >= block_min_stamina and equipment.get_equipped(&"both_hands") == null
 
 func set_blocking(on: bool)-> void:
 	is_blocking = on
