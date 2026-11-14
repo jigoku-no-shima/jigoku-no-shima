@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://i466k7xguind"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_ask"]
+script = ExtResource("2_step")
+target = &"hikaru"
+line = "Wait, kid. My daughter, Himeko, went up into the mountains this morning and she still hasn't come back. I can't leave the village unguarded... Please, find her and bring her home."
+text = "Talk to Chief Hikaru"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_find"]
+script = ExtResource("2_step")
+target = &"himeko"
+line = "You know Papa? He sent you to find me? Okay... I'll stay right behind you. Please don't let the monsters get me!"
+text = "Find Himeko in the mountains"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_escort"]
+script = ExtResource("2_step")
+kind = 4
+target = &"himeko"
+text = "Bring Himeko back to the village safely"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_return"]
+script = ExtResource("2_step")
+target = &"hikaru"
+line = "Himeko! You're safe... Thank you, truly. I don't know what I would have done if I lost her too. This village owes you a great debt."
+text = "Return to Chief Hikaru"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"lost_himeko"
+title = "Lost in the Mountains"
+description = "Chief Hikaru's daughter, Himeko, wandered into the mountains and hasn't come back. Find her and bring her home safely."
+steps = Array[ExtResource("2_step")]([SubResource("Resource_ask"), SubResource("Resource_find"), SubResource("Resource_escort"), SubResource("Resource_return")])
+complete_text = "You brought Himeko home safely. Chief Hikaru won't forget this."
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

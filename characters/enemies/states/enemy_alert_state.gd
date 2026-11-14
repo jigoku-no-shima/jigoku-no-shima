@@ -9,9 +9,9 @@ func enter(_previous_state: State) -> void:
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	actor.stop_moving()
-	var player: Node3D = actor.get_player()
-	if player != null:
-		actor.face_toward(player.global_position)
+	var target: Node3D = actor.get_target()
+	if target != null:
+		actor.face_toward(target.global_position)
 	actor.move_and_slide()
 	_time_left -= delta
 

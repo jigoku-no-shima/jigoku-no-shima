@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqciuwoo66kic" path="res://intro/intro.gd" id="1"]
 [ext_resource type="Shader" uid="uid://d0o04rmlmdfm3" path="res://intro/cloud_fog.gdshader" id="2"]
 [ext_resource type="Shader" uid="uid://bpp5jug4n1bir" path="res://intro/island_form.gdshader" id="3"]
+[ext_resource type="PackedScene" uid="uid://fagi1ueknmm7" path="res://intro/world_environment.tscn" id="3_a5lnx"]
 [ext_resource type="PackedScene" uid="uid://hnvs3q5k7na0" path="res://assets/3dMesh/island.glb" id="4"]
 [ext_resource type="Shader" uid="uid://bw2vpikxqtkd6" path="res://intro/intro_water.gdshader" id="5_1q7h5"]
 [ext_resource type="AudioStream" uid="uid://ctr20m6tgfyvp" path="res://assets/music/hush.mp3" id="6"]
@@ -30,17 +31,6 @@ shader_parameter/sand_color = Color(0.62, 0.55, 0.4, 1)
 shader_parameter/grass_color = Color(0.2, 0.3, 0.16, 1)
 shader_parameter/rock_color = Color(0.22, 0.19, 0.19, 1)
 shader_parameter/sand_line = 0.5
-
-[sub_resource type="Environment" id="env"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_color = Color(0.25, 0.12, 0.12, 1)
-ambient_light_energy = 0.4
-tonemap_mode = 3
-glow_enabled = true
-volumetric_fog_enabled = true
-volumetric_fog_density = 0.0
-volumetric_fog_length = 120.0
 
 [sub_resource type="FastNoiseLite" id="fn3"]
 frequency = 0.02
@@ -78,8 +68,7 @@ island_material = SubResource("islandmat")
 camera_end = NodePath("CameraEnd")
 look_target = NodePath("LookTarget")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1776242955]
-environment = SubResource("env")
+[node name="WorldEnvironment" parent="." unique_id=219895106 instance=ExtResource("3_a5lnx")]
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=2107479557]
 transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 20, 0)

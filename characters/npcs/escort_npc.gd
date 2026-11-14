@@ -1,0 +1,207 @@
+class_name EscortNPC
+extends NPC
+
+signal escort_started
+signal escort_ended(arrived: bool)
+
+const SafeZone := preload("res://characters/enemies/safe_zone.gd")
+
+@export_multiline var faint_text: String = "Himeko got too scared and ran back into the mountains. Find her and try again."
+@export_multiline var player_down_text: String = "You went down, and Himeko ran back into the mountains to hide. Find her and try again."
+@export var escort_barks: Array[String] = []
+@export var hurt_barks: Array[String] = ["Ow!", "Help!", "Eek!"]
+@export var anim_player: AnimationPlayer
+@export var idle_anim: StringName = &"idle"
+@export var walk_anim: StringName = &"walk"
+@export var run_anim: StringName = &"run"
+
+@export_group("After Rescue")
+@export var rescued_spot: Node3D
+@export var rescued_conversation: Array[String] = []
+@export var rescued_barks: Array[String] = []
+
+@export_group("Escort Movement")
+@export var escort_speed: float = 3.2
+@export var catch_up_speed: float = 6.5
+@export var run_distance: float = 5.0
+@export var warp_distance: float = 16.0
+@export var stuck_time: float = 2.5
+
+@export_group("Hit Reaction")
+@export var knockback_force: float = 5.0
+@export var knockback_friction: float = 9.0
+@export var stagger_duration: float = 0.35
+
+@onready var stats: StatsComponent = $StatsComponent
+@onready var hurtbox: HurtboxComponent = $HurtboxComponent
+
+var lost_position: Vector3
+var lost_yaw: float
+var rescued: bool = false
+var stagger_left: float = 0.0
+
+var _escorting: bool = false
+var _lost_barks: Array[String] = []
+var _hurt_bark_wait: float = 0.0
+var _player_watched: Player
+
+func _ready() -> void:
+	super._ready()
+	lost_position = global_position
+	lost_yaw = rotation.y
+	_lost_barks = bark_lines.duplicate()
+	track_range = 0.0
+	stats.died.connect(_on_fainted)
+	hurtbox.hit_received.connect(_on_hit_received)
+	Missions.changed.connect(_sync_escort)
+	_sync_escort.call_deferred()
+
+func is_escorting() -> bool:
+	return _escorting
+
+func can_be_attacked() -> bool:
+	return _escorting and stats.current_health > 0.0
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	_hurt_bark_wait = maxf(_hurt_bark_wait - delta, 0.0)
+	_watch_player()
+	_update_anim()
+
+func _physics_process(_delta: float) -> void:
+	if _escorting and SafeZone.covers(get_tree(), global_position):
+		Missions.escort_arrived(npc_id)
+
+func _sync_escort() -> void:
+	var now: bool = npc_id != &"" and Missions.escorting(npc_id)
+	if now == _escorting:
+		return
+	_escorting = now
+	if now:
+		_begin_escort()
+	else:
+		_end_escort()
+
+func _begin_escort() -> void:
+	following = true
+	interactable = false
+	stats.heal(stats.get_stat(StatNames.MAX_HEALTH))
+	add_to_group(Enemy.TARGET_GROUP)
+	bark_lines = escort_barks.duplicate()
+	if not _talking:
+		state_machine.change_state(&"Chase")
+	escort_started.emit()
+
+func _end_escort() -> void:
+	following = false
+	interactable = true
+	remove_from_group(Enemy.TARGET_GROUP)
+	var arrived := stats.current_health > 0.0 and SafeZone.covers(get_tree(), global_position)
+	if arrived:
+		_set_rescued(rescued_spot.global_position if rescued_spot != null else global_position, rotation.y)
+	else:
+		bark_lines = _lost_barks.duplicate()
+	if not _talking:
+		state_machine.change_state(&"Return" if arrived else &"Idle")
+	escort_ended.emit(arrived)
+
+func _set_rescued(spot: Vector3, yaw: float) -> void:
+	rescued = true
+	home_position = spot
+	home_yaw = yaw
+	if not rescued_conversation.is_empty():
+		conversation = rescued_conversation.duplicate()
+	bark_lines = rescued_barks.duplicate()
+
+func fail_escort(reason: String) -> void:
+	if not _escorting:
+		return
+	Missions.escort_failed(npc_id, reason)
+	_send_back()
+
+func _send_back() -> void:
+	velocity = Vector3.ZERO
+	stagger_left = 0.0
+	global_position = lost_position
+	rotation.y = lost_yaw
+	home_position = lost_position
+	home_yaw = lost_yaw
+	stats.heal(stats.get_stat(StatNames.MAX_HEALTH))
+	if not _talking:
+		state_machine.change_state(&"Idle")
+
+func _on_fainted() -> void:
+	fail_escort(faint_text)
+	if stats.current_health <= 0.0:
+		_send_back()
+
+func _on_hit_received(_damage: float) -> void:
+	if stats.current_health <= 0.0:
+		return
+	var away := global_position - hurtbox.last_hit_from
+	away.y = 0.0
+	if away.length_squared() > 0.0001:
+		away = away.normalized()
+		velocity.x = away.x * knockback_force
+		velocity.z = away.z * knockback_force
+	stagger_left = stagger_duration
+	if _hurt_bark_wait <= 0.0 and not hurt_barks.is_empty() and bubble != null:
+		bubble.say(hurt_barks.pick_random(), 1.2)
+		_hurt_bark_wait = 2.5
+
+func _watch_player() -> void:
+	var player := get_player() as Player
+	if player == null or player == _player_watched:
+		return
+	_player_watched = player
+	player.stats.died.connect(_on_player_died)
+
+func _on_player_died() -> void:
+	fail_escort(player_down_text)
+
+func warp_behind_player() -> void:
+	var player := get_player() as Player
+	if player == null:
+		return
+	var back := global_position - player.global_position
+	back.y = 0.0
+	back = back.normalized() * 1.5 if back.length_squared() > 0.01 else Vector3.BACK * 1.5
+	var spot := player.global_position + back
+	var exclude: Array[RID] = [get_rid(), player.get_rid()]
+	var query := PhysicsRayQueryParameters3D.create(spot + Vector3.UP * 2.0, spot + Vector3.DOWN * 4.0, collision_mask, exclude)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	global_position = hit["position"] if not hit.is_empty() else player.global_position
+	velocity = Vector3.ZERO
+	stagger_left = 0.0
+
+func _update_anim() -> void:
+	if anim_player == null:
+		return
+	var flat := Vector2(velocity.x, velocity.z).length()
+	var anim := idle_anim
+	if flat > (escort_speed + catch_up_speed) * 0.5 and anim_player.has_animation(run_anim):
+		anim = run_anim
+	elif flat > 0.4:
+		anim = walk_anim
+	if anim_player.has_animation(anim) and anim_player.current_animation != anim:
+		anim_player.play(anim, 0.2)
+
+func save_state() -> Dictionary:
+	var data := super.save_state()
+	data["rescued"] = rescued
+	if rescued:
+		data["home"] = [home_position.x, home_position.y, home_position.z]
+		data["yaw"] = home_yaw
+	return data
+
+func load_state(data: Dictionary) -> void:
+	super.load_state(data)
+	var home: Variant = data.get("home")
+	if data.get("rescued", false) == true and home is Array and home.size() == 3:
+		_set_rescued(Vector3(home[0], home[1], home[2]), float(data.get("yaw", lost_yaw)))
+		global_position = home_position
+		rotation.y = home_yaw
+	else:
+		rescued = false
+		_send_back()
+	stats.heal(stats.get_stat(StatNames.MAX_HEALTH))

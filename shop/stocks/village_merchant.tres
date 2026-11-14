@@ -76,12 +76,12 @@ price = 80
 [sub_resource type="Resource" id="Resource_g4t7k"]
 script = ExtResource("1_mym07")
 item_id = &"gaki_tooth"
-price = 4
+price = 400
 
 [sub_resource type="Resource" id="Resource_t2n6w"]
 script = ExtResource("1_mym07")
 item_id = &"akaname_tongue"
-price = 6
+price = 400
 
 [sub_resource type="Resource" id="Resource_b8q3h"]
 script = ExtResource("1_mym07")

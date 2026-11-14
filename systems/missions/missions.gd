@@ -3,8 +3,9 @@ extends Node
 signal changed
 
 const _MISSIONS: Array = [
+	preload("res://systems/missions/lost_himeko.tres"),
 	preload("res://systems/missions/where_am_i.tres"),
-	preload("res://systems/missions/villager_sword.tres"),
+	preload("res://systems/missions/villager_sword.tres")
 ]
 
 const FIRST_MISSION := &"where_am_i"
@@ -64,6 +65,45 @@ func reached(area_id: StringName) -> void:
 
 func picked_up(item_id: StringName) -> void:
 	_step_done(MissionStep.Kind.PICK_UP, item_id)
+
+func escorting(npc_id: StringName) -> bool:
+	for id in active():
+		if _is_escort(current_step(id), npc_id):
+			return true
+	return false
+
+func escort_arrived(npc_id: StringName, area_id: StringName = &"") -> void:
+	for id in active():
+		var step := current_step(id)
+		if _is_escort(step, npc_id) and step.destination == area_id:
+			_next_step(id)
+
+func escort_failed(npc_id: StringName, reason: String = "") -> void:
+	var failed := false
+	for id in active():
+		if _is_escort(current_step(id), npc_id):
+			_step[id] = _escort_restart(id)
+			failed = true
+	if not failed:
+		return
+	if reason != "":
+		notify("Mission Failed", reason)
+	changed.emit()
+
+func notify(speaker: String, text: String) -> void:
+	_popups.append({"speaker": speaker, "text": text})
+
+func _is_escort(step: MissionStep, npc_id: StringName) -> bool:
+	return step != null and step.kind == MissionStep.Kind.ESCORT and step.target == npc_id
+
+func _escort_restart(id: StringName) -> int:
+	var steps := get_mission(id).steps
+	var at: int = _step[id]
+	if at > 0:
+		var before: MissionStep = steps[at - 1]
+		if before.kind == MissionStep.Kind.TALK and before.target == steps[at].target:
+			return at - 1
+	return at
 
 func talk_line(npc_id: StringName) -> String:
 	for id in active():
@@ -169,6 +209,8 @@ func load_state(data: Dictionary) -> void:
 		if mission != null:
 			_active.append(StringName(id))
 			_step[StringName(id)] = clampi(int(steps.get(id, 0)), 0, mission.steps.size() - 1)
+			if current_step(StringName(id)).kind == MissionStep.Kind.ESCORT:
+				_step[StringName(id)] = _escort_restart(StringName(id))
 	for id in data.get("done", []):
 		if _by_id.has(StringName(id)):
 			_done.append(StringName(id))
