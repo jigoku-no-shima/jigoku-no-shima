@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("2_7d88n")
-slot = &"left_hand"
+slot = &"waist_right"
 id = &"torch"
 display_name = "Torch"
 description = "Lights the dark."

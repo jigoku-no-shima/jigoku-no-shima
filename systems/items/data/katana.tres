@@ -12,6 +12,8 @@ metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
 [resource]
 script = ExtResource("3_ltk0j")
+slot = &"both_hands"
+attach_point = &"waist_left"
 modifiers = Array[ExtResource("2_f3kdr")]([SubResource("Resource_yyf65")])
 id = &"katana"
 display_name = "Katana"

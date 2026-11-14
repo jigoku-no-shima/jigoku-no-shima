@@ -8,7 +8,7 @@ extends Node
 signal equipment_changed(slot: StringName, item: EquipmentData)
 
 ## Match slot dropdown in EquipmentData
-const SLOTS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands", &"head", &"chest", &"legs", &"feet"]
+const SLOTS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands", &"head", &"chest", &"legs", &"feet", &"waist_right"]
 const BODY_SLOTS: Array[StringName] = [&"chest", &"legs", &"feet"]
 
 ## Modifiers
@@ -21,6 +21,8 @@ const BODY_SLOTS: Array[StringName] = [&"chest", &"legs", &"feet"]
 @export var right_leg: BoneAttachment3D
 @export var left_foot: BoneAttachment3D
 @export var right_foot: BoneAttachment3D
+@export var waist_right: Node3D
+@export var waist_left: Node3D
 ## maps a slot name with what is currently in hand
 var _equipped: Dictionary = {}
 var _models: Dictionary[StringName, Array] = {}
@@ -86,7 +88,7 @@ func toggle(item: EquipmentData) -> void:
 
 func _attach(item: EquipmentData) -> Array[Node3D]:
 	var parts: Array[Node3D] = []
-	var bones := _bones_for(item.slot)
+	var bones := _bones_for(_attach_point_of(item))
 	if item.model == null or bones.is_empty() or bones.has(null):
 		return parts
 	var model := item.model.instantiate() as Node3D
@@ -110,6 +112,9 @@ func _attach(item: EquipmentData) -> Array[Node3D]:
 			part.transform = bone.get_skeleton().get_bone_global_rest(bone.bone_idx).affine_inverse()
 	return parts
 
+func _attach_point_of(item: EquipmentData) -> StringName:
+	return item.slot if item.attach_point == &"slot" else item.attach_point
+
 func _bones_for(slot: StringName) -> Array[Node3D]:
 	var bones: Array[Node3D] = []
 	match slot:
@@ -125,4 +130,8 @@ func _bones_for(slot: StringName) -> Array[Node3D]:
 			bones.append_array([left_leg, right_leg])
 		&"feet":
 			bones.append_array([left_foot, right_foot])
+		&"waist_right":
+			bones.append(waist_right)
+		&"waist_left":
+			bones.append(waist_left)
 	return bones
