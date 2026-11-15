@@ -51,3 +51,6 @@
 *.ase      filter=lfs diff=lfs merge=lfs -text
 *.psd      filter=lfs diff=lfs merge=lfs -text
 *.als      filter=lfs diff=lfs merge=lfs -text
+
+# GDExtension libraries
+addons/terrain_3d/bin/** filter=lfs diff=lfs merge=lfs -text

@@ -3,6 +3,9 @@
 *.translation
 *.tmp
 
+# Godot's copies of add-on libraries on Windows
+~*.dll
+
 # Blender autosave backups
 *.blend1
 *.blend2
