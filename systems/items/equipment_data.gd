@@ -5,3 +5,20 @@ extends ItemData
 @export_custom(PROPERTY_HINT_ENUM, "slot,right_hand,left_hand,head,waist_right,waist_left") var attach_point: StringName = &"slot"
 @export var modifiers: Array[StatModifier] = []
 @export var parry_window: float = 0.0
+
+@export_group("Weapon")
+@export var attack_anim: StringName = &""
+@export var attack_duration: float = 0.0
+@export var attack_hit_start: float = 0.0
+@export var attack_hit_end: float = 0.0
+
+@export var hold_anim: StringName = &""
+@export var draw_time: float = 0.0
+@export var slash_roll: float = 0.0
+
+@export_group("Grip")
+@export var grip_offset: Vector3 = Vector3.ZERO
+@export var grip_rotation: Vector3 = Vector3.ZERO
+
+@export var swing_offset: Vector3 = Vector3.ZERO
+@export var swing_rotation: Vector3 = Vector3.ZERO

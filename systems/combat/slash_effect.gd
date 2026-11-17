@@ -21,6 +21,7 @@ extends Node3D
 
 var _tween: Tween
 var _marker_audio: AudioStreamPlayer
+var roll: float = 0.0
 
 func _ready() -> void:
 	sprite.visible = false
@@ -32,15 +33,15 @@ func _ready() -> void:
 func play() -> void:
 	if _tween != null:
 		_tween.kill()
-	rotation_degrees.x = start_angle
+	_set_sweep(start_angle)
 	sprite.modulate.a = 1.0
 	sprite.visible = true
 
 	_tween = create_tween().set_parallel()
-	_tween.tween_property(self, "rotation_degrees:x", end_angle, duration) \
-			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.tween_method(_set_sweep, start_angle, end_angle, duration) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(sprite, "modulate:a", 0.0, duration) \
-			.set_ease(Tween.EASE_IN)
+		.set_ease(Tween.EASE_IN)
 	_tween.chain().tween_callback(sprite.hide)
 
 	_play_sound(swing_sound)
@@ -72,3 +73,6 @@ func _play_sound(sound: AudioStream) -> void:
 		return
 	audio.stream = sound
 	audio.play()
+
+func _set_sweep(angle: float) -> void:
+		basis = Basis(Vector3.BACK, deg_to_rad(roll)) * Basis(Vector3.RIGHT, deg_to_rad(angle))

@@ -74,11 +74,16 @@ var _shoulder: float = 0.0
 var _camera_query: PhysicsShapeQueryParameters3D
 var _look_stick: Vector2 = Vector2.ZERO
 var _next_eat_msec: int = 0
+var _attack_anim: StringName = &"attack"
+var _draw_time: float = 0.0
+var _base_attack: Array[float] = []
+var _hold_tween: Tween
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	_spawn_position = global_position
 	_spawn_facing = Vector3(armature.rotation.y, spring_arm_pivot.rotation.y, spring_arm.rotation.x)
+	_base_attack = [attack_duration, attack_hit_start, attack_hit_end]
 	_arm_length = spring_arm.spring_length
 	_shoulder = camera.h_offset
 	var ball := SphereShape3D.new()
@@ -215,6 +220,7 @@ func eat_held() -> void:
 		return
 	if eat(food.id):
 		_next_eat_msec = Time.get_ticks_msec() + int(EAT_COOLDOWN * 1000.0)
+		play_consume()
 
 func eat(id: StringName) -> bool:
 	var food := Items.get_item(id) as FoodData
@@ -230,6 +236,7 @@ func eat(id: StringName) -> bool:
 
 func _on_equipment_changed(slot: StringName, item: EquipmentData) -> void:
 	equipped_changed.emit(slot, item.id if item != null else &"")
+	_apply_weapon_profile()
 
 ## List items in hand, position, facing, health, stamina for Save
 func save_state() -> Dictionary:
@@ -369,7 +376,46 @@ func update_run_blend() -> void:
 	anim_tree.set("parameters/BlendSpace1D/blend_position", velocity.length() / run_speed())
 
 func play_attack() -> void:
+	_set_clip(&"AttackClip", _attack_anim)
 	anim_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func play_consume() -> void:
+	anim_tree.set("parameters/Consume/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func draw_time() -> float:
+	return _draw_time
+
+func _apply_weapon_profile() -> void:
+	var weapon: EquipmentData = equipment.get_equipped(&"both_hands")
+	if weapon == null:
+		weapon = equipment.get_equipped(&"right_hand")
+	if weapon != null and weapon.attack_anim != &"":
+		_attack_anim = weapon.attack_anim
+		attack_duration = weapon.attack_duration if weapon.attack_duration > 0.0 else _base_attack[0]
+		attack_hit_start = weapon.attack_hit_start if weapon.attack_hit_start > 0.0 else _base_attack[1]
+		attack_hit_end = weapon.attack_hit_end if weapon.attack_hit_end > 0.0 else _base_attack[2]
+		_draw_time = weapon.draw_time
+		slash_effect.roll = weapon.slash_roll
+	else:
+		_attack_anim = &"attack"
+		attack_duration = _base_attack[0]
+		attack_hit_start = _base_attack[1]
+		attack_hit_end = _base_attack[2]
+		_draw_time = 0.0
+		slash_effect.roll = 0.0
+	var hold: StringName = weapon.hold_anim if weapon != null else &""
+	if hold != &"":
+		_set_clip(&"HoldClip", hold)
+	if _hold_tween != null:
+		_hold_tween.kill()
+	_hold_tween = create_tween()
+	_hold_tween.tween_property(anim_tree, "parameters/Hold/blend_amount", 1.0 if hold != &"" else 0.0, block_blend_time)
+
+func _set_clip(node_name: StringName, clip: StringName) -> void:
+	var tree := anim_tree.tree_root as AnimationNodeBlendTree
+	var node := tree.get_node(node_name) as AnimationNodeAnimation
+	if node != null and node.animation != clip:
+		node.animation = clip
 
 func can_block() -> bool:
 	return not is_holding() and stats.current_stamina >= block_min_stamina and equipment.get_equipped(&"both_hands") == null

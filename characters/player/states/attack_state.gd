@@ -5,6 +5,7 @@ var _queued: bool = false
 var _hit_started: bool = false
 var _hit_ended: bool = false
 var _step: Vector3 = Vector3.ZERO
+var _drawn: bool = false
 
 func enter(_previous_state: State) -> void:
 	_start_swing()
@@ -29,6 +30,10 @@ func physics_update(delta: float) -> void:
 	actor.move_and_slide()
 	_time_left -= delta
 	elapsed = actor.attack_duration - _time_left
+	
+	if not _drawn and actor.draw_time() > 0.0 and elapsed >= actor.draw_time():
+		_drawn = true
+		actor.equipment.set_drawn(true)
 
 	if not _hit_started and elapsed >= actor.attack_hit_start:
 		_hit_started = true
@@ -46,6 +51,8 @@ func physics_update(delta: float) -> void:
 
 func exit() -> void:
 	actor.hitbox.deactivate()
+	actor.equipment.set_drawn(false)
+	actor.equipment.set_swinging(false)
 	_step = Vector3.ZERO
 
 func _start_swing() -> void:
@@ -55,8 +62,10 @@ func _start_swing() -> void:
 		actor.armature.rotation.y = actor.spring_arm_pivot.rotation.y
 	_step = actor.lock_on.step_velocity(actor.attack_hit_start)
 	actor.play_attack()
+	actor.equipment.set_swinging(true)
 	_time_left = actor.attack_duration
 	_queued = false
 	_hit_started = false
 	_hit_ended = false
+	_drawn = false
 	actor.hitbox.deactivate()

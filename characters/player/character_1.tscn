@@ -31,18 +31,12 @@
 radius = 0.3
 height = 0.9760742
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w5axf"]
-animation = &"hit_received"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gmkrb"]
-animation = &"block"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xhtim"]
-animation = &"attack"
-
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_k750b"]
 fadein_time = 0.1
 fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xhtim"]
+animation = &"attack"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_f06a8"]
 animation = &"idle"
@@ -63,30 +57,60 @@ blend_point_1/name = &"walk"
 filter_enabled = true
 filters = ["Armature/Skeleton3D:body", "Armature/Skeleton3D:head", "Armature/Skeleton3D:lowerarm.l", "Armature/Skeleton3D:upperarm.l"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gmkrb"]
+animation = &"block"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_1joco"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:body", "Armature/Skeleton3D:head", "Armature/Skeleton3D:lowerarm.l", "Armature/Skeleton3D:lowerarm.r", "Armature/Skeleton3D:upperarm.l", "Armature/Skeleton3D:upperarm.r"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t2k4d"]
+animation = &"consume"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_2h4me"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D:body", "Armature/Skeleton3D:head", "Armature/Skeleton3D:lowerarm.l", "Armature/Skeleton3D:lowerarm.r", "Armature/Skeleton3D:upperarm.l", "Armature/Skeleton3D:upperarm.r"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y4a0y"]
+animation = &"dual_hand"
+
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_5dioq"]
 filter_enabled = true
 filters = ["Armature/Skeleton3D:body", "Armature/Skeleton3D:head", "Armature/Skeleton3D:upperarm.l", "Armature/Skeleton3D:upperarm.r"]
 fadein_time = 0.05
 fadeout_time = 0.05
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_w5axf"]
+animation = &"hit_received"
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_3t8gh"]
-graph_offset = Vector2(-115.20815, -12.139917)
-nodes/output/position = Vector2(880, 160)
+graph_offset = Vector2(-98.14846, 129.4692)
+nodes/output/position = Vector2(1152, 192)
 nodes/BlendSpace1D/node = SubResource("AnimationNodeBlendSpace1D_pw62m")
-nodes/BlendSpace1D/position = Vector2(-176, 80)
+nodes/BlendSpace1D/position = Vector2(-448, 32)
 nodes/Attack/node = SubResource("AnimationNodeOneShot_k750b")
 nodes/Attack/position = Vector2(64, 128)
-nodes/Animation/node = SubResource("AnimationNodeAnimation_xhtim")
-nodes/Animation/position = Vector2(-160, 304)
+nodes/AttackClip/node = SubResource("AnimationNodeAnimation_xhtim")
+nodes/AttackClip/position = Vector2(-176, 352)
 nodes/Hurt/node = SubResource("AnimationNodeOneShot_5dioq")
 nodes/Hurt/position = Vector2(448, 128)
-"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_w5axf")
-"nodes/Animation 2/position" = Vector2(224, 304)
+nodes/HurtClip/node = SubResource("AnimationNodeAnimation_w5axf")
+nodes/HurtClip/position = Vector2(224, 304)
 nodes/Block/node = SubResource("AnimationNodeBlend2_g1hem")
-nodes/Block/position = Vector2(672, 160)
-"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_gmkrb")
-"nodes/Animation 3/position" = Vector2(448, 464)
-node_connections = [&"output", 0, &"Block", &"Attack", 0, &"BlendSpace1D", &"Attack", 1, &"Animation", &"Hurt", 0, &"Attack", &"Hurt", 1, &"Animation 2", &"Block", 0, &"Hurt", &"Block", 1, &"Animation 3"]
+nodes/Block/position = Vector2(944, 192)
+nodes/BlockClip/node = SubResource("AnimationNodeAnimation_gmkrb")
+nodes/BlockClip/position = Vector2(768, 480)
+nodes/Hold/node = SubResource("AnimationNodeBlend2_2h4me")
+nodes/Hold/position = Vector2(-176, 32)
+nodes/HoldClip/node = SubResource("AnimationNodeAnimation_y4a0y")
+nodes/HoldClip/position = Vector2(-432, 256)
+nodes/Consume/node = SubResource("AnimationNodeOneShot_1joco")
+nodes/Consume/position = Vector2(672, 80)
+nodes/ConsumeClip/node = SubResource("AnimationNodeAnimation_t2k4d")
+nodes/ConsumeClip/position = Vector2(480, 480)
+node_connections = [&"output", 0, &"Block", &"Attack", 0, &"Hold", &"Attack", 1, &"AttackClip", &"Hurt", 0, &"Attack", &"Hurt", 1, &"HurtClip", &"Block", 0, &"Consume", &"Block", 1, &"BlockClip", &"Hold", 0, &"BlendSpace1D", &"Hold", 1, &"HoldClip", &"Consume", 0, &"Hurt", &"Consume", 1, &"ConsumeClip"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pkmd4"]
 radius = 0.3
@@ -130,6 +154,10 @@ parameters/Hurt/active = false
 parameters/Hurt/internal_active = false
 parameters/Hurt/request = 0
 parameters/Block/blend_amount = 0.0
+parameters/Hold/blend_amount = 0.0
+parameters/Consume/active = false
+parameters/Consume/internal_active = false
+parameters/Consume/request = 0
 
 [node name="StateMachine" type="Node" parent="." index="5" unique_id=1479599102]
 script = ExtResource("4_tfkyx")
@@ -192,11 +220,13 @@ prompt_text = null
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("SphereShape3D_8whbf")
 
-[node name="EquipmentComponent" type="Node" parent="." index="9" unique_id=303276302 node_paths=PackedStringArray("stats", "right_hand", "left_hand", "head", "body", "left_leg", "right_leg", "left_foot", "right_foot", "waist_right", "waist_left")]
+[node name="EquipmentComponent" type="Node" parent="." index="9" unique_id=303276302 node_paths=PackedStringArray("stats", "right_hand", "left_hand", "both_hands", "swing_grip", "head", "body", "left_leg", "right_leg", "left_foot", "right_foot", "waist_right", "waist_left")]
 script = ExtResource("18_k750b")
 stats = NodePath("../StatsComponent")
 right_hand = NodePath("../Armature/Skeleton3D/RightHand/Grip")
 left_hand = NodePath("../Armature/Skeleton3D/LeftHand/Grip")
+both_hands = NodePath("../Armature/Skeleton3D/RightHand/GripTwoHand")
+swing_grip = NodePath("../Armature/Skeleton3D/RightHand/GripSwing")
 head = NodePath("../Armature/Skeleton3D/Head/Grip")
 body = NodePath("../Armature/Skeleton3D/Body")
 left_leg = NodePath("../Armature/Skeleton3D/LeftLeg")
@@ -214,19 +244,19 @@ metadata/_custom_type_script = "uid://caq0ho7omy33r"
 
 [node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(366365661) index="0" unique_id=522477071]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-bones/0/position = Vector3(-1.2462084e-12, 0.3786712, 5.804045e-08)
+bones/0/position = Vector3(5.5512e-17, 0.37965614, 5.782569e-08)
 bones/0/rotation = Quaternion(-0.0026537345, 1.1920888e-07, -3.1634706e-10, 0.9999965)
-bones/1/rotation = Quaternion(0.031186739, 3.1235274e-16, 7.4354967e-09, 0.99951357)
-bones/2/rotation = Quaternion(0.00092907704, 0.0024860082, -0.936693, 0.3501416)
-bones/3/rotation = Quaternion(2.8999298e-07, 2.5356937e-07, -0.18578564, 0.9825904)
-bones/4/rotation = Quaternion(0.0028747579, 0.031092532, 0.9994854, -0.0073530674)
-bones/5/rotation = Quaternion(-0.08148423, 2.3510162e-05, -0.010655559, 0.99661773)
-bones/6/rotation = Quaternion(0.5348449, 0.004451825, 0.0015652985, 0.84493715)
-bones/7/rotation = Quaternion(0.00092885364, -0.0024860923, 0.936693, 0.3501416)
-bones/8/rotation = Quaternion(2.8987395e-07, -2.535424e-07, 0.18578564, 0.9825904)
-bones/9/rotation = Quaternion(-0.0028749986, 0.031091828, 0.99948543, 0.007352972)
-bones/10/rotation = Quaternion(-0.08148239, -2.3479934e-05, 0.010655301, 0.99661785)
-bones/11/rotation = Quaternion(0.5348438, -0.0044517564, -0.0015651537, 0.8449378)
+bones/1/rotation = Quaternion(0.031186739, 2.984817e-16, 7.4354967e-09, 0.99951357)
+bones/2/rotation = Quaternion(0.19818221, 0.69277257, -0.4403505, 0.5356132)
+bones/3/rotation = Quaternion(-0.74459344, -0.31283602, -0.008439033, 0.5896127)
+bones/4/rotation = Quaternion(0.0029219643, 0.0143650165, 0.9998796, -0.0051092287)
+bones/5/rotation = Quaternion(-0.03871039, 2.3572142e-05, -0.0050620926, 0.9992377)
+bones/6/rotation = Quaternion(0.5126098, 0.0026611204, -0.001427452, 0.8586165)
+bones/7/rotation = Quaternion(0.19818209, -0.69277275, 0.4403505, 0.53561294)
+bones/8/rotation = Quaternion(-0.7423075, 0.31527302, 0.04169939, 0.5897828)
+bones/9/rotation = Quaternion(-0.002922208, 0.0143635385, 0.9998796, 0.00510903)
+bones/10/rotation = Quaternion(-0.038706563, -2.3542043e-05, 0.0050615864, 0.99923784)
+bones/11/rotation = Quaternion(0.51260763, -0.0026609723, 0.0014277307, 0.8586176)
 bones/12/rotation = Quaternion(-0.0035763972, 0.7070977, 0.70709777, -0.0035763972)
 bones/13/rotation = Quaternion(-3.1722525e-06, 0.7071068, -0.7071068, 3.1722525e-06)
 bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e-06)
@@ -235,15 +265,21 @@ bones/15/rotation = Quaternion(3.1722525e-06, 0.7071068, -0.7071068, -3.1722525e
 surface_material_override/0 = SubResource("StandardMaterial3D_w0e3c")
 
 [node name="RightHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="1" unique_id=145316701]
-transform = Transform3D(-0.942185, -0.33509344, 1.0137131e-07, 0.33509356, -0.9421849, -1.765209e-07, 1.5482908e-07, -1.3092861e-07, 1, -0.1686035, 0.58415323, -5.02555e-08)
+transform = Transform3D(0.2814588, 0.7406348, -0.61011565, 0.29534, 0.5380921, 0.7894499, 0.9129923, -0.40238923, -0.06728832, -0.18506463, 0.81949484, -0.07299617)
 bone_name = "lowerarm.r"
 bone_idx = 8
 
 [node name="Grip" type="Node3D" parent="Armature/Skeleton3D/RightHand" index="0" unique_id=431870534]
 transform = Transform3D(0.9615314, 0.27469504, -2.6199672e-08, -0.27469507, 0.9615316, 2.2125776e-07, 8.7892346e-08, -2.0899346e-07, 1, -0.0022627115, 0.16310939, -0.0025654028)
 
+[node name="GripSwing" type="Node3D" parent="Armature/Skeleton3D/RightHand" index="1" unique_id=74199468]
+transform = Transform3D(0.33512026, 0.9420568, 0.014953107, 0.6909812, -0.25653136, 0.6758237, 0.64050055, -0.21615043, -0.73691183, -0.024774581, 0.2931353, -0.0075843334)
+
+[node name="GripTwoHand" type="Node3D" parent="Armature/Skeleton3D/RightHand" index="2" unique_id=1807557423]
+transform = Transform3D(0.9339012, -0.089684606, -0.34610236, 0.25923893, -0.4967934, 0.82824814, -0.24622147, -0.8632244, -0.44070482, -0.26247, -0.12805638, -0.12983707)
+
 [node name="LeftHand" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id=10809067]
-transform = Transform3D(-0.942185, 0.3350935, -1.0212676e-07, -0.3350935, -0.94218487, -1.7541115e-07, -1.5504963e-07, -1.2975269e-07, 1, 0.16860351, 0.58415323, -5.0085852e-08)
+transform = Transform3D(0.2771876, -0.7421298, 0.61025417, -0.23390052, 0.5639141, 0.7920173, -0.93191046, -0.36227617, -0.017274521, 0.18506463, 0.8194948, -0.072996154)
 bone_name = "lowerarm.l"
 bone_idx = 3
 
@@ -251,39 +287,39 @@ bone_idx = 3
 transform = Transform3D(0.9869444, -0.16106173, 2.2324649e-08, 0.16106153, 0.9869442, 1.2438441e-07, -4.1624688e-08, -1.2073417e-07, 1, 0.008613169, 0.18862206, 2.4017638e-08)
 
 [node name="Head" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="3" unique_id=1454350361]
-transform = Transform3D(1, -2.6645353e-15, 2.3841858e-07, 1.3600622e-08, 0.99837136, -0.057045132, -2.3803035e-07, 0.057045124, 0.9983715, -1.2482034e-12, 0.7430322, -0.001933797)
+transform = Transform3D(1, -2.6645353e-15, 2.3841858e-07, 1.3600622e-08, 0.99837136, -0.057045132, -2.3803035e-07, 0.057045124, 0.9983715, -1.939371e-15, 0.7440172, -0.0019337973)
 bone_name = "head"
 bone_idx = 1
 
 [node name="Grip" type="Node3D" parent="Armature/Skeleton3D/Head" index="0" unique_id=1834946119]
 
 [node name="Body" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="4" unique_id=1639949738]
-transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, -1.2462084e-12, 0.3786712, 5.804045e-08)
+transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, 5.5512e-17, 0.37965614, 5.782569e-08)
 bone_name = "body"
 bone_idx = 0
 
 [node name="LeftLeg" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="5" unique_id=282693744]
-transform = Transform3D(-0.9999551, -0.0074152607, 0.0058524734, 0.0068228515, -0.9954098, -0.095459804, 0.006533469, -0.095415674, 0.9954161, 0.06777867, 0.17825124, 0.007078384)
+transform = Transform3D(-0.9999818, -0.00028486698, 0.0060375277, 2.282527e-05, -0.9990597, -0.043358, 0.0060442, -0.043357078, 0.9990414, 0.06680833, 0.1788642, -4.9071386e-06)
 bone_name = "lowerleg.l"
 bone_idx = 5
 
 [node name="RightLeg" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="6" unique_id=1688552884]
-transform = Transform3D(-0.99995536, 0.0074149445, -0.0058525526, -0.0068225404, -0.99541, -0.09545754, -0.006533501, -0.095413424, 0.9954166, -0.067778625, 0.17825119, 0.0070780874)
+transform = Transform3D(-0.99998164, 0.0002842243, -0.006037591, -2.2208045e-05, -0.9990596, -0.043353282, -0.0060442346, -0.043352403, 0.9990419, -0.066808246, 0.17886421, -5.53485e-06)
 bone_name = "lowerleg.r"
 bone_idx = 10
 
 [node name="LeftFoot" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="7" unique_id=849648122]
-transform = Transform3D(-0.99999976, 2.8871e-08, 8.9025125e-06, 7.630617e-06, -0.5121784, 0.858879, 4.5816414e-06, 0.858879, 0.5121786, 0.0667696, 0.04279609, -0.0059057605)
+transform = Transform3D(-1.0000001, 4.703179e-08, 9.0014655e-06, 7.708353e-06, -0.51217866, 0.8588792, 4.6500936e-06, 0.8588791, 0.5121786, 0.066769555, 0.042912364, -0.005904929)
 bone_name = "foot.l"
 bone_idx = 6
 
 [node name="RightFoot" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="8" unique_id=1899529775]
-transform = Transform3D(-0.99999994, -5.2154064e-08, -8.921605e-06, -7.631839e-06, -0.5121786, 0.85887885, -4.6100467e-06, 0.85887915, 0.51217884, -0.0667696, 0.042795986, -0.0059057525)
+transform = Transform3D(-0.9999999, -7.4505806e-08, -9.018928e-06, -7.708382e-06, -0.51217854, 0.8588787, -4.678499e-06, 0.8588792, 0.5121788, -0.06676957, 0.04291238, -0.005904921)
 bone_name = "foot.r"
 bone_idx = 11
 
 [node name="WaistRight" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="9" unique_id=17166018]
-transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, -1.2462084e-12, 0.3786712, 5.804045e-08)
+transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, 5.5512e-17, 0.37965614, 5.782569e-08)
 bone_name = "body"
 bone_idx = 0
 
@@ -291,7 +327,7 @@ bone_idx = 0
 transform = Transform3D(-0.6660439, 0.7458996, 0.0043962193, -0.62786615, -0.55744565, -0.54317445, -0.40270296, -0.36453825, 0.8396084, -0.158, 0.093, 0)
 
 [node name="WaistLeft" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="10" unique_id=32340136]
-transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, -1.2462084e-12, 0.3786712, 5.804045e-08)
+transform = Transform3D(1, -5.5511147e-15, 2.3841858e-07, -1.2653893e-09, 0.9999859, 0.00530745, -2.3841524e-07, -0.00530745, 0.9999859, 5.5512e-17, 0.37965614, 5.782569e-08)
 bone_name = "body"
 bone_idx = 0
 
