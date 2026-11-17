@@ -12,7 +12,7 @@ metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
 [resource]
 script = ExtResource("3_5gbbf")
-slot = &"both_hands"
+slot = slot = &"waist_right""both_hands"
 modifiers = Array[ExtResource("2_t24su")]([SubResource("Resource_ti40o")])
 attack_anim = &"dual_attack_over_head_swing"
 attack_duration = 0.46
