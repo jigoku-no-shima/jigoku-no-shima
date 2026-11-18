@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c4q0a0oowqjsp"]
+
+[ext_resource type="PackedScene" uid="uid://kj3oj6ewg5ne" path="res://assets/beach/black_pine_b.glb" id="1_b4k2m"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2cq74"]
+height = 0.65
+radius = 0.755
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bhb6q"]
+radius = 0.575
+height = 4.27
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lgb6j"]
+radius = 0.4
+height = 2.92
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6ffpp"]
+radius = 0.285
+height = 2.465
+
+[node name="BlackPineB" type="StaticBody3D" unique_id=1481759403]
+
+[node name="Model" parent="." unique_id=193554547 instance=ExtResource("1_b4k2m")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=798892304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0071, 0.075, 0.0178)
+shape = SubResource("CylinderShape3D_2cq74")
+
+[node name="Trunk1" type="CollisionShape3D" parent="." unique_id=1163414206]
+transform = Transform3D(0.97562534, -0.20668045, 0.07374824, 0.21923336, 0.90331453, -0.36873588, 0.00959257, 0.37591577, 0.92660874, -0.2995, 1.4936, 0.465)
+shape = SubResource("CapsuleShape3D_bhb6q")
+
+[node name="Trunk2" type="CollisionShape3D" parent="." unique_id=1557277571]
+transform = Transform3D(0.90152675, 0.4154506, -0.12100396, -0.43270916, 0.86688757, -0.2475061, 0.0020702844, 0.2754932, 0.96129817, -0.1647, 3.8061, 1.518)
+shape = SubResource("CapsuleShape3D_lgb6j")
+
+[node name="Trunk3" type="CollisionShape3D" parent="." unique_id=2000641844]
+transform = Transform3D(0.99981886, -0.009588747, 0.016267182, 0.0133633735, 0.96794665, -0.25078368, -0.013341096, 0.25095555, 0.96790546, 0.2929, 5.6201, 2.096)
+shape = SubResource("CapsuleShape3D_6ffpp")

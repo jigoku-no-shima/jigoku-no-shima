@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ufk8hh617fja"]
+
+[ext_resource type="PackedScene" uid="uid://dd3k2e25s1wiy" path="res://assets/beach/crate_broken.glb" id="1_h4mqn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2qxbu"]
+size = Vector3(0.55, 0.55, 0.55)
+
+[node name="CrateBroken" type="StaticBody3D" unique_id=1799880898]
+
+[node name="Model" parent="." unique_id=822065225 instance=ExtResource("1_h4mqn")]
+
+[node name="Box" type="CollisionShape3D" parent="." unique_id=998885344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+shape = SubResource("BoxShape3D_2qxbu")

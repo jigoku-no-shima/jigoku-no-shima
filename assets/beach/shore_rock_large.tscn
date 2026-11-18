@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://nus5tp8qj12m"]
+
+[ext_resource type="PackedScene" uid="uid://dcssn0lu2lbx1" path="res://assets/beach/shore_rock_large.glb" id="1_h3tr8"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h3tr8"]
+radius = 1.24
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sc76a"]
+radius = 0.98
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_j2tn2"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1lj3m"]
+radius = 1.0
+
+[node name="ShoreRockLarge" type="StaticBody3D" unique_id=756761526]
+
+[node name="Model" parent="." unique_id=203353592 instance=ExtResource("1_h3tr8")]
+
+[node name="Main" type="CollisionShape3D" parent="." unique_id=1094892674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.79, -0.06)
+shape = SubResource("SphereShape3D_h3tr8")
+
+[node name="Left" type="CollisionShape3D" parent="." unique_id=1243019357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71, 0.14, -0.11)
+shape = SubResource("SphereShape3D_sc76a")
+
+[node name="Right" type="CollisionShape3D" parent="." unique_id=1877635784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.12, 0.02)
+shape = SubResource("SphereShape3D_j2tn2")
+
+[node name="Front" type="CollisionShape3D" parent="." unique_id=468474008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.26, 0.28)
+shape = SubResource("SphereShape3D_1lj3m")
