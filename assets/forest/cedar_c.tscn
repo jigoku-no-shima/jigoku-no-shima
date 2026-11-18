@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bluirutapx51f"]
+
+[ext_resource type="PackedScene" uid="uid://b23u7lfdh4t8t" path="res://assets/forest/cedar_c.glb" id="1_331w3"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_331w3"]
+height = 0.7
+radius = 0.82
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_16tcx"]
+radius = 0.705
+height = 5.59
+
+[node name="CedarC" type="StaticBody3D" unique_id=467280573]
+
+[node name="Model" parent="." unique_id=197218 instance=ExtResource("1_331w3")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1425367245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0199, 0.05, -0.0144)
+shape = SubResource("CylinderShape3D_331w3")
+
+[node name="Trunk" type="CollisionShape3D" parent="." unique_id=712019739]
+transform = Transform3D(0.99999595, 0.0028193428, -0.00035395485, -0.002824636, 0.99986845, -0.01597032, 0.00030888247, 0.015971255, 0.9998724, 0.069, 2.0752, -0.0155)
+shape = SubResource("CapsuleShape3D_16tcx")

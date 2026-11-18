@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dhsovu817341p"]
+
+[ext_resource type="PackedScene" uid="uid://7mv7fc07c50n" path="res://assets/forest/maple_a.glb" id="1_kl3ns"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kl3ns"]
+height = 0.65
+radius = 0.38
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_885mg"]
+radius = 0.33
+height = 1.725
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sc16h"]
+radius = 0.23
+height = 1.95
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bqvre"]
+radius = 0.16
+height = 1.875
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_srylt"]
+radius = 0.155
+height = 1.88
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kllvo"]
+radius = 0.145
+height = 1.77
+
+[node name="MapleA" type="StaticBody3D" unique_id=1230430545]
+
+[node name="Model" parent="." unique_id=1105508557 instance=ExtResource("1_kl3ns")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1311723371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018, 0.025, 0.003)
+shape = SubResource("CylinderShape3D_kl3ns")
+
+[node name="Trunk" type="CollisionShape3D" parent="." unique_id=1264680426]
+transform = Transform3D(-0.44365102, 0.056026064, 0.8944467, 0.1240625, 0.99227417, -0.00061799993, -0.887571, 0.110693105, -0.4471742, -0.0116, 0.5534, -0.0245)
+shape = SubResource("CapsuleShape3D_885mg")
+
+[node name="Leader" type="CollisionShape3D" parent="." unique_id=2030533149]
+transform = Transform3D(-0.5226878, 0.1162083, 0.8445668, 0.0127519565, 0.991621, -0.12855028, -0.85242885, -0.056421775, -0.51979005, 0.1017, 1.87, -0.0688)
+shape = SubResource("CapsuleShape3D_sc16h")
+
+[node name="LimbA" type="CollisionShape3D" parent="." unique_id=852558727]
+transform = Transform3D(-0.33507773, -0.6499454, -0.68212444, -0.06885021, 0.73893243, -0.67025244, 0.9396716, -0.17762224, -0.29234868, -0.8686, 1.9825, -0.201)
+shape = SubResource("CapsuleShape3D_bqvre")
+
+[node name="LimbB" type="CollisionShape3D" parent="." unique_id=1882955016]
+transform = Transform3D(0.7928173, 0.414, 0.44726363, -0.0075382916, 0.7404746, -0.6720421, -0.6094128, 0.52943504, 0.59018195, 0.6121, 2.0283, 0.6142)
+shape = SubResource("CapsuleShape3D_srylt")
+
+[node name="LimbC" type="CollisionShape3D" parent="." unique_id=519544122]
+transform = Transform3D(-0.9961326, -0.069803126, -0.05336106, -0.020458156, 0.7748969, -0.6317564, 0.08544789, -0.6282215, -0.7733281, -0.0076, 2.0433, -0.8144)
+shape = SubResource("CapsuleShape3D_kllvo")
