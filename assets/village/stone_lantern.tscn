@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://b6unk5dnr1cmo"]
+
+[ext_resource type="PackedScene" uid="uid://co13okre2arhc" path="res://assets/village/stone_lantern.glb" id="1_vq501"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vq501"]
+height = 0.16
+radius = 0.3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ekbo1"]
+height = 0.32
+radius = 0.125
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_alkeq"]
+height = 0.04
+radius = 0.185
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lyjsc"]
+height = 0.08
+radius = 0.29
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u655b"]
+height = 0.28
+radius = 0.21
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6r7dh"]
+height = 0.04
+radius = 0.305
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mv48p"]
+height = 0.12
+radius = 0.47
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_73bti"]
+height = 0.04
+radius = 0.33
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ogw10"]
+height = 0.12
+radius = 0.1
+
+[node name="StoneLantern" type="StaticBody3D" unique_id=1389795074]
+
+[node name="Model" parent="." unique_id=342818460 instance=ExtResource("1_vq501")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=192831158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("CylinderShape3D_vq501")
+
+[node name="Post" type="CollisionShape3D" parent="." unique_id=2022931969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+shape = SubResource("CylinderShape3D_ekbo1")
+
+[node name="Collar" type="CollisionShape3D" parent="." unique_id=485908757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_alkeq")
+
+[node name="Shelf" type="CollisionShape3D" parent="." unique_id=1385260949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("CylinderShape3D_lyjsc")
+
+[node name="Light" type="CollisionShape3D" parent="." unique_id=765193040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+shape = SubResource("CylinderShape3D_u655b")
+
+[node name="RoofBase" type="CollisionShape3D" parent="." unique_id=2072248811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CylinderShape3D_6r7dh")
+
+[node name="Roof" type="CollisionShape3D" parent="." unique_id=620858016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+shape = SubResource("CylinderShape3D_mv48p")
+
+[node name="RoofTop" type="CollisionShape3D" parent="." unique_id=1187573333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+shape = SubResource("CylinderShape3D_73bti")
+
+[node name="Knob" type="CollisionShape3D" parent="." unique_id=1951786683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0)
+shape = SubResource("CylinderShape3D_ogw10")

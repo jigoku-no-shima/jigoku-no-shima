@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://1ix76ub76lpn"]
+
+[ext_resource type="PackedScene" uid="uid://d25ahxq6xbhok" path="res://assets/village/village_shrine.glb" id="1_0tkte"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dc6ha"]
+size = Vector3(2.48, 0.6, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dl20a"]
+size = Vector3(1.24, 0.1, 1.19)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rnofn"]
+size = Vector3(1.94, 1.83, 1.74)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0tkte"]
+size = Vector3(3, 0.15, 1.88)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qcy6d"]
+size = Vector3(3, 0.15, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_goj8m"]
+size = Vector3(2.6, 0.29, 0.26)
+
+[node name="VillageShrine" type="StaticBody3D" unique_id=342694463]
+
+[node name="Model" parent="." unique_id=1054027208 instance=ExtResource("1_0tkte")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1281586842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_dc6ha")
+
+[node name="StepsRamp" type="CollisionShape3D" parent="." unique_id=19244934]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, -0.6156615, 0, 0.6156615, 0.7880108, 0, 0.2, 1.42)
+shape = SubResource("BoxShape3D_dl20a")
+
+[node name="House" type="CollisionShape3D" parent="." unique_id=290053597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.515, -0.05)
+shape = SubResource("BoxShape3D_rnofn")
+
+[node name="RoofFront" type="CollisionShape3D" parent="." unique_id=873811066]
+transform = Transform3D(1, 0, 0, 0, 0.79863554, -0.601815, 0, 0.601815, 0.79863554, 0, 2.84, 0.7)
+shape = SubResource("BoxShape3D_0tkte")
+
+[node name="RoofBack" type="CollisionShape3D" parent="." unique_id=625958410]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 3.14, -0.63)
+shape = SubResource("BoxShape3D_qcy6d")
+
+[node name="Ridge" type="CollisionShape3D" parent="." unique_id=1424174674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.59, -0.1)
+shape = SubResource("BoxShape3D_goj8m")

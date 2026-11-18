@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c4dh4tfkun3h4"]
+
+[ext_resource type="PackedScene" uid="uid://dtfrhmsotcru" path="res://assets/village/bench.glb" id="1_50f6x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cmvmw"]
+size = Vector3(1.52, 0.45, 0.35)
+
+[node name="Bench" type="StaticBody3D" unique_id=1827581057]
+
+[node name="Model" parent="." unique_id=1209129416 instance=ExtResource("1_50f6x")]
+
+[node name="Box" type="CollisionShape3D" parent="." unique_id=1839491802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("BoxShape3D_cmvmw")

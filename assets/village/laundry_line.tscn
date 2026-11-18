@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cprb4yct06osm"]
+
+[ext_resource type="PackedScene" uid="uid://bnjr08r07vo71" path="res://assets/village/laundry_line.glb" id="1_jt72p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15tsb"]
+size = Vector3(0.1, 1.8, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_npidu"]
+size = Vector3(0.1, 1.8, 0.1)
+
+[node name="LaundryLine" type="StaticBody3D" unique_id=1202067407]
+
+[node name="Model" parent="." unique_id=1991714709 instance=ExtResource("1_jt72p")]
+
+[node name="PostLeft" type="CollisionShape3D" parent="." unique_id=439716693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.9, 0)
+shape = SubResource("BoxShape3D_15tsb")
+
+[node name="PostRight" type="CollisionShape3D" parent="." unique_id=739819207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.9, 0)
+shape = SubResource("BoxShape3D_npidu")

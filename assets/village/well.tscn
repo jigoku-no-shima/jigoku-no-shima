@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dav15oxp21nee"]
+
+[ext_resource type="PackedScene" uid="uid://cajw0087resbu" path="res://assets/village/well.glb" id="1_slhvg"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pjj6o"]
+height = 0.8
+radius = 1.12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_86aoi"]
+size = Vector3(0.2, 2.64, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u7r24"]
+size = Vector3(0.2, 2.64, 0.2)
+
+[node name="Well" type="StaticBody3D" unique_id=1928347391]
+
+[node name="Model" parent="." unique_id=737773045 instance=ExtResource("1_slhvg")]
+
+[node name="Ring" type="CollisionShape3D" parent="." unique_id=678702190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_pjj6o")
+
+[node name="PostL" type="CollisionShape3D" parent="." unique_id=1868505552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.22, 1.32, 0)
+shape = SubResource("BoxShape3D_86aoi")
+
+[node name="PostR" type="CollisionShape3D" parent="." unique_id=414124576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 1.32, 0)
+shape = SubResource("BoxShape3D_u7r24")

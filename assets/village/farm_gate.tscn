@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dilsaaruysryw"]
+
+[ext_resource type="PackedScene" uid="uid://dpyant5lwbd8r" path="res://assets/village/farm_gate.glb" id="1_3imke"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ukpa"]
+size = Vector3(1.34, 0.8, 0.14)
+
+[node name="FarmGate" type="StaticBody3D" unique_id=1994674652]
+
+[node name="Model" parent="." unique_id=344436078 instance=ExtResource("1_3imke")]
+
+[node name="Box" type="CollisionShape3D" parent="." unique_id=1091086236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_7ukpa")

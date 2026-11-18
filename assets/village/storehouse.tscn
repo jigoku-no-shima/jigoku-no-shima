@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bqray7po8sbqg"]
+
+[ext_resource type="PackedScene" uid="uid://wikdmemosl3y" path="res://assets/village/storehouse.glb" id="1_w45s7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kbqdt"]
+size = Vector3(0.22, 1.09, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_px4av"]
+size = Vector3(0.22, 1.09, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l1y43"]
+size = Vector3(0.22, 1.09, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uwkfe"]
+size = Vector3(0.22, 1.09, 0.22)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_og5ya"]
+size = Vector3(2.9, 0.12, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g7c6d"]
+size = Vector3(2.5, 1.72, 2.5)
+
+[node name="Storehouse" type="StaticBody3D" unique_id=554443239]
+
+[node name="Model" parent="." unique_id=2119252482 instance=ExtResource("1_w45s7")]
+
+[node name="StiltFrontLeft" type="CollisionShape3D" parent="." unique_id=800190223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.545, 1.2)
+shape = SubResource("BoxShape3D_kbqdt")
+
+[node name="StiltFrontRight" type="CollisionShape3D" parent="." unique_id=1510569683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.545, 1.2)
+shape = SubResource("BoxShape3D_px4av")
+
+[node name="StiltBackLeft" type="CollisionShape3D" parent="." unique_id=882907209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.545, -1.2)
+shape = SubResource("BoxShape3D_l1y43")
+
+[node name="StiltBackRight" type="CollisionShape3D" parent="." unique_id=1800430995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.545, -1.2)
+shape = SubResource("BoxShape3D_uwkfe")
+
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=69889634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0)
+shape = SubResource("BoxShape3D_og5ya")
+
+[node name="Walls" type="CollisionShape3D" parent="." unique_id=188682519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.06, -0.05)
+shape = SubResource("BoxShape3D_g7c6d")
