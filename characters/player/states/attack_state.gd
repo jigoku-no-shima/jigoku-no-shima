@@ -10,12 +10,10 @@ var _drawn: bool = false
 func enter(_previous_state: State) -> void:
 	_start_swing()
 
-func handle_input(event: InputEvent) -> void:
-	if event.is_action_pressed("attack") and not actor.holds_food():
-		_queued = true
-
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
+	if Input.is_action_just_pressed("attack") and not actor.holds_food():
+		_queued = true
 	var elapsed: float = actor.attack_duration - _time_left
 	if _step != Vector3.ZERO and elapsed >= actor.attack_hit_start:
 		_step = Vector3.ZERO

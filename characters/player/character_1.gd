@@ -78,6 +78,7 @@ var _attack_anim: StringName = &"attack"
 var _draw_time: float = 0.0
 var _base_attack: Array[float] = []
 var _hold_tween: Tween
+var run_toggled: bool = false
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -114,6 +115,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if is_talking:
 		return
+
+	if event.is_action_pressed("run"):
+		run_toggled = not run_toggled
 
 	if event is InputEventMouseMotion and not lock_on.is_locked():
 		var speed := MOUSE_SENSITIVITY * Settings.get_look_speed("mouse")
@@ -356,6 +360,12 @@ func block_speed() -> float:
 func jump_velocity() -> float:
 	return stats.get_stat(StatNames.JUMP_VELOCITY)
 
+func wants_run() -> bool:
+	return run_toggled
+
+func stop_running() -> void:
+	run_toggled = false
+	
 func apply_movement(direction: Vector3, move_speed: float) -> void:
 	if direction:
 		velocity.x = lerp(velocity.x, direction.x * move_speed, LERP_VAL)
