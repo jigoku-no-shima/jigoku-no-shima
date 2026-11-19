@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://3o484v7hik4h"]
+
+[ext_resource type="PackedScene" uid="uid://d2l616ntskvn1" path="res://assets/route/jizo_shrine.glb" id="1_ocykt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ocykt"]
+size = Vector3(0.66, 0.29, 0.64)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jeils"]
+height = 0.2
+radius = 0.255
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p5xgd"]
+height = 0.55
+radius = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vjs4o"]
+radius = 0.15
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ynmi8"]
+size = Vector3(0.34, 0.17, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dgcmf"]
+size = Vector3(0.14, 0.68, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3g1jp"]
+size = Vector3(0.42, 0.06, 0.42)
+
+[node name="JizoShrine" type="StaticBody3D" unique_id=1433145299]
+
+[node name="Model" parent="." unique_id=1315431109 instance=ExtResource("1_ocykt")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=949514117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+shape = SubResource("BoxShape3D_ocykt")
+
+[node name="Pedestal" type="CollisionShape3D" parent="." unique_id=487399123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("CylinderShape3D_jeils")
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=346803958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.695, 0)
+shape = SubResource("CylinderShape3D_p5xgd")
+
+[node name="Head" type="CollisionShape3D" parent="." unique_id=578578406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+shape = SubResource("SphereShape3D_vjs4o")
+
+[node name="LanternBase" type="CollisionShape3D" parent="." unique_id=727522070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.005, 0.45)
+shape = SubResource("BoxShape3D_ynmi8")
+
+[node name="LanternPost" type="CollisionShape3D" parent="." unique_id=486596596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.43, 0.45)
+shape = SubResource("BoxShape3D_dgcmf")
+
+[node name="LanternRoof" type="CollisionShape3D" parent="." unique_id=835521649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.82, 0.45)
+shape = SubResource("BoxShape3D_3g1jp")

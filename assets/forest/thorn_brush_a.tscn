@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://3y0c6qldt44k"]
+
+[ext_resource type="PackedScene" uid="uid://b0o2chmo3tnmy" path="res://assets/forest/thorn_brush_a.glb" id="1_ov758"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ov758"]
+size = Vector3(5.65, 1.3, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nx71h"]
+size = Vector3(4.65, 1.2754517, 1.75)
+
+[node name="ThornBrushA" type="StaticBody3D" unique_id=648260751]
+
+[node name="Model" parent="." unique_id=460059454 instance=ExtResource("1_ov758")]
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=151516335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0.35, 0.15)
+shape = SubResource("BoxShape3D_ov758")
+
+[node name="Top" type="CollisionShape3D" parent="." unique_id=1763064466]
+transform = Transform3D(0.9975976, 0, 0, 0, 0.9975976, 0, 0, 0, 0.9975976, -0.075, 1.6367944, -0.175)
+shape = SubResource("BoxShape3D_nx71h")

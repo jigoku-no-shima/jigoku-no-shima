@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://blt0v6b448r17"]
+
+[ext_resource type="PackedScene" uid="uid://bg8qi7x3cfqof" path="res://assets/forest/fallen_log.glb" id="1_apbk7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_apbk7"]
+radius = 0.4
+height = 4.2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cpt0a"]
+radius = 0.32
+height = 3.06
+
+[node name="FallenLog" type="StaticBody3D" unique_id=811082363]
+
+[node name="Model" parent="." unique_id=1205961424 instance=ExtResource("1_apbk7")]
+
+[node name="Trunk" type="CollisionShape3D" parent="." unique_id=1861272694]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.5, 0.31, 0.02)
+shape = SubResource("CapsuleShape3D_apbk7")
+
+[node name="Tip" type="CollisionShape3D" parent="." unique_id=580601052]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.13, 0.2, 0.05)
+shape = SubResource("CapsuleShape3D_cpt0a")

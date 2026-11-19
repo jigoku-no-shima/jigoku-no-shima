@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dh1kuvd73ldv5"]
+
+[ext_resource type="PackedScene" uid="uid://bc8nfl4rmvrqa" path="res://assets/forest/stump_a.glb" id="1_ufxj0"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gyq3t"]
+height = 0.62
+radius = 0.47
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1jsrj"]
+size = Vector3(0.63, 0.3, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n7bhm"]
+size = Vector3(0.6, 0.3, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_26bko"]
+size = Vector3(0.65, 0.3, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5iu75"]
+size = Vector3(0.45, 0.3, 0.25)
+
+[node name="StumpA" type="StaticBody3D" unique_id=921504619]
+
+[node name="Model" parent="." unique_id=1169246715 instance=ExtResource("1_ufxj0")]
+
+[node name="Trunk" type="CollisionShape3D" parent="." unique_id=1906780270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("CylinderShape3D_gyq3t")
+
+[node name="Root1" type="CollisionShape3D" parent="." unique_id=132468298]
+transform = Transform3D(0.6364547, 0.58730346, 0.5, -0.67815965, 0.7349146, 0, -0.3674573, -0.33907983, 0.8660254, 0.4, 0.11, -0.23)
+shape = SubResource("BoxShape3D_1jsrj")
+
+[node name="Root2" type="CollisionShape3D" parent="." unique_id=1094133000]
+transform = Transform3D(-0.3713415, -0.4735894, 0.7986355, -0.78693503, 0.61703587, 0, -0.49278674, -0.62847424, -0.6018151, -0.24, 0.14, -0.32)
+shape = SubResource("BoxShape3D_n7bhm")
+
+[node name="Root3" type="CollisionShape3D" parent="." unique_id=551214771]
+transform = Transform3D(-0.6163422, -0.5395669, -0.5735764, -0.6586895, 0.7524149, 0, 0.4315674, 0.37780875, -0.81915206, -0.39, 0.1, 0.27)
+shape = SubResource("BoxShape3D_26bko")
+
+[node name="Root4" type="CollisionShape3D" parent="." unique_id=360571838]
+transform = Transform3D(0.5253672, 0.5575062, -0.64278775, -0.7277728, 0.6858183, 0, 0.44083562, 0.46780342, 0.7660443, 0.29, 0.06, 0.24)
+shape = SubResource("BoxShape3D_5iu75")

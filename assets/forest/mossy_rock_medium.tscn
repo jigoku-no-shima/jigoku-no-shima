@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cgasxgy1kucax"]
+
+[ext_resource type="PackedScene" uid="uid://qnj65hwcjygc" path="res://assets/forest/mossy_rock_medium.glb" id="1_uwmsa"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uwmsa"]
+height = 0.95
+radius = 0.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jdb11"]
+radius = 0.6
+
+[node name="MossyRockMedium" type="StaticBody3D" unique_id=1788596371]
+
+[node name="Model" parent="." unique_id=646360917 instance=ExtResource("1_uwmsa")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=2143276068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, -0.02)
+shape = SubResource("CylinderShape3D_uwmsa")
+
+[node name="Top" type="CollisionShape3D" parent="." unique_id=358414924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.68, -0.05)
+shape = SubResource("SphereShape3D_jdb11")
