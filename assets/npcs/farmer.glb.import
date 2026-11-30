@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b36skdogc77nw"
-path="res://.godot/imported/genzo_stall.glb-9e5c38344801d3365e8935240f291b65.scn"
+uid="uid://djcf33bpddyhx"
+path="res://.godot/imported/farmer.glb-71602269e406b667a393b7e256980af1.scn"
 
 [deps]
 
-source_file="res://assets/village/genzo_stall.glb"
-dest_files=["res://.godot/imported/genzo_stall.glb-9e5c38344801d3365e8935240f291b65.scn"]
+source_file="res://assets/npcs/farmer.glb"
+dest_files=["res://.godot/imported/farmer.glb-71602269e406b667a393b7e256980af1.scn"]
 
 [params]
 

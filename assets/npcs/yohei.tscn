@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d3wcb0kedwcav"]
+
+[ext_resource type="PackedScene" uid="uid://cckv8wv4bioqh" path="res://assets/npcs/yohei.glb" id="1_4w0jj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k5m0t"]
+radius = 0.16
+height = 0.97
+
+[node name="Yohei" type="StaticBody3D" unique_id=1431946903]
+
+[node name="Model" parent="." unique_id=719847105 instance=ExtResource("1_4w0jj")]
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1294090012]
+autoplay = &"idle"
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=314135372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0)
+shape = SubResource("CapsuleShape3D_k5m0t")
+
+[editable path="Model"]

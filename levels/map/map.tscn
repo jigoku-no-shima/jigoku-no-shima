@@ -37,7 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://sm2ovnn2l767" path="res://assets/beach/torn_sail.glb" id="26_csma2"]
 [ext_resource type="PackedScene" uid="uid://420rn7k61ta1" path="res://assets/beach/rope_coil.glb" id="27_kn785"]
 [ext_resource type="PackedScene" uid="uid://dav15oxp21nee" path="res://assets/village/well.tscn" id="33_t2tby"]
-[ext_resource type="PackedScene" uid="uid://cvbxbui1qcayo" path="res://assets/village/genzo_stall.tscn" id="34_pbqm1"]
+[ext_resource type="PackedScene" uid="uid://cvbxbui1qcayo" path="res://assets/village/yohei_stall.tscn" id="34_pbqm1"]
 [ext_resource type="PackedScene" uid="uid://dfloirigkmeqh" path="res://assets/3dMesh/hut_red.glb" id="35_ekg1r"]
 [ext_resource type="PackedScene" uid="uid://npt48rm155r6" path="res://assets/3dMesh/hut_green.glb" id="36_d3535"]
 [ext_resource type="PackedScene" uid="uid://cw0r5kotkrrjx" path="res://assets/3dMesh/hut_blue.glb" id="37_s4nir"]
@@ -68,6 +68,12 @@
 [ext_resource type="PackedScene" uid="uid://c4dh4tfkun3h4" path="res://assets/village/bench.tscn" id="61_mfs0i"]
 [ext_resource type="PackedScene" uid="uid://cprb4yct06osm" path="res://assets/village/laundry_line.tscn" id="62_j6sly"]
 [ext_resource type="PackedScene" uid="uid://cdtcbu70nb8af" path="res://assets/village/firewood_stack.tscn" id="63_ren5t"]
+[ext_resource type="PackedScene" uid="uid://d170g8nf4h2e0" path="res://assets/npcs/fisherman.tscn" id="69_811lm"]
+[ext_resource type="PackedScene" uid="uid://be1puh6iyepmh" path="res://assets/npcs/tetsu.tscn" id="70_4polm"]
+[ext_resource type="PackedScene" uid="uid://d3wcb0kedwcav" path="res://assets/npcs/yohei.tscn" id="71_kiel4"]
+[ext_resource type="PackedScene" uid="uid://d3waqlh2iyerl" path="res://assets/npcs/kazuo.tscn" id="72_pyqm6"]
+[ext_resource type="PackedScene" uid="uid://do5f5g2iv8lhv" path="res://assets/npcs/hisako.tscn" id="73_pj7vt"]
+[ext_resource type="PackedScene" uid="uid://dnjhkygirol8e" path="res://assets/npcs/farmer.tscn" id="74_h3apk"]
 [ext_resource type="PackedScene" uid="uid://bjatsvs7ln42w" path="res://assets/forest/bamboo_a.tscn" id="75_b0cqu"]
 [ext_resource type="PackedScene" uid="uid://ep75im2ot3v0" path="res://assets/forest/bamboo_b.tscn" id="76_nl6n3"]
 [ext_resource type="PackedScene" uid="uid://cxr3aonebhgdj" path="res://assets/forest/mossy_rock_small.tscn" id="77_exky7"]
@@ -1635,7 +1641,7 @@ transform = Transform3D(-0.98884344, -0.018468821, 0.14780943, -0.018673938, 0.9
 [node name="Well" parent="Village/Plaza" unique_id=1928347391 instance=ExtResource("33_t2tby")]
 transform = Transform3D(0.99026805, 0, 0.1391731, 0, 1, 0, -0.1391731, 0, 0.99026805, 215, 5.116, 372)
 
-[node name="GenzoStall" parent="Village/Plaza" unique_id=1740800005 instance=ExtResource("34_pbqm1")]
+[node name="YoheiStall" parent="Village/Plaza" unique_id=1740800005 instance=ExtResource("34_pbqm1")]
 transform = Transform3D(0.38461766, 0, -0.923076, 0, 1, 0, 0.923076, 0, 0.38461766, 227, 4.607, 367)
 
 [node name="Forge" parent="Village/Plaza" unique_id=1265946591 instance=ExtResource("41_d46vc")]
@@ -2284,6 +2290,26 @@ transform = Transform3D(0.93978757, -0.028759195, -0.34054682, -0.0031280548, 0.
 
 [node name="Firewood9" parent="Village/Props/Firewood" unique_id=38783899 instance=ExtResource("63_ren5t")]
 transform = Transform3D(-0.98457134, 0.022460805, 0.17353608, 0.029124035, 0.99892926, 0.035946038, -0.17254288, 0.04044551, -0.9841713, 251, 5.05, 385.6)
+
+[node name="NPCs" type="Node3D" parent="Village" unique_id=1532376358]
+
+[node name="Fisherman" parent="Village/NPCs" unique_id=1570780672 instance=ExtResource("69_811lm")]
+transform = Transform3D(-0.43051112, 0, 0.90258527, 0, 1, 0, -0.90258527, 0, -0.43051112, 172.5, 4.46, 429.5)
+
+[node name="Tetsu" parent="Village/NPCs" unique_id=1759323928 instance=ExtResource("70_4polm")]
+transform = Transform3D(-0.13208331, 0, 0.9912386, 0, 1, 0, -0.9912386, 0, -0.13208331, 200.112, 4.684, 374.086)
+
+[node name="Yohei" parent="Village/NPCs" unique_id=1431946903 instance=ExtResource("71_kiel4")]
+transform = Transform3D(0.38461766, 0, -0.923076, 0, 1, 0, 0.923076, 0, 0.38461766, 226.95384, 4.957, 366.98077)
+
+[node name="Kazuo" parent="Village/NPCs" unique_id=1377888347 instance=ExtResource("72_pyqm6")]
+transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 233.167, 5.205, 359.433)
+
+[node name="Hisako" parent="Village/NPCs" unique_id=1773000919 instance=ExtResource("73_pj7vt")]
+transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 233.938, 5.19, 360.352)
+
+[node name="Farmer" parent="Village/NPCs" unique_id=682298468 instance=ExtResource("74_h3apk")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 292.7, 5.28, 362.5)
 
 [node name="Forest" type="Node3D" parent="." unique_id=433134310]
 

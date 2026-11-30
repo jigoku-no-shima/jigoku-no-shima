@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://do5f5g2iv8lhv"]
+
+[ext_resource type="PackedScene" uid="uid://dheai87lti6kx" path="res://assets/npcs/hisako.glb" id="1_mpqek"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4h5up"]
+radius = 0.16
+height = 1.02
+
+[node name="Hisako" type="StaticBody3D" unique_id=1773000919]
+
+[node name="Model" parent="." unique_id=1551806490 instance=ExtResource("1_mpqek")]
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=847625339]
+autoplay = &"idle"
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=848811091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+shape = SubResource("CapsuleShape3D_4h5up")
+
+[editable path="Model"]
