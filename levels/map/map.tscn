@@ -77,6 +77,7 @@
 [ext_resource type="PackedScene" uid="uid://bid80wbl2xr4i" path="res://assets/forest/stump_b.tscn" id="81_jh0ce"]
 [ext_resource type="PackedScene" uid="uid://dh1kuvd73ldv5" path="res://assets/forest/stump_a.tscn" id="82_xuryd"]
 [ext_resource type="PackedScene" uid="uid://3o484v7hik4h" path="res://assets/route/jizo_shrine.tscn" id="83_avms4"]
+[ext_resource type="PackedScene" uid="uid://bdgv25kx3w5o8" path="res://assets/forest/cedar_spirit.tscn" id="84_veysn"]
 [ext_resource type="PackedScene" uid="uid://botuhdfj0xj3q" path="res://assets/forest/thorn_brush_c.tscn" id="85_y0xto"]
 [ext_resource type="PackedScene" uid="uid://3y0c6qldt44k" path="res://assets/forest/thorn_brush_a.tscn" id="86_nmb00"]
 [ext_resource type="PackedScene" uid="uid://yiuqqxhyjy1x" path="res://assets/forest/thorn_brush_b.tscn" id="87_2wvur"]
@@ -4250,6 +4251,9 @@ transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.989
 
 [node name="Lantern2" parent="Forest/Shrine" unique_id=652499366 instance=ExtResource("40_3ro5w")]
 transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.9896277, 137.974, 12.93, 311.714)
+
+[node name="CedarSpirit" parent="Forest" unique_id=1016592724 instance=ExtResource("84_veysn")]
+transform = Transform3D(0.7878871, 0, -0.61581975, 0, 1, 0, 0.61581975, 0, 0.7878871, 133.6, 14.013937, 239.6)
 
 [node name="ThornWall" type="Node3D" parent="Forest" unique_id=975790335]
 

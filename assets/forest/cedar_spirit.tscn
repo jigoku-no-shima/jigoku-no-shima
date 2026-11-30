@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bdgv25kx3w5o8"]
+
+[ext_resource type="PackedScene" uid="uid://bbtpcugwbo2no" path="res://assets/forest/cedar_spirit.glb" id="1_nr58b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nr58b"]
+size = Vector3(2.1, 1.2, 0.8)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_nr58b"]
+height = 2.75
+radius = 0.98
+
+[node name="CedarSpirit" type="StaticBody3D" unique_id=1016592724]
+
+[node name="Model" parent="." unique_id=1026351240 instance=ExtResource("1_nr58b")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1548822577]
+autoplay = &"idle"
+
+[node name="Legs" type="CollisionShape3D" parent="." unique_id=1492057107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_nr58b")
+
+[node name="Trunk" type="CollisionShape3D" parent="." unique_id=330990889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.375, 0)
+shape = SubResource("CylinderShape3D_nr58b")
+
+[editable path="Model"]
