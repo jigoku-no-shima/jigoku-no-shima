@@ -102,6 +102,13 @@
 [ext_resource type="Script" uid="uid://ch1cmy2r3xvuq" path="res://characters/enemies/safe_zone.gd" id="90_safe"]
 [ext_resource type="Script" uid="uid://dxqtc7a2f1yl0" path="res://systems/missions/mission_area.gd" id="92_area"]
 [ext_resource type="PackedScene" path="res://levels/map/day_night.tscn" id="93_daynight"]
+[ext_resource type="Script" path="res://levels/map/biome_music.gd" id="94_music"]
+[ext_resource type="Script" path="res://levels/map/biome_zone.gd" id="95_zone"]
+[ext_resource type="AudioStream" uid="uid://cotcdlrw6uiq6" path="res://assets/music/funky.mp3" id="96_funky"]
+[ext_resource type="AudioStream" uid="uid://cnjktjf2onr6a" path="res://assets/music/chilly_island.mp3" id="97_chilly"]
+[ext_resource type="AudioStream" uid="uid://b2draahu8ge4s" path="res://assets/music/yippi_island.mp3" id="98_yippi"]
+[ext_resource type="Script" path="res://levels/map/ocean_ambience.gd" id="99_ocean"]
+[ext_resource type="AudioStream" uid="uid://fipfthlco5ci" path="res://assets/sfx/world/ocean1.wav" id="100_ocean_wav"]
 
 [sub_resource type="Gradient" id="Gradient_6jrsx"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -439,6 +446,15 @@ size = Vector3(150, 40, 90)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_chief_house"]
 size = Vector3(16, 8, 16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_village_music"]
+size = Vector3(180, 60, 81)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_forest_music"]
+size = Vector3(175, 80, 240)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pass_music"]
+size = Vector3(220, 90, 120)
 
 [node name="Map" type="Node3D" unique_id=1950631818]
 
@@ -4489,7 +4505,7 @@ transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.989
 transform = Transform3D(0.7878871, 0, -0.61581975, 0, 1, 0, 0.61581975, 0, 0.7878871, 133.6, 14.013937, 239.6)
 
 [node name="Kira" parent="Forest" node_paths=PackedStringArray("rescued_spot") instance=ExtResource("91_kira")]
-transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 124, 6.85, 340)
+transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 87, 22.65, 176)
 rescued_spot = NodePath("../../Village/NPCs/KiraHomeSpot")
 
 [node name="ThornWall" type="Node3D" parent="Forest" unique_id=975790335]
@@ -4526,3 +4542,37 @@ transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64
 shape = SubResource("BoxShape3D_chief_house")
 
 [node name="Hud" parent="." instance=ExtResource("89_hud")]
+
+[node name="BiomeMusic" type="Node" parent="."]
+script = ExtResource("94_music")
+
+[node name="Village" type="Area3D" parent="BiomeMusic"]
+script = ExtResource("95_zone")
+music = ExtResource("96_funky")
+volume_db = -4.0
+
+[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Village"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235, 5, 377.5)
+shape = SubResource("BoxShape3D_village_music")
+
+[node name="Forest" type="Area3D" parent="BiomeMusic"]
+script = ExtResource("95_zone")
+music = ExtResource("97_chilly")
+
+[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Forest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 15, 243.5)
+shape = SubResource("BoxShape3D_forest_music")
+
+[node name="Pass" type="Area3D" parent="BiomeMusic"]
+script = ExtResource("95_zone")
+music = ExtResource("98_yippi")
+
+[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Pass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 25, 296)
+shape = SubResource("BoxShape3D_pass_music")
+
+[node name="OceanAmbience" type="Node" parent="." node_paths=PackedStringArray("terrain", "sea")]
+script = ExtResource("99_ocean")
+terrain = NodePath("../Terrain3D")
+sea = NodePath("../Sea")
+sound = ExtResource("100_ocean_wav")

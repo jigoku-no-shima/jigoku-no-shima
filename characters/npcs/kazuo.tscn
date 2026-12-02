@@ -13,6 +13,7 @@ prompt = "My mother, Hisako, is the toughest woman in this village. Don't tell h
 npc_id = &"kazuo"
 gives_mission = &"lost_kira"
 mission_offer = "You there! Have you seen my great great grandmother, Kira? She went into the forest to gather herbs and still hasn't come back. She won't trust a stranger, so tell her Kazuo sent you. Please, search the forest and bring her home."
+mission_hint = "Still no sign of Kira? She loves to wander deep into the woods to look out at the ocean. Try the edge of the forest near the cliff"
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
 visible = false

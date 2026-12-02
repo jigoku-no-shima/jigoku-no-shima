@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ulssnkffdf6c" path="res://characters/npcs/himeko.tscn" id="1_himeko"]
 [ext_resource type="PackedScene" uid="uid://iya8yn7s3j1n" path="res://assets/3dMesh/kira.glb" id="2_model"]
-[ext_resource type="AudioStream" uid="uid://e02djmehgmir" path="res://assets/sfx/world/bushes.wav" id="3_bushes"]
+[ext_resource type="AudioStream" uid="uid://bvlo2oscjxa6d" path="res://assets/sfx/npc/hum.wav" id="3_hum"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.2
@@ -15,8 +15,10 @@ height = 1.44
 [node name="Kira" unique_id=1773000919 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_himeko")]
 faint_text = "Great Great Grandma Kira got too frightened and hid back in the forest. Find her and try again."
 player_down_text = "You went down, and Kira fled back into the forest to hide. Find her and try again."
-lost_sound = ExtResource("3_bushes")
+lost_sound = ExtResource("3_hum")
 lost_sound_range = 40.0
+lost_sound_gap = 2.0
+lost_sound_falloff = 3.0
 escort_barks = Array[String](["Not so fast, young one!", "My old bones...", "Is the village much further?", "I'm right behind you."])
 hurt_barks = Array[String](["Ah!", "Help me!", "Stay back, beast!"])
 anim_player = NodePath("Model/AnimationPlayer")

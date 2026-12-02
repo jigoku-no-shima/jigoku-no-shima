@@ -50,6 +50,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var gives_mission: StringName = &""
 ## What the NPC says when asking for help. The mission starts after this line
 @export_multiline var mission_offer: String = ""
+## What the NPC says if talked to again while their mission is still going
+@export_multiline var mission_hint: String = ""
 
 @export_group("Shop")
 ## Sold and bought when the player picks the Shop option
@@ -210,6 +212,11 @@ func start_dialogue(player: Player) -> void:
 		mission_line = mission_offer
 	elif npc_id != &"":
 		mission_line = Missions.talk_line(npc_id)
+	# A mission step's own line wins, so the hint never covers the final talk.
+	# No hint during an escort, since the player has already found who they were looking for
+	var step: MissionStep = Missions.current_step(gives_mission) if gives_mission != &"" else null
+	if mission_line == "" and mission_hint != "" and step != null and step.kind != MissionStep.Kind.ESCORT:
+		mission_line = mission_hint
 	_mission_talk = mission_line != ""
 	if _mission_talk:
 		_mode = TalkMode.CONVERSATION

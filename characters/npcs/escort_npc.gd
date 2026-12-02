@@ -23,9 +23,14 @@ const SafeZone := preload("res://characters/enemies/safe_zone.gd")
 @export_group("While Lost")
 ## Loops near the NPC while a mission asks the player to find them
 @export var lost_sound: AudioStream
-## How far away the player can hear it
+## How far away the player can hear it. It gets louder as the player gets closer
 @export var lost_sound_range: float = 15.0
+## Volume when the player is right next to the NPC
 @export var lost_sound_volume_db: float = 0.0
+## Seconds of silence between each play of the sound
+@export var lost_sound_gap: float = 0.0
+## How fast it gets quiet with distance. 1 is even, higher is quieter when far away
+@export var lost_sound_falloff: float = 1.0
 
 @export_group("Escort Movement")
 @export var escort_speed: float = 3.2
@@ -52,6 +57,7 @@ var _lost_barks: Array[String] = []
 var _hurt_bark_wait: float = 0.0
 var _player_watched: Player
 var _lost_audio: AudioStreamPlayer3D
+var _lost_gap_left: float = 0.0
 
 func _ready() -> void:
 	super._ready()
@@ -59,11 +65,10 @@ func _ready() -> void:
 		_lost_audio = AudioStreamPlayer3D.new()
 		_lost_audio.stream = lost_sound
 		_lost_audio.bus = &"SFX"
-		_lost_audio.volume_db = lost_sound_volume_db
-		_lost_audio.max_distance = lost_sound_range
-		_lost_audio.unit_size = lost_sound_range * 0.3
+		# Volume is set by distance in _update_lost_sound. The 3D player still pans it left or right
+		_lost_audio.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
 		_lost_audio.position.y = 0.5
-		_lost_audio.finished.connect(_update_lost_sound)
+		_lost_audio.finished.connect(_on_lost_sound_finished)
 		add_child(_lost_audio)
 	lost_position = global_position
 	lost_yaw = rotation.y
@@ -85,17 +90,25 @@ func _process(delta: float) -> void:
 	_hurt_bark_wait = maxf(_hurt_bark_wait - delta, 0.0)
 	_watch_player()
 	_update_anim()
-	_update_lost_sound()
+	_update_lost_sound(delta)
 
-## Play the lost sound while a mission step is to find this NPC
-func _update_lost_sound() -> void:
+## Play the lost sound while a mission step is to find this NPC, louder the closer the player is
+func _update_lost_sound(delta: float) -> void:
 	if _lost_audio == null:
 		return
-	if _being_searched_for():
-		if not _lost_audio.playing:
-			_lost_audio.play()
-	elif _lost_audio.playing:
+	_lost_gap_left = maxf(_lost_gap_left - delta, 0.0)
+	var distance := distance_to_player()
+	if not _being_searched_for() or distance > lost_sound_range:
 		_lost_audio.stop()
+		_lost_gap_left = 0.0
+		return
+	var closeness := pow(1.0 - distance / lost_sound_range, lost_sound_falloff)
+	_lost_audio.volume_db = lost_sound_volume_db + linear_to_db(maxf(closeness, 0.001))
+	if not _lost_audio.playing and _lost_gap_left <= 0.0:
+		_lost_audio.play()
+
+func _on_lost_sound_finished() -> void:
+	_lost_gap_left = lost_sound_gap
 
 func _being_searched_for() -> bool:
 	if _escorting or rescued or npc_id == &"":
