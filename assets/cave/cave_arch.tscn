@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bj3a6fh4xml47"]
+
+[ext_resource type="PackedScene" uid="uid://baycevw2edp76" path="res://assets/cave/cave_arch.glb" id="1_7a3am"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ccna7"]
+size = Vector3(2, 6.8, 2.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_meoxv"]
+size = Vector3(2, 6.8, 2.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hoitx"]
+size = Vector3(12.6, 2.5, 2.3)
+
+[node name="CaveArch" type="StaticBody3D" unique_id=1673900556]
+
+[node name="Model" parent="." unique_id=792433218 instance=ExtResource("1_7a3am")]
+
+[node name="JambL" type="CollisionShape3D" parent="." unique_id=716751746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3, 3.1, 0.15)
+shape = SubResource("BoxShape3D_ccna7")
+
+[node name="JambR" type="CollisionShape3D" parent="." unique_id=339502862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 3.1, 0.15)
+shape = SubResource("BoxShape3D_meoxv")
+
+[node name="Lintel" type="CollisionShape3D" parent="." unique_id=408183865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.75, 0.15)
+shape = SubResource("BoxShape3D_hoitx")

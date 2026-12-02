@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d04n077l8uhht"]
+
+[ext_resource type="PackedScene" uid="uid://bmfdsbslhug16" path="res://assets/cave/rope_seal.glb" id="1_ojvts"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bmwk1"]
+size = Vector3(8.6, 4.7, 0.7)
+
+[node name="RopeSeal" type="StaticBody3D" unique_id=881734949]
+
+[node name="Model" parent="." unique_id=1847931752 instance=ExtResource("1_ojvts")]
+
+[node name="Barrier" type="CollisionShape3D" parent="." unique_id=1904567117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -0.37)
+shape = SubResource("BoxShape3D_bmwk1")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dxbqpt05ep8k6"]
+
+[ext_resource type="PackedScene" uid="uid://drwcx7criygf" path="res://assets/pass/dead_tree_b.glb" id="1_huh8e"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_aiyt8"]
+height = 0.63
+radius = 0.43
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fmmpt"]
+radius = 0.28
+height = 1.33
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2qobu"]
+radius = 0.29
+height = 2.99
+
+[node name="DeadTreeB" type="StaticBody3D" unique_id=975580833]
+
+[node name="Model" parent="." unique_id=1951256956 instance=ExtResource("1_huh8e")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1276772769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("CylinderShape3D_aiyt8")
+
+[node name="TrunkLow" type="CollisionShape3D" parent="." unique_id=2058987549]
+transform = Transform3D(0.96814764, 0.25038, 0, -0.24953808, 0.96489215, 0.081938505, 0.020515764, -0.07932857, 0.9966374, 0.12, 0.73, -0.03)
+shape = SubResource("CapsuleShape3D_fmmpt")
+
+[node name="TrunkHigh" type="CollisionShape3D" parent="." unique_id=540599871]
+transform = Transform3D(0.9198215, 0.3923371, 0, -0.3918687, 0.91872334, -0.04884977, -0.019165577, 0.04493307, 0.9988061, 0.74, 2.22, 0)
+shape = SubResource("CapsuleShape3D_2qobu")

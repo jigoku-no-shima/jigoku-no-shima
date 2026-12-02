@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cmlvw0xgplngq"]
+
+[ext_resource type="PackedScene" uid="uid://cgvq1cs2b4cry" path="res://assets/npcs/joen.glb" id="1_caybo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fbn40"]
+radius = 0.16
+height = 0.97
+
+[node name="Joen" type="StaticBody3D" unique_id=1117012812]
+
+[node name="Model" parent="." unique_id=771377645 instance=ExtResource("1_caybo")]
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1492953720]
+autoplay = &"idle"
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1745136537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0)
+shape = SubResource("CapsuleShape3D_fbn40")
+
+[editable path="Model"]

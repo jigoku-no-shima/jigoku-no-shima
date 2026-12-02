@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://iguu751ab6yc"]
+
+[ext_resource type="PackedScene" uid="uid://bnp1jkuts88wa" path="res://assets/npcs/mitsu.glb" id="1_6urqv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nr7ys"]
+radius = 0.16
+height = 0.97
+
+[node name="Mitsu" type="StaticBody3D" unique_id=1181592241]
+
+[node name="Model" parent="." unique_id=245620330 instance=ExtResource("1_6urqv")]
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1788242817]
+autoplay = &"idle"
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=275627766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0)
+shape = SubResource("CapsuleShape3D_nr7ys")
+
+[editable path="Model"]
