@@ -46,6 +46,10 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 
 @export_group("Missions")
 @export var npc_id: StringName = &""
+## Mission this NPC hands out. It starts once the player hears mission_offer
+@export var gives_mission: StringName = &""
+## What the NPC says when asking for help. The mission starts after this line
+@export_multiline var mission_offer: String = ""
 
 @export_group("Shop")
 ## Sold and bought when the player picks the Shop option
@@ -74,6 +78,7 @@ var _pages: Array[String] = []
 var _page: int = 0
 var _heard_conversation: bool = false
 var _mission_talk: bool = false
+var _offering: bool = false
 
 func _ready() -> void:
 	home_position = global_position
@@ -189,11 +194,22 @@ func face_home_direction() -> void:
 func is_interactable() -> bool:
 	return interactable and not _talking
 
+## True until the player has been given this NPC's mission
+func can_offer_mission() -> bool:
+	if gives_mission == &"" or mission_offer == "":
+		return false
+	return not Missions.is_done(gives_mission) and not gives_mission in Missions.active()
+
 func start_dialogue(player: Player) -> void:
 	if _talking or Dialogue.active or not interactable:
 		return
 
-	var mission_line := Missions.talk_line(npc_id) if npc_id != &"" else ""
+	_offering = can_offer_mission()
+	var mission_line := ""
+	if _offering:
+		mission_line = mission_offer
+	elif npc_id != &"":
+		mission_line = Missions.talk_line(npc_id)
 	_mission_talk = mission_line != ""
 	if _mission_talk:
 		_mode = TalkMode.CONVERSATION
@@ -249,6 +265,9 @@ func _on_choice_made(index: int) -> void:
 	_end_dialogue()
 	if npc_id != &"":
 		Missions.talked_to(npc_id)
+	if _offering:
+		_offering = false
+		Missions.start(gives_mission)
 	if mode == TalkMode.ITEM:
 		if npc_id != &"":
 			Missions.gave(npc_id, _received_item_id)

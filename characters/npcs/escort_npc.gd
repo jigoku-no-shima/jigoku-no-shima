@@ -20,6 +20,13 @@ const SafeZone := preload("res://characters/enemies/safe_zone.gd")
 @export var rescued_conversation: Array[String] = []
 @export var rescued_barks: Array[String] = []
 
+@export_group("While Lost")
+## Loops near the NPC while a mission asks the player to find them
+@export var lost_sound: AudioStream
+## How far away the player can hear it
+@export var lost_sound_range: float = 15.0
+@export var lost_sound_volume_db: float = 0.0
+
 @export_group("Escort Movement")
 @export var escort_speed: float = 3.2
 @export var catch_up_speed: float = 6.5
@@ -44,9 +51,20 @@ var _escorting: bool = false
 var _lost_barks: Array[String] = []
 var _hurt_bark_wait: float = 0.0
 var _player_watched: Player
+var _lost_audio: AudioStreamPlayer3D
 
 func _ready() -> void:
 	super._ready()
+	if lost_sound != null:
+		_lost_audio = AudioStreamPlayer3D.new()
+		_lost_audio.stream = lost_sound
+		_lost_audio.bus = &"SFX"
+		_lost_audio.volume_db = lost_sound_volume_db
+		_lost_audio.max_distance = lost_sound_range
+		_lost_audio.unit_size = lost_sound_range * 0.3
+		_lost_audio.position.y = 0.5
+		_lost_audio.finished.connect(_update_lost_sound)
+		add_child(_lost_audio)
 	lost_position = global_position
 	lost_yaw = rotation.y
 	_lost_barks = bark_lines.duplicate()
@@ -67,6 +85,26 @@ func _process(delta: float) -> void:
 	_hurt_bark_wait = maxf(_hurt_bark_wait - delta, 0.0)
 	_watch_player()
 	_update_anim()
+	_update_lost_sound()
+
+## Play the lost sound while a mission step is to find this NPC
+func _update_lost_sound() -> void:
+	if _lost_audio == null:
+		return
+	if _being_searched_for():
+		if not _lost_audio.playing:
+			_lost_audio.play()
+	elif _lost_audio.playing:
+		_lost_audio.stop()
+
+func _being_searched_for() -> bool:
+	if _escorting or rescued or npc_id == &"":
+		return false
+	for id in Missions.active():
+		var step := Missions.current_step(id)
+		if step != null and step.target == npc_id:
+			return true
+	return false
 
 func _physics_process(_delta: float) -> void:
 	if _escorting and SafeZone.covers(get_tree(), global_position):

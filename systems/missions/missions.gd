@@ -5,7 +5,8 @@ signal changed
 const _MISSIONS: Array = [
 	preload("res://systems/missions/lost_himeko.tres"),
 	preload("res://systems/missions/where_am_i.tres"),
-	preload("res://systems/missions/villager_sword.tres")
+	preload("res://systems/missions/villager_sword.tres"),
+	preload("res://systems/missions/lost_kira.tres")
 ]
 
 const FIRST_MISSION := &"where_am_i"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhj2s6jbseu25"]
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_qq1co"]
-[ext_resource type="PackedScene" uid="uid://iya8yn7s3j1n" path="res://assets/3dMesh/hisako.glb" id="2_5xhwd"]
+[ext_resource type="PackedScene" uid="uid://iya8yn7s3j1n" path="res://assets/3dMesh/kira.glb" id="2_5xhwd"]
 
 [node name="Old Hisako" unique_id=1272932533 instance=ExtResource("1_qq1co")]
 

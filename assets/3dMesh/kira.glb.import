@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://iya8yn7s3j1n"
-path="res://.godot/imported/hisako.glb-4a2dc20de111e3a72e29c3a571efc064.scn"
+path="res://.godot/imported/kira.glb-2f9314b28b660f76a8a25e76f6c57013.scn"
 
 [deps]
 
-source_file="res://assets/3dMesh/hisako.glb"
-dest_files=["res://.godot/imported/hisako.glb-4a2dc20de111e3a72e29c3a571efc064.scn"]
+source_file="res://assets/3dMesh/kira.glb"
+dest_files=["res://.godot/imported/kira.glb-2f9314b28b660f76a8a25e76f6c57013.scn"]
 
 [params]
 

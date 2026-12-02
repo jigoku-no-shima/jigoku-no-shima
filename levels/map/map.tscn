@@ -80,8 +80,9 @@
 [ext_resource type="PackedScene" uid="uid://d170g8nf4h2e0" path="res://assets/npcs/fisherman.tscn" id="69_811lm"]
 [ext_resource type="PackedScene" uid="uid://be1puh6iyepmh" path="res://assets/npcs/tetsu.tscn" id="70_4polm"]
 [ext_resource type="PackedScene" uid="uid://d3wcb0kedwcav" path="res://assets/npcs/yohei.tscn" id="71_kiel4"]
-[ext_resource type="PackedScene" uid="uid://d3waqlh2iyerl" path="res://assets/npcs/kazuo.tscn" id="72_pyqm6"]
+[ext_resource type="PackedScene" path="res://characters/npcs/kazuo.tscn" id="72_pyqm6"]
 [ext_resource type="PackedScene" uid="uid://do5f5g2iv8lhv" path="res://assets/npcs/hisako.tscn" id="73_pj7vt"]
+[ext_resource type="PackedScene" path="res://characters/npcs/kira.tscn" id="91_kira"]
 [ext_resource type="PackedScene" uid="uid://dnjhkygirol8e" path="res://assets/npcs/farmer.tscn" id="74_h3apk"]
 [ext_resource type="PackedScene" uid="uid://bjatsvs7ln42w" path="res://assets/forest/bamboo_a.tscn" id="75_b0cqu"]
 [ext_resource type="PackedScene" uid="uid://ep75im2ot3v0" path="res://assets/forest/bamboo_b.tscn" id="76_nl6n3"]
@@ -96,6 +97,10 @@
 [ext_resource type="PackedScene" uid="uid://botuhdfj0xj3q" path="res://assets/forest/thorn_brush_c.tscn" id="85_y0xto"]
 [ext_resource type="PackedScene" uid="uid://3y0c6qldt44k" path="res://assets/forest/thorn_brush_a.tscn" id="86_nmb00"]
 [ext_resource type="PackedScene" uid="uid://yiuqqxhyjy1x" path="res://assets/forest/thorn_brush_b.tscn" id="87_2wvur"]
+[ext_resource type="PackedScene" uid="uid://bdvg1p8ktvswu" path="res://characters/player/character_1.tscn" id="88_player"]
+[ext_resource type="PackedScene" uid="uid://cgq4b1d86v40s" path="res://ui/hud/hud.tscn" id="89_hud"]
+[ext_resource type="Script" uid="uid://ch1cmy2r3xvuq" path="res://characters/enemies/safe_zone.gd" id="90_safe"]
+[ext_resource type="Script" uid="uid://dxqtc7a2f1yl0" path="res://systems/missions/mission_area.gd" id="92_area"]
 
 [sub_resource type="Gradient" id="Gradient_6jrsx"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -428,10 +433,20 @@ size = Vector3(7.6254673, 14.800212, 1.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_03vmb"]
 size = Vector3(6.2, 19.797096, 1.2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_safe_village"]
+size = Vector3(150, 40, 90)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chief_house"]
+size = Vector3(16, 8, 16)
+
 [node name="Map" type="Node3D" unique_id=1950631818]
+
+[node name="Player" parent="." instance=ExtResource("88_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 1.6, 465)
 
 [node name="Terrain3D" type="Terrain3D" parent="." unique_id=1636867070]
 data_directory = "res://levels/map/terrain"
+collision_mode = 3
 material = SubResource("Terrain3DMaterial_bbolb")
 assets = SubResource("Terrain3DAssets_ycmeg")
 displacement_sharpness = 0.5
@@ -2494,6 +2509,9 @@ transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64
 [node name="Hisako" parent="Village/NPCs" unique_id=1773000919 instance=ExtResource("73_pj7vt")]
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 233.938, 5.19, 360.352)
 
+[node name="KiraHomeSpot" type="Marker3D" parent="Village/NPCs"]
+transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 232.396, 5.2, 358.514)
+
 [node name="Farmer" parent="Village/NPCs" unique_id=682298468 instance=ExtResource("74_h3apk")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 292.7, 5.28, 362.5)
 
@@ -4467,6 +4485,10 @@ transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.989
 [node name="CedarSpirit" parent="Forest" unique_id=1016592724 instance=ExtResource("84_veysn")]
 transform = Transform3D(0.7878871, 0, -0.61581975, 0, 1, 0, 0.61581975, 0, 0.7878871, 133.6, 14.013937, 239.6)
 
+[node name="Kira" parent="Forest" node_paths=PackedStringArray("rescued_spot") instance=ExtResource("91_kira")]
+transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 124, 6.85, 340)
+rescued_spot = NodePath("../../Village/NPCs/KiraHomeSpot")
+
 [node name="ThornWall" type="Node3D" parent="Forest" unique_id=975790335]
 
 [node name="Thorn1" parent="Forest/ThornWall" unique_id=2052471904 instance=ExtResource("85_y0xto")]
@@ -4480,3 +4502,24 @@ transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08
 
 [node name="Thorn4" parent="Forest/ThornWall" unique_id=1122195000 instance=ExtResource("87_2wvur")]
 transform = Transform3D(-5.6365195e-08, 2.3830822e-08, 1.4, 0.5451857, 1.2894853, 0, -1.2894853, 0.5451857, -6.119594e-08, 204.6, 13.646, 289.3)
+
+[node name="SafeVillage" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("90_safe")
+
+[node name="Box" type="CollisionShape3D" parent="SafeVillage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245, 6, 390)
+shape = SubResource("BoxShape3D_safe_village")
+
+[node name="ChiefHouseArea" type="Area3D" parent="."]
+script = ExtResource("92_area")
+area_id = &"chief_house"
+
+[node name="Box" type="CollisionShape3D" parent="ChiefHouseArea"]
+transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 237, 7, 357)
+shape = SubResource("BoxShape3D_chief_house")
+
+[node name="Hud" parent="." instance=ExtResource("89_hud")]
