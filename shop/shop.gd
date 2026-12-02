@@ -26,6 +26,10 @@ const NONE_HELD_ALPHA := 0.55
 const SHORT_ALPHA := 0.4
 const MOST_PER_TRADE := 99
 
+## Played when the player can't afford an item
+@export var deny_sound: AudioStream = preload("res://assets/sfx/ui/deny3.wav")
+@export var deny_volume_db: float = 0.0
+
 @onready var _switch: Control = $Screen/Panel/VBox/Header/Bar/Switch
 @onready var _buy_tab: Button = $Screen/Panel/VBox/Header/Bar/Switch/Tabs/Buy
 @onready var _sell_tab: Button = $Screen/Panel/VBox/Header/Bar/Switch/Tabs/Sell
@@ -63,8 +67,12 @@ var _hovered_row: Button
 var _trade_box := TradeBox.new()
 var _asked_row := -1
 var _asked_with_focus := false
+var _deny_audio: AudioStreamPlayer
 
 func _ready() -> void:
+	_deny_audio = AudioStreamPlayer.new()
+	_deny_audio.bus = &"SFX"
+	add_child(_deny_audio)
 	$Screen.add_child(_info)
 	$Screen.add_child(_trade_box)
 	_trade_box.follow(_panel)
@@ -414,6 +422,7 @@ func _can_buy(entry: Dictionary, amount := 1) -> bool:
 		return false
 	if not Money.can_afford(entry["price"] * amount):
 		_say("Not enough money")
+		_play_deny()
 		return false
 	if not Inventory.can_add((entry["item"] as ItemData).id, amount):
 		_say("Bag full")
@@ -494,6 +503,14 @@ func _on_balance_changed(new_balance: int) -> void:
 	_change_tween = _flash(_change, _change_tween)
 	_change_tween.finished.connect(func() -> void: _change_total = 0)
 	_refresh()
+
+## Play deny sound when a buy is refused for money
+func _play_deny() -> void:
+	if deny_sound == null:
+		return
+	_deny_audio.stream = deny_sound
+	_deny_audio.volume_db = deny_volume_db
+	_deny_audio.play()
 
 ## Show text on message line, then fade it
 func _say(text: String) -> void:
