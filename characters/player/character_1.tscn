@@ -196,7 +196,7 @@ script = ExtResource("12_w5axf")
 [node name="StatsComponent" type="Node" parent="." index="6" unique_id=1078592235]
 script = ExtResource("10_o12to")
 base_stats = ExtResource("11_aclxv")
-stamina_regen_per_second = 6.0
+stamina_regen_per_second = 12.0
 metadata/_custom_type_script = "uid://cxijn7rar0rtx"
 
 [node name="HurtboxComponent" type="Area3D" parent="." index="7" unique_id=2137325419 node_paths=PackedStringArray("stats")]
