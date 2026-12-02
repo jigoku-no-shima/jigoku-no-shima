@@ -101,6 +101,7 @@
 [ext_resource type="PackedScene" uid="uid://cgq4b1d86v40s" path="res://ui/hud/hud.tscn" id="89_hud"]
 [ext_resource type="Script" uid="uid://ch1cmy2r3xvuq" path="res://characters/enemies/safe_zone.gd" id="90_safe"]
 [ext_resource type="Script" uid="uid://dxqtc7a2f1yl0" path="res://systems/missions/mission_area.gd" id="92_area"]
+[ext_resource type="PackedScene" path="res://levels/map/day_night.tscn" id="93_daynight"]
 
 [sub_resource type="Gradient" id="Gradient_6jrsx"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -443,6 +444,8 @@ size = Vector3(16, 8, 16)
 
 [node name="Player" parent="." instance=ExtResource("88_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 1.6, 465)
+
+[node name="DayNight" parent="." instance=ExtResource("93_daynight")]
 
 [node name="Terrain3D" type="Terrain3D" parent="." unique_id=1636867070]
 data_directory = "res://levels/map/terrain"

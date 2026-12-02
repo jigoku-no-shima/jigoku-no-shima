@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/map/day_night.gd" id="1_script"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_f3sb7"]
+sky_material = SubResource("ProceduralSkyMaterial_gv5m4")
+
+[sub_resource type="Environment" id="Environment_fj7yv"]
+background_mode = 2
+sky = SubResource("Sky_f3sb7")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0il2"]
+albedo_color = Color(1, 0.63529414, 0.18039216, 0.972549)
+emission_enabled = true
+emission = Color(1, 0.63529414, 0.18039216, 0.972549)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ostoq"]
+material = SubResource("StandardMaterial3D_h0il2")
+radial_segments = 10
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_loq3h"]
+albedo_color = Color(0.29803923, 0.5529412, 1, 1)
+emission_enabled = true
+emission = Color(0.29803923, 0.5529412, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ajtct"]
+material = SubResource("StandardMaterial3D_loq3h")
+radial_segments = 10
+rings = 8
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sbly1"]
+emission_shape = 3
+emission_box_extents = Vector3(15, 3, 18)
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.39999998
+gravity = Vector3(0, 0, 0)
+turbulence_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_idlso"]
+albedo_color = Color(0.7921569, 0.8784314, 0.4117647, 1)
+emission_enabled = true
+emission = Color(0.7921569, 0.8784314, 0.4117647, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_aavma"]
+material = SubResource("StandardMaterial3D_idlso")
+radius = 0.03
+height = 0.06
+radial_segments = 6
+rings = 4
+
+[node name="DayNight" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fj7yv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="DayNightTimer" type="Timer" parent="."]
+wait_time = 30.0
+autostart = true
+
+[node name="SkyAnchor" type="Node3D" parent="."]
+top_level = true
+
+[node name="Sun" type="MeshInstance3D" parent="SkyAnchor"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -8.298359, 27.761848, 0.179048)
+mesh = SubResource("SphereMesh_ostoq")
+
+[node name="Moon" type="MeshInstance3D" parent="SkyAnchor"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -30.112984, 27.114971, 61.752521)
+mesh = SubResource("SphereMesh_ajtct")
+
+[node name="Fireflies" type="GPUParticles3D" parent="SkyAnchor"]
+transform = Transform3D(3.581519, 0, 0, 0, 1, 0, 0, 0, 3.475452, 0, 3.333898, 0)
+layers = 17
+emitting = false
+amount = 50
+visibility_aabb = AABB(-16, -4, -19, 32, 8, 38)
+process_material = SubResource("ParticleProcessMaterial_sbly1")
+draw_pass_1 = SubResource("SphereMesh_aavma")
