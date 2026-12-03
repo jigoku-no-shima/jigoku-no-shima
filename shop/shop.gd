@@ -436,7 +436,7 @@ func _buy(entry: Dictionary, amount: int) -> bool:
 		Money.add(cost)
 		push_error("Shop: could not add %s after taking the money, refunded" % item.id)
 		return false
-	if entry["limit"] > 0 or _is_one_time(item):
+	if entry["limit"] > 0 and not _is_one_time(item):
 		_count(_sold, item.id, amount)
 	return true
 
@@ -482,20 +482,18 @@ func _can_sell(entry: Dictionary, amount := 1) -> bool:
 	return true
 
 ## Count copies left before entry's limit. -1 if unlimited.
-## Gear (weapons and armor) sells once, and not at all while the player already has it
+## Gear (weapons and armor) sells one copy, and none while the player already has it
 func _left(counts: Dictionary, entry: Dictionary) -> int:
 	var item: ItemData = entry["item"]
-	var limit: int = entry["limit"]
 	if counts == _sold and _is_one_time(item):
-		if Inventory.count(item.id) > 0:
-			return 0
-		limit = 1
+		return 0 if Inventory.count(item.id) > 0 else 1
+	var limit: int = entry["limit"]
 	if limit == 0:
 		return -1
 	var traded: int = counts.get(_stock.id, {}).get(item.id, 0)
 	return maxi(0, limit - traded)
 
-## Weapons and armor: bought once, then the row greys out as OWNED
+## Weapons and armor: the row greys out as OWNED while the player has one
 func _is_one_time(item: ItemData) -> bool:
 	return item is EquipmentData and item.category != ItemData.Category.CONSUMABLE
 
