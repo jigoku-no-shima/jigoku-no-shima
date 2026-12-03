@@ -44,6 +44,7 @@ func physics_update(delta: float) -> void:
 	if not _hit_active and _elapsed >= actor.attack_hit_start and _elapsed < actor.attack_hit_end:
 		_hit_active = true
 		actor.hitbox.activate()
+		actor.on_strike(_attack)
 	elif _hit_active and _elapsed >= actor.attack_hit_end:
 		_hit_active = false
 		actor.hitbox.deactivate()

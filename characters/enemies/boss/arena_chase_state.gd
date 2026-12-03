@@ -27,7 +27,7 @@ func physics_update(delta: float) -> void:
 		actor.choose_melee_attack()
 		state_machine.change_state(&"Attack")
 	elif actor.wants_charge(distance):
-		state_machine.change_state(&"Charge")
+		state_machine.change_state(actor.gap_closer())
 
 ## Keeps the feet matched to the ground speed
 func _update_run_anim(speed: float) -> void:

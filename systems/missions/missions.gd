@@ -12,7 +12,8 @@ const _MISSIONS: Array = [
 	preload("res://systems/missions/broken_twig.tres"),
 	preload("res://systems/missions/splinter.tres"),
 	preload("res://systems/missions/smithing_cube.tres"),
-	preload("res://systems/missions/find_joen.tres")
+	preload("res://systems/missions/find_joen.tres"),
+	preload("res://systems/missions/jigoku_no_shima.tres")
 ]
 
 const FIRST_MISSION := &"where_am_i"
@@ -162,6 +163,14 @@ func talk_reply(npc_id: StringName) -> String:
 		var step := current_step(id)
 		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.line != "":
 			return step.reply
+	return ""
+
+## What every villager says while an active mission sets everyone_line. Empty if none does
+func everyone_line() -> String:
+	for id in active():
+		var line := get_mission(id).everyone_line
+		if line != "":
+			return line
 	return ""
 
 func talk_line(npc_id: StringName) -> String:

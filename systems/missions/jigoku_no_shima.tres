@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://ol3ubbi6ms33"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_defeat"]
+script = ExtResource("2_step")
+kind = 5
+target = &"enma"
+text = "Defeat Enma"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"jigoku_no_shima"
+title = "Jigoku No Shima"
+description = "Enma says this island is Hell, and that I drowned trying to steal a fisherman's boat. He means to banish me into oblivion."
+start_text = "Defeat Enma, King of Jigoku"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_defeat")])
+everyone_line = "I'm sorry... We should have told you the truth from the start."
+complete_text = "Enma, King of Jigoku, has fallen. Kazuo owes you some answers."
+next_mission = &"the_truth"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

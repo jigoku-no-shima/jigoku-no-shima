@@ -12,6 +12,9 @@ extends Resource
 @export var start_items: Array[StringName] = []
 
 @export var steps: Array[MissionStep] = []
+## While this mission is active, every villager without a mission talk of their own says this
+## instead of their usual talk. Merchants keep their shop. Empty changes nothing
+@export_multiline var everyone_line: String = ""
 
 @export_multiline var complete_text: String = ""
 ## Plays when the Mission Complete popup shows

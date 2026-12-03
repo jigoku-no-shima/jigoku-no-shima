@@ -188,6 +188,14 @@ func wants_charge(distance: float) -> bool:
 		return false
 	return distance >= charge_min_range and distance <= charge_range
 
+## State the chase switches to when wants_charge says to close the gap
+func gap_closer() -> StringName:
+	return &"Charge"
+
+## Called as an attack's hit window opens, for effects like dust where it lands
+func on_strike(_attack: BossAttack) -> void:
+	pass
+
 ## Seconds the charge braces before running; shorter while enraged
 func charge_brace_time() -> float:
 	return charge_attack.hit_start / attack_rate()

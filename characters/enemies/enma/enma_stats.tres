@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://51m4x8oe41iu"]
+
+[ext_resource type="Script" uid="uid://dq7ot2q2osxfw" path="res://systems/stats/character_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Enma"
+max_health = 450.0
+attack_power = 50.0
+move_speed = 3.2
+metadata/_custom_type_script = "uid://dq7ot2q2osxfw"

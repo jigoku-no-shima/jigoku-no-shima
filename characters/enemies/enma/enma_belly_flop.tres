@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BossAttack" format=3 uid="uid://b47wufwlq5dh"]
+
+[ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+anim = &"belly_flop"
+duration = 4.75
+hit_start = 1.3
+hit_end = 1.55
+damage = 60.0
+turn_until = 1.0
+unblockable = true
+lunge = 3.0
+min_distance = 0.0
+max_distance = 7.5
+width = 4.6
+near_edge = 0.5
+length = 4.0
+hit_height = 2.5
+metadata/_custom_type_script = "uid://doqcmsnmkax4c"

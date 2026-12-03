@@ -142,7 +142,7 @@
 [ext_resource type="PackedScene" uid="uid://ct5qvyfii7odf" path="res://assets/summit/lava_rock_large.tscn" id="140_gou5a"]
 [ext_resource type="PackedScene" uid="uid://ucehhqy1smi0" path="res://assets/summit/lava_rock_small.glb" id="141_4vmqe"]
 [ext_resource type="PackedScene" uid="uid://c4xmcavq8ojkq" path="res://assets/summit/arena.tscn" id="141_bnd2w"]
-[ext_resource type="PackedScene" uid="uid://c5q2w8h3k6sm" path="res://assets/summit/enma.tscn" id="142_4vmqe"]
+[ext_resource type="PackedScene" uid="uid://nynw06m4z8wb" path="res://characters/enemies/enma/enma.tscn" id="142_4vmqe"]
 [ext_resource type="PackedScene" uid="uid://cjoku5jaddi6" path="res://assets/summit/enma_gate.tscn" id="143_8ysnu"]
 [ext_resource type="Material" uid="uid://vlxlxyoauc80" path="res://assets/summit/lava.tres" id="144_gou5a"]
 [ext_resource type="Script" uid="uid://bpixgh11m6x4h" path="res://levels/map/lava.gd" id="144_bnd2w"]
@@ -564,6 +564,10 @@ size = Vector3(175, 80, 240)
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_mezu_arena"]
 height = 14.0
 radius = 10.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_enma_arena"]
+height = 12.0
+radius = 15.5
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gozu_arena"]
 height = 6.1
@@ -9431,8 +9435,15 @@ transform = Transform3D(-0.6098755, 0, -1.2401515, 0, 1.382, 0, 1.2401515, 0, -0
 [node name="Arena" parent="Summit" unique_id=1693281652 instance=ExtResource("141_bnd2w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 313, 62.01689, 73)
 
-[node name="Enma" parent="Summit" unique_id=2135635772 instance=ExtResource("142_4vmqe")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 313, 62.31689, 73)
+[node name="Enma" parent="Summit" unique_id=2135635772 node_paths=PackedStringArray("arena") instance=ExtResource("142_4vmqe")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 313, 62.31689, 73)
+arena = NodePath("../EnmaArena")
+
+[node name="EnmaArena" type="Area3D" parent="Summit"]
+
+[node name="Shape" type="CollisionShape3D" parent="Summit/EnmaArena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 313, 66, 73)
+shape = SubResource("CylinderShape3D_enma_arena")
 
 [node name="Gate" parent="Summit" unique_id=1189554563 instance=ExtResource("143_8ysnu")]
 transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 313, 61.7345, 98)

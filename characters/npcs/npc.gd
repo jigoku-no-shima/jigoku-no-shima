@@ -257,6 +257,9 @@ func start_dialogue(player: Player) -> void:
 			mission_line = lines[0]
 			more_lines.assign(lines.slice(1))
 			last_reply = Missions.talk_reply(npc_id)
+	# Merchants keep their shop whatever the story says
+	if mission_line == "" and shop_stock == null:
+		mission_line = Missions.everyone_line()
 	if mission_line == "":
 		mission_line = _active_mission_line()
 	if mission_line == "" and is_shop_closed():

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BossAttack" format=3 uid="uid://cwddafm7mqff"]
+
+[ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+anim = &"stomp"
+duration = 2.583
+hit_start = 1.22
+hit_end = 1.37
+damage = 45.0
+unblockable = true
+max_distance = 6.5
+flank_bonus = 2.0
+area = 1
+radius = 7.0
+hit_height = 0.6
+metadata/_custom_type_script = "uid://doqcmsnmkax4c"
