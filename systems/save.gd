@@ -18,6 +18,7 @@ var _pending: Dictionary = {}
 var _failed: bool = false
 var _task: int = -1 # Background write under way. -1 if none
 var _task_ok: bool = false # Set by worker, read once its task is done
+var play_opening := false
 
 var active_slot: int:
 	get:
@@ -86,6 +87,7 @@ func start_new_game(slot: int) -> bool:
 		_slot = 0
 		return false
 	_write_last_slot(slot)
+	play_opening = true
 	_enter_game.call_deferred(false)
 	return true
 

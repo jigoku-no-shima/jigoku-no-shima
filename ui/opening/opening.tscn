@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://why1rdvah81o"]
+
+[ext_resource type="Script" uid="uid://cemvg0y0d0sko" path="res://ui/opening/opening.gd" id="1_ah5ko"]
+[ext_resource type="VideoStream" uid="uid://q8nihcbqpt41" path="res://assets/cutscenes/shipwreck.ogv" id="2_7huhx"]
+[ext_resource type="AudioStream" uid="uid://fipfthlco5ci" path="res://assets/sfx/world/ocean1.wav" id="3_mn6ns"]
+
+[node name="Opening" type="CanvasLayer" unique_id=847457308]
+process_mode = 3
+layer = 100
+script = ExtResource("1_ah5ko")
+
+[node name="Screen" type="Control" parent="." unique_id=284973466]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Black" type="ColorRect" parent="Screen" unique_id=826719698]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Video" type="VideoStreamPlayer" parent="Screen" unique_id=610597024]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stream = ExtResource("2_7huhx")
+expand = true
+
+[node name="Skip" type="Label" parent="Screen" unique_id=884875863]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -56.0
+offset_right = -32.0
+offset_bottom = -30.0
+text = "Hold to skip"
+horizontal_alignment = 2
+
+[node name="Fill" type="ColorRect" parent="Screen/Skip" unique_id=1893310316]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 4.0
+mouse_filter = 2
+
+[node name="Sea" type="AudioStreamPlayer" parent="." unique_id=555915812]
+stream = ExtResource("3_mn6ns")
+volume_db = -6.0
+bus = &"SFX"
