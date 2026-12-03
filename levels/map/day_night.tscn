@@ -77,10 +77,12 @@ top_level = true
 [node name="Sun" type="MeshInstance3D" parent="SkyAnchor"]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -8.298359, 27.761848, 0.179048)
 mesh = SubResource("SphereMesh_ostoq")
+cast_shadow = 0
 
 [node name="Moon" type="MeshInstance3D" parent="SkyAnchor"]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -30.112984, 27.114971, 61.752521)
 mesh = SubResource("SphereMesh_ajtct")
+cast_shadow = 0
 
 [node name="Fireflies" type="GPUParticles3D" parent="SkyAnchor"]
 transform = Transform3D(3.581519, 0, 0, 0, 1, 0, 0, 0, 3.475452, 0, 3.333898, 0)
