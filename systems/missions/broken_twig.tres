@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_kazuo"]
 script = ExtResource("2_step")
 target = &"kazuo"
-line = "Thank you for snapping that twig. If you're up to it we have more lost villagers deep within the island. Speak to Tetsu, our blacksmith. He can remove the Thorn Wall that blocks the passage."
+line = "Thank you for snapping that twig. With Cedar gone, the Thorn Wall has withered away. If you're up to it, we have more lost villagers deep within the island. Speak to Tetsu, our blacksmith."
 more_lines = Array[String](["Tetsu has been looking for his brother too. He'll have more details about the situation."])
 reply = "Great"
 text = "Tell Kazuo that Cedar is defeated"
@@ -19,6 +19,6 @@ title = "Broken Twig"
 description = "I think I got a splinter defeating that tree branch. I need to tell Kazuo Cedar is no longer harming the forest."
 start_text = "Cedar is defeated. Talk to Kazuo to let him know."
 steps = Array[ExtResource("2_step")]([SubResource("Resource_kazuo")])
-complete_text = "Kazuo knows the forest is safe now. He wants you to talk to Tetsu about the Thorn Wall."
+complete_text = "Kazuo knows the forest is safe now. He wants you to talk to Tetsu."
 next_mission = &"splinter"
 metadata/_custom_type_script = "uid://bjses15ylb1ik"
