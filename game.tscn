@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://eerjro4s76do" path="res://ui/enemy_bars/enemy_bars.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://ccrru7aay830g" path="res://ui/cutscene/cutscene.tscn" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://why1rdvah81o" path="res://ui/opening/opening.tscn" id="11_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://dnjoat5orxap1" path="res://ui/ending/ending.tscn" id="12_iotsf"]
 
 [node name="Game" type="Node3D" unique_id=966275410]
 
@@ -35,3 +36,5 @@
 [node name="Cutscene" parent="." unique_id=1065953932 instance=ExtResource("10_hve3p")]
 
 [node name="Opening" parent="." unique_id=847457308 instance=ExtResource("11_mfdv2")]
+
+[node name="Ending" parent="." unique_id=1730901601 instance=ExtResource("12_iotsf")]
