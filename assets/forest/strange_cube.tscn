@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bo10nm273durt"]
+
+[ext_resource type="PackedScene" uid="uid://rhjd5n6o7m0i" path="res://assets/forest/strange_cube.glb" id="1_o7knp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_th122"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="StrangeCube" type="StaticBody3D" unique_id=437844482]
+
+[node name="Model" parent="." unique_id=1659776099 instance=ExtResource("1_o7knp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1708573249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_th122")
