@@ -161,6 +161,7 @@
 [ext_resource type="PackedScene" uid="uid://cnbiua7w4ofh0" path="res://characters/enemies/akaname/akaname.tscn" id="126_akaname"]
 [ext_resource type="PackedScene" uid="uid://mi02ixrxmksn" path="res://characters/enemies/gaki/gaki.tscn" id="127_gaki"]
 [ext_resource type="PackedScene" uid="uid://k7hded74o8l0" path="res://characters/enemies/samishi/samishi.tscn" id="128_samishi"]
+[ext_resource type="PackedScene" uid="uid://0mghx84lbsuw" path="res://characters/enemies/onibi/onibi.tscn" id="161_ck5ms"]
 [ext_resource type="Script" uid="uid://bwle7nmbsgsb2" path="res://levels/map/cave_unseal.gd" id="42_2nwf1"]
 [sub_resource type="PlaneMesh" id="PlaneMesh_ky1wh"]
 size = Vector2(712, 712)
@@ -10223,3 +10224,30 @@ transform = Transform3D(0.853047, 0, -0.521834, 0, 1, 0, 0.521834, 0, 0.853047, 
 
 [node name="Samishi7" parent="Enemies/Samishi" instance=ExtResource("128_samishi")]
 transform = Transform3D(-0.398796, 0, 0.91704, 0, 1, 0, -0.91704, 0, -0.398796, 401, 37.182, 296.5)
+
+[node name="Onibi" type="Node3D" parent="Enemies" unique_id=1159662076]
+script = ExtResource("125_respawner")
+
+[node name="Onibi1" parent="Enemies/Onibi" unique_id=1504939548 instance=ExtResource("161_ck5ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 217, 59.08, 162.8)
+
+[node name="Onibi2" parent="Enemies/Onibi" unique_id=1921402787 instance=ExtResource("161_ck5ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 262.4, 49, 202.5)
+
+[node name="Onibi3" parent="Enemies/Onibi" unique_id=782073524 instance=ExtResource("161_ck5ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 266, 54.63, 156.6)
+
+[node name="Onibi4" parent="Enemies/Onibi" unique_id=1867513498 instance=ExtResource("161_ck5ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 298.8, 53.34, 158.8)
+
+[node name="Onibi5" parent="Enemies/Onibi" unique_id=1580127880 instance=ExtResource("161_ck5ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 45.4, 165)
+
+[node name="Onibi6" parent="Enemies/Onibi" unique_id=853723140 instance=ExtResource("161_ck5ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 331.8, 42.3, 209.3)
+
+[node name="Onibi7" parent="Enemies/Onibi" unique_id=2100887687 instance=ExtResource("161_ck5ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.4, 45.4, 154.8)
+
+[node name="Onibi8" parent="Enemies/Onibi" unique_id=955564278 instance=ExtResource("161_ck5ms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 377, 41, 224)
