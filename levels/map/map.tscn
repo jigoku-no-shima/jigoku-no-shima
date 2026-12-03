@@ -1115,6 +1115,249 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_3xmu1")
 size = Vector2(0.07, 0.07)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_u7xyn"]
+size = Vector3(2.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c6rn7"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ht8w"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jdxop"]
+size = Vector3(8.02, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_erg56"]
+size = Vector3(7.671, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y2k81"]
+size = Vector3(8.02, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fcd31"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_anrrs"]
+size = Vector3(5.985, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mf4bb"]
+size = Vector3(8.02, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_36u1m"]
+size = Vector3(8.02, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m6wew"]
+size = Vector3(6.925, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3cfph"]
+size = Vector3(7.671, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d7evu"]
+size = Vector3(5.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qs6tt"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nahfk"]
+size = Vector3(7.1, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dxfli"]
+size = Vector3(7.531, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7lawj"]
+size = Vector3(7.1, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rkepu"]
+size = Vector3(7.531, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqp00"]
+size = Vector3(7.1, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hkmf2"]
+size = Vector3(7.531, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ry3hb"]
+size = Vector3(7.531, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hka2f"]
+size = Vector3(7.1, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w7y84"]
+size = Vector3(7.531, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1h20t"]
+size = Vector3(8.506, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0i2ns"]
+size = Vector3(4.843, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pqplt"]
+size = Vector3(8.506, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e7fna"]
+size = Vector3(4.843, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4t8pl"]
+size = Vector3(2.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8kmus"]
+size = Vector3(1.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0tbpc"]
+size = Vector3(3.762, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jtnu8"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u201t"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4fenb"]
+size = Vector3(6.257, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3durj"]
+size = Vector3(8.378, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cccsp"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cqpan"]
+size = Vector3(5.524, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2adm"]
+size = Vector3(8.378, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_amd8y"]
+size = Vector3(5.524, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l2a2u"]
+size = Vector3(8.378, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4gtk5"]
+size = Vector3(5.1, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5jqrs"]
+size = Vector3(8.378, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k46k5"]
+size = Vector3(5.1, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_huvnf"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5mjft"]
+size = Vector3(3.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ffsu"]
+size = Vector3(5.82, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rlldw"]
+size = Vector3(6.925, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5bru"]
+size = Vector3(5.82, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xy2mh"]
+size = Vector3(3.762, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pd3r0"]
+size = Vector3(7.671, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xt4j"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chpti"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g5pmv"]
+size = Vector3(6.925, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2oury"]
+size = Vector3(7.671, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gv8eg"]
+size = Vector3(6.925, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1jdgc"]
+size = Vector3(4.723, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5w6pg"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h6og4"]
+size = Vector3(3.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gpxwy"]
+size = Vector3(2.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4jd7n"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xtqbc"]
+size = Vector3(5.55, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44tua"]
+size = Vector3(6.968, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3aj0"]
+size = Vector3(5.55, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e4678"]
+size = Vector3(6.968, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j6pf4"]
+size = Vector3(8.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3qk2q"]
+size = Vector3(6.968, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rol0w"]
+size = Vector3(7.671, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0d4a1"]
+size = Vector3(8.446, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hbofg"]
+size = Vector3(7.003, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j2jlg"]
+size = Vector3(2.836, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tamd7"]
+size = Vector3(8.446, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_goq4k"]
+size = Vector3(6.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ut4nw"]
+size = Vector3(5.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j6wvn"]
+size = Vector3(8.446, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_itebj"]
+size = Vector3(6.257, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lsh0m"]
+size = Vector3(6.925, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fhvw6"]
+size = Vector3(6.257, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3oigc"]
+size = Vector3(4.843, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rrdd2"]
+size = Vector3(6.257, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ul3jy"]
+size = Vector3(4.843, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vjhj8"]
+size = Vector3(5.072, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jgbt5"]
+size = Vector3(3.6, 4.1, 0.6)
+
 [node name="Map" type="Node3D" unique_id=1950631818]
 
 [node name="Player" parent="." unique_id=105948607 instance=ExtResource("88_player")]
@@ -8951,3 +9194,583 @@ preprocess = 4.0
 visibility_aabb = AABB(-16, -8, -16, 32, 16, 32)
 process_material = SubResource("ParticleProcessMaterial_ky1wh")
 draw_pass_1 = SubResource("QuadMesh_nsbl5")
+
+[node name="Islets" type="Node3D" parent="." unique_id=1106382564]
+
+[node name="North" type="Node3D" parent="Islets" unique_id=1919151708]
+
+[node name="Rocks" type="Node3D" parent="Islets/North" unique_id=1834585658]
+
+[node name="CliffRock1" parent="Islets/North/Rocks" unique_id=2133193105 instance=ExtResource("12_huavg")]
+transform = Transform3D(1.0396883, -0.19354375, -0.33717802, 0.073371835, 1.0430589, -0.37248477, 0.38179153, 0.3266024, 0.98978084, 427.0684, 0.2878, 336.9625)
+
+[node name="CliffRock2" parent="Islets/North/Rocks" unique_id=656674787 instance=ExtResource("12_huavg")]
+transform = Transform3D(0.023861492, -0.24366021, -0.8556636, 0.19625944, 0.8363264, -0.23268072, 0.86776316, -0.18244942, 0.076153494, 430.9971, 1.4965, 321.0254)
+
+[node name="CliffRock3" parent="Islets/North/Rocks" unique_id=1501874145 instance=ExtResource("11_vng4p")]
+transform = Transform3D(0.8325105, -0.12318463, -0.11938144, 0.07802852, 0.7987387, -0.28005, 0.15276757, 0.2633287, 0.79361206, 432.1592, -0.0255, 339.7953)
+
+[node name="CliffRock4" parent="Islets/North/Rocks" unique_id=2058475775 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.30101302, -0.106594816, -0.90533346, 0.26472655, 0.9021049, -0.19423324, 0.87230206, -0.31055477, -0.25346547, 434.0382, -0.048, 315.6502)
+
+[node name="CliffRock5" parent="Islets/North/Rocks" unique_id=1286869165 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.8303333, -0.18867731, -0.5431827, 0.010216901, 0.9490895, -0.34528923, 0.574928, -0.28936118, -0.77834946, 438.6824, 0.132, 315.057)
+
+[node name="CliffRock6" parent="Islets/North/Rocks" unique_id=714314555 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.92949224, -0.3399178, -0.14317884, -0.3418125, 0.9396927, -0.011916966, 0.13859488, 0.037863586, -0.9896251, 441.6942, 0.3017, 311.8468)
+
+[node name="CliffRock7" parent="Islets/North/Rocks" unique_id=2097286247 instance=ExtResource("11_vng4p")]
+transform = Transform3D(0.94331706, 0.32217732, 0.38891494, -0.2241329, 1.0054711, -0.28929624, -0.4525677, 0.17357889, 0.9539145, 443.6386, 0.129, 337.257)
+
+[node name="CliffRock8" parent="Islets/North/Rocks" unique_id=1935104449 instance=ExtResource("11_vng4p")]
+transform = Transform3D(0.40270332, 0.2451338, 0.7072761, 0.022809694, 0.7987387, -0.2898209, -0.7482044, 0.15628774, 0.37183917, 445.3278, 0.1142, 322.7718)
+
+[node name="CliffRock9" parent="Islets/North/Rocks" unique_id=401147513 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.7284305, -0.10212049, 0.518614, -0.24819459, 0.84572333, -0.18207535, -0.4666781, -0.29038492, -0.7126627, 450.0453, -0.5065, 300.7065)
+
+[node name="CliffRock10" parent="Islets/North/Rocks" unique_id=1956400573 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.11522673, 0.253288, 0.9396638, 0.25554377, 0.9208988, -0.21689366, -0.9390529, 0.21952374, -0.17432481, 450.699, -0.0514, 317.7786)
+
+[node name="CliffRock11" parent="Islets/North/Rocks" unique_id=1551714788 instance=ExtResource("12_huavg")]
+transform = Transform3D(-0.72570544, 0.267749, 0.32750878, 0.28715515, 0.78934175, -0.009023948, -0.31063396, 0.10416322, -0.77347046, 458.0617, 1.2382, 301.9173)
+
+[node name="ShoreRock1" parent="Islets/North/Rocks" unique_id=1329487030 instance=ExtResource("20_78clw")]
+transform = Transform3D(1.2339108, -0.4139055, 0.48810467, 0.2887463, 1.3061727, 0.3776749, -0.5711301, -0.2338696, 1.2454779, 421.9593, 0.3084, 330.0396)
+
+[node name="ShoreRock2" parent="Islets/North/Rocks" unique_id=588368895 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.55536085, -0.35844374, 1.0609393, -0.3785473, 1.1746157, 0.19869497, -1.0539336, -0.23301467, -0.6304188, 429.9183, 0.3259, 319.3335)
+
+[node name="ShoreRock3" parent="Islets/North/Rocks" unique_id=815883566 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-1.0833638, -0.3169196, -0.3439257, -0.21618007, 1.1088371, -0.340802, 0.41471568, -0.24988359, -1.0760896, 430.6472, 0.2462, 317.2146)
+
+[node name="ShoreRock4" parent="Islets/North/Rocks" unique_id=165958155 instance=ExtResource("20_78clw")]
+transform = Transform3D(1.0209075, -0.103959605, -0.16893864, 0.041049294, 0.97728026, -0.35332435, 0.1940691, 0.34016988, 0.9634425, 433.2912, 0.4836, 340.8227)
+
+[node name="ShoreRock5" parent="Islets/North/Rocks" unique_id=1054500976 instance=ExtResource("19_6xuar")]
+transform = Transform3D(1.2680585, -0.030344473, 0.32742438, 0.13940495, 1.2309973, -0.42580724, -0.29781502, 0.4470176, 1.1948143, 437.1462, 0.0995, 341.9044)
+
+[node name="ShoreRock6" parent="Islets/North/Rocks" unique_id=795454559 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.50388, -0.18914703, 1.1723602, -0.44116575, 1.2122034, 0.0059623844, -1.1025324, -0.3986053, -0.53817856, 438.3525, 0.1716, 313.8844)
+
+[node name="ShoreRock7" parent="Islets/North/Rocks" unique_id=420228643 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-1.0681581, -0.38038245, -0.11809826, -0.3868593, 1.0712496, 0.048623223, 0.094752006, 0.08563571, -1.1328232, 439.8277, 0.2737, 311.9086)
+
+[node name="ShoreRock8" parent="Islets/North/Rocks" unique_id=1493351409 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.9033996, 0.35207358, 0.3475821, 0.3331819, 0.96788335, -0.11441838, -0.3657307, 0.012080135, -0.96280587, 446.1836, 0.2176, 332.8304)
+
+[node name="ShoreRock9" parent="Islets/North/Rocks" unique_id=972314141 instance=ExtResource("20_78clw")]
+transform = Transform3D(0.798723, 0.25851738, -0.6471555, -0.35961834, 0.99607414, -0.045944043, 0.5969222, 0.25417507, 0.83825934, 446.9374, 0.2676, 322.3696)
+
+[node name="ShoreRock10" parent="Islets/North/Rocks" unique_id=57927433 instance=ExtResource("20_78clw")]
+transform = Transform3D(0.5010364, -0.123040006, -0.92597175, 0.35737005, 0.99607414, 0.061015293, 0.86304635, -0.341024, 0.5123021, 447.6485, 0.1239, 301.1612)
+
+[node name="ShoreRock11" parent="Islets/North/Rocks" unique_id=1678714356 instance=ExtResource("20_78clw")]
+transform = Transform3D(-0.5826035, 0.14202306, -0.8740723, -0.20539175, 0.9960742, 0.2987481, 0.8613868, 0.33356506, -0.519949, 449.0584, 0.1858, 321.3004)
+
+[node name="ShoreRock12" parent="Islets/North/Rocks" unique_id=522508560 instance=ExtResource("20_78clw")]
+transform = Transform3D(-0.94275594, -0.08554151, 0.7211061, -0.30638897, 1.1182344, -0.26791424, -0.65835947, -0.3979132, -0.9079252, 452.272, 0.4238, 300.3557)
+
+[node name="ShoreRock13" parent="Islets/North/Rocks" unique_id=1205851260 instance=ExtResource("20_78clw")]
+transform = Transform3D(1.06723, -0.05898224, -0.21363835, -0.017933493, 1.0242649, -0.3723704, 0.22090413, 0.36810654, 1.0018977, 457.8801, 0.3547, 314.9973)
+
+[node name="Pines" type="Node3D" parent="Islets/North" unique_id=800709633]
+
+[node name="Pine1" parent="Islets/North/Pines" unique_id=1508043643 instance=ExtResource("23_vftb5")]
+transform = Transform3D(0.48691455, 0, -0.9640095, 0, 1.08, 0, 0.9640095, 0, 0.48691455, 434, 10.6973, 331)
+
+[node name="Pine2" parent="Islets/North/Pines" unique_id=1875200289 instance=ExtResource("22_bgf2e")]
+transform = Transform3D(-0.11397245, 0, -1.0940797, 0, 1.1, 0, 1.0940797, 0, -0.11397245, 437, 10.6001, 328)
+
+[node name="Pine3" parent="Islets/North/Pines" unique_id=519414953 instance=ExtResource("23_vftb5")]
+transform = Transform3D(0.9182065, 0, -0.5873644, 0, 1.09, 0, 0.5873644, 0, 0.9182065, 443, 8.5857, 319)
+
+[node name="Pine4" parent="Islets/North/Pines" unique_id=482163783 instance=ExtResource("23_vftb5")]
+transform = Transform3D(0.48250124, 0, -0.932573, 0, 1.05, 0, 0.932573, 0, 0.48250124, 446, 8.7194, 316)
+
+[node name="Pine5" parent="Islets/North/Pines" unique_id=870879304 instance=ExtResource("23_vftb5")]
+transform = Transform3D(0.78313386, 0, 0.4634667, 0, 0.91, 0, -0.4634667, 0, 0.78313386, 448, 8.775, 312)
+
+[node name="Walls" type="StaticBody3D" parent="Islets/North" unique_id=54869205]
+
+[node name="Wall1" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1923905833]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 417, 0.55, 333)
+shape = SubResource("BoxShape3D_u7xyn")
+
+[node name="Wall2" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1031085937]
+transform = Transform3D(0.44721356, 0, 0.89442724, 0, 1, 0, -0.89442724, 0, 0.44721356, 417.5, 0.55, 331)
+shape = SubResource("BoxShape3D_c6rn7")
+
+[node name="Wall3" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=2064717305]
+transform = Transform3D(-0.4472138, 0, 0.8944271, 0, 1, 0, -0.8944271, 0, -0.4472138, 417.5, 0.55, 335)
+shape = SubResource("BoxShape3D_5ht8w")
+
+[node name="Wall4" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=437648557]
+transform = Transform3D(0.53905374, 0, 0.8422714, 0, 1, 0, -0.8422714, 0, 0.53905374, 420, 0.55, 326.875)
+shape = SubResource("BoxShape3D_jdxop")
+
+[node name="Wall5" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=2132693314]
+transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, 420.5, 0.55, 338.5)
+shape = SubResource("BoxShape3D_erg56")
+
+[node name="Wall6" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1324347493]
+transform = Transform3D(0.53905374, 0, 0.8422714, 0, 1, 0, -0.8422714, 0, 0.53905374, 424, 0.55, 320.625)
+shape = SubResource("BoxShape3D_y2k81")
+
+[node name="Wall7" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1989565532]
+transform = Transform3D(-0.8944272, 0, 0.44721368, 0, 1, 0, -0.44721368, 0, -0.8944272, 424, 0.55, 341.5)
+shape = SubResource("BoxShape3D_fcd31")
+
+[node name="Wall8" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=418344090]
+transform = Transform3D(-0.9284767, 0, 0.37139067, 0, 1, 0, -0.37139067, 0, -0.9284767, 427.5, 0.55, 343)
+shape = SubResource("BoxShape3D_anrrs")
+
+[node name="Wall9" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=600652427]
+transform = Transform3D(0.53905374, 0, 0.8422714, 0, 1, 0, -0.8422714, 0, 0.53905374, 428, 0.55, 314.375)
+shape = SubResource("BoxShape3D_mf4bb")
+
+[node name="Wall10" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=717962609]
+transform = Transform3D(0.53905374, 0, 0.8422714, 0, 1, 0, -0.8422714, 0, 0.53905374, 432, 0.55, 308.125)
+shape = SubResource("BoxShape3D_36u1m")
+
+[node name="Wall11" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=376170024]
+transform = Transform3D(-0.9486833, 0, 0.3162277, 0, 1, 0, -0.3162277, 0, -0.9486833, 433, 0.55, 345)
+shape = SubResource("BoxShape3D_m6wew")
+
+[node name="Wall12" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=481358767]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 436.5, 0.55, 302.5)
+shape = SubResource("BoxShape3D_3cfph")
+
+[node name="Wall13" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=640579851]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 438.5, 0.55, 346)
+shape = SubResource("BoxShape3D_d7evu")
+
+[node name="Wall14" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=315630853]
+transform = Transform3D(-0.89442724, 0, -0.4472135, 0, 1, 0, 0.4472135, 0, -0.89442724, 442, 0.55, 345.5)
+shape = SubResource("BoxShape3D_qs6tt")
+
+[node name="Wall15" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=749993414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 442.25, 0.55, 300)
+shape = SubResource("BoxShape3D_nahfk")
+
+[node name="Wall16" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1489840965]
+transform = Transform3D(-0.7213873, 0, -0.6925318, 0, 1, 0, 0.6925318, 0, -0.7213873, 445.5, 0.55, 342.6)
+shape = SubResource("BoxShape3D_dxfli")
+
+[node name="Wall17" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1196268025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 448.75, 0.55, 300)
+shape = SubResource("BoxShape3D_7lawj")
+
+[node name="Wall18" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1197589418]
+transform = Transform3D(-0.7213873, 0, -0.6925318, 0, 1, 0, 0.6925318, 0, -0.7213873, 450.5, 0.55, 337.8)
+shape = SubResource("BoxShape3D_rkepu")
+
+[node name="Wall19" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1420288453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455.25, 0.55, 300)
+shape = SubResource("BoxShape3D_dqp00")
+
+[node name="Wall20" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1832437435]
+transform = Transform3D(-0.7213873, 0, -0.6925318, 0, 1, 0, 0.6925318, 0, -0.7213873, 455.5, 0.55, 333)
+shape = SubResource("BoxShape3D_hkmf2")
+
+[node name="Wall21" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=427178319]
+transform = Transform3D(-0.7213873, 0, -0.6925318, 0, 1, 0, 0.6925318, 0, -0.7213873, 460.5, 0.55, 328.2)
+shape = SubResource("BoxShape3D_ry3hb")
+
+[node name="Wall22" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=284907550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 461.75, 0.55, 300)
+shape = SubResource("BoxShape3D_hka2f")
+
+[node name="Wall23" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=1998449816]
+transform = Transform3D(-0.7213873, 0, -0.6925318, 0, 1, 0, 0.6925318, 0, -0.7213873, 465.5, 0.55, 323.4)
+shape = SubResource("BoxShape3D_w7y84")
+
+[node name="Wall24" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=104922995]
+transform = Transform3D(0.56920993, 0, -0.8221922, 0, 1, 0, 0.8221922, 0, 0.56920993, 467.25, 0.55, 303.25)
+shape = SubResource("BoxShape3D_1h20t")
+
+[node name="Wall25" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=871936686]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 469.5, 0.55, 319.5)
+shape = SubResource("BoxShape3D_0i2ns")
+
+[node name="Wall26" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=740006294]
+transform = Transform3D(0.56920993, 0, -0.8221922, 0, 1, 0, 0.8221922, 0, 0.56920993, 471.75, 0.55, 309.75)
+shape = SubResource("BoxShape3D_pqplt")
+
+[node name="Wall27" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=235533452]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 472.5, 0.55, 316.5)
+shape = SubResource("BoxShape3D_e7fna")
+
+[node name="Wall28" type="CollisionShape3D" parent="Islets/North/Walls" unique_id=907942067]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 474, 0.55, 314)
+shape = SubResource("BoxShape3D_4t8pl")
+
+[node name="Middle" type="Node3D" parent="Islets" unique_id=163012706]
+
+[node name="SacredRope" type="Node3D" parent="Islets/Middle" unique_id=1182238714]
+
+[node name="Rock1" parent="Islets/Middle/SacredRope" unique_id=1821302695 instance=ExtResource("13_1hpwd")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 391, -0.9836, 372.2)
+
+[node name="Rock2" parent="Islets/Middle/SacredRope" unique_id=1329485345 instance=ExtResource("13_1hpwd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 391, -0.8832, 383.8)
+
+[node name="Rope" parent="Islets/Middle/SacredRope" unique_id=1289116267 instance=ExtResource("36_xb7yd")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 391, 4, 378)
+
+[node name="Rocks" type="Node3D" parent="Islets/Middle" unique_id=275133849]
+
+[node name="CliffRock1" parent="Islets/Middle/Rocks" unique_id=1747371848 instance=ExtResource("12_huavg")]
+transform = Transform3D(-0.35782456, -0.34726134, -1.0362775, 0.07140821, 1.0806465, -0.38678673, 1.0905789, -0.18469611, -0.3146822, 405.9525, 0.1737, 379.6879)
+
+[node name="CliffRock2" parent="Islets/Middle/Rocks" unique_id=1141207882 instance=ExtResource("12_huavg")]
+transform = Transform3D(0.83371544, -0.14878812, -0.27364323, 0.05074211, 0.8363264, -0.30013886, 0.30731705, 0.2655564, 0.7919192, 413.6002, 0.0552, 387.721)
+
+[node name="CliffRock3" parent="Islets/Middle/Rocks" unique_id=1949009826 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.8846062, -0.18162231, -0.6280806, 0.05230261, 1.0336618, -0.37256885, 0.6517181, -0.32947907, -0.8226222, 418.1074, -0.0629, 372.6498)
+
+[node name="CliffRock4" parent="Islets/Middle/Rocks" unique_id=1243879295 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.50468785, -0.24177736, -0.61297137, -0.030908663, 0.77994484, -0.28218904, 0.6582057, -0.14876056, -0.48325512, 421.0474, 0.4428, 370.9185)
+
+[node name="CliffRock5" parent="Islets/Middle/Rocks" unique_id=1733139986 instance=ExtResource("12_huavg")]
+transform = Transform3D(1.017372, 0.18240158, 0.34609833, -0.05837907, 1.0242649, -0.36820263, -0.38684142, 0.3251322, 0.96578616, 425.7856, 0.8651, 386.7867)
+
+[node name="CliffRock6" parent="Islets/Middle/Rocks" unique_id=1118745073 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.68735, 0.080261245, 0.4209609, -0.074533515, 0.761151, -0.2668218, -0.4220127, -0.26515514, -0.6385124, 430.3196, 0.3289, 360.224)
+
+[node name="CliffRock7" parent="Islets/Middle/Rocks" unique_id=532812303 instance=ExtResource("12_huavg")]
+transform = Transform3D(0.7880344, 0.07127323, 0.59499747, 0.1463888, 0.93029577, -0.3053199, -0.5810957, 0.33101368, 0.7299711, 433.7459, 0.1835, 385.8255)
+
+[node name="CliffRock8" parent="Islets/Middle/Rocks" unique_id=929465276 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.63134354, 0.27473393, 0.51529276, 0.14095913, 0.8081357, -0.25816137, -0.5666886, -0.10506197, -0.6382994, 434.3602, 0.8669, 370.124)
+
+[node name="CliffRock9" parent="Islets/Middle/Rocks" unique_id=191888188 instance=ExtResource("12_huavg")]
+transform = Transform3D(0.013249006, 0.27930048, 0.781483, -0.058627017, 0.77994484, -0.27775684, -0.8278208, -0.050766286, 0.032178372, 436.8954, 3.9548, 379.0531)
+
+[node name="ShoreRock1" parent="Islets/Middle/Rocks" unique_id=1624937936 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-1.237261, -0.31580824, -0.08860249, -0.32779446, 1.2028065, 0.29018474, 0.011663226, 0.30318567, -1.2435201, 405.1092, -0.0357, 385.0906)
+
+[node name="ShoreRock2" parent="Islets/Middle/Rocks" unique_id=264520105 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-1.3195759, -0.15131992, 0.06871514, -0.16538407, 1.2497913, -0.42375717, -0.016358396, -0.42898056, -1.2588123, 410.8846, -0.1864, 372.7782)
+
+[node name="ShoreRock3" parent="Islets/Middle/Rocks" unique_id=240392179 instance=ExtResource("20_78clw")]
+transform = Transform3D(-0.7454864, -0.13433063, 1.0932088, 0.28942335, 1.2497913, 0.35093606, -1.062725, 0.43460017, -0.6712961, 416.2449, 0.1631, 390.2547)
+
+[node name="ShoreRock4" parent="Islets/Middle/Rocks" unique_id=1405586723 instance=ExtResource("20_78clw")]
+transform = Transform3D(1.0218192, -0.38507012, 0.75928026, 0.15254098, 1.2497913, 0.42854786, -0.83756596, -0.24216324, 1.0043607, 419.157, 0.179, 369.8089)
+
+[node name="ShoreRock5" parent="Islets/Middle/Rocks" unique_id=2119920036 instance=ExtResource("20_78clw")]
+transform = Transform3D(0.44191927, -0.3791419, 1.0378145, 0.0036010707, 1.1182343, 0.40698805, -1.1048957, -0.14799884, 0.41641563, 420.3313, 0.4445, 363.2065)
+
+[node name="ShoreRock6" parent="Islets/Middle/Rocks" unique_id=1899362829 instance=ExtResource("20_78clw")]
+transform = Transform3D(-0.7678108, 0.035040025, -0.8688145, -0.27444685, 1.0900434, 0.28650346, 0.825073, 0.395193, -0.71321595, 421.7599, 0.6327, 389.9942)
+
+[node name="ShoreRock7" parent="Islets/Middle/Rocks" unique_id=1323442265 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-1.0772394, 0.15843956, -0.15637253, 0.09935652, 1.033662, 0.3628655, 0.1992078, 0.3412331, -1.0265847, 425.6563, 0.3807, 388.7664)
+
+[node name="ShoreRock8" parent="Islets/Middle/Rocks" unique_id=342363872 instance=ExtResource("19_6xuar")]
+transform = Transform3D(1.283439, 0.022274073, 0.12801483, -0.0645714, 1.2122034, 0.4364553, -0.11275845, -0.44064334, 1.2071532, 428.3608, 0.1739, 358.0226)
+
+[node name="ShoreRock9" parent="Islets/Middle/Rocks" unique_id=664787924 instance=ExtResource("19_6xuar")]
+transform = Transform3D(0.5443078, 0.03732754, 0.86182106, 0.27471793, 0.9584864, -0.21502033, -0.81771576, 0.3468578, 0.50142854, 433.3644, 0.0092, 387.0818)
+
+[node name="ShoreRock10" parent="Islets/Middle/Rocks" unique_id=1281428302 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.53953564, 0.34480414, 0.7810963, 0.21426144, 0.9490895, -0.27096322, -0.8264946, 0.020954957, -0.5801444, 435.9829, 0.4988, 364.1536)
+
+[node name="ShoreRock11" parent="Islets/Middle/Rocks" unique_id=1105303698 instance=ExtResource("20_78clw")]
+transform = Transform3D(-0.30312437, 0.3870645, 1.0946674, -0.036419656, 1.1276312, -0.4088051, -1.1605124, -0.1364885, -0.27309644, 440.8495, 0.4219, 375.7153)
+
+[node name="ShoreRock12" parent="Islets/Middle/Rocks" unique_id=1835527079 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.39405653, 0.3819341, 0.9763431, 0.17187421, 1.0524558, -0.34233928, -1.0342045, 0.029381406, -0.42890328, 442.2791, 0.2182, 381.3945)
+
+[node name="Pines" type="Node3D" parent="Islets/Middle" unique_id=225813656]
+
+[node name="Pine1" parent="Islets/Middle/Pines" unique_id=374892395 instance=ExtResource("22_bgf2e")]
+transform = Transform3D(0.9573784, 0, -0.25204477, 0, 0.99, 0, 0.25204477, 0, 0.9573784, 414, 10.0028, 381)
+
+[node name="Pine2" parent="Islets/Middle/Pines" unique_id=1042300647 instance=ExtResource("22_bgf2e")]
+transform = Transform3D(-0.9898081, 0, -0.379315, 0, 1.06, 0, 0.379315, 0, -0.9898081, 415, 9.0014, 377)
+
+[node name="Pine3" parent="Islets/Middle/Pines" unique_id=1133312847 instance=ExtResource("23_vftb5")]
+transform = Transform3D(-0.8978692, 0, 0.061893106, 0, 0.9, 0, -0.061893106, 0, -0.8978692, 418, 9.9594, 380)
+
+[node name="Walls" type="StaticBody3D" parent="Islets/Middle" unique_id=66557142]
+
+[node name="Wall1" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=798657878]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 400, 0.55, 382.5)
+shape = SubResource("BoxShape3D_8kmus")
+
+[node name="Wall2" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=560736321]
+transform = Transform3D(0.3162278, 0, 0.94868326, 0, 1, 0, -0.94868326, 0, 0.3162278, 400.5, 0.55, 380.5)
+shape = SubResource("BoxShape3D_0tbpc")
+
+[node name="Wall3" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1730172382]
+transform = Transform3D(-0.4472138, 0, 0.8944271, 0, 1, 0, -0.8944271, 0, -0.4472138, 400.5, 0.55, 384)
+shape = SubResource("BoxShape3D_jtnu8")
+
+[node name="Wall4" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1437122108]
+transform = Transform3D(0.44721356, 0, 0.89442724, 0, 1, 0, -0.89442724, 0, 0.44721356, 401.5, 0.55, 378)
+shape = SubResource("BoxShape3D_u201t")
+
+[node name="Wall5" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1830639984]
+transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, 403, 0.55, 387)
+shape = SubResource("BoxShape3D_4fenb")
+
+[node name="Wall6" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1973955315]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 404.75, 0.55, 374.25)
+shape = SubResource("BoxShape3D_3durj")
+
+[node name="Wall7" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1896613530]
+transform = Transform3D(-0.8944272, 0, 0.44721368, 0, 1, 0, -0.44721368, 0, -0.8944272, 406, 0.55, 389.5)
+shape = SubResource("BoxShape3D_cccsp")
+
+[node name="Wall8" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1900132833]
+transform = Transform3D(-0.9138115, 0, 0.40613854, 0, 1, 0, -0.40613854, 0, -0.9138115, 409.25, 0.55, 391)
+shape = SubResource("BoxShape3D_cqpan")
+
+[node name="Wall9" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1071369858]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 410.25, 0.55, 368.75)
+shape = SubResource("BoxShape3D_g2adm")
+
+[node name="Wall10" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=57659799]
+transform = Transform3D(-0.9138115, 0, 0.40613854, 0, 1, 0, -0.40613854, 0, -0.9138115, 413.75, 0.55, 393)
+shape = SubResource("BoxShape3D_amd8y")
+
+[node name="Wall11" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=2087799933]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 415.75, 0.55, 363.25)
+shape = SubResource("BoxShape3D_l2a2u")
+
+[node name="Wall12" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1989468640]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 418.25, 0.55, 394)
+shape = SubResource("BoxShape3D_4gtk5")
+
+[node name="Wall13" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=2059961847]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 421.25, 0.55, 357.75)
+shape = SubResource("BoxShape3D_5jqrs")
+
+[node name="Wall14" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=2120137269]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 422.75, 0.55, 394)
+shape = SubResource("BoxShape3D_k46k5")
+
+[node name="Wall15" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=892549090]
+transform = Transform3D(0.8944272, 0, 0.4472136, 0, 1, 0, -0.4472136, 0, 0.8944272, 425, 0.55, 354.5)
+shape = SubResource("BoxShape3D_huvnf")
+
+[node name="Wall16" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1102623248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 427.5, 0.55, 354)
+shape = SubResource("BoxShape3D_5mjft")
+
+[node name="Wall17" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1810754264]
+transform = Transform3D(-0.95782626, 0, -0.28734794, 0, 1, 0, 0.28734794, 0, -0.95782626, 427.5, 0.55, 393.25)
+shape = SubResource("BoxShape3D_3ffsu")
+
+[node name="Wall18" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=292077777]
+transform = Transform3D(0.9486833, 0, -0.31622776, 0, 1, 0, 0.31622776, 0, 0.9486833, 432, 0.55, 355)
+shape = SubResource("BoxShape3D_rlldw")
+
+[node name="Wall19" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=49952136]
+transform = Transform3D(-0.95782626, 0, -0.28734794, 0, 1, 0, 0.28734794, 0, -0.95782626, 432.5, 0.55, 391.75)
+shape = SubResource("BoxShape3D_j5bru")
+
+[node name="Wall20" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=99629125]
+transform = Transform3D(-0.9486833, 0, -0.31622776, 0, 1, 0, 0.31622776, 0, -0.9486833, 436.5, 0.55, 390.5)
+shape = SubResource("BoxShape3D_xy2mh")
+
+[node name="Wall21" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=534130812]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 437.5, 0.55, 358.5)
+shape = SubResource("BoxShape3D_pd3r0")
+
+[node name="Wall22" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1422605466]
+transform = Transform3D(-0.89442724, 0, -0.4472135, 0, 1, 0, 0.4472135, 0, -0.89442724, 439, 0.55, 389.5)
+shape = SubResource("BoxShape3D_3xt4j")
+
+[node name="Wall23" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1403869605]
+transform = Transform3D(0.44721356, 0, -0.89442724, 0, 1, 0, 0.89442724, 0, 0.44721356, 440.5, 0.55, 362)
+shape = SubResource("BoxShape3D_chpti")
+
+[node name="Wall24" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=143753469]
+transform = Transform3D(0.3162278, 0, -0.94868326, 0, 1, 0, 0.94868326, 0, 0.3162278, 442, 0.55, 366)
+shape = SubResource("BoxShape3D_g5pmv")
+
+[node name="Wall25" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=2126400145]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 442.5, 0.55, 386.5)
+shape = SubResource("BoxShape3D_2oury")
+
+[node name="Wall26" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1490430577]
+transform = Transform3D(0.3162278, 0, -0.94868326, 0, 1, 0, 0.94868326, 0, 0.3162278, 444, 0.55, 372)
+shape = SubResource("BoxShape3D_gv8eg")
+
+[node name="Wall27" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=2038848853]
+transform = Transform3D(0.24253559, 0, -0.9701425, 0, 1, 0, 0.9701425, 0, 0.24253559, 445.5, 0.55, 377)
+shape = SubResource("BoxShape3D_1jdgc")
+
+[node name="Wall28" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1492338152]
+transform = Transform3D(-0.44721353, 0, -0.89442724, 0, 1, 0, 0.89442724, 0, -0.44721353, 445.5, 0.55, 383)
+shape = SubResource("BoxShape3D_5w6pg")
+
+[node name="Wall29" type="CollisionShape3D" parent="Islets/Middle/Walls" unique_id=1328416707]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 446, 0.55, 380.5)
+shape = SubResource("BoxShape3D_h6og4")
+
+[node name="South" type="Node3D" parent="Islets" unique_id=897600111]
+
+[node name="Rocks" type="Node3D" parent="Islets/South" unique_id=1699700764]
+
+[node name="CliffRock1" parent="Islets/South/Rocks" unique_id=1098377869 instance=ExtResource("12_huavg")]
+transform = Transform3D(-0.031374127, -0.28133875, -0.88586915, -0.16541483, 0.8739141, -0.27168366, 0.91463304, 0.14840005, -0.07952247, 401.9824, 0.7331, 428.7428)
+
+[node name="CliffRock2" parent="Islets/South/Rocks" unique_id=743036792 instance=ExtResource("11_vng4p")]
+transform = Transform3D(-0.37831578, -0.19963618, -0.74607146, 0.110846765, 0.8081357, -0.2724514, 0.7643234, -0.21601427, -0.3297691, 412.2677, 0.2163, 415.6959)
+
+[node name="CliffRock3" parent="Islets/South/Rocks" unique_id=1273017383 instance=ExtResource("12_huavg")]
+transform = Transform3D(-0.87700236, -0.24246395, -0.5036646, -0.069889806, 0.9772803, -0.34876722, 0.5546009, -0.26025835, -0.8404067, 416.9836, 0.3676, 410.1224)
+
+[node name="CliffRock4" parent="Islets/South/Rocks" unique_id=580850938 instance=ExtResource("12_huavg")]
+transform = Transform3D(0.8808708, 0.11598457, 0.4367085, 0.043954626, 0.93029577, -0.33573487, -0.44970515, 0.31811553, 0.8225982, 421.6694, -0.1456, 427.3569)
+
+[node name="CliffRock5" parent="Islets/South/Rocks" unique_id=1911617581 instance=ExtResource("12_huavg")]
+transform = Transform3D(-0.9858126, -0.15109923, -0.2573764, -0.057615988, 0.96788335, -0.34753722, 0.29283783, -0.31823066, -0.9348129, 422.7635, 1.0662, 407.0993)
+
+[node name="CliffRock6" parent="Islets/South/Rocks" unique_id=1949860381 instance=ExtResource("12_huavg")]
+transform = Transform3D(0.61138713, 0.05837675, 0.9004986, 0.27420664, 1.0242649, -0.25257084, -0.85971874, 0.368203, 0.5598304, 424.9778, 0.3043, 425.7549)
+
+[node name="CliffRock7" parent="Islets/South/Rocks" unique_id=1640661635 instance=ExtResource("12_huavg")]
+transform = Transform3D(-0.47682986, 0.19613986, 0.6376225, -0.05165543, 0.7705479, -0.27565843, -0.6651053, -0.20046198, -0.43571776, 432.6644, 0.4118, 410.6817)
+
+[node name="CliffRock8" parent="Islets/South/Rocks" unique_id=149172116 instance=ExtResource("11_vng4p")]
+transform = Transform3D(0.60310674, 0.33299756, 0.8055897, -0.07666117, 0.99607414, -0.35434344, -0.8683232, 0.14334857, 0.590818, 440.9578, -0.2373, 423.3496)
+
+[node name="ShoreRock1" parent="Islets/South/Rocks" unique_id=101900335 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.63110375, 0.04566946, 1.2376277, 0.4412972, 1.3061727, 0.17683195, -1.1571797, 0.47320932, -0.6075427, 407.13, 0.2875, 432.252)
+
+[node name="ShoreRock2" parent="Islets/South/Rocks" unique_id=1099345970 instance=ExtResource("20_78clw")]
+transform = Transform3D(-0.32117742, -0.30050746, -1.2763387, 0.2780192, 1.2685851, -0.36864254, 1.2814252, -0.3505528, -0.23992154, 407.2674, 0.2954, 419.6487)
+
+[node name="ShoreRock3" parent="Islets/South/Rocks" unique_id=327230011 instance=ExtResource("20_78clw")]
+transform = Transform3D(-1.2478545, -0.31140414, -0.18943775, -0.248923, 1.2216004, -0.3684152, 0.26626405, -0.31736398, -1.232227, 415.0009, 0.6024, 411.2109)
+
+[node name="ShoreRock4" parent="Islets/South/Rocks" unique_id=614552064 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.23057574, 0.1589367, -1.2284843, -0.36908865, 1.1840127, 0.22245783, 1.1824586, 0.4005659, -0.17011337, 417.0255, -0.1412, 430.0188)
+
+[node name="ShoreRock5" parent="Islets/South/Rocks" unique_id=679835674 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.3230429, -0.24641736, 1.0114454, -0.34589264, 1.0242649, 0.13906683, -0.9818868, -0.2797495, -0.3817573, 419.2609, 0.12, 406.7688)
+
+[node name="ShoreRock6" parent="Islets/South/Rocks" unique_id=371715112 instance=ExtResource("19_6xuar")]
+transform = Transform3D(1.0924406, 0.018436812, -0.24623896, -0.10104709, 1.0524558, -0.3694948, 0.22530651, 0.38261864, 1.0282218, 426.1798, 0.2305, 426.736)
+
+[node name="ShoreRock7" parent="Islets/South/Rocks" unique_id=366852288 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-0.8279007, 0.14170769, 0.57870483, -0.074213415, 0.95848644, -0.3408754, -0.59116215, -0.318783, -0.7676618, 427.0213, 0.3006, 405.3469)
+
+[node name="ShoreRock8" parent="Islets/South/Rocks" unique_id=1186413912 instance=ExtResource("19_6xuar")]
+transform = Transform3D(1.1499128, -0.010440936, 0.009559646, 0.013080045, 1.0806465, -0.3931056, -0.005414093, 0.39318457, 1.0806835, 430.0726, 0.1892, 426.9723)
+
+[node name="ShoreRock9" parent="Islets/South/Rocks" unique_id=1665787739 instance=ExtResource("20_78clw")]
+transform = Transform3D(1.0683391, 0.29392156, 0.06604311, -0.30124873, 1.0430589, 0.23103575, -0.00088329695, -0.24028821, 1.0836792, 431.6171, 0.832, 409.2395)
+
+[node name="ShoreRock10" parent="Islets/South/Rocks" unique_id=1873908950 instance=ExtResource("19_6xuar")]
+transform = Transform3D(-1.0153978, 0.36778733, -0.009989492, 0.36720112, 1.014868, 0.040077776, 0.02303529, 0.03428401, -1.0792098, 442.1258, 0.0221, 421.8803)
+
+[node name="Pines" type="Node3D" parent="Islets/South" unique_id=2128486956]
+
+[node name="Pine1" parent="Islets/South/Pines" unique_id=1822295458 instance=ExtResource("23_vftb5")]
+transform = Transform3D(-0.0136805335, 0, -1.0299091, 0, 1.03, 0, 1.0299091, 0, -0.0136805335, 414, 8.4702, 422)
+
+[node name="Pine2" parent="Islets/South/Pines" unique_id=2109451792 instance=ExtResource("23_vftb5")]
+transform = Transform3D(-0.4980005, 0, -0.7735603, 0, 0.92, 0, 0.7735603, 0, -0.4980005, 417, 7.6145, 425)
+
+[node name="Walls" type="StaticBody3D" parent="Islets/South" unique_id=666098448]
+
+[node name="Wall1" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=188047359]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 396, 0.55, 428)
+shape = SubResource("BoxShape3D_gpxwy")
+
+[node name="Wall2" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=2688451]
+transform = Transform3D(0.44721356, 0, 0.89442724, 0, 1, 0, -0.89442724, 0, 0.44721356, 396.5, 0.55, 426)
+shape = SubResource("BoxShape3D_4jd7n")
+
+[node name="Wall3" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=186326014]
+transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, 397.75, 0.55, 430.75)
+shape = SubResource("BoxShape3D_xtqbc")
+
+[node name="Wall4" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1897235111]
+transform = Transform3D(0.6804511, 0, 0.7327935, 0, 1, 0, -0.7327935, 0, 0.6804511, 399.167, 0.55, 422.667)
+shape = SubResource("BoxShape3D_44tua")
+
+[node name="Wall5" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1791823799]
+transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, 401.25, 0.55, 434.25)
+shape = SubResource("BoxShape3D_r3aj0")
+
+[node name="Wall6" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1801952241]
+transform = Transform3D(0.6804511, 0, 0.7327935, 0, 1, 0, -0.7327935, 0, 0.6804511, 403.5, 0.55, 418)
+shape = SubResource("BoxShape3D_e4678")
+
+[node name="Wall7" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1987470690]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 407, 0.55, 436)
+shape = SubResource("BoxShape3D_j6pf4")
+
+[node name="Wall8" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1637161682]
+transform = Transform3D(0.6804511, 0, 0.7327935, 0, 1, 0, -0.7327935, 0, 0.6804511, 407.833, 0.55, 413.333)
+shape = SubResource("BoxShape3D_3qk2q")
+
+[node name="Wall9" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=752970058]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 412.5, 0.55, 408.5)
+shape = SubResource("BoxShape3D_rol0w")
+
+[node name="Wall10" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=59284837]
+transform = Transform3D(-0.97717637, 0, -0.21242966, 0, 1, 0, 0.21242966, 0, -0.97717637, 414.833, 0.55, 435.167)
+shape = SubResource("BoxShape3D_0d4a1")
+
+[node name="Wall11" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=585223259]
+transform = Transform3D(0.78086877, 0, 0.62469506, 0, 1, 0, -0.62469506, 0, 0.78086877, 417.5, 0.55, 404)
+shape = SubResource("BoxShape3D_hbofg")
+
+[node name="Wall12" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=604669377]
+transform = Transform3D(0.8944272, 0, 0.4472136, 0, 1, 0, -0.4472136, 0, 0.8944272, 421, 0.55, 401.5)
+shape = SubResource("BoxShape3D_j2jlg")
+
+[node name="Wall13" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=936495018]
+transform = Transform3D(-0.97717637, 0, -0.21242966, 0, 1, 0, 0.21242966, 0, -0.97717637, 422.5, 0.55, 433.5)
+shape = SubResource("BoxShape3D_tamd7")
+
+[node name="Wall14" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=980537365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 425, 0.55, 401)
+shape = SubResource("BoxShape3D_goq4k")
+
+[node name="Wall15" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=438526177]
+transform = Transform3D(0.8, 0, -0.6, 0, 1, 0, 0.6, 0, 0.8, 430, 0.55, 402.5)
+shape = SubResource("BoxShape3D_ut4nw")
+
+[node name="Wall16" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1171716417]
+transform = Transform3D(-0.97717637, 0, -0.21242966, 0, 1, 0, 0.21242966, 0, -0.97717637, 430.167, 0.55, 431.833)
+shape = SubResource("BoxShape3D_j6wvn")
+
+[node name="Wall17" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=636501520]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 434, 0.55, 406)
+shape = SubResource("BoxShape3D_itebj")
+
+[node name="Wall18" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=773740915]
+transform = Transform3D(-0.9486833, 0, -0.31622776, 0, 1, 0, 0.31622776, 0, -0.9486833, 437, 0.55, 430)
+shape = SubResource("BoxShape3D_lsh0m")
+
+[node name="Wall19" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=357550740]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 438, 0.55, 410)
+shape = SubResource("BoxShape3D_fhvw6")
+
+[node name="Wall20" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=848755815]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 441.5, 0.55, 427.5)
+shape = SubResource("BoxShape3D_3oigc")
+
+[node name="Wall21" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1217413684]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 442, 0.55, 414)
+shape = SubResource("BoxShape3D_rrdd2")
+
+[node name="Wall22" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1476190245]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 444.5, 0.55, 424.5)
+shape = SubResource("BoxShape3D_ul3jy")
+
+[node name="Wall23" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=1430839520]
+transform = Transform3D(0.44721356, 0, -0.89442724, 0, 1, 0, 0.89442724, 0, 0.44721356, 445, 0.55, 418)
+shape = SubResource("BoxShape3D_vjhj8")
+
+[node name="Wall24" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=178254143]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 446, 0.55, 421.5)
+shape = SubResource("BoxShape3D_jgbt5")
