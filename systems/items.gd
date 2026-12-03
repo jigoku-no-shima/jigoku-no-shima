@@ -23,6 +23,7 @@ const _ITEMS: Array = [
 	preload("res://systems/items/data/boss_trophy.tres"),
 	preload("res://systems/items/data/gate_seal.tres"),
 	preload("res://systems/items/data/smithing_cube.tres"),
+	preload("res://systems/items/data/frog_hat.tres"),
 	preload("res://systems/items/data/tree_sap.tres"),
 	preload("res://systems/items/data/baby_doll.tres"),
 	preload("res://systems/items/data/rice_ball.tres"),

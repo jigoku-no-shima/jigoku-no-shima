@@ -13,7 +13,6 @@ unlocked_by_mission = &"lost_kairi"
 script = ExtResource("1_entry")
 item_id = &"axe"
 price = 90
-limit = 1
 unlocked_by_mission = &"lost_kairi"
 
 [sub_resource type="Resource" id="Resource_sell_shield"]
@@ -52,6 +51,18 @@ item_id = &"stew"
 price = 20
 unlocked_by_mission = &"splinter"
 
+[sub_resource type="Resource" id="Resource_sell_monk_hood"]
+script = ExtResource("1_entry")
+item_id = &"monk_hood"
+price = 60
+unlocked_by_mission = &"splinter"
+
+[sub_resource type="Resource" id="Resource_sell_frog_hat"]
+script = ExtResource("1_entry")
+item_id = &"frog_hat"
+price = 120
+unlocked_by_mission = &"splinter"
+
 [sub_resource type="Resource" id="Resource_buy_gaki_tooth"]
 script = ExtResource("1_entry")
 item_id = &"gaki_tooth"
@@ -70,6 +81,6 @@ price = 100
 [resource]
 script = ExtResource("2_stock")
 id = &"island_merchants"
-sells = Array[ExtResource("1_entry")]([SubResource("Resource_sell_sword"), SubResource("Resource_sell_axe"), SubResource("Resource_sell_shield"), SubResource("Resource_sell_rice_ball"), SubResource("Resource_sell_oni_club"), SubResource("Resource_sell_oni_mask"), SubResource("Resource_sell_travel_boots"), SubResource("Resource_sell_stew")])
+sells = Array[ExtResource("1_entry")]([SubResource("Resource_sell_sword"), SubResource("Resource_sell_axe"), SubResource("Resource_sell_shield"), SubResource("Resource_sell_rice_ball"), SubResource("Resource_sell_oni_club"), SubResource("Resource_sell_oni_mask"), SubResource("Resource_sell_travel_boots"), SubResource("Resource_sell_stew"), SubResource("Resource_sell_monk_hood"), SubResource("Resource_sell_frog_hat")])
 buys = Array[ExtResource("1_entry")]([SubResource("Resource_buy_gaki_tooth"), SubResource("Resource_buy_akaname_tongue"), SubResource("Resource_buy_boss_trophy")])
 sell_list_held_only = true

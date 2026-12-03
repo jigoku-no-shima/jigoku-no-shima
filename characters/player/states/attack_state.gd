@@ -42,7 +42,7 @@ func physics_update(delta: float) -> void:
 		_hit_ended = true
 		actor.hitbox.deactivate()
 
-	if _time_left <= actor.combo_window and _queued and not actor.holds_food() and not actor.is_holding() and actor.stats.try_spend_stamina(actor.attack_stamina_cost):
+	if _time_left <= actor.combo_window and _queued and not actor.holds_food() and not actor.is_holding() and actor.stats.try_spend_stamina(actor.swing_stamina_cost()):
 		_start_swing()
 	elif _time_left <= 0.0:
 		state_machine.change_state(&"Idle")

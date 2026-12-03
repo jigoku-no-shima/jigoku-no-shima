@@ -211,6 +211,11 @@ func equip(id: StringName) -> void:
 	else:
 		equipment.equip(item)
 
+## Put away whatever the hands hold, leaving worn gear like hats and armor on
+func free_hands() -> void:
+	for slot: StringName in [&"right_hand", &"left_hand", &"both_hands"]:
+		equipment.unequip(slot)
+
 ## Empty both hands
 func unequip() -> void:
 	equipment.unequip_all()
@@ -323,7 +328,8 @@ func is_holding() -> bool:
 func pick_up(item: CarryItem) -> bool:
 	if is_holding() or item == null or item.is_held:
 		return false
-	unequip()
+	# Carrying takes both hands, so put away what they hold. Worn gear stays on
+	free_hands()
 	held_item = item
 	item.pick_up(self, _hold_point)
 	held_item_changed.emit(held_item)
@@ -510,6 +516,13 @@ func _on_hit_landed(direction: Vector3, killed: bool) -> void:
 		slash_effect.play_hit(killed)
 	else:
 		slash_effect.play_punch_hit(killed)
+
+## Stamina one swing costs: the weapon's own cost when it has one, else attack_stamina_cost
+func swing_stamina_cost() -> float:
+	for item in equipment.equipped_items():
+		if item != null and item.category == ItemData.Category.WEAPON and item.attack_stamina_cost >= 0.0:
+			return item.attack_stamina_cost
+	return attack_stamina_cost
 
 func is_armed() -> bool:
 	for item in equipment.equipped_items():

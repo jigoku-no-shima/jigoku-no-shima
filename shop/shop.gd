@@ -318,14 +318,15 @@ func _show_info() -> void:
 	var at := row.get_global_rect()
 	_info.show_item(_entries()[i]["item"], Rect2(panel.position.x, at.position.y, panel.size.x, at.size.y))
 
-## Draw buy row: copies left, dim price if short. SOLD OUT once gone
+## Draw buy row: copies left, dim price if short. SOLD OUT once gone, OWNED for gear the player has
 func _draw_buy_row(row: Button, entry: Dictionary) -> void:
 	var left := _left(_sold, entry)
+	var one_time := _is_one_time(entry["item"])
 	var meta := _label_of(row, "Meta")
 	meta.text = "%d left" % left
-	meta.visible = left > 0
+	meta.visible = left > 0 and not one_time
 	_label_of(row, "Tag").visible = false
-	_draw_name_and_price(row, entry, left == 0, "SOLD OUT")
+	_draw_name_and_price(row, entry, left == 0, "OWNED" if one_time else "SOLD OUT")
 	if left != 0 and not Money.can_afford(entry["price"]):
 		_label_of(row, "Amount").modulate.a = SHORT_ALPHA
 		_coin_of(row).modulate = Color(1, 1, 1, SHORT_ALPHA)
@@ -435,7 +436,7 @@ func _buy(entry: Dictionary, amount: int) -> bool:
 		Money.add(cost)
 		push_error("Shop: could not add %s after taking the money, refunded" % item.id)
 		return false
-	if entry["limit"] > 0:
+	if entry["limit"] > 0 or _is_one_time(item):
 		_count(_sold, item.id, amount)
 	return true
 
@@ -480,14 +481,23 @@ func _can_sell(entry: Dictionary, amount := 1) -> bool:
 		return false
 	return true
 
-## Count copies left before entry's limit. -1 if unlimited
+## Count copies left before entry's limit. -1 if unlimited.
+## Gear (weapons and armor) sells once, and not at all while the player already has it
 func _left(counts: Dictionary, entry: Dictionary) -> int:
+	var item: ItemData = entry["item"]
 	var limit: int = entry["limit"]
+	if counts == _sold and _is_one_time(item):
+		if Inventory.count(item.id) > 0:
+			return 0
+		limit = 1
 	if limit == 0:
 		return -1
-	var item: ItemData = entry["item"]
 	var traded: int = counts.get(_stock.id, {}).get(item.id, 0)
 	return maxi(0, limit - traded)
+
+## Weapons and armor: bought once, then the row greys out as OWNED
+func _is_one_time(item: ItemData) -> bool:
+	return item is EquipmentData and item.category != ItemData.Category.CONSUMABLE
 
 ## Count amount traded of id under open stock
 func _count(counts: Dictionary, id: StringName, amount: int) -> void:

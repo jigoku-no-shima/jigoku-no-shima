@@ -16,7 +16,7 @@ func physics_update(delta: float) -> void:
 		state_machine.change_state(&"Block")
 	elif Input.is_action_just_pressed("attack") and actor.holds_food():
 		actor.eat_held()
-	elif Input.is_action_just_pressed("attack") and not actor.is_holding() and actor.stats.try_spend_stamina(actor.attack_stamina_cost):
+	elif Input.is_action_just_pressed("attack") and not actor.is_holding() and actor.stats.try_spend_stamina(actor.swing_stamina_cost()):
 		state_machine.change_state(&"Attack")
 	elif actor.get_move_direction() != Vector3.ZERO:
 		state_machine.change_state(&"Walk")
