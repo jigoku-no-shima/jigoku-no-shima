@@ -23,6 +23,7 @@ var _base_top: Color
 var _base_horizon: Color
 var _base_ground: Color
 var _weight := 0.0
+var _written := -1.0
 
 
 func _ready() -> void:
@@ -52,6 +53,9 @@ func _process(delta: float) -> void:
 	_copy.ambient_light_sky_contribution = _original.ambient_light_sky_contribution
 	_copy.fog_light_energy = _original.background_energy_multiplier
 	var eased := smoothstep(0.0, 1.0, _weight)
+	if eased == _written:
+		return
+	_written = eased
 	_sky.sky_top_color = _base_top.lerp(sky_top, eased)
 	_sky.sky_horizon_color = _base_horizon.lerp(sky_horizon, eased)
 	_sky.ground_horizon_color = _base_ground.lerp(sky_horizon, eased)
@@ -122,6 +126,7 @@ func _swap_in() -> bool:
 	_copy.fog_light_color = fog_color
 	_copy.fog_density = 0.0
 	_copy.fog_sky_affect = 0.0
+	_written = -1.0
 	return true
 
 
