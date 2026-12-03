@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_give"]
+script = ExtResource("2_step")
+target = &"cedar"
+text = "Give Cedar the Tree Sap"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_defeat"]
+script = ExtResource("2_step")
+kind = 5
+target = &"cedar"
+text = "Defeat Cedar"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"sticky_situation"
+title = "Sticky Situation"
+description = "The farmer gave me this peace offering. I should give it to Cedar in the forest. I hope this helps..."
+start_text = "Go into the forest and give Cedar Tree Sap as a peace offering"
+start_notice = "Obtained 1 Tree Sap"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_give"), SubResource("Resource_defeat")])
+complete_text = "Cedar has been defeated. The forest is finally quiet."
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

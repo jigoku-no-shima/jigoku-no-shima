@@ -5,7 +5,8 @@ signal changed
 const _MISSIONS: Array = [
 	preload("res://systems/missions/lost_himeko.tres"),
 	preload("res://systems/missions/where_am_i.tres"),
-	preload("res://systems/missions/lost_kairi.tres")
+	preload("res://systems/missions/lost_kairi.tres"),
+	preload("res://systems/missions/sticky_situation.tres")
 ]
 
 const FIRST_MISSION := &"where_am_i"
@@ -76,6 +77,10 @@ func reached(area_id: StringName) -> void:
 
 func picked_up(item_id: StringName) -> void:
 	_step_done(MissionStep.Kind.PICK_UP, item_id)
+
+## An enemy with this id was beaten
+func defeated(enemy_id: StringName) -> void:
+	_step_done(MissionStep.Kind.DEFEAT, enemy_id)
 
 func escorting(npc_id: StringName) -> bool:
 	for id in active():
@@ -175,6 +180,9 @@ func _finish(id: StringName) -> void:
 			text += "\n\nReceived: %s" % Items.get_item(mission.reward_item).display_name
 		else:
 			text += "\n\nYour bag is full, so you couldn't take the %s." % Items.get_item(mission.reward_item).display_name
+	if mission.reward_money > 0:
+		Money.add(mission.reward_money)
+		text += "\n\nReceived: %d coins" % mission.reward_money
 	_popups.append({"speaker": "Mission Complete", "text": text})
 	changed.emit()
 	if mission.next_mission != &"":

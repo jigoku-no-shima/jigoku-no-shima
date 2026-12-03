@@ -44,7 +44,8 @@ func _on_held_item_changed(item: CarryItem) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body == player:
 		return
-	if not (body is NPC or body is CarryItem):
+	# NPCs, carry items, and anything else that can talk, such as a boss you can speak to
+	if not (body is NPC or body is CarryItem or body.has_method(&"start_dialogue")):
 		return
 	if body in _nearby:
 		return
@@ -75,7 +76,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if target is CarryItem:
 			player.pick_up(target)
-		elif target is NPC:
+		elif target.has_method(&"start_dialogue"):
 			hide_prompt_now()
 			target.start_dialogue(player)
 
@@ -150,7 +151,7 @@ func _closest_interactable() -> Node3D:
 	for node in _nearby:
 		if node is CarryItem and holding:
 			continue
-		if node is NPC and not (node as NPC).is_interactable():
+		if node.has_method(&"is_interactable") and not node.is_interactable():
 			continue
 		var distance: float = player.global_position.distance_squared_to(node.global_position)
 		if distance < best_distance:

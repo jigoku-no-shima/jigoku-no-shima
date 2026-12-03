@@ -1,7 +1,7 @@
 class_name MissionStep
 extends Resource
 
-enum Kind { TALK, GO_TO, PICK_UP, GIVE, ESCORT }
+enum Kind { TALK, GO_TO, PICK_UP, GIVE, ESCORT, DEFEAT }
 
 @export var kind: Kind = Kind.TALK
 @export var target: StringName = &""

@@ -9,7 +9,7 @@ height = 0.97
 
 [node name="Kazuo" unique_id=1377888347 instance=ExtResource("1_villager")]
 display_name = "Kazuo"
-prompt = "Thank you for bringing our Kairi home. You're always welcome here."
+prompt = "Im sure you saw Cedar on the way to find Kairi... I know this all doesn't make sense right now but talk to our Farmer he'll help you understand. Im sorry you arrived like this but in time you'll understand"
 npc_id = &"kazuo"
 gives_mission = &"lost_kairi"
 mission_offer = "Please we cant find our daughter. If you see her please give her this to know she can trust you. Its her favorite doll that she only gives us to take care of"

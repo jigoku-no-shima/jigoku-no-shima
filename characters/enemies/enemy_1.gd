@@ -46,6 +46,8 @@ extends CharacterBody3D
 @export var eye_height: float = 1.0
 @export var ledge_drop: float = 6.0
 @export var ledge_look_ahead: float = 0.8
+## Heal to full after walking back home
+@export var heal_on_return: bool = true
 
 const LERP_VAL := 0.15
 const PERCH_REACH := 1.0

@@ -5,6 +5,8 @@ signal hit_landed(direction: Vector3, killed: bool)
 signal hit_parried(by: HurtboxComponent)
 
 @export var stats: StatsComponent
+## Damage per hit. Below 0 uses the owner's attack power, so attacks can each hit for their own amount
+@export var damage_override: float = -1.0
 
 var _targets_hit: Array[HurtboxComponent] = []
 
@@ -27,7 +29,8 @@ func _on_area_entered(area: Area3D) -> void:
 		if area.stats == stats:
 			return
 		_targets_hit.append(area)
-		var was_parried: bool = area.take_hit(stats.get_stat(StatNames.ATTACK_POWER), global_position)
+		var damage := damage_override if damage_override >= 0.0 else stats.get_stat(StatNames.ATTACK_POWER)
+		var was_parried: bool = area.take_hit(damage, global_position)
 		if was_parried:
 			hit_parried.emit(area)
 			return

@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_enemy"]
+[ext_resource type="Script" path="res://characters/enemies/cedar/cedar.gd" id="2_script"]
+[ext_resource type="Resource" path="res://characters/enemies/cedar/cedar_stats.tres" id="3_stats"]
+[ext_resource type="Script" path="res://characters/enemies/cedar/cedar_chase_state.gd" id="4_chase"]
+[ext_resource type="Script" path="res://characters/enemies/cedar/cedar_attack_state.gd" id="5_attack"]
+[ext_resource type="PackedScene" uid="uid://bbtpcugwbo2no" path="res://assets/forest/cedar_spirit.glb" id="6_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.9
+height = 4.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 1.2
+height = 5.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+size = Vector3(4, 3.5, 3)
+
+[node name="CedarSpirit" unique_id=1016592724 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_enemy")]
+script = ExtResource("2_script")
+scratch_damage = 30.0
+stomp_unlock_health = 50.0
+stomp_damage = 20.0
+stomp_radius = 8.0
+stomp_duration = 2.42
+stomp_impact_time = 1.65
+upper_unlock_health = 40.0
+upper_damage = 60.0
+regen_delay = 60.0
+regen_amount = 2.0
+regen_interval = 5.0
+scratch_duration = 2.5
+scratch_hit_start = 1.05
+scratch_hit_end = 1.4
+upper_duration = 2.92
+upper_hit_start = 1.6
+upper_hit_end = 1.85
+aggro_range = 25.0
+attack_range = 3.5
+attack_cooldown = 0.8
+hurt_duration = 0.0
+anim_player = NodePath("Model/AnimationPlayer")
+stun_duration = 2.0
+walk_anim = &"run"
+death_anim = &"death"
+knockback_force = 0.0
+death_pop_delay = 3.0
+coin_reward = 50
+leash_distance = 9999.0
+return_timeout = 600.0
+eye_height = 3.0
+heal_on_return = false
+collision_layer = 9
+
+[node name="character2" parent="." index="0" unique_id=1185948977]
+visible = false
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1218916784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="StatsComponent" parent="." index="2" unique_id=1682929582]
+base_stats = ExtResource("3_stats")
+
+[node name="CollisionShape3D" parent="HurtboxComponent" index="0" unique_id=30144347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="CollisionShape3D" parent="HitboxComponent" index="0" unique_id=1068735055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -2.2)
+shape = SubResource("BoxShape3D_hit")
+
+[node name="Chase" parent="StateMachine" index="1" unique_id=2144682807]
+script = ExtResource("4_chase")
+
+[node name="Attack" parent="StateMachine" index="2" unique_id=227016472]
+script = ExtResource("5_attack")
+
+[node name="Model" parent="." unique_id=1026351240 instance=ExtResource("6_model")]
+transform = Transform3D(-2, 0, -1.7484555e-07, 0, 2, 0, 1.7484555e-07, 0, -2, 0, 0, 0)

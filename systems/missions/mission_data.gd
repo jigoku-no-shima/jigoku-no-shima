@@ -16,4 +16,6 @@ extends Resource
 @export_multiline var complete_text: String = ""
 
 @export var reward_item: StringName = &""
+## Coins paid when the mission is complete
+@export var reward_money: int = 0
 @export var next_mission: StringName = &""

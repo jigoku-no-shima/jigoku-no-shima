@@ -91,7 +91,7 @@ func _process(delta: float) -> void:
 		_tick(delta)
 	var hidden := paused or Dialogue.active or _player == null or not _player.camera.current
 	_find_shown(hidden)
-	_boss_bar.visible = not hidden and _in_boss_room and is_instance_valid(_boss)
+	_boss_bar.visible = not hidden and _in_boss_room and is_instance_valid(_boss) and _boss_is_fighting()
 	_bars.queue_redraw()
 	_boss_fill.queue_redraw()
 
@@ -161,3 +161,7 @@ func _can_see(enemy: Enemy, point: Vector3) -> bool:
 	var exclude: Array[RID] = [_player.get_rid(), enemy.get_rid()]
 	var query := PhysicsRayQueryParameters3D.create(_player.camera.global_position, point, SIGHT_MASK, exclude)
 	return _player.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+## Bosses that sleep until woken, like Cedar, only show their bar once awake
+func _boss_is_fighting() -> bool:
+	return not _boss.has_method(&"is_awake") or _boss.is_awake()

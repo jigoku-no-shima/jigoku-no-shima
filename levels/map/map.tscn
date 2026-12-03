@@ -82,7 +82,7 @@
 [ext_resource type="PackedScene" uid="uid://d3wcb0kedwcav" path="res://assets/npcs/yohei.tscn" id="71_kiel4"]
 [ext_resource type="PackedScene" path="res://characters/npcs/kazuo.tscn" id="72_pyqm6"]
 [ext_resource type="PackedScene" path="res://characters/npcs/hisako.tscn" id="73_pj7vt"]
-[ext_resource type="PackedScene" uid="uid://dnjhkygirol8e" path="res://assets/npcs/farmer.tscn" id="74_h3apk"]
+[ext_resource type="PackedScene" path="res://characters/npcs/farmer.tscn" id="74_h3apk"]
 [ext_resource type="PackedScene" uid="uid://bjatsvs7ln42w" path="res://assets/forest/bamboo_a.tscn" id="75_b0cqu"]
 [ext_resource type="PackedScene" uid="uid://ep75im2ot3v0" path="res://assets/forest/bamboo_b.tscn" id="76_nl6n3"]
 [ext_resource type="PackedScene" uid="uid://cxr3aonebhgdj" path="res://assets/forest/mossy_rock_small.tscn" id="77_exky7"]
@@ -92,7 +92,7 @@
 [ext_resource type="PackedScene" uid="uid://bid80wbl2xr4i" path="res://assets/forest/stump_b.tscn" id="81_jh0ce"]
 [ext_resource type="PackedScene" uid="uid://dh1kuvd73ldv5" path="res://assets/forest/stump_a.tscn" id="82_xuryd"]
 [ext_resource type="PackedScene" uid="uid://3o484v7hik4h" path="res://assets/route/jizo_shrine.tscn" id="83_avms4"]
-[ext_resource type="PackedScene" uid="uid://bdgv25kx3w5o8" path="res://assets/forest/cedar_spirit.tscn" id="84_veysn"]
+[ext_resource type="PackedScene" path="res://characters/enemies/cedar/cedar.tscn" id="84_veysn"]
 [ext_resource type="PackedScene" uid="uid://botuhdfj0xj3q" path="res://assets/forest/thorn_brush_c.tscn" id="85_y0xto"]
 [ext_resource type="PackedScene" uid="uid://3y0c6qldt44k" path="res://assets/forest/thorn_brush_a.tscn" id="86_nmb00"]
 [ext_resource type="PackedScene" uid="uid://yiuqqxhyjy1x" path="res://assets/forest/thorn_brush_b.tscn" id="87_2wvur"]
@@ -449,6 +449,9 @@ size = Vector3(16, 8, 16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_village_music"]
 size = Vector3(180, 60, 81)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cedar_arena"]
+size = Vector3(175, 80, 240)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_forest_music"]
 size = Vector3(175, 80, 240)
@@ -4501,8 +4504,9 @@ transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.989
 [node name="Lantern2" parent="Forest/Shrine" unique_id=652499366 instance=ExtResource("40_3ro5w")]
 transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.9896277, 137.974, 12.93, 311.714)
 
-[node name="CedarSpirit" parent="Forest" unique_id=1016592724 instance=ExtResource("84_veysn")]
+[node name="CedarSpirit" parent="Forest" unique_id=1016592724 node_paths=PackedStringArray("arena") instance=ExtResource("84_veysn")]
 transform = Transform3D(0.7878871, 0, -0.61581975, 0, 1, 0, 0.61581975, 0, 0.7878871, 133.6, 14.013937, 239.6)
+arena = NodePath("../../BossTriggerRoom")
 
 [node name="Kairi" parent="Forest" unique_id=2145930246 node_paths=PackedStringArray("rescued_spot") instance=ExtResource("91_kairi")]
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 87, 22.65, 176)
@@ -4576,3 +4580,9 @@ script = ExtResource("99_ocean")
 terrain = NodePath("../Terrain3D")
 sea = NodePath("../Sea")
 sound = ExtResource("100_ocean_wav")
+
+[node name="BossTriggerRoom" type="Area3D" parent="."]
+
+[node name="Box" type="CollisionShape3D" parent="BossTriggerRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 15, 243.5)
+shape = SubResource("BoxShape3D_cedar_arena")

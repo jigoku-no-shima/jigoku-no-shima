@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
+[ext_resource type="PackedScene" uid="uid://djcf33bpddyhx" path="res://assets/npcs/farmer.glb" id="2_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.2
+height = 1.04
+
+[node name="Farmer" unique_id=682298468 instance=ExtResource("1_villager")]
+display_name = "Farmer"
+prompt = "Its about to be Harvest time. I need to get back to work"
+npc_id = &"farmer"
+gives_mission = &"sticky_situation"
+mission_offer = "Cedar has been causing chaos in the forest. We have asked for peace since I was a child, so I offer him this last offering. Give him this tree sap and ask him to please leave."
+mission_offer_reply = "okay"
+offer_requires_mission = &"lost_kairi"
+offer_locked_line = "Its about to be Harvest time. I need to get back to work"
+
+[node name="character2" parent="." index="0" unique_id=1849521488]
+visible = false
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=556357310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="DialogueCamera" parent="." index="2" unique_id=359704123]
+transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.773957, -0.0882395, 0.62706, -1.05, 1.15, 1.15)
+
+[node name="Model" parent="." unique_id=1558214806 instance=ExtResource("2_model")]
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=953715554]
+autoplay = &"idle"
+
+[editable path="Model"]

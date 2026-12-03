@@ -17,5 +17,6 @@ func physics_update(delta: float) -> void:
 	if arrived or _time_left <= 0.0:
 		if not arrived:
 			actor.home_position = actor.global_position
-		actor.stats.heal(actor.stats.get_stat(StatNames.MAX_HEALTH))
+		if actor.heal_on_return:
+			actor.stats.heal(actor.stats.get_stat(StatNames.MAX_HEALTH))
 		state_machine.change_state(&"Idle")

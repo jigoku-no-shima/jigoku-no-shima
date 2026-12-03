@@ -34,4 +34,5 @@ start_notice = "Obtained 1 Baby Doll"
 start_items = Array[StringName]([&"torch"])
 steps = Array[ExtResource("2_step")]([SubResource("Resource_find"), SubResource("Resource_escort"), SubResource("Resource_return")])
 complete_text = "You brought Kairi home safely. Kazuo and Hisako won't forget this."
+reward_money = 200
 metadata/_custom_type_script = "uid://bjses15ylb1ik"
