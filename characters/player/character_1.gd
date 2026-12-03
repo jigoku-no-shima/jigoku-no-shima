@@ -18,7 +18,8 @@ signal eat_refused(reason: String)
 @onready var slash_effect: SlashEffect = $Armature/SlashEffect
 @onready var lock_on: LockOnComponent = $LockOnComponent
 
-@export var run_multiplier: float = 2.17
+## Run speed is walk speed times this. Was 2.17 (6.51 m/s) before 2026-12-03; tripled to 6.51 (19.53 m/s)
+@export var run_multiplier: float = 6.51
 @export var death_linger: float = 2.0
 @export var respawn_point: Node3D
 @export var attack_stamina_cost: float = 10.0
