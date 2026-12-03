@@ -108,7 +108,9 @@ func _update_prompt() -> void:
 	if target is CarryItem:
 		lines.append(pickup_prompt.format(talk_key) % target.display_name)
 	elif target != null:
-		lines.append(prompt_text.format(talk_key))
+		# Things like shrines can ask for their own wording, such as "Press T to pray"
+		var custom: String = target.get(&"interact_prompt") if &"interact_prompt" in target else ""
+		lines.append((custom if custom != "" else prompt_text).format(talk_key))
 
 	if player.is_holding():
 		var item_name := player.held_item.display_name

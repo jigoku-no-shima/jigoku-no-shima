@@ -109,6 +109,7 @@
 [ext_resource type="AudioStream" uid="uid://rbukdttmtwew" path="res://assets/music/foggyBranches.mp3" id="98_foggy"]
 [ext_resource type="Script" uid="uid://ch045nx4k3crg" path="res://levels/map/ocean_ambience.gd" id="99_ocean"]
 [ext_resource type="Script" path="res://levels/map/thorn_wall.gd" id="101_thornwall"]
+[ext_resource type="Script" path="res://levels/map/shrine_checkpoint.gd" id="102_shrine"]
 [ext_resource type="AudioStream" uid="uid://fipfthlco5ci" path="res://assets/sfx/world/ocean1.wav" id="100_ocean_wav"]
 
 [sub_resource type="Gradient" id="Gradient_6jrsx"]
@@ -883,6 +884,8 @@ transform = Transform3D(-0.31622776, 0, 0.9486833, 0, 1, 0, -0.9486833, 0, -0.31
 
 [node name="Shrine" parent="Pass/Camp" unique_id=283044565 instance=ExtResource("83_avms4")]
 transform = Transform3D(-0.8050558, 0, 0.59319913, 0, 1, 0, -0.59319913, 0, -0.8050558, 311, 22.192146, 324.5)
+collision_layer = 9
+script = ExtResource("102_shrine")
 
 [node name="Signpost" parent="Pass/Camp" unique_id=1672169448 instance=ExtResource("26_nmb00")]
 transform = Transform3D(0.66162163, 0, -0.7498378, 0, 1, 0, 0.7498378, 0, 0.66162163, 337.5, 24.761923, 306.5)
@@ -1881,6 +1884,9 @@ transform = Transform3D(-0.13208331, 0, 0.9912386, 0, 1, 0, -0.9912386, 0, -0.13
 
 [node name="VillageShrine" parent="Village/Shrine" unique_id=342694463 instance=ExtResource("38_ie7b5")]
 transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, 217.5, 4.592, 357.3)
+collision_layer = 9
+script = ExtResource("102_shrine")
+respawn_offset = Vector3(0, 0.8, 2.8)
 
 [node name="Lantern1" parent="Village/Shrine" unique_id=931927048 instance=ExtResource("40_3ro5w")]
 transform = Transform3D(0.1391731, 0, 0.99026805, 0, 1, 0, -0.99026805, 0, 0.1391731, 214.591, 4.588, 359.315)
@@ -4504,6 +4510,8 @@ transform = Transform3D(0.18180965, 0.001048071, -0.9426261, -0.21847232, 0.9339
 
 [node name="JizoShrine" parent="Forest/Shrine" unique_id=1433145299 instance=ExtResource("83_avms4")]
 transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.9896277, 136.6, 12.93, 310.6)
+collision_layer = 9
+script = ExtResource("102_shrine")
 
 [node name="Lantern1" parent="Forest/Shrine" unique_id=1890454452 instance=ExtResource("40_3ro5w")]
 transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.9896277, 135.599, 12.9186, 312.059)

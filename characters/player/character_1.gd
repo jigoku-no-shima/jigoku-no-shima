@@ -61,6 +61,9 @@ const EAT_COOLDOWN := 0.5
 
 var _spawn_position: Vector3
 var _spawn_facing: Vector3
+# Last shrine prayed at. Respawns go here once set
+var _checkpoint: Vector3
+var _has_checkpoint: bool = false
 var is_talking: bool = false
 var held_item: CarryItem = null
 var _hold_point: Node3D
@@ -260,11 +263,14 @@ func save_state() -> Dictionary:
 		"facing": [armature.rotation.y, spring_arm_pivot.rotation.y, spring_arm.rotation.x],
 		"health": health,
 		"stamina": stamina,
+		"checkpoint": [_checkpoint.x, _checkpoint.y, _checkpoint.z] if _has_checkpoint else null,
 	}
 
 ## Re-equip saved items still in bag, then restore position, facing, and bars
 func load_state(data: Dictionary) -> void:
 	equipment.unequip_all()
+	_has_checkpoint = data.get("checkpoint") is Array
+	_checkpoint = _saved_vector(data, "checkpoint", Vector3.ZERO) if _has_checkpoint else Vector3.ZERO
 	for saved in data.get("equipped", []):
 		var id := StringName(str(saved))
 		# Inventory registers first, so inventory is loaded by now
@@ -464,7 +470,14 @@ func respawn() -> void:
 	stats.restore_stamina(stats.get_stat(StatNames.MAX_STAMINA))
 	print("%s respawned" % name)
 
+## Respawn here after dying, like a shrine the player prayed at
+func set_checkpoint(spot: Vector3) -> void:
+	_checkpoint = spot
+	_has_checkpoint = true
+
 func _respawn_position() -> Vector3:
+	if _has_checkpoint:
+		return _checkpoint
 	return respawn_point.global_position if respawn_point != null else _spawn_position
 
 func _on_hit_received(damage: float) -> void:

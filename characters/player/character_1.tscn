@@ -127,7 +127,7 @@ size = Vector3(0.8, 1, 0.9)
 
 [node name="character1" unique_id=1738031119 groups=["player"] instance=ExtResource("1_ui45g")]
 script = ExtResource("2_f06a8")
-run_stamina_per_second = 3.0
+run_stamina_per_second = 1.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=1357302566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4880371, 0)
