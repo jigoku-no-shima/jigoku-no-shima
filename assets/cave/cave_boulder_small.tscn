@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dfoyv7ovsn5se"]
+
+[ext_resource type="PackedScene" uid="uid://1w5yjjrh1ro1" path="res://assets/cave/cave_boulder_small.glb" id="1_ya7ah"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4cio8"]
+radius = 0.2
+
+[node name="CaveBoulderSmall" type="StaticBody3D" unique_id=1414453154]
+
+[node name="Model" parent="." unique_id=1783890084 instance=ExtResource("1_ya7ah")]
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=957428717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.08, 0.03)
+shape = SubResource("SphereShape3D_4cio8")

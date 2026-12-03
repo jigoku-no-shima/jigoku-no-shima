@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://djnhor2smpo47"]
+
+[ext_resource type="PackedScene" uid="uid://y4o7edtpcn22" path="res://assets/cave/hanging_cage.glb" id="1_f201f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hf87y"]
+size = Vector3(1.1, 1.45, 1.1)
+
+[node name="HangingCage" type="StaticBody3D" unique_id=1806191707]
+
+[node name="Model" parent="." unique_id=1866970448 instance=ExtResource("1_f201f")]
+
+[node name="Cage" type="CollisionShape3D" parent="." unique_id=708802995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.905, 0)
+shape = SubResource("BoxShape3D_hf87y")

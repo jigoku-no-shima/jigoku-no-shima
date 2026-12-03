@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c3fmuo134qev8"]
+
+[ext_resource type="PackedScene" uid="uid://jr2wiu0g03cs" path="res://assets/cave/cave_ceiling.glb" id="1_sabtt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bmoas"]
+size = Vector3(4, 0.7, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qq5mr"]
+size = Vector3(1.6, 0.94, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3se7k"]
+size = Vector3(1.6, 0.94, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ayaq"]
+size = Vector3(1.45, 1.05, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5l6n3"]
+size = Vector3(1.45, 1.05, 4.6)
+
+[node name="CaveCeiling" type="StaticBody3D" unique_id=890871944]
+
+[node name="Model" parent="." unique_id=265145361 instance=ExtResource("1_sabtt")]
+
+[node name="Centre" type="CollisionShape3D" parent="." unique_id=211695534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+shape = SubResource("BoxShape3D_bmoas")
+
+[node name="MiddleL" type="CollisionShape3D" parent="." unique_id=423334626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, -0.47, 0)
+shape = SubResource("BoxShape3D_qq5mr")
+
+[node name="MiddleR" type="CollisionShape3D" parent="." unique_id=956738982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -0.47, 0)
+shape = SubResource("BoxShape3D_3se7k")
+
+[node name="SideL" type="CollisionShape3D" parent="." unique_id=510217542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.325, -0.525, 0)
+shape = SubResource("BoxShape3D_1ayaq")
+
+[node name="SideR" type="CollisionShape3D" parent="." unique_id=608934721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.325, -0.525, 0)
+shape = SubResource("BoxShape3D_5l6n3")

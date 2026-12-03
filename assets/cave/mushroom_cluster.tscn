@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b5ting2t3geru"]
+
+[ext_resource type="Script" uid="uid://ci7lpkeewooba" path="res://assets/cave/cave_glow.gd" id="1_31mbr"]
+[ext_resource type="PackedScene" uid="uid://dwoobwd84tjhe" path="res://assets/cave/mushroom_cluster.glb" id="2_7m0xe"]
+
+[node name="MushroomCluster" type="Node3D" unique_id=1635849903]
+script = ExtResource("1_31mbr")
+glow_energy = 2.5
+
+[node name="Model" parent="." unique_id=1497515239 instance=ExtResource("2_7m0xe")]
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1913234491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+light_color = Color(0.408, 0.816, 0.847, 1)
+light_energy = 0.6
+omni_range = 2.5

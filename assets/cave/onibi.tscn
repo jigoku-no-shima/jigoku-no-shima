@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cvd3dsweu2nji"]
+
+[ext_resource type="PackedScene" uid="uid://dlgjr16htc6dg" path="res://assets/cave/onibi.glb" id="1_3ac44"]
+[ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="2_3fd1q"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_uli6t"]
+radius = 0.3
+
+[node name="Onibi" type="StaticBody3D" unique_id=1543900141]
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1791043527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+shape = SubResource("SphereShape3D_uli6t")
+
+[node name="Model" parent="." unique_id=253312644 instance=ExtResource("1_3ac44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1390947631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+light_color = Color(0.408, 0.816, 0.847, 1)
+omni_range = 3.0
+
+[node name="FlameSway" type="Node" parent="." unique_id=351583553 node_paths=PackedStringArray("flame", "light")]
+script = ExtResource("2_3fd1q")
+flame = NodePath("../Model")
+light = NodePath("../Light")
+sway_degrees = 6.0

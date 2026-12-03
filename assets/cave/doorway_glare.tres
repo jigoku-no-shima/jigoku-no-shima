@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b7cffqc53n0en"]
+
+[resource]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.98, 0.93, 1)
+disable_receive_shadows = true
+distance_fade_mode = 1
+distance_fade_min_distance = 6.0
+distance_fade_max_distance = 20.0

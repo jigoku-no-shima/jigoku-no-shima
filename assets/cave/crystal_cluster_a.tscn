@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dl1ptrgo8qkrw"]
+
+[ext_resource type="Script" uid="uid://ci7lpkeewooba" path="res://assets/cave/cave_glow.gd" id="1_7n5k1"]
+[ext_resource type="PackedScene" uid="uid://cfkw2bly0nhn4" path="res://assets/cave/crystal_cluster_a.glb" id="1_y4ggg"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7n5k1"]
+height = 0.65
+radius = 0.27
+
+[node name="CrystalClusterA" type="StaticBody3D" unique_id=882773309]
+script = ExtResource("1_7n5k1")
+glow_energy = 2.5
+
+[node name="Model" parent="." unique_id=1104719336 instance=ExtResource("1_y4ggg")]
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1860566943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0.275, 0)
+shape = SubResource("CylinderShape3D_7n5k1")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1146335946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(0.408, 0.816, 0.847, 1)
+light_energy = 0.7
+omni_range = 3.0

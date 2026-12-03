@@ -1,0 +1,17 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d1f82le5plhny"]
+
+[ext_resource type="AudioStream" uid="uid://cx86xudsiyd0s" path="res://assets/cave/cave_drip_1.wav" id="1_54wlk"]
+[ext_resource type="AudioStream" uid="uid://bswmac63t0g7n" path="res://assets/cave/cave_drip_2.wav" id="2_f34fr"]
+[ext_resource type="AudioStream" uid="uid://ynxtq4pmlef1" path="res://assets/cave/cave_drip_3.wav" id="3_rt384"]
+[ext_resource type="AudioStream" uid="uid://dvbml4y5ursn3" path="res://assets/cave/cave_drip_4.wav" id="4_e3w67"]
+[ext_resource type="AudioStream" uid="uid://bgtahm4bj3yxv" path="res://assets/cave/cave_drip_5.wav" id="5_ja4rv"]
+
+[resource]
+random_pitch = 1.12
+random_volume_offset_db = 3.0
+streams_count = 5
+stream_0/stream = ExtResource("1_54wlk")
+stream_1/stream = ExtResource("2_f34fr")
+stream_2/stream = ExtResource("3_rt384")
+stream_3/stream = ExtResource("4_e3w67")
+stream_4/stream = ExtResource("5_ja4rv")

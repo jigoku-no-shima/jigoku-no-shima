@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://big64vis0hl2k"]
+
+[ext_resource type="PackedScene" uid="uid://cl6pwpsp1xqta" path="res://assets/cave/cave_boulder_large.glb" id="1_5bwao"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jp6qb"]
+size = Vector3(2.9, 2.28, 2.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hyr8s"]
+size = Vector3(2.3, 0.47, 1.45)
+
+[node name="CaveBoulderLarge" type="StaticBody3D" unique_id=1586260645]
+
+[node name="Model" parent="." unique_id=1228645774 instance=ExtResource("1_5bwao")]
+
+[node name="Low" type="CollisionShape3D" parent="." unique_id=1343850275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.96, 0.01)
+shape = SubResource("BoxShape3D_jp6qb")
+
+[node name="Top" type="CollisionShape3D" parent="." unique_id=1603226643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 2.34, 0.06)
+shape = SubResource("BoxShape3D_hyr8s")

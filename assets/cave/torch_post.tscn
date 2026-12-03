@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://byarm3r3mjvd5"]
+
+[ext_resource type="PackedScene" uid="uid://b3pu4jwjluo2e" path="res://assets/cave/torch_post.glb" id="1_avcki"]
+[ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="2_brkjo"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_brkjo"]
+height = 1.65
+radius = 0.13
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_brq0r"]
+height = 0.17
+radius = 0.27
+
+[node name="TorchPost" type="StaticBody3D" unique_id=1215327142]
+
+[node name="Model" parent="." unique_id=2095771084 instance=ExtResource("1_avcki")]
+
+[node name="Post" type="CollisionShape3D" parent="." unique_id=24087425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("CylinderShape3D_brkjo")
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1382381508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+shape = SubResource("CylinderShape3D_brq0r")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1616605553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 1.5
+omni_range = 6.0
+omni_attenuation = 1.5
+
+[node name="FlameSway" type="Node" parent="." unique_id=1301516825 node_paths=PackedStringArray("flame", "light")]
+script = ExtResource("2_brkjo")
+flame = NodePath("../Model/torch_flame")
+light = NodePath("../Light")
+sway_degrees = 6.0

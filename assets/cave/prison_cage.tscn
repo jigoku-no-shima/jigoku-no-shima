@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bdwcdr2nwts5i"]
+
+[ext_resource type="PackedScene" uid="uid://bi1lbsprpsfeu" path="res://assets/cave/prison_cage.glb" id="1_cmjqw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xpi7i"]
+size = Vector3(3.04, 2.25, 2.05)
+
+[node name="PrisonCage" type="StaticBody3D" unique_id=1621340886]
+
+[node name="Model" parent="." unique_id=437980947 instance=ExtResource("1_cmjqw")]
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1560887209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, 0)
+shape = SubResource("BoxShape3D_xpi7i")

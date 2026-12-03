@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d4ernaxfw04o"]
+
+[ext_resource type="PackedScene" uid="uid://bu7fjj5iqewh3" path="res://assets/cave/cave_wall.glb" id="1_qm7ho"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qm7ho"]
+size = Vector3(4.6, 2.2, 0.58)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e72ae"]
+size = Vector3(4.6, 2.5, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0f3q"]
+size = Vector3(4.6, 2.58, 0.42)
+
+[node name="CaveWall" type="StaticBody3D" unique_id=1073703448]
+
+[node name="Model" parent="." unique_id=872608142 instance=ExtResource("1_qm7ho")]
+
+[node name="Low" type="CollisionShape3D" parent="." unique_id=1528700674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.29)
+shape = SubResource("BoxShape3D_qm7ho")
+
+[node name="Middle" type="CollisionShape3D" parent="." unique_id=1790799370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.15, 0.31)
+shape = SubResource("BoxShape3D_e72ae")
+
+[node name="Top" type="CollisionShape3D" parent="." unique_id=571682512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.69, 0.21)
+shape = SubResource("BoxShape3D_a0f3q")

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c052spi22mggf"]
+
+[ext_resource type="Texture2D" uid="uid://cvaqvdhpgpk13" path="res://assets/terrain/cave_stone.png" id="1_i5kit"]
+
+[resource]
+albedo_texture = ExtResource("1_i5kit")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
