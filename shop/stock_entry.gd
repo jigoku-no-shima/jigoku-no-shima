@@ -7,3 +7,5 @@ extends Resource
 @export var price: int = 0
 ## How many ever traded here. 0 for no limit
 @export var limit: int = 0
+## Hidden until this mission is done, so new areas add new stock. Empty is always shown
+@export var unlocked_by_mission: StringName = &""

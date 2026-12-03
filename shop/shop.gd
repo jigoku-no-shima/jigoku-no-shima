@@ -46,6 +46,8 @@ var _stock: ShopStock
 # Rows to buy from, then rows to sell to. Each has item, price, limit
 var _for_sale: Array[Dictionary] = []
 var _wanted: Array[Dictionary] = []
+# Every row this merchant buys. _wanted may be just the ones the player has
+var _all_wanted: Array[Dictionary] = []
 # Buy side shown, else sell side
 var _buying := true
 var _rows: Array[Button] = []
@@ -117,7 +119,8 @@ func open(stock: ShopStock, title: String, camera: Camera3D = null) -> void:
 		return
 	_stock = stock
 	_for_sale = for_sale
-	_wanted = wanted
+	_all_wanted = wanted
+	_wanted = _sellable_now()
 	_player = get_tree().get_first_node_in_group("player") as Player
 	_title.text = title
 	_switch.visible = not for_sale.is_empty() and not wanted.is_empty()
@@ -194,6 +197,19 @@ func _fit_scroll() -> void:
 	_scroll.custom_minimum_size.y = maxf(_list.custom_minimum_size.y, shown * ROW_HEIGHT + gaps)
 	_scroll.scroll_vertical = 0
 
+## Rows the Sell tab shows: all of them, or only items held if the stock asks for that
+func _sellable_now() -> Array[Dictionary]:
+	if _stock == null or not _stock.sell_list_held_only:
+		return _all_wanted.duplicate()
+	var held: Array[Dictionary] = []
+	for entry in _all_wanted:
+		if Inventory.count((entry["item"] as ItemData).id) > 0:
+			held.append(entry)
+	return held
+
+func _items_of(entries: Array[Dictionary]) -> Array:
+	return entries.map(func(entry: Dictionary) -> StringName: return (entry["item"] as ItemData).id)
+
 ## Get entries on shown side
 func _entries() -> Array[Dictionary]:
 	return _for_sale if _buying else _wanted
@@ -267,6 +283,13 @@ func _new_label(part: String, style: StringName) -> Label:
 func _refresh() -> void:
 	if not visible:
 		return
+	# Items came or went, so the held-only sell list needs new rows
+	var sellable := _sellable_now()
+	if _items_of(sellable) != _items_of(_wanted):
+		_wanted = sellable
+		if not _buying:
+			_show_side(false)
+			return
 	var hands := _in_hand()
 	var entries := _entries()
 	for i in _rows.size():

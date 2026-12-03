@@ -74,6 +74,9 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export_group("Shop")
 ## Sold and bought when the player picks the Shop option
 @export var shop_stock: ShopStock
+## Mission that opens this shop. Until it's done the NPC says shop_closed_line instead
+@export var shop_requires_mission: StringName = &""
+@export_multiline var shop_closed_line: String = ""
 
 @onready var dialogue_camera: Camera3D = $DialogueCamera
 @onready var state_machine: StateMachine = $StateMachine
@@ -245,6 +248,8 @@ func start_dialogue(player: Player) -> void:
 			last_reply = Missions.talk_reply(npc_id)
 	if mission_line == "":
 		mission_line = _active_mission_line()
+	if mission_line == "" and is_shop_closed():
+		mission_line = shop_closed_line
 	# A mission step's own line wins, so the hint never covers the final talk
 	var hint_for := hint_mission if hint_mission != &"" else gives_mission
 	if mission_line == "" and hint_for != &"":
@@ -285,6 +290,10 @@ func start_dialogue(player: Player) -> void:
 	_talking = true
 	_player = player
 	state_machine.change_state(&"Interact")
+
+## Has a shop that hasn't opened yet
+func is_shop_closed() -> bool:
+	return shop_stock != null and shop_requires_mission != &"" and not Missions.is_done(shop_requires_mission)
 
 func _active_mission_line() -> String:
 	for id in Missions.active():

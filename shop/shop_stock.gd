@@ -8,6 +8,8 @@ extends Resource
 @export var sells: Array[StockEntry] = []
 ## What player can sell here
 @export var buys: Array[StockEntry] = []
+## Sell tab lists only the items the player has. With none it's empty
+@export var sell_list_held_only: bool = false
 
 ## List good sells rows, each item, price, limit. Skip bad ones with error
 func sell_rows() -> Array[Dictionary]:
@@ -31,6 +33,8 @@ func _rows(entries: Array[StockEntry], selling: bool) -> Array[Dictionary]:
 	for entry in entries:
 		if entry == null:
 			push_error("ShopStock %s: empty entry in %s, left out" % [id, list])
+			continue
+		if entry.unlocked_by_mission != &"" and not Missions.is_done(entry.unlocked_by_mission):
 			continue
 		if not Items.exists(entry.item_id):
 			push_error("ShopStock %s: unknown item %s in %s, left out" % [id, entry.item_id, list])

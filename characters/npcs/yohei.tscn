@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
+[ext_resource type="PackedScene" uid="uid://cckv8wv4bioqh" path="res://assets/npcs/yohei.glb" id="2_model"]
+[ext_resource type="Resource" path="res://shop/stocks/island_merchants.tres" id="3_stock"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.16
+height = 0.97
+
+[node name="Yohei" unique_id=1431946903 instance=ExtResource("1_villager")]
+display_name = "Yohei"
+prompt = "Welcome, traveler. Have a look at my wares."
+options = Array[String](["Shop", "Goodbye"])
+npc_id = &"yohei"
+shop_stock = ExtResource("3_stock")
+shop_requires_mission = &"lost_kairi"
+shop_closed_line = "Sorry, my stall is closed while the village searches for Kairi."
+
+[node name="character2" parent="." index="0" unique_id=1849521488]
+visible = false
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=556357310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="DialogueCamera" parent="." index="2" unique_id=359704123]
+transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.773957, -0.0882395, 0.62706, -1.05, 1.15, 1.15)
+
+[node name="Model" parent="." unique_id=719847105 instance=ExtResource("2_model")]
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1294090012]
+autoplay = &"idle"
+
+[editable path="Model"]
