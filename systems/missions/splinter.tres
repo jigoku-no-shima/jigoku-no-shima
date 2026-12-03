@@ -7,20 +7,20 @@
 [sub_resource type="Resource" id="Resource_tetsu"]
 script = ExtResource("2_step")
 target = &"tetsu"
-line = "Kazuo told me how you defeated Cedar, and the Thorn Wall went down with him. The passage is open, but understand the deeper you venture the more of the island you discover."
+line = "Kazuo told me how you defeated Cedar. I can remove the Thorn Wall, but understand the deeper you venture the more of the island you discover."
 more_lines = Array[String](["I need to ask you something. My brother Joen went through the passage and never came back. Please, find him and bring him home."])
 reply = "I'll find him"
-text = "Talk to Tetsu"
+text = "Talk to Tetsu about removing the Thorn Wall"
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 
 [resource]
 script = ExtResource("1_data")
 id = &"splinter"
 title = "Splinter"
-description = "Kazuo said Tetsu, the blacksmith, needs your help."
-start_text = "Talk to Tetsu."
+description = "Kazuo said Tetsu can clear the Thorn Wall that blocks the passage deeper into the island."
+start_text = "Talk to Tetsu about removing the Thorn Wall."
 steps = Array[ExtResource("2_step")]([SubResource("Resource_tetsu")])
-complete_text = "Tetsu asked you to find his brother Joen beyond the old Thorn Wall."
+complete_text = "Tetsu removed the Thorn Wall. The passage deeper into the island is open."
 complete_sound = ExtResource("3_bushes")
 next_mission = &"find_joen"
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

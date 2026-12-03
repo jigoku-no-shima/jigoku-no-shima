@@ -5708,7 +5708,7 @@ rescued_spot = NodePath("../../Village/NPCs/KairiHomeSpot")
 
 [node name="ThornWall" type="Node3D" parent="Forest" unique_id=975790335]
 script = ExtResource("101_thornwall")
-removed_by_mission = &"sticky_situation"
+removed_by_mission = &"splinter"
 
 [node name="Thorn1" parent="Forest/ThornWall" unique_id=2052471904 instance=ExtResource("85_y0xto")]
 transform = Transform3D(-5.6365195e-08, -2.3830822e-08, 1.4, -0.5451857, 1.2894853, 0, -1.2894853, -0.5451857, -6.119594e-08, 204.4, 14.031, 299.4)
