@@ -37,6 +37,7 @@ class Track:
 @onready var _bars: Control = $Bars
 @onready var _boss_bar: Control = $BossBar
 @onready var _boss_fill: Control = $BossBar/Fill
+@onready var _boss_name: Label = $BossBar/Name
 
 var _player: Player
 var _boss: Boss
@@ -69,6 +70,7 @@ func _watch(enemy: Enemy) -> void:
 		return
 	if enemy is Boss:
 		_boss = enemy
+		_boss_name.text = (enemy as Boss).boss_title
 	_tracks[enemy] = Track.new()
 	enemy.stats.damaged.connect(_on_damaged.bind(enemy))
 

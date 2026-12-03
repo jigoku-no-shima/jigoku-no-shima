@@ -20,6 +20,7 @@ size = Vector3(4, 3.5, 3)
 
 [node name="CedarSpirit" unique_id=1016592724 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_enemy")]
 script = ExtResource("2_script")
+boss_title = "Cedar, Spirit of the Forest"
 scratch_damage = 30.0
 stomp_unlock_health = 50.0
 stomp_damage = 20.0

@@ -2,6 +2,9 @@ class_name Boss
 
 extends Enemy
 
+## Name shown above the boss health bar
+@export var boss_title: String = "Enma, King of Jigoku"
+
 @export_group("Scratch")
 @export var scratch_duration: float = 1.0
 @export var scratch_hit_start: float = 0.4
