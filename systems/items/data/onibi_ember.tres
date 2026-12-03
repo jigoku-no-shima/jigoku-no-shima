@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://507v2gpid6ni"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+[ext_resource type="Texture2D" uid="uid://remjp3n34sp3" path="res://assets/icons/onibi_ember.png" id="2_oe3b8"]
+
+[resource]
+script = ExtResource("1_l0t2e")
+id = &"onibi_ember"
+display_name = "Onibi Ember"
+description = "A cold blue ember left by a ghost-fire."
+category = 5
+buyable = false
+icon = ExtResource("2_oe3b8")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

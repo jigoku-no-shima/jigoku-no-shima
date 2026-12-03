@@ -21,6 +21,7 @@ const _ITEMS: Array = [
 	preload("res://systems/items/data/gaki_tooth.tres"),
 	preload("res://systems/items/data/akaname_tongue.tres"),
 	preload("res://systems/items/data/samishi_bone.tres"),
+	preload("res://systems/items/data/onibi_ember.tres"),
 	preload("res://systems/items/data/boss_trophy.tres"),
 	preload("res://systems/items/data/gate_seal.tres"),
 	preload("res://systems/items/data/smithing_cube.tres"),
