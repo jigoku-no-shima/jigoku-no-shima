@@ -31,7 +31,8 @@ const _ITEMS: Array = [
 	preload("res://systems/items/data/stew.tres"),
 	preload("res://systems/items/data/sushi.tres"),
 	preload("res://systems/items/data/cake.tres"),
-	preload("res://systems/items/data/rice_hat.tres")
+	preload("res://systems/items/data/rice_hat.tres"),
+	preload("res://systems/items/data/halo.tres")
 ]
 
 var _by_id: Dictionary = {}

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://2raifnse3nrg"]
+
+[ext_resource type="PackedScene" uid="uid://kgusa7wvznwl" path="res://systems/items/models/halo.tscn" id="1_model"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_equip"]
+[ext_resource type="Texture2D" uid="uid://bxqw2y4nmyxj3" path="res://assets/icons/halo_hat.png" id="4_icon"]
+
+[resource]
+script = ExtResource("3_equip")
+slot = &"head"
+calms_enemies = true
+id = &"halo"
+display_name = "Halo"
+description = "Kazuo's gift. While you wear it, no creature of the island will raise a hand against you."
+category = 4
+buyable = false
+sellable = false
+unique = true
+max_stack = 1
+icon = ExtResource("4_icon")
+model = ExtResource("1_model")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

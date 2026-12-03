@@ -101,9 +101,12 @@ func choose_melee_attack() -> void:
 func can_leash() -> bool:
 	return false
 
+## False while the player wears the Halo, so the boss leaves them alone and walks home
 func player_in_arena() -> bool:
 	var player := get_player()
-	return player != null and (arena == null or arena.overlaps_body(player))
+	if player == null or player_calms_enemies():
+		return false
+	return arena == null or arena.overlaps_body(player)
 
 ## True while the boss is in a fight, so the boss bar shows. Bosses that sleep override this
 func is_fighting() -> bool:

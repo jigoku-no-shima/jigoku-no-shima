@@ -5,6 +5,8 @@ extends ItemData
 @export_custom(PROPERTY_HINT_ENUM, "slot,right_hand,left_hand,head,waist_right,waist_left") var attach_point: StringName = &"slot"
 @export var modifiers: Array[StatModifier] = []
 @export var parry_window: float = 0.0
+## Worn, enemies leave the player alone, even when the player hits them
+@export var calms_enemies: bool = false
 
 @export_group("Weapon")
 @export var attack_anim: StringName = &""

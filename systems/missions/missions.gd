@@ -13,7 +13,8 @@ const _MISSIONS: Array = [
 	preload("res://systems/missions/splinter.tres"),
 	preload("res://systems/missions/smithing_cube.tres"),
 	preload("res://systems/missions/find_joen.tres"),
-	preload("res://systems/missions/jigoku_no_shima.tres")
+	preload("res://systems/missions/jigoku_no_shima.tres"),
+	preload("res://systems/missions/the_truth.tres")
 ]
 
 const FIRST_MISSION := &"where_am_i"
@@ -234,7 +235,9 @@ func _finish(id: StringName) -> void:
 	_step.erase(id)
 	_done.append(id)
 	var text := "%s\n\n%s" % [mission.title, mission.complete_text]
-	if mission.reward_item != &"":
+	var reward := Items.get_item(mission.reward_item) if mission.reward_item != &"" else null
+	# A one-of-a-kind reward already in the bag isn't given again
+	if reward != null and not (reward.unique and Inventory.count(reward.id) > 0):
 		if Inventory.add(mission.reward_item, 1):
 			text += "\n\nReceived: %s" % Items.get_item(mission.reward_item).display_name
 		else:

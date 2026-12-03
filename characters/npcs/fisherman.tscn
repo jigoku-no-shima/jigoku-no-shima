@@ -11,6 +11,9 @@ height = 0.97
 display_name = "Fisherman"
 prompt = "Go speak to Kazuo, our elder. He can help you understand this island."
 npc_id = &"fisherman"
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "Why am I here? ...I ran away from my wife while she was pregnant. I never even met my child."
+})
 active_mission_lines = Dictionary[StringName, String]({
 &"seek_the_elder": "I know you're scared, but Kazuo will explain everything",
 &"lost_kairi": "Kairi has been missing for a long time now. I saw her go into the forest, but I didn't know she was alone...",

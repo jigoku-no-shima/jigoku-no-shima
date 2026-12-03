@@ -11,6 +11,9 @@ height = 0.97
 display_name = "Tetsu"
 prompt = "Be careful out there. The island only gets stranger the further you go."
 npc_id = &"tetsu"
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "Joen and I were conmen. We'd shake your hand and empty your pockets. Nobody we met ever kept their coin."
+})
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
 visible = false

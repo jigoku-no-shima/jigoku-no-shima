@@ -11,6 +11,9 @@ height = 0.97
 display_name = "Kazuo"
 prompt = "Thank you so much. Seek the merchant if you want to buy anything for your journey"
 npc_id = &"kazuo"
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "Hisako and I envied our family and friends. They gave us love and care, and we answered it with hatred."
+})
 gives_mission = &"lost_kairi"
 mission_offer_lead_in = "Our Fisherman told us everything. I know you're lost but right now the island is in shambles. I can explain everything soon but right now we could use your help"
 mission_offer_lead_in_reply = "What do you need"

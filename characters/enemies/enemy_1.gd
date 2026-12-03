@@ -84,10 +84,22 @@ func horizontal_distance_to(point: Vector3) -> float:
 	flat.y = 0.0
 	return flat.length()
 
+## Who it is after, or null when nobody is (the player wears the Halo and no escort is near)
 func get_target() -> Node3D:
 	if not _is_target(_target):
-		_target = get_player()
+		var player := get_player()
+		_target = player if _is_target(player) else null
 	return _target
+
+## True while the player wears gear (the Halo) that makes enemies leave them alone
+func player_calms_enemies() -> bool:
+	var player := get_player() as Player
+	if player == null:
+		return false
+	for item in player.equipment.equipped_items():
+		if item.calms_enemies:
+			return true
+	return false
 
 func distance_to_target() -> float:
 	var target := get_target()
@@ -118,7 +130,7 @@ func can_target_escorts() -> bool:
 func _candidates() -> Array[Node3D]:
 	var found: Array[Node3D] = []
 	var player := get_player()
-	if player != null:
+	if player != null and not player_calms_enemies():
 		found.append(player)
 	if can_target_escorts():
 		for node in get_tree().get_nodes_in_group(TARGET_GROUP):
@@ -130,7 +142,7 @@ func _is_target(node: Node) -> bool:
 	if node == null or not is_instance_valid(node):
 		return false
 	if node == get_player():
-		return true
+		return not player_calms_enemies()
 	return can_target_escorts() and node.is_in_group(TARGET_GROUP) and node.call(&"can_be_attacked")
 
 func _closest_noticeable() -> Node3D:

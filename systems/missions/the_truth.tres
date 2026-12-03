@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://uba2cbqjg0c4"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_talk"]
+script = ExtResource("2_step")
+target = &"kazuo"
+line = "You defeated Enma... So now you know. I'm sorry. I hid the truth from you."
+more_lines = Array[String](["This place was hard on all of us, until the villagers banded together and made something like a home of it.", "The truth is, everyone here did wrong in life, and now we must live with the consequences.", "The only one who is innocent is Kairi. She was born here.", "Talk to the villagers if you wish. Some may tell you why they're here. But for now, I offer you this Halo."])
+reply = "Thank you"
+text = "Talk to Kazuo"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"the_truth"
+title = "The Truth"
+description = "Enma is gone. Kazuo has been hiding something, and it's time he told me everything."
+start_text = "Return to the village and talk to Kazuo"
+steps = Array[ExtResource("2_step")]([SubResource("Resource_talk")])
+complete_text = "Kazuo told you the truth about the island."
+complete_notice = "Wear the Halo and the island's creatures will leave you be, even if you strike them."
+reward_item = &"halo"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

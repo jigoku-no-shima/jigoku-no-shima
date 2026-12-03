@@ -70,6 +70,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export_multiline var mission_waiting_line: String = ""
 ## Lines said while a mission is active, by mission id. A mission step's own line or this NPC's offer comes first
 @export var active_mission_lines: Dictionary[StringName, String] = {}
+## Line said once a mission (the key) is done, instead of the usual talk. The latest finished wins
+@export var done_mission_lines: Dictionary[StringName, String] = {}
 ## Shows a soft white outline while a mission step is to talk to this NPC. Off for NPCs the player must search for
 @export var mission_glow: bool = true
 
@@ -264,6 +266,8 @@ func start_dialogue(player: Player) -> void:
 		mission_line = Missions.everyone_line()
 	if mission_line == "":
 		mission_line = _active_mission_line()
+	if mission_line == "" and shop_stock == null:
+		mission_line = _done_mission_line()
 	if mission_line == "" and is_shop_closed():
 		mission_line = shop_closed_line
 	# A mission step's own line wins, so the hint never covers the final talk
@@ -329,6 +333,13 @@ func _active_mission_line() -> String:
 	for id in Missions.active():
 		if active_mission_lines.has(id):
 			return active_mission_lines[id]
+	return ""
+
+func _done_mission_line() -> String:
+	var done := Missions.done()
+	for i in range(done.size() - 1, -1, -1):
+		if done_mission_lines.has(done[i]):
+			return done_mission_lines[done[i]]
 	return ""
 
 func _add_page(text: String, button: String = "") -> void:

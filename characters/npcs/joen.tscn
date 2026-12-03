@@ -27,6 +27,9 @@ bark_lines = Array[String]([])
 conversation = Array[String](["I'm fine here... for now. I just don't know the way back."])
 repeat_line = "I just don't know the way back."
 npc_id = &"joen"
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "My brother and I were conmen. We stole from everyone we came across. I guess it all caught up with us."
+})
 gives_mission = &"smithing_cube"
 mission_offer = "Don't tell my brother but i left his smithing cube inside the cave. I tossed it up a mushroom so Gozu couldn't get it. Please bring it back my brother is going to be so mad..."
 mission_offer_reply = "I'll find it"

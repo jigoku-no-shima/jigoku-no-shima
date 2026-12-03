@@ -66,6 +66,8 @@ func can_add(id: StringName, amount: int) -> bool:
 	var item := Items.get_item(id)
 	if item == null:
 		return false
+	if _over_unique(item, amount):
+		return false
 	return _is_mission(item) or _room_for(item) >= amount
 
 ## Fills stacks then empty slots, or the pocket for a mission item. False and untouched if not all fit
@@ -74,7 +76,7 @@ func add(id: StringName, amount: int) -> bool:
 		push_error("Inventory.add expects a positive amount")
 		return false
 	var item := Items.get_item(id)
-	if item == null:
+	if item == null or _over_unique(item, amount):
 		return false
 	if _is_mission(item):
 		_mission[id] = _mission.get(id, 0) + amount
@@ -257,6 +259,10 @@ func load_state(data: Dictionary) -> void:
 	changed.emit()
 
 ## True if the item goes in the pocket, not the grid
+## A unique item already held, or more than one asked for
+func _over_unique(item: ItemData, amount: int) -> bool:
+	return item.unique and count(item.id) + amount > 1
+
 func _is_mission(item: ItemData) -> bool:
 	return item.category == ItemData.Category.MISSION
 

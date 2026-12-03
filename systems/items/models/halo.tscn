@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://kgusa7wvznwl"]
+
+[ext_resource type="PackedScene" uid="uid://dt3xb5xxgdvno" path="res://assets/3dMesh/halo_hat.glb" id="1_model"]
+[ext_resource type="Script" path="res://systems/items/models/floating.gd" id="2_float"]
+
+[node name="Halo" type="Node3D" node_paths=PackedStringArray("model")]
+script = ExtResource("2_float")
+model = NodePath("halo_hat")
+lift = 0.06
+bob_height = 0.012
+spin_speed = 0.0
+
+[node name="halo_hat" parent="." instance=ExtResource("1_model")]
