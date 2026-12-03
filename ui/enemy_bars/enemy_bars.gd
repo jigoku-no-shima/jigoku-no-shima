@@ -40,7 +40,9 @@ class Track:
 @onready var _boss_name: Label = $BossBar/Name
 
 var _player: Player
+## Boss whose bar shows now: the one fighting in the arena the player is in
 var _boss: Boss
+var _bosses: Array[Boss] = []
 var _tracks: Dictionary = {}
 var _shown: Dictionary = {}
 var _in_boss_room := false
@@ -54,7 +56,10 @@ func _ready() -> void:
 	_boss_bar.visible = false
 	var room := get_tree().root.find_child(ROOM_NAME, true, false) as Area3D
 	if room == null:
-		push_error("EnemyBars: no %s found, so the boss bar never shows" % ROOM_NAME)
+		# Only bosses without their own arena need the shared room
+		for boss in _bosses:
+			if boss.arena == null:
+				push_error("EnemyBars: %s has no arena and no %s was found, so its bar never shows" % [boss.name, ROOM_NAME])
 		return
 	room.body_entered.connect(_on_room_entered)
 	room.body_exited.connect(_on_room_exited)
@@ -69,8 +74,7 @@ func _watch(enemy: Enemy) -> void:
 	if enemy == null:
 		return
 	if enemy is Boss:
-		_boss = enemy
-		_boss_name.text = (enemy as Boss).boss_title
+		_bosses.append(enemy as Boss)
 	_tracks[enemy] = Track.new()
 	enemy.stats.damaged.connect(_on_damaged.bind(enemy))
 
@@ -93,7 +97,10 @@ func _process(delta: float) -> void:
 		_tick(delta)
 	var hidden := paused or Dialogue.active or _player == null or not _player.camera.current
 	_find_shown(hidden)
-	_boss_bar.visible = not hidden and _in_boss_room and is_instance_valid(_boss) and _boss_is_fighting()
+	_boss = null if hidden else _fighting_boss()
+	_boss_bar.visible = _boss != null
+	if _boss != null:
+		_boss_name.text = _boss.boss_title
 	_bars.queue_redraw()
 	_boss_fill.queue_redraw()
 
@@ -111,7 +118,7 @@ func _find_shown(hidden: bool) -> void:
 	var camera := _player.camera
 	var target: Node3D = _player.lock_on.target
 	for key in _tracks:
-		if not is_instance_valid(key) or key == _boss:
+		if not is_instance_valid(key) or key is Boss:
 			continue
 		var enemy := key as Enemy
 		var track: Track = _tracks[enemy]
@@ -164,6 +171,13 @@ func _can_see(enemy: Enemy, point: Vector3) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(_player.camera.global_position, point, SIGHT_MASK, exclude)
 	return _player.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
-## Bosses that sleep until woken, like Cedar, only show their bar once awake
-func _boss_is_fighting() -> bool:
-	return not _boss.has_method(&"is_awake") or _boss.is_awake()
+## First boss that is fighting while the player is in its arena.
+## Bosses without an arena use the shared BossTriggerRoom
+func _fighting_boss() -> Boss:
+	for boss in _bosses:
+		if not is_instance_valid(boss) or not boss.is_fighting():
+			continue
+		var inside := boss.player_in_arena() if boss.arena != null else _in_boss_room
+		if inside:
+			return boss
+	return null

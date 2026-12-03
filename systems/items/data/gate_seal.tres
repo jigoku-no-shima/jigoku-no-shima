@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://bdwnkvcg3ogqd" path="res://assets/icons/gate_seal.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"gate_seal"
+display_name = "Gate Seal"
+description = "A heavy seal taken from Gozu. It should open the great gate."
+category = 3
+buyable = false
+sellable = false
+max_stack = 1
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

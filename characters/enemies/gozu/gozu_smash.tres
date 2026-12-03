@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BossAttack" format=3]
+
+[ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+anim = &"attackUpperpunch"
+duration = 2.33
+hit_start = 1.03
+hit_end = 1.13
+damage = 70.0
+unlock_health = 82.0
+turn_until = 0.8
+speed = 1.1
+unblockable = true
+lunge = 0.8
+min_distance = 0.5
+max_distance = 2.4
+area = 1
+center_ahead = 1.16
+radius = 0.75
+hit_bottom = 0.0
+hit_height = 1.2
+metadata/_custom_type_script = "uid://doqcmsnmkax4c"

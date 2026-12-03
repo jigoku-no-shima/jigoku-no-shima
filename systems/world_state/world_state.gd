@@ -3,6 +3,9 @@ extends Node
 var _npcs: Dictionary[String, NPC] = {}
 var _items: Dictionary[String, CarryItem] = {}
 var _gone: Array[String] = []
+var _bosses: Dictionary[String, ArenaBoss] = {}
+## Bosses beaten so far, by node path, kept gone after loading
+var _beaten: Array[String] = []
 
 func _ready() -> void:
 	var game := get_parent()
@@ -10,6 +13,11 @@ func _ready() -> void:
 		var npc := node as NPC
 		if npc != null:
 			_npcs[String(game.get_path_to(npc))] = npc
+		var boss := node as ArenaBoss
+		if boss != null:
+			var boss_key := String(game.get_path_to(boss))
+			_bosses[boss_key] = boss
+			boss.beaten.connect(_on_beaten.bind(boss_key))
 	for node in game.find_children("*", "RigidBody3D", true, false):
 		var item := node as CarryItem
 		if item != null:
@@ -32,7 +40,7 @@ func save_state() -> Dictionary:
 			"rotation": [turn.x, turn.y, turn.z],
 			"held": item.is_held,
 		}
-	return {"npcs": npcs, "items": items, "gone": _gone}
+	return {"npcs": npcs, "items": items, "gone": _gone, "beaten": _beaten}
 
 func load_state(data: Dictionary) -> void:
 	var npcs: Dictionary = _part(data, "npcs", {})
@@ -47,6 +55,14 @@ func load_state(data: Dictionary) -> void:
 			_gone.append(id)
 		elif not _gone.has(id):
 			push_error("WorldState: no carry item at %s, so it is not removed" % id)
+	for key in _part(data, "beaten", []):
+		var boss_key := str(key)
+		if _bosses.has(boss_key):
+			_bosses[boss_key].remove_beaten()
+			_bosses.erase(boss_key)
+			_beaten.append(boss_key)
+		elif not _beaten.has(boss_key):
+			push_error("WorldState: no boss at %s, so it is not removed" % boss_key)
 	var items: Dictionary = _part(data, "items", {})
 	_report_unknown(items, _items, "carry item")
 	var player := get_tree().get_first_node_in_group("player") as Player
@@ -57,6 +73,11 @@ func load_state(data: Dictionary) -> void:
 func _on_delivered(_receiver: Node3D, key: String) -> void:
 	_items.erase(key)
 	_gone.append(key)
+
+func _on_beaten(key: String) -> void:
+	_bosses.erase(key)
+	if not _beaten.has(key):
+		_beaten.append(key)
 
 func _place(item: CarryItem, spot: Dictionary, player: Player) -> void:
 	var at := _vector(spot, "position", item.global_position)

@@ -1,16 +1,19 @@
 ## The Cedar Spirit, boss of the forest.
 ## Unlocks harder attacks as its health drops and cycles through every attack it has unlocked:
 ## scratch always, stomp at stomp_unlock_health or lower, upper punch at upper_unlock_health or lower.
-## Only fights while the player is inside arena, and slowly heals if the player stops hurting it.
+## When the player hides behind a shield it switches to the stomp or upper punch, which break guards.
+## Only fights while the player is inside arena (Boss.arena), and slowly heals if the player stops hurting it.
 class_name CedarBoss
 extends Boss
 
 const SCRATCH := &"attackScratch"
 const STOMP := &"attackStomp"
 const UPPER := &"attackUpperpunch"
+## Seconds the stomp's marker stays after the foot lands
+const STOMP_MARK_LINGER := 0.2
 
-## Area the boss guards. It chases only while the player is inside, and walks home when they leave
-@export var arena: Area3D
+@onready var hitbox_shape: CollisionShape3D = $HitboxComponent/CollisionShape3D
+
 ## Id missions use for this boss. It only fights while a mission says to defeat it
 @export var enemy_id: StringName = &"cedar"
 
@@ -36,6 +39,9 @@ const UPPER := &"attackUpperpunch"
 @export var offering_reply: String = "Yeah its so tasty"
 @export_multiline var angry_line: String = "Ewwwww this is so nasty! You will pay for this"
 
+## Playback speed of every attack clip; all attack times are divided by it
+@export var attack_speed: float = 1.0
+
 @export_group("Scratch Damage")
 @export var scratch_damage: float = 30.0
 
@@ -53,6 +59,8 @@ const UPPER := &"attackUpperpunch"
 ## Health at or below which the upper punch joins the attack cycle
 @export var upper_unlock_health: float = 40.0
 @export var upper_damage: float = 60.0
+## Ignores blocking and can't be parried
+@export var upper_unblockable: bool = true
 
 @export_group("Regeneration")
 ## Seconds without taking damage before it starts healing
@@ -89,6 +97,9 @@ func _physics_process(delta: float) -> void:
 ## Fighting only while a mission step says to defeat him
 func is_awake() -> bool:
 	return is_alive() and _current_step_kind() == MissionStep.Kind.DEFEAT
+
+func is_fighting() -> bool:
+	return is_awake()
 
 func _current_step_kind() -> int:
 	for id in Missions.active():
@@ -169,22 +180,31 @@ func choose_melee_attack() -> void:
 	var attacks := available_attacks()
 	attack_anim = attacks[_attack_index % attacks.size()]
 	_attack_index += 1
+	# A raised guard gets a guard breaker when one is unlocked
+	if player_is_blocking() and attacks.size() > 1 and attack_anim == SCRATCH:
+		attack_anim = attacks[1 + randi() % (attacks.size() - 1)]
+	hitbox.unblockable = false
 	match attack_anim:
 		STOMP:
-			attack_duration = stomp_duration
+			attack_duration = stomp_duration / attack_speed
 			# No hitbox window. The stomp hits through stomp() at impact
 			attack_hit_start = INF
 			attack_hit_end = INF
 		UPPER:
-			attack_duration = upper_duration
-			attack_hit_start = upper_hit_start
-			attack_hit_end = upper_hit_end
+			attack_duration = upper_duration / attack_speed
+			attack_hit_start = upper_hit_start / attack_speed
+			attack_hit_end = upper_hit_end / attack_speed
 			hitbox.damage_override = upper_damage
+			hitbox.unblockable = upper_unblockable
 		_:
-			attack_duration = scratch_duration
-			attack_hit_start = scratch_hit_start
-			attack_hit_end = scratch_hit_end
+			attack_duration = scratch_duration / attack_speed
+			attack_hit_start = scratch_hit_start / attack_speed
+			attack_hit_end = scratch_hit_end / attack_speed
 			hitbox.damage_override = scratch_damage
+
+## Seconds into the stomp, at attack_speed, when the foot lands
+func stomp_time() -> float:
+	return stomp_impact_time / attack_speed
 
 func is_stomping() -> bool:
 	return attack_anim == STOMP
@@ -200,9 +220,16 @@ func stomp() -> void:
 		return
 	player.hurtbox.take_hit(stomp_damage, global_position, true)
 
-func player_in_arena() -> bool:
-	var player := get_player()
-	return player != null and (arena == null or arena.overlaps_body(player))
+## Roots bursting from the ground around him as the stomp lands. Visual only
+func burst_roots() -> void:
+	RootBurst.spawn(get_parent(), global_position, stomp_radius, [get_rid()])
+
+## Danger marker for the attack just chosen: the stomp's ring, or the hitbox box
+func show_attack_marker() -> void:
+	if is_stomping():
+		marker.show_circle(0.0, stomp_radius, stomp_time(), stomp_time() + STOMP_MARK_LINGER)
+	else:
+		marker.show_box_shape(hitbox_shape, attack_hit_start, attack_hit_end)
 
 func can_notice_target() -> bool:
 	return is_awake() and player_in_arena() and super.can_notice_target()

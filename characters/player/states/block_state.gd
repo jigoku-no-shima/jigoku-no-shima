@@ -1,6 +1,6 @@
 extends State
-## Hold to block, slow walk, guard pose on upper body, 25% damage
-## Drains stamina while held
+## Hold to block, slow walk, guard pose on upper body, 40% damage
+## Drains stamina while held and per blocked hit; heavy attacks break through
 
 func enter(_previous_state: State) -> void:
 	actor.set_blocking(true)

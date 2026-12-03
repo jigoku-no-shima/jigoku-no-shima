@@ -48,7 +48,7 @@
 [ext_resource type="PackedScene" uid="uid://bj3a6fh4xml47" path="res://assets/cave/cave_arch.tscn" id="35_hb25n"]
 [ext_resource type="PackedScene" uid="uid://npt48rm155r6" path="res://assets/3dMesh/hut_green.glb" id="36_d3535"]
 [ext_resource type="PackedScene" uid="uid://d04n077l8uhht" path="res://assets/cave/rope_seal.tscn" id="36_xb7yd"]
-[ext_resource type="PackedScene" uid="uid://srkeqe3vf5o7" path="res://assets/pass/mezu.tscn" id="37_q6xub"]
+[ext_resource type="PackedScene" path="res://characters/enemies/mezu/mezu.tscn" id="37_q6xub"]
 [ext_resource type="PackedScene" uid="uid://cw0r5kotkrrjx" path="res://assets/3dMesh/hut_blue.glb" id="37_s4nir"]
 [ext_resource type="PackedScene" uid="uid://1ix76ub76lpn" path="res://assets/village/village_shrine.tscn" id="38_ie7b5"]
 [ext_resource type="PackedScene" uid="uid://ctux02hwwxjbc" path="res://assets/village/torii.tscn" id="39_b7vvq"]
@@ -124,7 +124,7 @@
 [ext_resource type="PackedScene" uid="uid://c24po4mmc134n" path="res://assets/cave/stalagmite_medium.tscn" id="107_2wlm8"]
 [ext_resource type="PackedScene" uid="uid://8mj3ioa2cg8s" path="res://assets/cave/stalagmite_small.tscn" id="108_5ngrw"]
 [ext_resource type="PackedScene" uid="uid://dlekwfphmn25a" path="res://assets/cave/stalagmite_large.tscn" id="109_ijrcq"]
-[ext_resource type="PackedScene" uid="uid://b3desutiqrjxo" path="res://assets/cave/gozu.tscn" id="110_sx5yl"]
+[ext_resource type="PackedScene" path="res://characters/enemies/gozu/gozu.tscn" id="110_sx5yl"]
 [ext_resource type="PackedScene" uid="uid://cu3i2k31xll3" path="res://assets/cave/cave_boulder_medium.tscn" id="111_5ngrw"]
 [ext_resource type="PackedScene" uid="uid://dfoyv7ovsn5se" path="res://assets/cave/cave_boulder_small.tscn" id="112_ijrcq"]
 [ext_resource type="PackedScene" uid="uid://big64vis0hl2k" path="res://assets/cave/cave_boulder_large.tscn" id="113_sx5yl"]
@@ -550,6 +550,14 @@ size = Vector3(30, 60, 14)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cedar_arena"]
 size = Vector3(175, 80, 240)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mezu_arena"]
+height = 14.0
+radius = 10.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gozu_arena"]
+height = 6.1
+radius = 16.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_forest_music"]
 size = Vector3(175, 80, 240)
@@ -2104,8 +2112,16 @@ transform = Transform3D(0.9855848, 0, 0.16918235, 0, 1, 0, -0.16918235, 0, 0.985
 [node name="Rock" parent="Pass/CaveMouth" unique_id=4926433 instance=ExtResource("11_vng4p")]
 transform = Transform3D(1.2812617, 0, 0.21992782, 0, 1.3, 0, -0.21992782, 0, 1.2812617, 390.13934, 48.6, 250.4642)
 
-[node name="Mezu" parent="Pass" unique_id=978724355 instance=ExtResource("37_q6xub")]
+[node name="Mezu" parent="Pass" unique_id=1952099019 node_paths=PackedStringArray("arena", "removed_on_defeat") instance=ExtResource("37_q6xub")]
 transform = Transform3D(0.7264684, 0, -0.6871999, 0, 1, 0, 0.6871999, 0, 0.7264684, 362, 31.864508, 279)
+arena = NodePath("../MezuArena")
+removed_on_defeat = [NodePath("../CaveMouth/Seal")]
+
+[node name="MezuArena" type="Area3D" parent="Pass" unique_id=1736512094]
+
+[node name="Shape" type="CollisionShape3D" parent="Pass/MezuArena" unique_id=1395720461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 362, 33, 279)
+shape = SubResource("CylinderShape3D_mezu_arena")
 
 [node name="Mood" type="Area3D" parent="Pass" unique_id=1756579918 node_paths=PackedStringArray("air")]
 monitorable = false
@@ -5646,7 +5662,7 @@ transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.989
 transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.9896277, 137.974, 12.93, 311.714)
 
 [node name="CedarSpirit" parent="Forest" unique_id=1016592724 node_paths=PackedStringArray("arena") instance=ExtResource("84_veysn")]
-transform = Transform3D(0.7878871, 0, -0.61581975, 0, 1, 0, 0.61581975, 0, 0.7878871, 133.6, 14.013937, 239.6)
+transform = Transform3D(-0.7878871, 0, 0.61581975, 0, 1, 0, -0.61581975, 0, -0.7878871, 133.6, 14.013937, 239.6)
 arena = NodePath("../../BossTriggerRoom")
 
 [node name="Kairi" parent="Forest" unique_id=2145930246 node_paths=PackedStringArray("rescued_spot") instance=ExtResource("91_kairi")]
@@ -8490,8 +8506,15 @@ transform = Transform3D(-0.89820355, 0, -0.43957973, 0, 1, 0, 0.43957973, 0, -0.
 [node name="Stalagmite36" parent="Cave/Stalagmites" unique_id=670614040 instance=ExtResource("107_2wlm8")]
 transform = Transform3D(0.6645526, 0, -0.7472415, 0, 1, 0, 0.7472415, 0, 0.6645526, 381.79254, 40.999996, 217.86584)
 
-[node name="Gozu" parent="Cave" unique_id=240388988 instance=ExtResource("110_sx5yl")]
+[node name="Gozu" parent="Cave" unique_id=382947329 node_paths=PackedStringArray("arena") instance=ExtResource("110_sx5yl")]
 transform = Transform3D(0.5093459, 0, 0.8605619, 0, 1, 0, -0.8605619, 0, 0.5093459, 293.69067, 43.8, 190.98933)
+arena = NodePath("../GozuArena")
+
+[node name="GozuArena" type="Area3D" parent="Cave" unique_id=1288430615]
+
+[node name="Shape" type="CollisionShape3D" parent="Cave/GozuArena" unique_id=1617305942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 46.25, 200)
+shape = SubResource("CylinderShape3D_gozu_arena")
 
 [node name="Boulders" type="Node3D" parent="Cave" unique_id=1410523322]
 

@@ -8,6 +8,9 @@ signal hit_parried(by: HurtboxComponent)
 ## Damage per hit. Below 0 uses the owner's attack power, so attacks can each hit for their own amount
 @export var damage_override: float = -1.0
 
+## Hits ignore blocking and can't be parried, for heavy attacks
+var unblockable: bool = false
+
 var _targets_hit: Array[HurtboxComponent] = []
 
 func _ready() -> void:
@@ -30,7 +33,7 @@ func _on_area_entered(area: Area3D) -> void:
 			return
 		_targets_hit.append(area)
 		var damage := damage_override if damage_override >= 0.0 else stats.get_stat(StatNames.ATTACK_POWER)
-		var was_parried: bool = area.take_hit(damage, global_position)
+		var was_parried: bool = area.take_hit(damage, global_position, unblockable)
 		if was_parried:
 			hit_parried.emit(area)
 			return

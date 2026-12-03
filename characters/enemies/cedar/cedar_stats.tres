@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_stats")
 display_name = "Cedar Spirit"
-max_health = 100.0
+max_health = 200.0
 attack_power = 30.0
 move_speed = 3.5
 metadata/_custom_type_script = "uid://dq7ot2q2osxfw"

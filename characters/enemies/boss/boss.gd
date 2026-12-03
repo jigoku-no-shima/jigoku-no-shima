@@ -4,6 +4,18 @@ extends Enemy
 
 ## Name shown above the boss health bar
 @export var boss_title: String = "Enma, King of Jigoku"
+## Area the boss guards. The boss bar shows while the player is inside it and the boss is fighting
+@export var arena: Area3D
+## Flat damage taken off every hit, so stronger weapons matter (at least 15% always gets through)
+@export var armor: float = 0.0
+
+@export_group("Victory Heal")
+## Health the boss gets back when it kills the player
+@export var victory_heal: float = 40.0
+## After killing the player it keeps healing this much every victory_regen_interval seconds,
+## until the player hits it again
+@export var victory_regen_amount: float = 2.0
+@export var victory_regen_interval: float = 5.0
 
 @export_group("Scratch")
 @export var scratch_duration: float = 1.0
@@ -28,6 +40,50 @@ extends Enemy
 var _hits_since_retreat: int = 0
 var _use_upper_next: bool = false
 var _charge_wait: float = 0.0
+## Shows the player where each attack will land
+var marker: DangerMarker
+var _victory_regen: bool = false
+var _victory_regen_wait: float = 0.0
+
+## The killing blow counts as this boss's when it came from within this many metres of it
+const KILL_CREDIT_RANGE := 5.0
+
+func _ready() -> void:
+	super._ready()
+	hurtbox.armor = armor
+	marker = DangerMarker.new()
+	marker.name = &"DangerMarker"
+	add_child(marker)
+	hurtbox.hit_received.connect(_on_struck)
+	_watch_player_death.call_deferred()
+
+func _watch_player_death() -> void:
+	var player := get_player() as Player
+	if player != null and not player.stats.died.is_connected(_on_player_died):
+		player.stats.died.connect(_on_player_died)
+
+## Killing the player heals the boss, and it keeps healing until the player hits it again
+func _on_player_died() -> void:
+	var player := get_player() as Player
+	if player == null or not is_alive():
+		return
+	if horizontal_distance_to(player.hurtbox.last_hit_from) > KILL_CREDIT_RANGE:
+		return
+	stats.heal(victory_heal)
+	_victory_regen = true
+	_victory_regen_wait = 0.0
+	print("%s won and healed to %s HP" % [name, stats.current_health])
+
+func _on_struck(_damage: float) -> void:
+	_victory_regen = false
+
+func _update_victory_regen(delta: float) -> void:
+	if not _victory_regen or not is_alive():
+		return
+	_victory_regen_wait += delta
+	if _victory_regen_wait >= victory_regen_interval:
+		_victory_regen_wait -= victory_regen_interval
+		stats.heal(victory_regen_amount)
 
 func choose_melee_attack() -> void:
 	if _use_upper_next:
@@ -45,11 +101,25 @@ func choose_melee_attack() -> void:
 func can_leash() -> bool:
 	return false
 
+func player_in_arena() -> bool:
+	var player := get_player()
+	return player != null and (arena == null or arena.overlaps_body(player))
+
+## True while the boss is in a fight, so the boss bar shows. Bosses that sleep override this
+func is_fighting() -> bool:
+	return is_alive()
+
+## True while the player holds their guard up, so bosses can pick attacks that break it
+func player_is_blocking() -> bool:
+	var player := get_player() as Player
+	return player != null and player.is_blocking
+
 func can_target_escorts() -> bool:
 	return false
 	
 func _physics_process(delta: float) -> void:
 	_charge_wait = maxf(_charge_wait - delta, 0.0)
+	_update_victory_regen(delta)
 
 func can_charge() -> bool:
 	return _charge_wait <= 0.0

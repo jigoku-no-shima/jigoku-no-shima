@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("2_drp73")
 slot = &"left_hand"
-parry_window = 0.9
+parry_window = 0.35
 id = &"iron_shield"
 display_name = "Iron Shield"
 description = "A heavy iron shield."

@@ -30,8 +30,11 @@ signal eat_refused(reason: String)
 @export var combo_window: float = 0.15
 @export var attack_recoil: float = 2.5
 @export var block_multiplier: float = 0.5
-@export var block_damage_multiplier: float = 0.25
-@export var block_stamina_per_second: float = 2.0
+@export var block_damage_multiplier: float = 0.4
+## Stamina each blocked hit costs, per point of damage that gets through.
+## Running out breaks the guard and staggers the player
+@export var block_stamina_per_damage: float = 0.5
+@export var block_stamina_per_second: float = 1.0
 @export var block_min_stamina: float = 10.0
 @export var block_blend_time: float = 0.12
 
@@ -486,13 +489,19 @@ func _on_hit_received(damage: float) -> void:
 		play_hurt_sound()
 	if stats.current_health <= 0.0 or is_talking:
 		return
-	if is_blocking:
+	if is_blocking and not _guard_breaks(damage):
 		return
 	play_hurt()
 	if state_machine.current_state.name == &"Hurt":
 		state_machine.current_state.enter(null)
 	else:
 		state_machine.change_state(&"Hurt")
+
+## A blocked hit costs stamina. Heavy unblockable hits, or running out of stamina, break the guard
+func _guard_breaks(damage: float) -> bool:
+	if hurtbox.last_hit_unblockable:
+		return true
+	return not stats.try_spend_stamina(damage * block_stamina_per_damage)
 
 func _on_hit_landed(direction: Vector3, killed: bool) -> void:
 	velocity.x -= direction.x * attack_recoil
