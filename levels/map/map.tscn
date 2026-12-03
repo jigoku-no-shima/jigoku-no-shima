@@ -156,6 +156,9 @@
 [ext_resource type="Script" uid="uid://3mapmj2lfnjh" path="res://levels/map/forest_fog.gd" id="108_tlbqw"]
 [ext_resource type="PackedScene" uid="uid://bjy2gppet6ca4" path="res://assets/3dMesh/mushroom_tall_blue.glb" id="123_tallmush"]
 [ext_resource type="PackedScene" path="res://systems/items/smithing_cube.tscn" id="124_smithcube"]
+[ext_resource type="Script" uid="uid://dsqab22kesk74" path="res://characters/enemies/enemy_respawner.gd" id="125_respawner"]
+[ext_resource type="PackedScene" uid="uid://cnbiua7w4ofh0" path="res://characters/enemies/akaname/akaname.tscn" id="126_akaname"]
+[ext_resource type="PackedScene" uid="uid://mi02ixrxmksn" path="res://characters/enemies/gaki/gaki.tscn" id="127_gaki"]
 [sub_resource type="PlaneMesh" id="PlaneMesh_ky1wh"]
 size = Vector2(712, 712)
 subdivide_width = 355
@@ -10099,3 +10102,45 @@ shape = SubResource("BoxShape3D_vjhj8")
 [node name="Wall24" type="CollisionShape3D" parent="Islets/South/Walls" unique_id=178254143]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 446, 0.55, 421.5)
 shape = SubResource("BoxShape3D_jgbt5")
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Akaname" type="Node3D" parent="Enemies"]
+script = ExtResource("125_respawner")
+
+[node name="Akaname1" parent="Enemies/Akaname" instance=ExtResource("126_akaname")]
+transform = Transform3D(0.447347, 0, 0.894361, 0, 1, 0, -0.894361, 0, 0.447347, 82, 4.433, 378)
+
+[node name="Akaname2" parent="Enemies/Akaname" instance=ExtResource("126_akaname")]
+transform = Transform3D(-0.58364, 0, 0.812013, 0, 1, 0, -0.812013, 0, -0.58364, 118, 4.745, 372)
+
+[node name="Akaname3" parent="Enemies/Akaname" instance=ExtResource("126_akaname")]
+transform = Transform3D(0.583309, 0, -0.812251, 0, 1, 0, 0.812251, 0, 0.583309, 98, 4.745, 404)
+
+[node name="Akaname4" parent="Enemies/Akaname" instance=ExtResource("126_akaname")]
+transform = Transform3D(-0.898, 0, 0.439995, 0, 1, 0, -0.439995, 0, -0.898, 104, 4.484, 409)
+
+[node name="Akaname5" parent="Enemies/Akaname" instance=ExtResource("126_akaname")]
+transform = Transform3D(0.974794, 0, -0.223106, 0, 1, 0, 0.223106, 0, 0.974794, 142, 4.464, 402)
+
+[node name="Gaki" type="Node3D" parent="Enemies"]
+script = ExtResource("125_respawner")
+
+[node name="Gaki1" parent="Enemies/Gaki" instance=ExtResource("127_gaki")]
+transform = Transform3D(0.664479, 0, 0.747307, 0, 1, 0, -0.747307, 0, 0.664479, 94, 13.541, 280.5)
+
+[node name="Gaki2" parent="Enemies/Gaki" instance=ExtResource("127_gaki")]
+transform = Transform3D(-0.934269, 0, 0.356569, 0, 1, 0, -0.356569, 0, -0.934269, 98.5, 12.758, 286)
+
+[node name="Gaki3" parent="Enemies/Gaki" instance=ExtResource("127_gaki")]
+transform = Transform3D(0.998896, 0, -0.0469827, 0, 1, 0, 0.0469827, 0, 0.998896, 61, 24.468, 216)
+
+[node name="Gaki4" parent="Enemies/Gaki" instance=ExtResource("127_gaki")]
+transform = Transform3D(-0.972376, 0, 0.233419, 0, 1, 0, -0.233419, 0, -0.972376, 170, 19.968, 205)
+
+[node name="Gaki5" parent="Enemies/Gaki" instance=ExtResource("127_gaki")]
+transform = Transform3D(0.914308, 0, 0.405019, 0, 1, 0, -0.405019, 0, 0.914308, 149, 21.099, 160)
+
+[node name="Gaki6" parent="Enemies/Gaki" instance=ExtResource("127_gaki")]
+transform = Transform3D(-0.90535, 0, 0.424666, 0, 1, 0, -0.424666, 0, -0.90535, 71.5, 3.987, 330.5)
+

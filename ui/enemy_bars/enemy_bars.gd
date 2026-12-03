@@ -51,6 +51,7 @@ func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player") as Player
 	for node in get_tree().get_nodes_in_group(LockOnComponent.GROUP):
 		_watch(node as Enemy)
+	get_tree().node_added.connect(_on_node_added)
 	_bars.draw.connect(_draw_bars)
 	_boss_fill.draw.connect(_draw_boss_fill)
 	_boss_bar.visible = false
@@ -69,6 +70,11 @@ func shows_bar_for(enemy: Enemy) -> bool:
 
 func shows_boss_bar() -> bool:
 	return _boss_bar.visible
+
+## Enemies added later (respawns) get a bar once their stats are ready
+func _on_node_added(node: Node) -> void:
+	if node is Enemy:
+		node.ready.connect(_watch.bind(node), CONNECT_ONE_SHOT)
 
 func _watch(enemy: Enemy) -> void:
 	if enemy == null:

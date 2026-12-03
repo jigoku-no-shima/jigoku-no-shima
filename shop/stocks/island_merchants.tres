@@ -66,12 +66,12 @@ unlocked_by_mission = &"splinter"
 [sub_resource type="Resource" id="Resource_buy_gaki_tooth"]
 script = ExtResource("1_entry")
 item_id = &"gaki_tooth"
-price = 400
+price = 60
 
 [sub_resource type="Resource" id="Resource_buy_akaname_tongue"]
 script = ExtResource("1_entry")
 item_id = &"akaname_tongue"
-price = 400
+price = 40
 
 [sub_resource type="Resource" id="Resource_buy_boss_trophy"]
 script = ExtResource("1_entry")
