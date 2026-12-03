@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://elliholdbi0u"]
+
+[ext_resource type="Script" uid="uid://l0jkc01yje2m" path="res://systems/items/food_data.gd" id="1_food"]
+[ext_resource type="Texture2D" uid="uid://dggh3snxbprxr" path="res://assets/icons/sushi.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_food")
+heal = 100.0
+id = &"sushi"
+display_name = "Sushi"
+description = "Fresh fish and rice rolled in seaweed."
+category = 6
+sellable = false
+max_stack = 10
+icon = ExtResource("2_icon")
+metadata/_custom_type_script = "uid://l0jkc01yje2m"

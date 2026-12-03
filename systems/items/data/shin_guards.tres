@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="Resource_7mtey"]
 script = ExtResource("2_qd07y")
 stat_name = "max_health"
-value = 40.0
+value = 15.0
 metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
 [resource]

@@ -7,7 +7,7 @@
 
 [sub_resource type="Resource" id="Resource_yyf65"]
 script = ExtResource("2_f3kdr")
-value = 13.0
+value = 40.0
 metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
 [resource]
@@ -19,6 +19,7 @@ attack_anim = &"attack_hip_swing"
 attack_duration = 0.46
 attack_hit_start = 0.23
 attack_hit_end = 0.36
+attack_stamina_cost = 6.0
 draw_time = 0.17
 slash_roll = 90.0
 id = &"katana"

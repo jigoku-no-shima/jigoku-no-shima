@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://t5a8ha06ijlb"]
+
+[ext_resource type="PackedScene" uid="uid://cn8eups3k4g11" path="res://assets/3dMesh/rice_hat.glb" id="1_model"]
+
+[node name="RiceHat" type="Node3D"]
+
+[node name="rice_hat" parent="." instance=ExtResource("1_model")]

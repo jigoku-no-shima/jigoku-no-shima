@@ -131,7 +131,7 @@
 [ext_resource type="PackedScene" uid="uid://4htlspq4aukx" path="res://assets/cave/crystal_cluster_b.tscn" id="114_pd8rg"]
 [ext_resource type="PackedScene" uid="uid://dl1ptrgo8qkrw" path="res://assets/cave/crystal_cluster_a.tscn" id="115_mqavp"]
 [ext_resource type="PackedScene" uid="uid://b5ting2t3geru" path="res://assets/cave/mushroom_cluster.tscn" id="116_0ui16"]
-[ext_resource type="PackedScene" uid="uid://ch86dxjrnwrt4" path="res://assets/npcs/genzo.tscn" id="117_ijrcq"]
+[ext_resource type="PackedScene" uid="uid://ww84knzs6lep" path="res://characters/npcs/genzo.tscn" id="117_ijrcq"]
 [ext_resource type="PackedScene" uid="uid://cvd3dsweu2nji" path="res://assets/cave/onibi.tscn" id="118_sx5yl"]
 [ext_resource type="Script" uid="uid://bt01h6uuuirkh" path="res://levels/map/cave_darkness.gd" id="119_0ui16"]
 [ext_resource type="AudioStream" uid="uid://cphglupcx2eau" path="res://assets/cave/cave_ambience_tunnel.wav" id="120_jhp6k"]
@@ -9033,6 +9033,19 @@ transform = Transform3D(0.95358264, 0, -0.3011314, 0, 1, 0, 0.3011314, 0, 0.9535
 
 [node name="Genzo" parent="Cave/Camp" unique_id=1535583695 instance=ExtResource("117_ijrcq")]
 transform = Transform3D(0.95358264, 0, -0.3011314, 0, 1, 0, 0.3011314, 0, 0.95358264, 227.47285, 59.24027, 131.45802)
+
+[node name="Shrine" type="Node3D" parent="Cave/Camp"]
+
+[node name="JizoShrine" parent="Cave/Camp/Shrine" instance=ExtResource("83_avms4")]
+transform = Transform3D(0.95358264, 0, -0.3011314, 0, 1, 0, 0.3011314, 0, 0.95358264, 231.463, 59.020, 133.767)
+collision_layer = 9
+script = ExtResource("102_shrine")
+
+[node name="Lantern1" parent="Cave/Camp/Shrine" instance=ExtResource("40_3ro5w")]
+transform = Transform3D(0.95358264, 0, -0.3011314, 0, 1, 0, 0.3011314, 0, 0.95358264, 230.218, 58.994, 133.059)
+
+[node name="Lantern2" parent="Cave/Camp/Shrine" instance=ExtResource("40_3ro5w")]
+transform = Transform3D(0.95358264, 0, -0.3011314, 0, 1, 0, 0.3011314, 0, 0.95358264, 232.888, 58.999, 133.902)
 
 [node name="Firewood" parent="Cave/Camp" unique_id=1716920075 instance=ExtResource("63_ren5t")]
 transform = Transform3D(0.95358264, 0, -0.3011314, 0, 1, 0, 0.3011314, 0, 0.95358264, 226.66374, 58.91229, 129.83774)

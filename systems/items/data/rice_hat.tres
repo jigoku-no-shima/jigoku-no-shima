@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://icy4bmublyd6"]
+
+[ext_resource type="PackedScene" uid="uid://t498g9z6ijlb" path="res://systems/items/models/rice_hat.tscn" id="1_model"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_mod"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_equip"]
+[ext_resource type="Texture2D" uid="uid://bgvjdeh1waqkt" path="res://assets/icons/rice_hat.png" id="4_icon"]
+
+[sub_resource type="Resource" id="Resource_stamina"]
+script = ExtResource("2_mod")
+stat_name = "max_stamina"
+value = 60.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[resource]
+script = ExtResource("3_equip")
+slot = &"head"
+modifiers = Array[ExtResource("2_mod")]([SubResource("Resource_stamina")])
+id = &"rice_hat"
+display_name = "Rice Hat"
+description = "A wide straw hat. Keeps the sun off and the breath steady."
+category = 4
+max_stack = 1
+icon = ExtResource("4_icon")
+model = ExtResource("1_model")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

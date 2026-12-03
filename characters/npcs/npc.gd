@@ -78,6 +78,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var shop_stock: ShopStock
 ## Mission that opens this shop. Until it's done the NPC says shop_closed_line instead
 @export var shop_requires_mission: StringName = &""
+## Boss (its enemy_id) that must be beaten before the shop opens
+@export var shop_requires_beaten: StringName = &""
 @export_multiline var shop_closed_line: String = ""
 ## Plays instead of the area's music while this NPC's shop is open
 @export var shop_music: AudioStream
@@ -309,7 +311,19 @@ func start_dialogue(player: Player) -> void:
 
 ## Has a shop that hasn't opened yet
 func is_shop_closed() -> bool:
-	return shop_stock != null and shop_requires_mission != &"" and not Missions.is_done(shop_requires_mission)
+	if shop_stock == null:
+		return false
+	if shop_requires_mission != &"" and not Missions.is_done(shop_requires_mission):
+		return true
+	return shop_requires_beaten != &"" and _boss_standing(shop_requires_beaten)
+
+## True while the boss with this enemy_id is still alive. Beaten bosses are freed or dead
+func _boss_standing(enemy_id: StringName) -> bool:
+	for node in get_tree().get_nodes_in_group(LockOnComponent.GROUP):
+		var boss := node as ArenaBoss
+		if boss != null and boss.enemy_id == enemy_id and boss.is_alive():
+			return true
+	return false
 
 func _active_mission_line() -> String:
 	for id in Missions.active():
