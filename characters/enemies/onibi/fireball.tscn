@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cymch40wkhtti"]
+
+[ext_resource type="Script" uid="uid://b552s514t3shd" path="res://characters/enemies/onibi/fireball.gd" id="1_fb3al"]
+[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://systems/stats/stats_component.gd" id="2_fb3al"]
+[ext_resource type="Script" uid="uid://dq7ot2q2osxfw" path="res://systems/stats/character_stats.gd" id="3_fb3al"]
+[ext_resource type="PackedScene" uid="uid://bd10pedxsucqe" path="res://assets/cave/fireball.glb" id="4_o2p5t"]
+
+[sub_resource type="Resource" id="Resource_fb3al"]
+script = ExtResource("3_fb3al")
+display_name = "Fireball"
+attack_power = 12.0
+metadata/_custom_type_script = "uid://dq7ot2q2osxfw"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fb3al"]
+radius = 0.3
+
+[node name="Fireball" type="Area3D" unique_id=418055313 node_paths=PackedStringArray("stats")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_fb3al")
+stats = NodePath("Stats")
+
+[node name="Stats" type="Node" parent="." unique_id=2131647068]
+script = ExtResource("2_fb3al")
+base_stats = SubResource("Resource_fb3al")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1246743787]
+shape = SubResource("SphereShape3D_fb3al")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=597376559]
+light_color = Color(0.408, 0.816, 0.847, 1)
+light_energy = 1.5
+omni_range = 3.0
+
+[node name="Model" parent="." unique_id=1435924726 instance=ExtResource("4_o2p5t")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

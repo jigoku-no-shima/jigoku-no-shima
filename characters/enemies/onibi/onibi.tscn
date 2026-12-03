@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://0mghx84lbsuw"]
+
+[ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_on3bi"]
+[ext_resource type="Script" uid="uid://cvcoyqlipuytt" path="res://characters/enemies/onibi/onibi.gd" id="2_on3bi"]
+[ext_resource type="PackedScene" uid="uid://cymch40wkhtti" path="res://characters/enemies/onibi/fireball.tscn" id="3_on3bi"]
+[ext_resource type="AudioStream" uid="uid://d1cne3aelph6n" path="res://assets/sfx/sword-slash-4.mp3" id="4_on3bi"]
+[ext_resource type="Resource" uid="uid://grf4ifjj8kc0" path="res://characters/enemies/onibi/onibi_stats.tres" id="4_ost5a"]
+[ext_resource type="Script" uid="uid://fmgq17l4u4ur" path="res://characters/enemies/onibi/onibi_chase_state.gd" id="5_on3bi"]
+[ext_resource type="Script" uid="uid://dnioit1npu24p" path="res://characters/enemies/onibi/onibi_shoot_state.gd" id="6_on3bi"]
+[ext_resource type="PackedScene" uid="uid://dlgjr16htc6dg" path="res://assets/cave/onibi.glb" id="7_4fqcf"]
+[ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="9_c8uvt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_on3bi"]
+radius = 0.35
+height = 1.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_on4bi"]
+radius = 0.45
+height = 1.4
+
+[node name="Onibi" unique_id=1504939548 instance=ExtResource("1_on3bi")]
+script = ExtResource("2_on3bi")
+keep_min = 6.0
+keep_max = 10.0
+fireball_scene = ExtResource("3_on3bi")
+fireball_speed = 6.0
+aim_height = 1.0
+bob_height = 0.15
+bob_speed = 2.5
+windup_grow = 0.5
+windup_glow = 3.0
+flicker_seconds = 0.3
+aggro_range = 12.0
+attack_duration = 0.9
+attack_cooldown = 1.6
+attack_hit_start = 0.7
+knockback_force = 5.0
+death_sounds = Array[AudioStream]([ExtResource("4_on3bi")])
+death_pop_delay = 0.5
+coin_reward = 8
+drop_item_id = &"onibi_ember"
+drop_chance = 0.5
+
+[node name="character2" parent="." index="0" unique_id=1185948977]
+visible = false
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=1218916784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_on3bi")
+
+[node name="StatsComponent" parent="." index="2" unique_id=1682929582]
+base_stats = ExtResource("4_ost5a")
+
+[node name="CollisionShape3D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(527959227) index="0" unique_id=30144347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("CapsuleShape3D_on4bi")
+
+[node name="Chase" parent="StateMachine" parent_id_path=PackedInt32Array(152406274) index="1" unique_id=2144682807]
+script = ExtResource("5_on3bi")
+
+[node name="Attack" parent="StateMachine" parent_id_path=PackedInt32Array(152406274) index="2" unique_id=227016472]
+script = ExtResource("6_on3bi")
+
+[node name="Flame" type="Node3D" parent="." index="7" unique_id=394535911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="Light" type="OmniLight3D" parent="Flame" index="0" unique_id=997764927]
+light_color = Color(0.408, 0.816, 0.847, 1)
+omni_range = 4.0
+
+[node name="Model" parent="Flame" index="1" unique_id=253312644 instance=ExtResource("7_4fqcf")]
+
+[node name="FlameSway" type="Node" parent="." index="8" unique_id=1801927546 node_paths=PackedStringArray("flame")]
+script = ExtResource("9_c8uvt")
+flame = NodePath("../Flame/Model")
+sway_degrees = 6.0
