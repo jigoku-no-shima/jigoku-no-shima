@@ -15,6 +15,7 @@ const STOMP_MARK_LINGER := 0.2
 @onready var hitbox_shape: CollisionShape3D = $HitboxComponent/CollisionShape3D
 
 ## Id missions use for this boss. It only fights while a mission says to defeat it
+const BEATEN_BY := &"sticky_situation"
 @export var enemy_id: StringName = &"cedar"
 
 @export_group("Dialogue")
@@ -84,6 +85,11 @@ func _ready() -> void:
 	super._ready()
 	# Remembers how many times the player has bothered him
 	Save.register("cedar_spirit", self)
+	_leave_if_beaten.call_deferred()
+
+func _leave_if_beaten() -> void:
+	if Missions.is_done(BEATEN_BY):
+		queue_free()
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
