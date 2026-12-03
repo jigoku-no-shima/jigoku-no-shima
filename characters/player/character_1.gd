@@ -59,6 +59,7 @@ const MOUSE_SENSITIVITY := 0.005
 const PITCH_LIMIT := PI/4
 const CAMERA_RADIUS := 0.2
 const CAMERA_EASE := 6.0
+const CAMERA_IGNORE := &"camera_ignore"
 const STICK_LOOK_SPEED := 3.0
 const STICK_DEADZONE := 0.2
 const EAT_COOLDOWN := 0.5
@@ -170,11 +171,12 @@ func _fit_camera(delta: float) -> void:
 func _ignore_enemies() -> void:
 	var ignore: Array[RID] = [get_rid()]
 	spring_arm.clear_excluded_objects()
-	for node in get_tree().get_nodes_in_group(LockOnComponent.GROUP):
-		var body := node as CollisionObject3D
-		if body != null:
-			ignore.append(body.get_rid())
-			spring_arm.add_excluded_object(body.get_rid())
+	for group: StringName in [LockOnComponent.GROUP, CAMERA_IGNORE]:
+		for node in get_tree().get_nodes_in_group(group):
+			var body := node as CollisionObject3D
+			if body != null:
+				ignore.append(body.get_rid())
+				spring_arm.add_excluded_object(body.get_rid())
 	_camera_query.exclude = ignore
 
 func _ease_camera(current: float, target: float, delta: float) -> float:

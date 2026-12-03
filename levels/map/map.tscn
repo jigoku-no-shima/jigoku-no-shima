@@ -1838,7 +1838,7 @@ transform = Transform3D(-1.0887146, 0.12194268, 0.10613235, 0.08274807, 1.041114
 [node name="Cliff47" parent="Pass/EdgeRocks" unique_id=449036986 instance=ExtResource("13_1hpwd")]
 transform = Transform3D(-0.94898057, -0.06738911, -0.06937829, -0.041298535, 0.90105987, -0.31032932, 0.08745896, -0.30572626, -0.8993337, 357.69794, 1.3307916, 354.6104)
 
-[node name="EdgeWall" type="StaticBody3D" parent="Pass" unique_id=475662317]
+[node name="EdgeWall" type="StaticBody3D" parent="Pass" unique_id=475662317 groups=["camera_ignore"]]
 
 [node name="Wall1" type="CollisionShape3D" parent="Pass/EdgeWall" unique_id=1191106341]
 transform = Transform3D(0.9701425, 0, -0.24253562, 0, 1, 0, 0.24253562, 0, 0.9701425, 224.577, 26.188757, 341.17682)
