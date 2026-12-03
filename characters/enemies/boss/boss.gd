@@ -8,6 +8,9 @@ extends Enemy
 @export var arena: Area3D
 ## Flat damage taken off every hit, so stronger weapons matter (at least 15% always gets through)
 @export var armor: float = 0.0
+## Plays over the area's music while the boss fights and the player is in its arena
+@export var fight_music: AudioStream
+@export var fight_music_volume_db: float = 0.0
 
 @export_group("Victory Heal")
 ## Health the boss gets back when it kills the player
@@ -44,6 +47,7 @@ var _charge_wait: float = 0.0
 var marker: DangerMarker
 var _victory_regen: bool = false
 var _victory_regen_wait: float = 0.0
+var _music_playing: bool = false
 
 ## The killing blow counts as this boss's when it came from within this many metres of it
 const KILL_CREDIT_RANGE := 5.0
@@ -123,6 +127,31 @@ func can_target_escorts() -> bool:
 func _physics_process(delta: float) -> void:
 	_charge_wait = maxf(_charge_wait - delta, 0.0)
 	_update_victory_regen(delta)
+	_update_fight_music()
+
+## Starts fight_music when the fight is on with the player in the arena, and hands the
+## area's music back when they leave or the boss falls
+func _update_fight_music() -> void:
+	if fight_music == null:
+		return
+	var wanted := is_fighting() and player_in_arena()
+	if wanted == _music_playing:
+		return
+	var music := get_tree().get_first_node_in_group(&"biome_music")
+	if music == null:
+		return
+	_music_playing = wanted
+	if wanted:
+		music.play_override(fight_music, fight_music_volume_db)
+	else:
+		music.clear_override()
+
+func _exit_tree() -> void:
+	if _music_playing:
+		_music_playing = false
+		var music := get_tree().get_first_node_in_group(&"biome_music")
+		if music != null:
+			music.clear_override()
 
 func can_charge() -> bool:
 	return _charge_wait <= 0.0

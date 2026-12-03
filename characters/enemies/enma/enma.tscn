@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://b47wufwlq5dh" path="res://characters/enemies/enma/enma_belly_flop.tres" id="9_flop"]
 [ext_resource type="Resource" uid="uid://cwddafm7mqff" path="res://characters/enemies/enma/enma_stomp.tres" id="10_stomp"]
 [ext_resource type="Resource" uid="uid://bc9ev42dnw8v" path="res://characters/enemies/enma/enma_leap.tres" id="11_leap"]
+[ext_resource type="AudioStream" uid="uid://ci3ojl135rhp2" path="res://assets/music/what_is_this_place.mp3" id="20_fight_music"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 1.7
@@ -31,6 +32,7 @@ speech_replies = Array[String](["...", "No…", "...", "...", "...", "...", "...
 regen_amount = 2.0
 regen_interval = 15.0
 boss_title = "Enma, King of Jigoku"
+fight_music = ExtResource("20_fight_music")
 enemy_id = &"enma"
 armor = 10.0
 victory_heal = 50.0

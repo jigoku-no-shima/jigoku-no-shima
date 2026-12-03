@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://characters/enemies/gozu/gozu_swing.tres" id="9_swing"]
 [ext_resource type="Resource" path="res://characters/enemies/gozu/gozu_smash.tres" id="10_smash"]
 [ext_resource type="Resource" path="res://characters/enemies/gozu/gozu_charge.tres" id="11_charge"]
+[ext_resource type="AudioStream" uid="uid://cb2mb11t8y5rw" path="res://assets/music/alley.mp3" id="20_fight_music"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -26,6 +27,7 @@ size = Vector3(0.7, 1.4, 1.4)
 [node name="Gozu" unique_id=382947329 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_enemy")]
 script = ExtResource("2_script")
 boss_title = "Gozu, Ox-Head of the Cave"
+fight_music = ExtResource("20_fight_music")
 enemy_id = &"gozu"
 attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_swing"), ExtResource("10_smash")])
 charge_attack = ExtResource("11_charge")

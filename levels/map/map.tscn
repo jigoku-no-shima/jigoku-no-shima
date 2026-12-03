@@ -107,6 +107,7 @@
 [ext_resource type="AudioStream" uid="uid://cotcdlrw6uiq6" path="res://assets/music/funky.mp3" id="96_funky"]
 [ext_resource type="AudioStream" uid="uid://cnjktjf2onr6a" path="res://assets/music/chilly_island.mp3" id="97_chilly"]
 [ext_resource type="AudioStream" uid="uid://rbukdttmtwew" path="res://assets/music/foggyBranches.mp3" id="98_foggy"]
+[ext_resource type="AudioStream" uid="uid://p7aees5lpefx" path="res://assets/music/seaweed.mp3" id="129_seaweed"]
 [ext_resource type="Script" uid="uid://ch045nx4k3crg" path="res://levels/map/ocean_ambience.gd" id="99_ocean"]
 [ext_resource type="Script" path="res://levels/map/thorn_wall.gd" id="101_thornwall"]
 [ext_resource type="Script" path="res://levels/map/shrine_checkpoint.gd" id="102_shrine"]
@@ -572,6 +573,9 @@ radius = 15.5
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gozu_arena"]
 height = 6.1
 radius = 16.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_grassland_music"]
+size = Vector3(115, 60, 90)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_forest_music"]
 size = Vector3(175, 80, 240)
@@ -5827,6 +5831,14 @@ shape = SubResource("BoxShape3D_pq103")
 [node name="Box3" type="CollisionShape3D" parent="BiomeMusic/Pass" unique_id=1036356789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 421, 25, 245.5)
 shape = SubResource("BoxShape3D_274qi")
+
+[node name="Grassland" type="Area3D" parent="BiomeMusic"]
+script = ExtResource("95_zone")
+music = ExtResource("129_seaweed")
+
+[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Grassland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87.5, 5, 405)
+shape = SubResource("BoxShape3D_grassland_music")
 
 [node name="OceanAmbience" type="Node" parent="." unique_id=1015303089 node_paths=PackedStringArray("terrain", "sea")]
 script = ExtResource("99_ocean")
