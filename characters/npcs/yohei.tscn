@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://cckv8wv4bioqh" path="res://assets/npcs/yohei.glb" id="2_model"]
 [ext_resource type="Resource" path="res://shop/stocks/island_merchants.tres" id="3_stock"]
+[ext_resource type="AudioStream" uid="uid://bus2m8rh7uwoh" path="res://assets/music/lightIntheRoom.mp3" id="4_music"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
@@ -14,6 +15,7 @@ prompt = "Welcome, traveler. Have a look at my wares."
 options = Array[String](["Shop", "Goodbye"])
 npc_id = &"yohei"
 shop_stock = ExtResource("3_stock")
+shop_music = ExtResource("4_music")
 shop_requires_mission = &"lost_kairi"
 shop_closed_line = "Sorry, my stall is closed while the village searches for Kairi."
 

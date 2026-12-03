@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
 [ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+[ext_resource type="AudioStream" uid="uid://e02djmehgmir" path="res://assets/sfx/world/bushes.wav" id="3_bushes"]
 
 [sub_resource type="Resource" id="Resource_tetsu"]
 script = ExtResource("2_step")
@@ -18,4 +19,5 @@ description = "Kazuo said Tetsu can clear the Thorn Wall that blocks the passage
 start_text = "Talk to Tetsu about removing the Thorn Wall."
 steps = Array[ExtResource("2_step")]([SubResource("Resource_tetsu")])
 complete_text = "Tetsu removed the Thorn Wall. The passage deeper into the island is open."
+complete_sound = ExtResource("3_bushes")
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

@@ -77,6 +77,9 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 ## Mission that opens this shop. Until it's done the NPC says shop_closed_line instead
 @export var shop_requires_mission: StringName = &""
 @export_multiline var shop_closed_line: String = ""
+## Plays instead of the area's music while this NPC's shop is open
+@export var shop_music: AudioStream
+@export var shop_music_volume_db: float = 0.0
 
 @onready var dialogue_camera: Camera3D = $DialogueCamera
 @onready var state_machine: StateMachine = $StateMachine
@@ -311,6 +314,11 @@ func begin_talking() -> void:
 	dialogue_camera.current = true
 	if bubble != null:
 		bubble.hide_now()
+	# A merchant's song starts as soon as the player walks up and talks
+	if shop_music != null and not is_shop_closed():
+		var music := _biome_music()
+		if music != null:
+			music.play_override(shop_music, shop_music_volume_db)
 	_show_current()
 	state_machine.change_state(&"Talking")
 
@@ -351,6 +359,22 @@ func _on_choice_made(index: int) -> void:
 		_handle_item_choice(index)
 	elif mode == TalkMode.NORMAL:
 		_handle_choice(index)
+	_release_shop_music()
+
+## Hand the music back once the player leaves: now, or when the shop they opened closes
+func _release_shop_music() -> void:
+	var music := _biome_music()
+	if shop_music == null or music == null:
+		return
+	var shop := get_tree().get_first_node_in_group(&"shop")
+	if shop != null and shop.visible:
+		if not shop.closed.is_connected(music.clear_override):
+			shop.closed.connect(music.clear_override, CONNECT_ONE_SHOT)
+	else:
+		music.clear_override()
+
+func _biome_music() -> Node:
+	return get_tree().get_first_node_in_group(&"biome_music")
 
 func accepts_item(item: CarryItem) -> bool:
 	if item != null and npc_id != &"" and Missions.wants_item(npc_id, item.item_id):

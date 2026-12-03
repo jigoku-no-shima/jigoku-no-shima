@@ -14,18 +14,26 @@ const _MISSIONS: Array = [
 ]
 
 const FIRST_MISSION := &"where_am_i"
+## Plays with every "Obtained" popup
+const OBTAINED_SOUND := preload("res://assets/sfx/ui/chime3.wav")
 
 var _by_id: Dictionary = {}
 var _active: Array[StringName] = []
 var _done: Array[StringName] = []
 var _popups: Array[Dictionary] = []
 var _step: Dictionary = {}
+var _popup_audio: AudioStreamPlayer
 
 func _ready() -> void:
 	for mission: MissionData in _MISSIONS:
 		_by_id[mission.id] = mission
 	Inventory.changed.connect(_check_items)
 	Save.register("missions", self)
+	_popup_audio = AudioStreamPlayer.new()
+	_popup_audio.bus = &"SFX"
+	# Popups pause the game as they open, and their sound should still finish
+	_popup_audio.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_popup_audio)
 
 func get_mission(id: StringName) -> MissionData:
 	return _by_id.get(id)
@@ -61,13 +69,13 @@ func start(id: StringName) -> void:
 	var intro := mission.start_text if mission.start_text != "" else mission.description
 	_popups.append({"speaker": "New Mission", "text": "%s\n\n%s\n\n(Press M to see your missions)" % [mission.title, intro]})
 	if mission.start_notice != "":
-		_popups.append({"speaker": "", "text": mission.start_notice, "centered": true})
+		_popups.append({"speaker": "", "text": mission.start_notice, "centered": true, "sound": OBTAINED_SOUND})
 	for item_id in mission.start_items:
 		var item := Items.get_item(item_id)
 		if item == null:
 			push_error("Missions.start: %s gives unknown item %s" % [id, item_id])
 		elif Inventory.add(item_id, 1):
-			_popups.append({"speaker": "", "text": "Obtained 1 %s" % item.display_name, "centered": true})
+			_popups.append({"speaker": "", "text": "Obtained 1 %s" % item.display_name, "centered": true, "sound": OBTAINED_SOUND})
 		else:
 			_popups.append({"speaker": "", "text": "Your bag is full, so you couldn't take the %s." % item.display_name, "centered": true})
 	changed.emit()
@@ -206,7 +214,7 @@ func _finish(id: StringName) -> void:
 	if mission.reward_money > 0:
 		Money.add(mission.reward_money)
 		text += "\n\nReceived: %d coins" % mission.reward_money
-	_popups.append({"speaker": "Mission Complete", "text": text})
+	_popups.append({"speaker": "Mission Complete", "text": text, "sound": mission.complete_sound})
 	if mission.complete_notice != "":
 		_popups.append({"speaker": "", "text": mission.complete_notice, "centered": true})
 	changed.emit()
@@ -224,6 +232,10 @@ func _process(_delta: float) -> void:
 	player.enter_dialogue()
 	Dialogue.choice_made.connect(_on_popup_closed.bind(player), CONNECT_ONE_SHOT)
 	Dialogue.show_dialogue(popup["text"], options, popup["speaker"], popup.get("centered", false))
+	var sound: AudioStream = popup.get("sound")
+	if sound != null:
+		_popup_audio.stream = sound
+		_popup_audio.play()
 
 func _on_popup_closed(_index: int, player: Player) -> void:
 	player.exit_dialogue()

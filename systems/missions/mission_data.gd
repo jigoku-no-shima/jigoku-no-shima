@@ -14,6 +14,8 @@ extends Resource
 @export var steps: Array[MissionStep] = []
 
 @export_multiline var complete_text: String = ""
+## Plays when the Mission Complete popup shows
+@export var complete_sound: AudioStream
 ## Shown on its own after the Mission Complete popup, before any next mission. Empty shows nothing
 @export_multiline var complete_notice: String = ""
 

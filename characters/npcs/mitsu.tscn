@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://bnp1jkuts88wa" path="res://assets/npcs/mitsu.glb" id="2_model"]
 [ext_resource type="Resource" path="res://shop/stocks/island_merchants.tres" id="3_stock"]
+[ext_resource type="AudioStream" uid="uid://bdlqyysvevd1q" path="res://assets/music/melting.mp3" id="4_music"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
@@ -14,6 +15,7 @@ prompt = "You made it through the pass! Take a look at what I carry."
 options = Array[String](["Shop", "Goodbye"])
 npc_id = &"mitsu"
 shop_stock = ExtResource("3_stock")
+shop_music = ExtResource("4_music")
 shop_requires_mission = &"splinter"
 shop_closed_line = "Sorry, I have nothing to sell right now."
 
