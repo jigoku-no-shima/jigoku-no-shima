@@ -228,9 +228,15 @@ func restart_anim(anim: StringName, speed: float) -> void:
 		anim_player.stop(true)
 		anim_player.play(anim, 0.0, speed)
 
-## Keeps attacking through hits. Only a parry staggers it
+## Keeps attacking through hits. Only a parry staggers it.
+## Hit while walking home or standing idle with the player in its area, it turns and fights again
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
+	if not is_alive() or not player_in_arena():
+		return
+	if state_machine.current_state.name in [&"Return", &"Idle"]:
+		_target = get_player()
+		state_machine.change_state(&"Chase")
 
 func _on_died() -> void:
 	super._on_died()

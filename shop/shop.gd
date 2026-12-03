@@ -485,7 +485,7 @@ func _can_sell(entry: Dictionary, amount := 1) -> bool:
 ## Gear (weapons and armor) sells one copy, and none while the player already has it
 func _left(counts: Dictionary, entry: Dictionary) -> int:
 	var item: ItemData = entry["item"]
-	if counts == _sold and _is_one_time(item):
+	if is_same(counts, _sold) and _is_one_time(item):
 		return 0 if Inventory.count(item.id) > 0 else 1
 	var limit: int = entry["limit"]
 	if limit == 0:

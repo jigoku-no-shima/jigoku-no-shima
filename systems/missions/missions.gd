@@ -24,6 +24,8 @@ var _active: Array[StringName] = []
 var _done: Array[StringName] = []
 var _popups: Array[Dictionary] = []
 var _step: Dictionary = {}
+# Missions sent back to an earlier talk by a failed escort, so that talk says its retry_line
+var _retrying: Array[StringName] = []
 var _popup_audio: AudioStreamPlayer
 
 func _ready() -> void:
@@ -113,6 +115,7 @@ func escort_failed(npc_id: StringName, reason: String = "") -> void:
 	for id in active():
 		if _is_escort(current_step(id), npc_id):
 			_step[id] = _escort_restart(id)
+			_mark_retrying(id)
 			failed = true
 	if not failed:
 		return
@@ -125,6 +128,10 @@ func notify(speaker: String, text: String) -> void:
 
 func _is_escort(step: MissionStep, npc_id: StringName) -> bool:
 	return step != null and step.kind == MissionStep.Kind.ESCORT and step.target == npc_id
+
+func _mark_retrying(id: StringName) -> void:
+	if not id in _retrying:
+		_retrying.append(id)
 
 func _escort_restart(id: StringName) -> int:
 	var steps := get_mission(id).steps
@@ -141,8 +148,11 @@ func talk_lines(npc_id: StringName) -> Array[String]:
 	for id in active():
 		var step := current_step(id)
 		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.line != "":
-			lines.append(step.line)
-			lines.append_array(step.more_lines)
+			if id in _retrying and step.retry_line != "":
+				lines.append(step.retry_line)
+			else:
+				lines.append(step.line)
+				lines.append_array(step.more_lines)
 			break
 	return lines
 
@@ -158,7 +168,7 @@ func talk_line(npc_id: StringName) -> String:
 	for id in active():
 		var step := current_step(id)
 		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.line != "":
-			return step.line
+			return step.retry_line if id in _retrying and step.retry_line != "" else step.line
 	return ""
 	
 func gave(npc_id: StringName, item_id: StringName) -> void:
@@ -196,6 +206,7 @@ func _has_item(item_id: StringName) -> bool:
 
 func _next_step(id: StringName) -> void:
 	_hand_over_item(current_step(id))
+	_retrying.erase(id)
 	_step[id] += 1
 	if _step[id] >= get_mission(id).steps.size():
 		_finish(id)
@@ -257,13 +268,17 @@ func save_state() -> Dictionary:
 	var done_ids := []
 	for id in _done:
 		done_ids.append(String(id))
-	return {"active": active_ids, "done": done_ids, "steps": steps}
+	var retrying := []
+	for id in _retrying:
+		retrying.append(String(id))
+	return {"active": active_ids, "done": done_ids, "steps": steps, "retrying": retrying}
 
 func load_state(data: Dictionary) -> void:
 	_active.clear()
 	_done.clear()
 	_step.clear()
 	_popups.clear()
+	_retrying.clear()
 	if data.is_empty():
 		start(FIRST_MISSION)
 		return
@@ -275,6 +290,10 @@ func load_state(data: Dictionary) -> void:
 			_step[StringName(id)] = clampi(int(steps.get(id, 0)), 0, mission.steps.size() - 1)
 			if current_step(StringName(id)).kind == MissionStep.Kind.ESCORT:
 				_step[StringName(id)] = _escort_restart(StringName(id))
+				_mark_retrying(StringName(id))
+	for id in data.get("retrying", []):
+		if StringName(id) in _active:
+			_mark_retrying(StringName(id))
 	for id in data.get("done", []):
 		if _by_id.has(StringName(id)):
 			_done.append(StringName(id))
