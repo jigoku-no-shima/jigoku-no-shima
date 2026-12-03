@@ -5,6 +5,7 @@ extends Area3D
 @export var fog_color := Color(0.65, 0.18, 0.1)
 @export var fog_density: float = 0.006
 @export_range(0.0, 1.0) var fog_on_sky: float = 0.5
+@export var ramp_from_edge: bool = false
 @export var exit_point := Vector3(205, 59.2, 143.5)
 @export var ramp_start: float = 8.0
 @export var ramp_end: float = 45.0
@@ -49,6 +50,7 @@ func _process(delta: float) -> void:
 	_copy.background_energy_multiplier = _original.background_energy_multiplier
 	_copy.ambient_light_energy = _original.ambient_light_energy
 	_copy.ambient_light_sky_contribution = _original.ambient_light_sky_contribution
+	_copy.fog_light_energy = _original.background_energy_multiplier
 	var eased := smoothstep(0.0, 1.0, _weight)
 	_sky.sky_top_color = _base_top.lerp(sky_top, eased)
 	_sky.sky_horizon_color = _base_horizon.lerp(sky_horizon, eased)
@@ -64,8 +66,20 @@ func is_inside() -> bool:
 func _target_weight() -> float:
 	if not _inside or _player == null or not is_instance_valid(_player):
 		return 0.0
-	var from_exit := Vector2(_player.global_position.x - exit_point.x, _player.global_position.z - exit_point.z).length()
-	return clampf(inverse_lerp(ramp_start, ramp_end, from_exit), 0.0, 1.0)
+	var reach := _depth_inside() if ramp_from_edge else Vector2(_player.global_position.x - exit_point.x, _player.global_position.z - exit_point.z).length()
+	return clampf(inverse_lerp(ramp_start, ramp_end, reach), 0.0, 1.0)
+
+
+func _depth_inside() -> float:
+	var deepest := 0.0
+	for child in get_children():
+		var shape := child as CollisionShape3D
+		if shape == null or not shape.shape is BoxShape3D:
+			continue
+		var local := shape.global_transform.affine_inverse() * _player.global_position
+		var half: Vector3 = (shape.shape as BoxShape3D).size / 2.0
+		deepest = maxf(deepest, minf(half.x - absf(local.x), half.z - absf(local.z)))
+	return deepest
 
 
 func _set_air(weight: float) -> void:

@@ -146,10 +146,14 @@
 [ext_resource type="PackedScene" uid="uid://cjoku5jaddi6" path="res://assets/summit/enma_gate.tscn" id="143_8ysnu"]
 [ext_resource type="Material" uid="uid://vlxlxyoauc80" path="res://assets/summit/lava.tres" id="144_gou5a"]
 [ext_resource type="Script" uid="uid://bpixgh11m6x4h" path="res://levels/map/lava.gd" id="144_bnd2w"]
-[ext_resource type="Script" uid="uid://culofptjwxbnu" path="res://levels/map/summit_mood.gd" id="145_bnd2w"]
+[ext_resource type="Script" uid="uid://culofptjwxbnu" path="res://levels/map/area_mood.gd" id="145_bnd2w"]
 [ext_resource type="Script" uid="uid://btsyhr6nw2bg4" path="res://levels/map/sea_return.gd" id="21_8ysnu"]
 [ext_resource type="Texture2D" uid="uid://bsm3ru0wqy5fm" path="res://levels/map/sea_depth.png" id="21_ky1wh"]
 
+[ext_resource type="Texture2D" uid="uid://drukujelpxfa8" path="res://levels/map/mist_puff.tres" id="105_3xmu1"]
+[ext_resource type="Shader" uid="uid://bkaqatfbxj8c1" path="res://levels/map/forest_fog.gdshader" id="106_y7w2b"]
+[ext_resource type="Texture2D" uid="uid://c6il6wv304kcg" path="res://levels/map/forest_ground.png" id="107_3kgqo"]
+[ext_resource type="Script" uid="uid://3mapmj2lfnjh" path="res://levels/map/forest_fog.gd" id="108_tlbqw"]
 [sub_resource type="PlaneMesh" id="PlaneMesh_ky1wh"]
 size = Vector2(712, 712)
 subdivide_width = 355
@@ -1407,6 +1411,59 @@ size = Vector3(5.072, 4.1, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jgbt5"]
 size = Vector3(3.6, 4.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b34i2"]
+size = Vector3(175, 80, 240)
+
+[sub_resource type="Gradient" id="Gradient_0lk5e"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5rgxd"]
+gradient = SubResource("Gradient_0lk5e")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_id0ke"]
+emission_shape = 3
+emission_box_extents = Vector3(22, 0.5, 22)
+direction = Vector3(1, 0, 0.3)
+spread = 180.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.25
+gravity = Vector3(0.04, 0, 0.02)
+scale_min = 0.7
+scale_max = 1.5
+color_ramp = SubResource("GradientTexture1D_5rgxd")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nsbl5"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.85, 0.9, 0.88, 0.3)
+albedo_texture = ExtResource("105_3xmu1")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_p1krq"]
+material = SubResource("StandardMaterial3D_nsbl5")
+size = Vector2(7, 2.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5jacg"]
+shader = ExtResource("106_y7w2b")
+shader_parameter/ground = ExtResource("107_3kgqo")
+shader_parameter/ground_min = Vector2(24.5, 123.5)
+shader_parameter/ground_size = Vector2(175, 240)
+shader_parameter/ground_low = -1.0
+shader_parameter/ground_range = 111.0
+shader_parameter/density = 0.11
+shader_parameter/fog_height = 14.4
+shader_parameter/edge = 20.0
+shader_parameter/albedo = Color(0.2, 0.2, 0.2, 1)
+shader_parameter/glow = Color(0.8, 0.83, 0.82, 1)
+shader_parameter/glow_strength = 1.0
+shader_parameter/brightness = 1.0
 
 [node name="Map" type="Node3D" unique_id=1950631818]
 
@@ -5495,6 +5552,40 @@ transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08
 
 [node name="Thorn4" parent="Forest/ThornWall" unique_id=1122195000 instance=ExtResource("87_2wvur")]
 transform = Transform3D(-5.6365195e-08, 2.3830822e-08, 1.4, 0.5451857, 1.2894853, 0, -1.2894853, 0.5451857, -6.119594e-08, 204.6, 13.646, 289.3)
+
+[node name="Mood" type="Area3D" parent="Forest" unique_id=1644890365 node_paths=PackedStringArray("air")]
+monitorable = false
+script = ExtResource("145_bnd2w")
+sky_top = Color(0.42, 0.52, 0.56, 1)
+sky_horizon = Color(0.66, 0.71, 0.7, 1)
+fog_color = Color(0.62, 0.68, 0.64, 1)
+fog_density = 0.025
+fog_on_sky = 0.2
+ramp_from_edge = true
+ramp_start = 0.0
+ramp_end = 30.0
+air = [NodePath("Mist")]
+air_height = 1.2
+
+[node name="Box" type="CollisionShape3D" parent="Forest/Mood" unique_id=258612984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 15, 243.5)
+shape = SubResource("BoxShape3D_b34i2")
+
+[node name="Mist" type="GPUParticles3D" parent="Forest/Mood" unique_id=1066573537]
+cast_shadow = 0
+amount = 60
+lifetime = 14.0
+preprocess = 14.0
+visibility_aabb = AABB(-26, -4, -26, 52, 8, 52)
+process_material = SubResource("ParticleProcessMaterial_id0ke")
+draw_pass_1 = SubResource("QuadMesh_p1krq")
+
+[node name="Fog" type="FogVolume" parent="Forest" unique_id=1079718233 node_paths=PackedStringArray("day_night")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 60.5, 243.5)
+size = Vector3(175, 125, 240)
+material = SubResource("ShaderMaterial_5jacg")
+script = ExtResource("108_tlbqw")
+day_night = NodePath("../../DayNight")
 
 [node name="SafeVillage" type="Area3D" parent="." unique_id=1223420264]
 collision_layer = 0
