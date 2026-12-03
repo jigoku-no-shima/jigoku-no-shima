@@ -159,6 +159,7 @@
 [ext_resource type="Script" uid="uid://dsqab22kesk74" path="res://characters/enemies/enemy_respawner.gd" id="125_respawner"]
 [ext_resource type="PackedScene" uid="uid://cnbiua7w4ofh0" path="res://characters/enemies/akaname/akaname.tscn" id="126_akaname"]
 [ext_resource type="PackedScene" uid="uid://mi02ixrxmksn" path="res://characters/enemies/gaki/gaki.tscn" id="127_gaki"]
+[ext_resource type="PackedScene" uid="uid://k7hded74o8l0" path="res://characters/enemies/samishi/samishi.tscn" id="128_samishi"]
 [sub_resource type="PlaneMesh" id="PlaneMesh_ky1wh"]
 size = Vector2(712, 712)
 subdivide_width = 355
@@ -10144,3 +10145,26 @@ transform = Transform3D(0.914308, 0, 0.405019, 0, 1, 0, -0.405019, 0, 0.914308, 
 [node name="Gaki6" parent="Enemies/Gaki" instance=ExtResource("127_gaki")]
 transform = Transform3D(-0.90535, 0, 0.424666, 0, 1, 0, -0.424666, 0, -0.90535, 71.5, 3.987, 330.5)
 
+[node name="Samishi" type="Node3D" parent="Enemies"]
+script = ExtResource("125_respawner")
+
+[node name="Samishi1" parent="Enemies/Samishi" instance=ExtResource("128_samishi")]
+transform = Transform3D(0.955632, 0, 0.294565, 0, 1, 0, -0.294565, 0, 0.955632, 238, 14.207, 268)
+
+[node name="Samishi2" parent="Enemies/Samishi" instance=ExtResource("128_samishi")]
+transform = Transform3D(0.930141, 0, -0.367203, 0, 1, 0, 0.367203, 0, 0.930141, 262, 18.508, 312)
+
+[node name="Samishi3" parent="Enemies/Samishi" instance=ExtResource("128_samishi")]
+transform = Transform3D(-0.888563, 0, -0.458754, 0, 1, 0, 0.458754, 0, -0.888563, 267, 19.924, 316)
+
+[node name="Samishi4" parent="Enemies/Samishi" instance=ExtResource("128_samishi")]
+transform = Transform3D(0.976763, 0, 0.214324, 0, 1, 0, -0.214324, 0, 0.976763, 285, 21.292, 255)
+
+[node name="Samishi5" parent="Enemies/Samishi" instance=ExtResource("128_samishi")]
+transform = Transform3D(0.9988, 0, -0.0489804, 0, 1, 0, 0.0489804, 0, 0.9988, 300, 19.516, 290)
+
+[node name="Samishi6" parent="Enemies/Samishi" instance=ExtResource("128_samishi")]
+transform = Transform3D(0.853047, 0, -0.521834, 0, 1, 0, 0.521834, 0, 0.853047, 330, 33.119, 262)
+
+[node name="Samishi7" parent="Enemies/Samishi" instance=ExtResource("128_samishi")]
+transform = Transform3D(-0.398796, 0, 0.91704, 0, 1, 0, -0.91704, 0, -0.398796, 401, 37.182, 296.5)

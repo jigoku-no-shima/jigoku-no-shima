@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://slayxwklu4hb"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+[ext_resource type="Texture2D" uid="uid://dr74c4wksc7n2" path="res://assets/icons/bone.png" id="2_bone"]
+
+[resource]
+script = ExtResource("1_l0t2e")
+id = &"samishi_bone"
+display_name = "Samishi Bone"
+description = "Picked clean. It still rattles when nobody is near."
+category = 5
+buyable = false
+icon = ExtResource("2_bone")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"
