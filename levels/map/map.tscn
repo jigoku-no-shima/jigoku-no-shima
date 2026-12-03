@@ -160,6 +160,7 @@
 [ext_resource type="PackedScene" uid="uid://cnbiua7w4ofh0" path="res://characters/enemies/akaname/akaname.tscn" id="126_akaname"]
 [ext_resource type="PackedScene" uid="uid://mi02ixrxmksn" path="res://characters/enemies/gaki/gaki.tscn" id="127_gaki"]
 [ext_resource type="PackedScene" uid="uid://k7hded74o8l0" path="res://characters/enemies/samishi/samishi.tscn" id="128_samishi"]
+[ext_resource type="Script" uid="uid://bwle7nmbsgsb2" path="res://levels/map/cave_unseal.gd" id="42_2nwf1"]
 [sub_resource type="PlaneMesh" id="PlaneMesh_ky1wh"]
 size = Vector2(712, 712)
 subdivide_width = 355
@@ -2122,10 +2123,25 @@ transform = Transform3D(0.9855848, 0, 0.16918235, 0, 1, 0, -0.16918235, 0, 0.985
 [node name="Rock" parent="Pass/CaveMouth" unique_id=4926433 instance=ExtResource("11_vng4p")]
 transform = Transform3D(1.2812617, 0, 0.21992782, 0, 1.3, 0, -0.21992782, 0, 1.2812617, 390.13934, 48.6, 250.4642)
 
-[node name="Mezu" parent="Pass" unique_id=1952099019 node_paths=PackedStringArray("arena", "removed_on_defeat") instance=ExtResource("37_q6xub")]
+[node name="Unseal" type="Node3D" parent="Pass/CaveMouth" unique_id=1483458171 node_paths=PackedStringArray("seal", "boss")]
+transform = Transform3D(0.98558563, 0, 0.16917749, 0, 1, 0, -0.16917749, 0, 0.98558563, 389.5, 40.041595, 253.5)
+script = ExtResource("42_2nwf1")
+seal = NodePath("../Seal")
+boss = NodePath("../../Mezu")
+
+[node name="Shot" type="Marker3D" parent="Pass/CaveMouth/Unseal" unique_id=1450341309]
+transform = Transform3D(0.990629, 0.007148051, -0.13639292, 0, 0.9986295, 0.05233596, 0.13658011, -0.05184552, 0.98927134, -1.2, 2.6, 8.5)
+
+[node name="Flare" type="OmniLight3D" parent="Pass/CaveMouth/Unseal" unique_id=884925369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 1)
+visible = false
+light_color = Color(1, 0.6039216, 0.2509804, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Mezu" parent="Pass" unique_id=1952099019 node_paths=PackedStringArray("arena") instance=ExtResource("37_q6xub")]
 transform = Transform3D(0.7264684, 0, -0.6871999, 0, 1, 0, 0.6871999, 0, 0.7264684, 362, 31.864508, 279)
 arena = NodePath("../MezuArena")
-removed_on_defeat = [NodePath("../CaveMouth/Seal")]
 
 [node name="MezuArena" type="Area3D" parent="Pass" unique_id=1736512094]
 
