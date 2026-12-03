@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c4xmcavq8ojkq"]
+
+[ext_resource type="PackedScene" uid="uid://bb60pr122cso8" path="res://assets/summit/arena.glb" id="1_dv2ie"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yxe2d"]
+height = 0.7
+radius = 15.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf554"]
+size = Vector3(6, 0.2, 1.14)
+
+[node name="Arena" type="StaticBody3D" unique_id=1693281652]
+
+[node name="Model" parent="." unique_id=1500600236 instance=ExtResource("1_dv2ie")]
+
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=895733021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("CylinderShape3D_yxe2d")
+
+[node name="Ramp" type="CollisionShape3D" parent="." unique_id=828690485]
+transform = Transform3D(1, 0, 0, 0, 0.9645574, -0.26387304, 0, 0.26387304, 0.9645574, 0, 0.054, 15.474)
+shape = SubResource("BoxShape3D_yf554")

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c5q2w8h3k6sm"]
+
+[ext_resource type="PackedScene" uid="uid://c273725yy76yv" path="res://assets/summit/enma.glb" id="1_m4r7k"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q2v8n"]
+radius = 2.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w6t3h"]
+radius = 1.25
+height = 2.6
+
+[node name="Enma" type="StaticBody3D" unique_id=2135635772]
+
+[node name="Model" parent="." unique_id=454754906 instance=ExtResource("1_m4r7k")]
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1585531150]
+autoplay = &"idle"
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=2137629747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.15)
+shape = SubResource("SphereShape3D_q2v8n")
+
+[node name="Head" type="CollisionShape3D" parent="." unique_id=1535987346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, -0.15)
+shape = SubResource("CapsuleShape3D_w6t3h")
+
+[editable path="Model"]

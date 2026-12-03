@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://vlxlxyoauc80"]
+
+[ext_resource type="Shader" uid="uid://cm44qy2os6ob" path="res://assets/summit/lava.gdshader" id="1_gkal0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gkal0")

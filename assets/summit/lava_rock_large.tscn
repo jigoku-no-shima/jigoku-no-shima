@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ct5qvyfii7odf"]
+
+[ext_resource type="PackedScene" uid="uid://dpdgggegugdmr" path="res://assets/summit/lava_rock_large.glb" id="1_80swj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k3m2p"]
+size = Vector3(1.4, 1.5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r7c4w"]
+size = Vector3(1, 0.7, 1.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6f1s"]
+size = Vector3(0.8, 1.2, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g8b5y"]
+size = Vector3(0.8, 0.6, 0.8)
+
+[node name="LavaRockLarge" type="StaticBody3D" unique_id=1645089775]
+
+[node name="Model" parent="." unique_id=1606404541 instance=ExtResource("1_80swj")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=101122144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.55, 0.1)
+shape = SubResource("BoxShape3D_k3m2p")
+
+[node name="Top" type="CollisionShape3D" parent="." unique_id=1873442915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.65, -0.05)
+shape = SubResource("BoxShape3D_r7c4w")
+
+[node name="Ledge1" type="CollisionShape3D" parent="." unique_id=1532208746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.4, 0.25)
+shape = SubResource("BoxShape3D_d6f1s")
+
+[node name="Ledge2" type="CollisionShape3D" parent="." unique_id=884631097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.1, -0.4)
+shape = SubResource("BoxShape3D_g8b5y")
