@@ -77,7 +77,8 @@ func _fade_light(inside: bool) -> void:
 	if _inside == null:
 		if _world_environment == null or _world_environment.environment == null:
 			return
-		_outside = _world_environment.environment
+		var source = _world_environment.get_parent().get("environment")
+		_outside = source if source is Environment else _world_environment.environment
 		_inside = _outside.duplicate()
 		_world_environment.environment = _inside
 	var target := _outside
