@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://8aj6vo200h18" path="res://ui/autosave/autosave.tscn" id="7_eow3j"]
 [ext_resource type="PackedScene" uid="uid://bgbeoi4gsualj" path="res://systems/world_state/world_state.tscn" id="8_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://eerjro4s76do" path="res://ui/enemy_bars/enemy_bars.tscn" id="9_vef74"]
+[ext_resource type="PackedScene" uid="uid://ccrru7aay830g" path="res://ui/cutscene/cutscene.tscn" id="10_hve3p"]
 
 [node name="Game" type="Node3D" unique_id=966275410]
 
@@ -29,3 +30,5 @@
 [node name="WorldState" parent="." unique_id=1518486660 instance=ExtResource("8_j5wjh")]
 
 [node name="EnemyBars" parent="." unique_id=949992237 instance=ExtResource("9_vef74")]
+
+[node name="Cutscene" parent="." unique_id=1065953932 instance=ExtResource("10_hve3p")]

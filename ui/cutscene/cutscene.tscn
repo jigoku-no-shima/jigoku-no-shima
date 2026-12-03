@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://ccrru7aay830g"]
+
+[ext_resource type="Script" uid="uid://cdgtkgvmhcka8" path="res://ui/cutscene/cutscene.gd" id="1_x2dku"]
+
+[node name="Cutscene" type="Node" unique_id=1065953932]
+process_mode = 3
+script = ExtResource("1_x2dku")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=105352923]
+
+[node name="Bars" type="CanvasLayer" parent="." unique_id=802937733]
+layer = 90
+
+[node name="Top" type="ColorRect" parent="Bars" unique_id=989689039]
+anchors_preset = 10
+anchor_right = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Bottom" type="ColorRect" parent="Bars" unique_id=1622016440]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Fade" type="ColorRect" parent="Bars" unique_id=2115490608]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
