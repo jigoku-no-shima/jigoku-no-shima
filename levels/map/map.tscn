@@ -77,12 +77,11 @@
 [ext_resource type="PackedScene" uid="uid://c4dh4tfkun3h4" path="res://assets/village/bench.tscn" id="61_mfs0i"]
 [ext_resource type="PackedScene" uid="uid://cprb4yct06osm" path="res://assets/village/laundry_line.tscn" id="62_j6sly"]
 [ext_resource type="PackedScene" uid="uid://cdtcbu70nb8af" path="res://assets/village/firewood_stack.tscn" id="63_ren5t"]
-[ext_resource type="PackedScene" uid="uid://d170g8nf4h2e0" path="res://assets/npcs/fisherman.tscn" id="69_811lm"]
+[ext_resource type="PackedScene" path="res://characters/npcs/fisherman.tscn" id="69_811lm"]
 [ext_resource type="PackedScene" uid="uid://be1puh6iyepmh" path="res://assets/npcs/tetsu.tscn" id="70_4polm"]
 [ext_resource type="PackedScene" uid="uid://d3wcb0kedwcav" path="res://assets/npcs/yohei.tscn" id="71_kiel4"]
 [ext_resource type="PackedScene" path="res://characters/npcs/kazuo.tscn" id="72_pyqm6"]
-[ext_resource type="PackedScene" uid="uid://do5f5g2iv8lhv" path="res://assets/npcs/hisako.tscn" id="73_pj7vt"]
-[ext_resource type="PackedScene" path="res://characters/npcs/kira.tscn" id="91_kira"]
+[ext_resource type="PackedScene" path="res://characters/npcs/hisako.tscn" id="73_pj7vt"]
 [ext_resource type="PackedScene" uid="uid://dnjhkygirol8e" path="res://assets/npcs/farmer.tscn" id="74_h3apk"]
 [ext_resource type="PackedScene" uid="uid://bjatsvs7ln42w" path="res://assets/forest/bamboo_a.tscn" id="75_b0cqu"]
 [ext_resource type="PackedScene" uid="uid://ep75im2ot3v0" path="res://assets/forest/bamboo_b.tscn" id="76_nl6n3"]
@@ -100,14 +99,15 @@
 [ext_resource type="PackedScene" uid="uid://bdvg1p8ktvswu" path="res://characters/player/character_1.tscn" id="88_player"]
 [ext_resource type="PackedScene" uid="uid://cgq4b1d86v40s" path="res://ui/hud/hud.tscn" id="89_hud"]
 [ext_resource type="Script" uid="uid://ch1cmy2r3xvuq" path="res://characters/enemies/safe_zone.gd" id="90_safe"]
+[ext_resource type="PackedScene" path="res://characters/npcs/kairi.tscn" id="91_kairi"]
 [ext_resource type="Script" uid="uid://dxqtc7a2f1yl0" path="res://systems/missions/mission_area.gd" id="92_area"]
 [ext_resource type="PackedScene" path="res://levels/map/day_night.tscn" id="93_daynight"]
-[ext_resource type="Script" path="res://levels/map/biome_music.gd" id="94_music"]
-[ext_resource type="Script" path="res://levels/map/biome_zone.gd" id="95_zone"]
+[ext_resource type="Script" uid="uid://dpgpmyyy6wfkb" path="res://levels/map/biome_music.gd" id="94_music"]
+[ext_resource type="Script" uid="uid://r6sj4d0h8ksj" path="res://levels/map/biome_zone.gd" id="95_zone"]
 [ext_resource type="AudioStream" uid="uid://cotcdlrw6uiq6" path="res://assets/music/funky.mp3" id="96_funky"]
 [ext_resource type="AudioStream" uid="uid://cnjktjf2onr6a" path="res://assets/music/chilly_island.mp3" id="97_chilly"]
 [ext_resource type="AudioStream" uid="uid://b2draahu8ge4s" path="res://assets/music/yippi_island.mp3" id="98_yippi"]
-[ext_resource type="Script" path="res://levels/map/ocean_ambience.gd" id="99_ocean"]
+[ext_resource type="Script" uid="uid://ch045nx4k3crg" path="res://levels/map/ocean_ambience.gd" id="99_ocean"]
 [ext_resource type="AudioStream" uid="uid://fipfthlco5ci" path="res://assets/sfx/world/ocean1.wav" id="100_ocean_wav"]
 
 [sub_resource type="Gradient" id="Gradient_6jrsx"]
@@ -458,16 +458,16 @@ size = Vector3(220, 90, 120)
 
 [node name="Map" type="Node3D" unique_id=1950631818]
 
-[node name="Player" parent="." instance=ExtResource("88_player")]
+[node name="Player" parent="." unique_id=105948607 instance=ExtResource("88_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 168, 1.6, 465)
 
-[node name="DayNight" parent="." instance=ExtResource("93_daynight")]
+[node name="DayNight" parent="." unique_id=1387919849 instance=ExtResource("93_daynight")]
 
 [node name="Terrain3D" type="Terrain3D" parent="." unique_id=1636867070]
 data_directory = "res://levels/map/terrain"
-collision_mode = 3
 material = SubResource("Terrain3DMaterial_bbolb")
 assets = SubResource("Terrain3DAssets_ycmeg")
+collision_mode = 3
 displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true
@@ -2528,7 +2528,7 @@ transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64
 [node name="Hisako" parent="Village/NPCs" unique_id=1773000919 instance=ExtResource("73_pj7vt")]
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 233.938, 5.19, 360.352)
 
-[node name="KiraHomeSpot" type="Marker3D" parent="Village/NPCs"]
+[node name="KairiHomeSpot" type="Marker3D" parent="Village/NPCs" unique_id=1987343135]
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 232.396, 5.2, 358.514)
 
 [node name="Farmer" parent="Village/NPCs" unique_id=682298468 instance=ExtResource("74_h3apk")]
@@ -4504,9 +4504,9 @@ transform = Transform3D(0.9896277, 0, 0.14365564, 0, 1, 0, -0.14365564, 0, 0.989
 [node name="CedarSpirit" parent="Forest" unique_id=1016592724 instance=ExtResource("84_veysn")]
 transform = Transform3D(0.7878871, 0, -0.61581975, 0, 1, 0, 0.61581975, 0, 0.7878871, 133.6, 14.013937, 239.6)
 
-[node name="Kira" parent="Forest" node_paths=PackedStringArray("rescued_spot") instance=ExtResource("91_kira")]
+[node name="Kairi" parent="Forest" unique_id=2145930246 node_paths=PackedStringArray("rescued_spot") instance=ExtResource("91_kairi")]
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 87, 22.65, 176)
-rescued_spot = NodePath("../../Village/NPCs/KiraHomeSpot")
+rescued_spot = NodePath("../../Village/NPCs/KairiHomeSpot")
 
 [node name="ThornWall" type="Node3D" parent="Forest" unique_id=975790335]
 
@@ -4522,56 +4522,56 @@ transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08
 [node name="Thorn4" parent="Forest/ThornWall" unique_id=1122195000 instance=ExtResource("87_2wvur")]
 transform = Transform3D(-5.6365195e-08, 2.3830822e-08, 1.4, 0.5451857, 1.2894853, 0, -1.2894853, 0.5451857, -6.119594e-08, 204.6, 13.646, 289.3)
 
-[node name="SafeVillage" type="Area3D" parent="."]
+[node name="SafeVillage" type="Area3D" parent="." unique_id=1223420264]
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 script = ExtResource("90_safe")
 
-[node name="Box" type="CollisionShape3D" parent="SafeVillage"]
+[node name="Box" type="CollisionShape3D" parent="SafeVillage" unique_id=1696204209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245, 6, 390)
 shape = SubResource("BoxShape3D_safe_village")
 
-[node name="ChiefHouseArea" type="Area3D" parent="."]
+[node name="ChiefHouseArea" type="Area3D" parent="." unique_id=859831925]
 script = ExtResource("92_area")
 area_id = &"chief_house"
 
-[node name="Box" type="CollisionShape3D" parent="ChiefHouseArea"]
+[node name="Box" type="CollisionShape3D" parent="ChiefHouseArea" unique_id=1762962085]
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 237, 7, 357)
 shape = SubResource("BoxShape3D_chief_house")
 
-[node name="Hud" parent="." instance=ExtResource("89_hud")]
+[node name="Hud" parent="." unique_id=1363753390 instance=ExtResource("89_hud")]
 
-[node name="BiomeMusic" type="Node" parent="."]
+[node name="BiomeMusic" type="Node" parent="." unique_id=2924677]
 script = ExtResource("94_music")
 
-[node name="Village" type="Area3D" parent="BiomeMusic"]
+[node name="Village" type="Area3D" parent="BiomeMusic" unique_id=1979658642]
 script = ExtResource("95_zone")
 music = ExtResource("96_funky")
 volume_db = -4.0
 
-[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Village"]
+[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Village" unique_id=894304045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 235, 5, 377.5)
 shape = SubResource("BoxShape3D_village_music")
 
-[node name="Forest" type="Area3D" parent="BiomeMusic"]
+[node name="Forest" type="Area3D" parent="BiomeMusic" unique_id=270686749]
 script = ExtResource("95_zone")
 music = ExtResource("97_chilly")
 
-[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Forest"]
+[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Forest" unique_id=1402892259]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 15, 243.5)
 shape = SubResource("BoxShape3D_forest_music")
 
-[node name="Pass" type="Area3D" parent="BiomeMusic"]
+[node name="Pass" type="Area3D" parent="BiomeMusic" unique_id=445368420]
 script = ExtResource("95_zone")
 music = ExtResource("98_yippi")
 
-[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Pass"]
+[node name="Box" type="CollisionShape3D" parent="BiomeMusic/Pass" unique_id=1532899079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 25, 296)
 shape = SubResource("BoxShape3D_pass_music")
 
-[node name="OceanAmbience" type="Node" parent="." node_paths=PackedStringArray("terrain", "sea")]
+[node name="OceanAmbience" type="Node" parent="." unique_id=1015303089 node_paths=PackedStringArray("terrain", "sea")]
 script = ExtResource("99_ocean")
 terrain = NodePath("../Terrain3D")
 sea = NodePath("../Sea")

@@ -5,8 +5,7 @@ signal changed
 const _MISSIONS: Array = [
 	preload("res://systems/missions/lost_himeko.tres"),
 	preload("res://systems/missions/where_am_i.tres"),
-	preload("res://systems/missions/villager_sword.tres"),
-	preload("res://systems/missions/lost_kira.tres")
+	preload("res://systems/missions/lost_kairi.tres")
 ]
 
 const FIRST_MISSION := &"where_am_i"
@@ -54,7 +53,18 @@ func start(id: StringName) -> void:
 		return
 	_active.append(id)
 	_step[id] = 0
-	_popups.append({"speaker": "New Mission", "text": "%s\n\n%s\n\n(Press M to see your missions)" % [mission.title, mission.description]})
+	var intro := mission.start_text if mission.start_text != "" else mission.description
+	_popups.append({"speaker": "New Mission", "text": "%s\n\n%s\n\n(Press M to see your missions)" % [mission.title, intro]})
+	if mission.start_notice != "":
+		_popups.append({"speaker": "", "text": mission.start_notice, "centered": true})
+	for item_id in mission.start_items:
+		var item := Items.get_item(item_id)
+		if item == null:
+			push_error("Missions.start: %s gives unknown item %s" % [id, item_id])
+		elif Inventory.add(item_id, 1):
+			_popups.append({"speaker": "", "text": "Obtained 1 %s" % item.display_name, "centered": true})
+		else:
+			_popups.append({"speaker": "", "text": "Your bag is full, so you couldn't take the %s." % item.display_name, "centered": true})
 	changed.emit()
 	_check_items()
 
@@ -180,7 +190,7 @@ func _process(_delta: float) -> void:
 	var options: Array[String] = ["OK"]
 	player.enter_dialogue()
 	Dialogue.choice_made.connect(_on_popup_closed.bind(player), CONNECT_ONE_SHOT)
-	Dialogue.show_dialogue(popup["text"], options, popup["speaker"])
+	Dialogue.show_dialogue(popup["text"], options, popup["speaker"], popup.get("centered", false))
 
 func _on_popup_closed(_index: int, player: Player) -> void:
 	player.exit_dialogue()

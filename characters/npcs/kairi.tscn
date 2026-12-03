@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://ulssnkffdf6c" path="res://characters/npcs/himeko.tscn" id="1_himeko"]
+[ext_resource type="PackedScene" uid="uid://bgein5mn4vs1k" path="res://assets/npcs/kairi.glb" id="2_model"]
+[ext_resource type="AudioStream" uid="uid://dhlb6ck87gpt" path="res://assets/sfx/npc/crying_girl.wav" id="3_cry"]
+[ext_resource type="AudioStream" uid="uid://6o6v5am2s4yj" path="res://assets/sfx/npc/startle.wav" id="4_startle"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.15
+height = 0.62
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
+radius = 0.22
+height = 0.64
+
+[node name="Kairi" unique_id=1773000919 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_himeko")]
+faint_text = "Kairi got too scared and ran back into the forest. Find her and try again."
+player_down_text = "You went down, and Kairi ran back into the forest to hide. Find her and try again."
+escort_barks = Array[String](["Wait for me!", "Is home much further?", "I'm right behind you!", "I want my mama..."])
+hurt_barks = Array[String](["Ow!", "Help!", "Eek!"])
+anim_player = NodePath("Model/AnimationPlayer")
+idle_anim = &"idle"
+walk_anim = &"run"
+run_anim = &"run"
+rescued_conversation = Array[String](["You brought me home! Thank you for finding me.", "I'm never going in the forest alone again."])
+rescued_barks = Array[String](["Thank you for finding me!", "I'm home!"])
+lost_anim = &"cry"
+stranger_sound = ExtResource("4_startle")
+lost_sound = ExtResource("3_cry")
+lost_sound_before_mission = true
+lost_sound_range = 40.0
+lost_sound_falloff = 3.0
+display_name = "Kairi"
+bark_lines = Array[String]([])
+conversation = Array[String](["Ahhhh a stranger please dont hurt me"])
+repeat_line = "Ahhhh a stranger please dont hurt me"
+npc_id = &"kairi"
+
+[node name="character2" parent="." index="0" unique_id=1849521488]
+visible = false
+
+[node name="CollisionShape3D" parent="." index="1" unique_id=556357310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="DialogueCamera" parent="." index="2" unique_id=359704123]
+transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.773957, -0.0882395, 0.62706, -0.75, 0.8, 0.8)
+
+[node name="SpeechBubble" parent="." index="4" unique_id=2104027197]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.9, 0)
+
+[node name="CollisionShape3D" parent="HurtboxComponent" index="0" unique_id=2037285614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+shape = SubResource("CapsuleShape3D_hurt")
+
+[node name="Model" parent="." unique_id=734658171 instance=ExtResource("2_model")]

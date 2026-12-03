@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://uuepsk26he2l"
-path.s3tc="res://.godot/imported/kira_HisakoColor.png-58ac1a65c1b0bbcedc2c0e6d872a4367.s3tc.ctex"
-path.etc2="res://.godot/imported/kira_HisakoColor.png-58ac1a65c1b0bbcedc2c0e6d872a4367.etc2.ctex"
+path.s3tc="res://.godot/imported/grandma_HisakoColor.png-3e9f2e4e0e25c1515b0dc68a0e9c154a.s3tc.ctex"
+path.etc2="res://.godot/imported/grandma_HisakoColor.png-3e9f2e4e0e25c1515b0dc68a0e9c154a.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://assets/3dMesh/kira_HisakoColor.png"
-dest_files=["res://.godot/imported/kira_HisakoColor.png-58ac1a65c1b0bbcedc2c0e6d872a4367.s3tc.ctex", "res://.godot/imported/kira_HisakoColor.png-58ac1a65c1b0bbcedc2c0e6d872a4367.etc2.ctex"]
+source_file="res://assets/3dMesh/grandma_HisakoColor.png"
+dest_files=["res://.godot/imported/grandma_HisakoColor.png-3e9f2e4e0e25c1515b0dc68a0e9c154a.s3tc.ctex", "res://.godot/imported/grandma_HisakoColor.png-3e9f2e4e0e25c1515b0dc68a0e9c154a.etc2.ctex"]
 
 [params]
 

@@ -18,11 +18,23 @@ var _selected: int = 0
 # Set when this box paused the game, so it never undoes another screen's pause
 var _paused_game: bool = false
 
+# Panel layout from the scene (top of screen), restored after a centered box
+var _top_anchor_top: float
+var _top_anchor_bottom: float
+var _top_offset_top: float
+var _top_offset_bottom: float
+var _top_grow: Control.GrowDirection
+
 func _ready() -> void:
 	# Keep reading choice keys while the game is paused
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	panel.visible = false
 	prompt_panel.visible = false
+	_top_anchor_top = panel.anchor_top
+	_top_anchor_bottom = panel.anchor_bottom
+	_top_offset_top = panel.offset_top
+	_top_offset_bottom = panel.offset_bottom
+	_top_grow = panel.grow_vertical
 
 func show_prompt(text: String) -> void:
 	if active:
@@ -33,12 +45,14 @@ func show_prompt(text: String) -> void:
 func hide_prompt() -> void:
 	prompt_panel.visible = false
 
-func show_dialogue(prompt: String, options: Array[String], speaker: String = "") -> void:
+## centered puts the box in the middle of the screen instead of the top, for notices
+func show_dialogue(prompt: String, options: Array[String], speaker: String = "", centered: bool = false) -> void:
 	if options.is_empty():
 		push_error("Dialogue.show_dialogue: needs at least one option")
 		return
 
 	hide_prompt()
+	_place_panel(centered)
 	speaker_label.text = speaker
 	speaker_label.visible = speaker != ""
 	text_label.text = prompt
@@ -71,6 +85,21 @@ func hide_dialogue() -> void:
 	if _paused_game:
 		_paused_game = false
 		get_tree().paused = false
+
+func _place_panel(centered: bool) -> void:
+	if centered:
+		# Anchor to the screen's middle and grow both ways, so the box stays centered at any size
+		panel.anchor_top = 0.5
+		panel.anchor_bottom = 0.5
+		panel.offset_top = 0.0
+		panel.offset_bottom = 0.0
+		panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	else:
+		panel.anchor_top = _top_anchor_top
+		panel.anchor_bottom = _top_anchor_bottom
+		panel.offset_top = _top_offset_top
+		panel.offset_bottom = _top_offset_bottom
+		panel.grow_vertical = _top_grow
 
 func _refresh() -> void:
 	var labels := option_box.get_children()

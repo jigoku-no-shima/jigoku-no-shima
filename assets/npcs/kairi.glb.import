@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://iya8yn7s3j1n"
-path="res://.godot/imported/kira.glb-2f9314b28b660f76a8a25e76f6c57013.scn"
+uid="uid://bgein5mn4vs1k"
+path="res://.godot/imported/kairi.glb-6b347242c55729605b3eff892ce4382e.scn"
 
 [deps]
 
-source_file="res://assets/3dMesh/kira.glb"
-dest_files=["res://.godot/imported/kira.glb-2f9314b28b660f76a8a25e76f6c57013.scn"]
+source_file="res://assets/npcs/kairi.glb"
+dest_files=["res://.godot/imported/kairi.glb-6b347242c55729605b3eff892ce4382e.scn"]
 
 [params]
 

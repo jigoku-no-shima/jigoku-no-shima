@@ -50,8 +50,20 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var gives_mission: StringName = &""
 ## What the NPC says when asking for help. The mission starts after this line
 @export_multiline var mission_offer: String = ""
-## What the NPC says if talked to again while their mission is still going
+## Button the player presses to accept mission_offer. Empty shows "Goodbye"
+@export var mission_offer_reply: String = ""
+## What the NPC says after the player accepts. Empty ends the talk right away
+@export_multiline var mission_offer_thanks: String = ""
+## Mission the player must finish before this NPC offers theirs
+@export var offer_requires_mission: StringName = &""
+## What the NPC says instead of offering, until offer_requires_mission is done
+@export_multiline var offer_locked_line: String = ""
+## What the NPC says while hint_mission (or their own mission) is still going
 @export_multiline var mission_hint: String = ""
+## Mission the hint is for. Empty uses gives_mission, so another NPC's mission can have hints too
+@export var hint_mission: StringName = &""
+## What the NPC says before that mission has started
+@export_multiline var mission_waiting_line: String = ""
 
 @export_group("Shop")
 ## Sold and bought when the player picks the Shop option
@@ -202,26 +214,35 @@ func can_offer_mission() -> bool:
 		return false
 	return not Missions.is_done(gives_mission) and not gives_mission in Missions.active()
 
+func _offer_locked() -> bool:
+	return offer_requires_mission != &"" and not Missions.is_done(offer_requires_mission)
+
 func start_dialogue(player: Player) -> void:
 	if _talking or Dialogue.active or not interactable:
 		return
 
-	_offering = can_offer_mission()
+	_offering = can_offer_mission() and not _offer_locked()
 	var mission_line := ""
 	if _offering:
 		mission_line = mission_offer
+	elif can_offer_mission() and offer_locked_line != "":
+		mission_line = offer_locked_line
 	elif npc_id != &"":
 		mission_line = Missions.talk_line(npc_id)
-	# A mission step's own line wins, so the hint never covers the final talk.
-	# No hint during an escort, since the player has already found who they were looking for
-	var step: MissionStep = Missions.current_step(gives_mission) if gives_mission != &"" else null
-	if mission_line == "" and mission_hint != "" and step != null and step.kind != MissionStep.Kind.ESCORT:
-		mission_line = mission_hint
+	# A mission step's own line wins, so the hint never covers the final talk
+	var hint_for := hint_mission if hint_mission != &"" else gives_mission
+	if mission_line == "" and hint_for != &"":
+		if hint_for in Missions.active():
+			mission_line = mission_hint
+		elif not Missions.is_done(hint_for):
+			mission_line = mission_waiting_line
 	_mission_talk = mission_line != ""
 	if _mission_talk:
 		_mode = TalkMode.CONVERSATION
 		_pages.clear()
 		_pages.append(mission_line)
+		if _offering and mission_offer_thanks != "":
+			_pages.append(mission_offer_thanks)
 		_page = 0
 	elif conversation.is_empty():
 		_mode = TalkMode.NORMAL
@@ -254,7 +275,11 @@ func _show_current() -> void:
 			Dialogue.show_dialogue(item_prompt, item_options, display_name)
 		TalkMode.CONVERSATION:
 			var is_last := _page >= _pages.size() - 1
-			var page_options: Array[String] = ["Goodbye" if is_last else "..."]
+			var option := "Goodbye" if is_last else "..."
+			# The reply button sits on the offer itself, the first page
+			if _offering and _page == 0 and mission_offer_reply != "":
+				option = mission_offer_reply
+			var page_options: Array[String] = [option]
 			Dialogue.show_dialogue(_pages[_page], page_options, display_name)
 		_:
 			Dialogue.show_dialogue(prompt, options, display_name)

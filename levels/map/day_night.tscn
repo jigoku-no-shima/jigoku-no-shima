@@ -68,7 +68,7 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="DayNightTimer" type="Timer" parent="."]
-wait_time = 30.0
+wait_time = 180.0
 autostart = true
 
 [node name="SkyAnchor" type="Node3D" parent="."]

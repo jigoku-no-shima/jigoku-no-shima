@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://cotcdlrw6uiq6" path="res://assets/music/funky.mp3" id="7_pncmm"]
 [ext_resource type="AudioStream" uid="uid://ci3ojl135rhp2" path="res://assets/music/what_is_this_place.mp3" id="9_62m2a"]
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="9_dlib7"]
-[ext_resource type="PackedScene" uid="uid://iya8yn7s3j1n" path="res://assets/3dMesh/kira.glb" id="10_m0m1q"]
+[ext_resource type="PackedScene" uid="uid://iya8yn7s3j1n" path="res://assets/3dMesh/grandma.glb" id="10_m0m1q"]
 [ext_resource type="PackedScene" uid="uid://bv0smr015qnxd" path="res://assets/3dMesh/hikaru.glb" id="10_tlq6e"]
 [ext_resource type="PackedScene" uid="uid://uecbgwek186e" path="res://assets/3dMesh/fence.tscn" id="11_olo67"]
 [ext_resource type="PackedScene" uid="uid://cle3jdqmbhlt5" path="res://assets/3dMesh/campfire.tscn" id="12_vvn61"]

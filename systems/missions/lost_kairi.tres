@@ -1,35 +1,37 @@
-[gd_resource type="Resource" script_class="MissionData" format=3]
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://bik6lwrj802ho"]
 
 [ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
 [ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
 
 [sub_resource type="Resource" id="Resource_find"]
 script = ExtResource("2_step")
-target = &"kira"
-line = "Kazuo sent you? That boy worries too much... but my legs are tired, and these woods are full of monsters. Lead the way, young one. I'll stay close."
-text = "Find Great Great Grandma Kira in the forest"
+target = &"kairi"
+line = "My baby doll...! please take me home I'm scared"
+text = "Find Kairi in the forest"
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 
 [sub_resource type="Resource" id="Resource_escort"]
 script = ExtResource("2_step")
 kind = 4
-target = &"kira"
-text = "Bring Kira to the chief's house"
+target = &"kairi"
+text = "Bring Kairi to the chief's house"
 destination = &"chief_house"
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 
 [sub_resource type="Resource" id="Resource_return"]
 script = ExtResource("2_step")
 target = &"kazuo"
-line = "Grandma Kira! You're safe... Thank you, truly. I don't know what I would have done without her."
+line = "Kairi! You're safe... Thank you, truly. I don't know what we would have done without her."
 text = "Return to Kazuo"
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 
 [resource]
 script = ExtResource("1_data")
-id = &"lost_kira"
+id = &"lost_kairi"
 title = "Lost in the Forest"
-description = "Kazuo's great great grandmother, Kira, went into the forest and hasn't come back. Find her and bring her home safely."
+description = "Kazuo's little girl, Kairi, wandered into the forest and hasn't come back. Find her, show her the baby doll so she knows she can trust you, and bring her home safely."
+start_notice = "Obtained 1 Baby Doll"
+start_items = Array[StringName]([&"torch"])
 steps = Array[ExtResource("2_step")]([SubResource("Resource_find"), SubResource("Resource_escort"), SubResource("Resource_return")])
-complete_text = "You brought Great Great Grandma Kira home safely. Kazuo won't forget this."
+complete_text = "You brought Kairi home safely. Kazuo and Hisako won't forget this."
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

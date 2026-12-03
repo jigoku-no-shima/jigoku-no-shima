@@ -21,8 +21,14 @@ const SafeZone := preload("res://characters/enemies/safe_zone.gd")
 @export var rescued_barks: Array[String] = []
 
 @export_group("While Lost")
+## Animation played while lost and standing still. Empty uses idle_anim
+@export var lost_anim: StringName = &""
+## Plays once when the player talks to the NPC after a mission sends them to find this NPC
+@export var stranger_sound: AudioStream
 ## Loops near the NPC while a mission asks the player to find them
 @export var lost_sound: AudioStream
+## Also loop lost_sound before any mission asks for this NPC
+@export var lost_sound_before_mission: bool = false
 ## How far away the player can hear it. It gets louder as the player gets closer
 @export var lost_sound_range: float = 15.0
 ## Volume when the player is right next to the NPC
@@ -58,6 +64,7 @@ var _hurt_bark_wait: float = 0.0
 var _player_watched: Player
 var _lost_audio: AudioStreamPlayer3D
 var _lost_gap_left: float = 0.0
+var _stranger_audio: AudioStreamPlayer3D
 
 func _ready() -> void:
 	super._ready()
@@ -69,7 +76,17 @@ func _ready() -> void:
 		_lost_audio.attenuation_model = AudioStreamPlayer3D.ATTENUATION_DISABLED
 		_lost_audio.position.y = 0.5
 		_lost_audio.finished.connect(_on_lost_sound_finished)
+		# Talking pauses the game, and the crying should carry on through the conversation
+		_lost_audio.process_mode = Node.PROCESS_MODE_ALWAYS
 		add_child(_lost_audio)
+	if stranger_sound != null:
+		_stranger_audio = AudioStreamPlayer3D.new()
+		_stranger_audio.stream = stranger_sound
+		_stranger_audio.bus = &"SFX"
+		_stranger_audio.position.y = 0.5
+		# Plays as the conversation opens, which pauses the game
+		_stranger_audio.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(_stranger_audio)
 	lost_position = global_position
 	lost_yaw = rotation.y
 	_lost_barks = bark_lines.duplicate()
@@ -98,7 +115,8 @@ func _update_lost_sound(delta: float) -> void:
 		return
 	_lost_gap_left = maxf(_lost_gap_left - delta, 0.0)
 	var distance := distance_to_player()
-	if not _being_searched_for() or distance > lost_sound_range:
+	var wanted := _being_searched_for() or (lost_sound_before_mission and is_lost())
+	if not wanted or distance > lost_sound_range:
 		_lost_audio.stop()
 		_lost_gap_left = 0.0
 		return
@@ -109,6 +127,20 @@ func _update_lost_sound(delta: float) -> void:
 
 func _on_lost_sound_finished() -> void:
 	_lost_gap_left = lost_sound_gap
+	# Restart right away, since _process doesn't run while a conversation pauses the game
+	if lost_sound_gap <= 0.0 and is_lost() and get_tree().paused:
+		_lost_audio.play()
+
+## Not yet found and brought home
+func is_lost() -> bool:
+	return not _escorting and not rescued
+
+func start_dialogue(player: Player) -> void:
+	var was_talking := _talking
+	super.start_dialogue(player)
+	# Only once a mission has sent the player to find her, when she notices what they brought
+	if _stranger_audio != null and _talking and not was_talking and _being_searched_for():
+		_stranger_audio.play()
 
 func _being_searched_for() -> bool:
 	if _escorting or rescued or npc_id == &"":
@@ -228,8 +260,13 @@ func warp_behind_player() -> void:
 func _update_anim() -> void:
 	if anim_player == null:
 		return
+	# Keep the lost animation (crying) going through conversations, which pause the game
+	var keep_going := is_lost() and lost_anim != &""
+	anim_player.process_mode = Node.PROCESS_MODE_ALWAYS if keep_going else Node.PROCESS_MODE_INHERIT
 	var flat := Vector2(velocity.x, velocity.z).length()
 	var anim := idle_anim
+	if is_lost() and lost_anim != &"":
+		anim = lost_anim
 	if flat > (escort_speed + catch_up_speed) * 0.5 and anim_player.has_animation(run_anim):
 		anim = run_anim
 	elif flat > 0.4:
