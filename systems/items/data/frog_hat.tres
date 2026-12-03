@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EquipmentData" format=3]
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://ihdrpnbjn72y"]
 
 [ext_resource type="PackedScene" path="res://systems/items/models/frog_hat.tscn" id="1_model"]
 [ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_mod"]

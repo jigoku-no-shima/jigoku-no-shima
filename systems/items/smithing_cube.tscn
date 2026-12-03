@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dryb4oechyaue"]
 
 [ext_resource type="Script" uid="uid://lt621v01r1y" path="res://systems/items/carry_item.gd" id="1_carry"]
 

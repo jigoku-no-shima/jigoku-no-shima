@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BossAttack" format=3]
+[gd_resource type="Resource" script_class="BossAttack" format=3 uid="uid://opoolqo5cwax"]
 
 [ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="1_attack"]
 

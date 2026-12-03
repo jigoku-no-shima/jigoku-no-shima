@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cy2h2utkq01gy"]
 
 [ext_resource type="PackedScene" uid="uid://qlubmsgchdv4" path="res://assets/3dMesh/frog_hat.glb" id="1_frog"]
 

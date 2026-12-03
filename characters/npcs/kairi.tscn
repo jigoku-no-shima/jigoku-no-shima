@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dopcurnxbf86o"]
 
 [ext_resource type="PackedScene" uid="uid://ulssnkffdf6c" path="res://characters/npcs/himeko.tscn" id="1_himeko"]
 [ext_resource type="PackedScene" uid="uid://bgein5mn4vs1k" path="res://assets/npcs/kairi.glb" id="2_model"]

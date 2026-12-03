@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CharacterStats" format=3]
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://rd7ycctmx0qd"]
 
 [ext_resource type="Script" uid="uid://dq7ot2q2osxfw" path="res://systems/stats/character_stats.gd" id="1_stats"]
 

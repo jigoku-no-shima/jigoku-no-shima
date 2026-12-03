@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ShopStock" format=3]
+[gd_resource type="Resource" script_class="ShopStock" format=3 uid="uid://4tcafh62t862"]
 
 [ext_resource type="Script" uid="uid://ck32r4icbl8vp" path="res://shop/stock_entry.gd" id="1_entry"]
 [ext_resource type="Script" uid="uid://c3l5wi7hsb6h0" path="res://shop/shop_stock.gd" id="2_stock"]
