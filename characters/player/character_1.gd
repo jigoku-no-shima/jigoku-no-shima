@@ -265,7 +265,7 @@ func save_state() -> Dictionary:
 	var health := stats.current_health
 	var stamina := stats.current_stamina
 	if health <= 0.0:
-		spot = _respawn_position()
+		spot = respawn_position()
 		health = stats.get_stat(StatNames.MAX_HEALTH)
 		stamina = stats.get_stat(StatNames.MAX_STAMINA)
 	return {
@@ -477,7 +477,7 @@ func play_hurt() -> void:
 
 func respawn() -> void:
 	velocity = Vector3.ZERO
-	global_position = _respawn_position()
+	global_position = respawn_position()
 	stats.heal(stats.get_stat(StatNames.MAX_HEALTH))
 	stats.restore_stamina(stats.get_stat(StatNames.MAX_STAMINA))
 	print("%s respawned" % name)
@@ -487,7 +487,8 @@ func set_checkpoint(spot: Vector3) -> void:
 	_checkpoint = spot
 	_has_checkpoint = true
 
-func _respawn_position() -> Vector3:
+## Where the player comes back: the last shrine prayed at, or the start of the game if none
+func respawn_position() -> Vector3:
 	if _has_checkpoint:
 		return _checkpoint
 	return respawn_point.global_position if respawn_point != null else _spawn_position

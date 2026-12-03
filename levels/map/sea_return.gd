@@ -1,12 +1,12 @@
+## Going into the sea fades to black and puts the player back at their respawn point:
+## the last shrine they prayed at, or where the game started if they haven't prayed at one
 extends Node
 
 @export var deep_below: float = 0.5
-@export var dry_above: float = 0.15
 @export var fade_out_time: float = 0.25
 @export var fade_in_time: float = 0.35
 
 var _player: Player
-var _last_dry := Vector3.INF
 var _returning := false
 var _cover: ColorRect
 
@@ -34,10 +34,7 @@ func _physics_process(_delta: float) -> void:
 	var sea_level := (get_parent() as Node3D).global_position.y
 	var at := _player.global_position
 	if at.y < sea_level - deep_below:
-		if _last_dry != Vector3.INF:
-			_send_back()
-	elif _player.is_on_floor() and at.y > sea_level + dry_above:
-		_last_dry = at
+		_send_back()
 
 
 func _send_back() -> void:
@@ -53,4 +50,4 @@ func _move_player() -> void:
 	if not is_instance_valid(_player):
 		return
 	_player.velocity = Vector3.ZERO
-	_player.global_position = _last_dry
+	_player.global_position = _player.respawn_position()
