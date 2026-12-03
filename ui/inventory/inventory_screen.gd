@@ -111,8 +111,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_slots[0 if _carry_from == -1 else _carry_from].grab_focus()
 	elif focused != -1 and event.is_action_pressed("take_half"):
 		_press(focused, true)
-	elif _equip_pressed(event) and _carry_from == -1 and _pointed_slot() != -1:
-		_toggle_equip(_pointed_slot())
+	elif _equip_pressed(event) and _carry_from == -1 and _equip_target(event) != -1:
+		_toggle_equip(_equip_target(event))
 	elif bar != -1:
 		_send_to_bar(bar)
 	else:
@@ -257,8 +257,13 @@ func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> vo
 		return
 	_press(index, button == MOUSE_BUTTON_RIGHT)
 
+## Equip key, or X on a controller (interact). Taking half a stack is on Y so X is free for this
 func _equip_pressed(event: InputEvent) -> bool:
 	return event.is_action_pressed("equip_toggle") or (event is InputEventJoypadButton and event.is_action_pressed("interact"))
+
+## Slot an equip press acts on: the highlighted slot for a controller button, else the pointed one
+func _equip_target(event: InputEvent) -> int:
+	return _focused_slot() if event is InputEventJoypadButton else _pointed_slot()
 
 func _wearable(index: int) -> bool:
 	var entry := Inventory.slot(index)
