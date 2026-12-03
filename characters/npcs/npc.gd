@@ -70,6 +70,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export_multiline var mission_waiting_line: String = ""
 ## Lines said while a mission is active, by mission id. A mission step's own line or this NPC's offer comes first
 @export var active_mission_lines: Dictionary[StringName, String] = {}
+## Shows a soft white outline while a mission step is to talk to this NPC. Off for NPCs the player must search for
+@export var mission_glow: bool = true
 
 @export_group("Shop")
 ## Sold and bought when the player picks the Shop option
@@ -107,6 +109,7 @@ var _mission_talk: bool = false
 var _offering: bool = false
 # Button text for each page, matching _pages. Empty uses "..." or "Goodbye"
 var _buttons: Array[String] = []
+var _glow: TalkGlow
 
 func _ready() -> void:
 	home_position = global_position
@@ -119,6 +122,11 @@ func _ready() -> void:
 		push_error("NPC: %s has a Shop option but no shop stock" % name)
 	if shop_stock != null and not conversation.is_empty():
 		push_error("NPC: %s has conversation lines, so its Shop option never shows" % name)
+	if mission_glow and npc_id != &"":
+		_glow = TalkGlow.new()
+		_glow.name = &"TalkGlow"
+		_glow.npc_id = npc_id
+		add_child(_glow)
 
 func get_player() -> Node3D:
 	if _player == null or not is_instance_valid(_player):
@@ -292,6 +300,8 @@ func start_dialogue(player: Player) -> void:
 
 	_talking = true
 	_player = player
+	if _glow != null:
+		_glow.talk_started()
 	state_machine.change_state(&"Interact")
 
 ## Has a shop that hasn't opened yet
@@ -402,6 +412,9 @@ func receive_item(player: Player, item: CarryItem) -> bool:
 
 func _end_dialogue() -> void:
 	_talking = false
+	if _glow != null:
+		# After the mission hears about the talk, so a finished step doesn't flash the glow back on
+		_glow.talk_ended.call_deferred()
 	if is_instance_valid(_player):
 		_player.exit_dialogue()
 	_player = null

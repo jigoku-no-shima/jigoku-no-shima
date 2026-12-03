@@ -34,7 +34,7 @@
 [ext_resource type="PackedScene" path="res://characters/npcs/mitsu.tscn" id="23_veysn"]
 [ext_resource type="PackedScene" uid="uid://725mvagwishv" path="res://assets/beach/black_pine_a.tscn" id="23_vftb5"]
 [ext_resource type="PackedScene" uid="uid://ufk8hh617fja" path="res://assets/beach/crate_broken.tscn" id="24_wefbu"]
-[ext_resource type="PackedScene" uid="uid://cmlvw0xgplngq" path="res://assets/npcs/joen.tscn" id="24_y0xto"]
+[ext_resource type="PackedScene" path="res://characters/npcs/joen.tscn" id="24_y0xto"]
 [ext_resource type="PackedScene" uid="uid://b3ryy0v08mk1m" path="res://assets/beach/barrel.tscn" id="25_pn0xr"]
 [ext_resource type="PackedScene" uid="uid://sm2ovnn2l767" path="res://assets/beach/torn_sail.glb" id="26_csma2"]
 [ext_resource type="PackedScene" uid="uid://dwhioc270wt7y" path="res://assets/route/signpost.tscn" id="26_nmb00"]
@@ -154,6 +154,8 @@
 [ext_resource type="Shader" uid="uid://bkaqatfbxj8c1" path="res://levels/map/forest_fog.gdshader" id="106_y7w2b"]
 [ext_resource type="Texture2D" uid="uid://c6il6wv304kcg" path="res://levels/map/forest_ground.png" id="107_3kgqo"]
 [ext_resource type="Script" uid="uid://3mapmj2lfnjh" path="res://levels/map/forest_fog.gd" id="108_tlbqw"]
+[ext_resource type="PackedScene" uid="uid://bjy2gppet6ca4" path="res://assets/3dMesh/mushroom_tall_blue.glb" id="123_tallmush"]
+[ext_resource type="PackedScene" path="res://systems/items/smithing_cube.tscn" id="124_smithcube"]
 [sub_resource type="PlaneMesh" id="PlaneMesh_ky1wh"]
 size = Vector2(712, 712)
 subdivide_width = 355
@@ -535,6 +537,9 @@ size = Vector3(6.2, 19.797096, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_safe_village"]
 size = Vector3(150, 40, 90)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tetsu_forge"]
+size = Vector3(12, 8, 12)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_chief_house"]
 size = Vector3(16, 8, 16)
@@ -1967,8 +1972,9 @@ transform = Transform3D(-0.9048187, 0, -0.42579708, 0, 1, 0, 0.42579708, 0, -0.9
 [node name="Mitsu" parent="Pass/Camp" unique_id=1181592241 instance=ExtResource("23_veysn")]
 transform = Transform3D(-0.9048187, 0, -0.42579708, 0, 1, 0, 0.42579708, 0, -0.9048187, 331.0213, 22.080973, 324.04523)
 
-[node name="Joen" parent="Pass/Camp" unique_id=1117012812 instance=ExtResource("24_y0xto")]
+[node name="Joen" parent="Pass/Camp" unique_id=1117012812 node_paths=PackedStringArray("rescued_spot") instance=ExtResource("24_y0xto")]
 transform = Transform3D(-0.31622776, 0, 0.9486833, 0, 1, 0, -0.9486833, 0, -0.31622776, 318.5, 21.790323, 316)
+rescued_spot = NodePath("../../../Village/NPCs/JoenHomeSpot")
 
 [node name="Shrine" parent="Pass/Camp" unique_id=283044565 instance=ExtResource("83_avms4")]
 transform = Transform3D(-0.8050558, 0, 0.59319913, 0, 1, 0, -0.59319913, 0, -0.8050558, 311, 22.192146, 324.5)
@@ -3685,6 +3691,9 @@ transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64
 
 [node name="Hisako" parent="Village/NPCs" unique_id=1773000919 instance=ExtResource("73_pj7vt")]
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 233.938, 5.19, 360.352)
+
+[node name="JoenHomeSpot" type="Marker3D" parent="Village/NPCs" unique_id=1590374812]
+transform = Transform3D(-0.13208331, 0, 0.9912386, 0, 1, 0, -0.9912386, 0, -0.13208331, 200.6, 4.7, 375.9)
 
 [node name="KairiHomeSpot" type="Marker3D" parent="Village/NPCs" unique_id=1987343135]
 transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64278764, 232.396, 5.2, 358.514)
@@ -5729,6 +5738,14 @@ script = ExtResource("90_safe")
 [node name="Box" type="CollisionShape3D" parent="SafeVillage" unique_id=1696204209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245, 6, 390)
 shape = SubResource("BoxShape3D_safe_village")
+
+[node name="TetsuForgeArea" type="Area3D" parent="." unique_id=1325418877]
+script = ExtResource("92_area")
+area_id = &"tetsu_forge"
+
+[node name="Box" type="CollisionShape3D" parent="TetsuForgeArea" unique_id=1846203715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 7, 374)
+shape = SubResource("BoxShape3D_tetsu_forge")
 
 [node name="ChiefHouseArea" type="Area3D" parent="." unique_id=859831925]
 script = ExtResource("92_area")
@@ -8510,6 +8527,19 @@ transform = Transform3D(0.6645526, 0, -0.7472415, 0, 1, 0, 0.7472415, 0, 0.66455
 transform = Transform3D(0.5093459, 0, 0.8605619, 0, 1, 0, -0.8605619, 0, 0.5093459, 293.69067, 43.8, 190.98933)
 arena = NodePath("../GozuArena")
 
+[node name="Shrine" type="Node3D" parent="Cave" unique_id=1946027561]
+
+[node name="JizoShrine" parent="Cave/Shrine" unique_id=1170348852 instance=ExtResource("83_avms4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 346.5, 42.3, 218.6)
+collision_layer = 9
+script = ExtResource("102_shrine")
+
+[node name="Lantern1" parent="Cave/Shrine" unique_id=1504877236 instance=ExtResource("40_3ro5w")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 345.1, 42.3, 218.9)
+
+[node name="Lantern2" parent="Cave/Shrine" unique_id=1068553921 instance=ExtResource("40_3ro5w")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 347.9, 42.3, 218.9)
+
 [node name="GozuArena" type="Area3D" parent="Cave" unique_id=1288430615]
 
 [node name="Shape" type="CollisionShape3D" parent="Cave/GozuArena" unique_id=1617305942]
@@ -8797,6 +8827,12 @@ transform = Transform3D(0.63284296, 0, 0.79994357, 0, 1.02, 0, -0.79994357, 0, 0
 transform = Transform3D(-1.045489, 0, -0.3728979, 0, 1.11, 0, 0.3728979, 0, -1.045489, 387.622, 40.649, 235.988)
 
 [node name="Mushrooms" type="Node3D" parent="Cave" unique_id=1568627440]
+
+[node name="TallMushroom" parent="Cave/Mushrooms" unique_id=1393620476 instance=ExtResource("123_tallmush")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 239.6, 46.86, 213.8)
+
+[node name="SmithingCube" parent="Cave" unique_id=1475236019 instance=ExtResource("124_smithcube")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 239.6, 52.08, 213.8)
 
 [node name="Mushroom1" parent="Cave/Mushrooms" unique_id=1635849903 instance=ExtResource("116_0ui16")]
 transform = Transform3D(0.891162, 0, -1.2925674, 0, 1.57, 0, 1.2925674, 0, 0.891162, 207.995, 59.2, 149.089)

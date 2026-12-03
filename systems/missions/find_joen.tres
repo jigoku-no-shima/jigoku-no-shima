@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_find"]
+script = ExtResource("2_step")
+target = &"joen"
+line = "The Thorn Wall is gone? Please help me get back to my brother. I'm in so much trouble"
+reply = "Follow me"
+text = "Find Joen past the Thorn Wall"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_escort"]
+script = ExtResource("2_step")
+kind = 4
+target = &"joen"
+text = "Bring Joen back to Tetsu"
+destination = &"tetsu_forge"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_return"]
+script = ExtResource("2_step")
+target = &"tetsu"
+line = "Joen! You're safe... Thank you for finding my brother. Take this, you've more than earned it."
+text = "Talk to Tetsu"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"find_joen"
+title = "Lost Brother"
+description = "Tetsu's brother Joen went through the passage and never came back. Find him and bring him home to Tetsu."
+start_text = "Tetsu's brother Joen went through the passage and never came back. Find him and bring him home."
+steps = Array[ExtResource("2_step")]([SubResource("Resource_find"), SubResource("Resource_escort"), SubResource("Resource_return")])
+complete_text = "You brought Joen home. Tetsu is grateful."
+reward_money = 400
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

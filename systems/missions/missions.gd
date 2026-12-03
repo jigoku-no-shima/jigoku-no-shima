@@ -10,7 +10,9 @@ const _MISSIONS: Array = [
 	preload("res://systems/missions/field_work.tres"),
 	preload("res://systems/missions/seek_the_elder.tres"),
 	preload("res://systems/missions/broken_twig.tres"),
-	preload("res://systems/missions/splinter.tres")
+	preload("res://systems/missions/splinter.tres"),
+	preload("res://systems/missions/smithing_cube.tres"),
+	preload("res://systems/missions/find_joen.tres")
 ]
 
 const FIRST_MISSION := &"where_am_i"
@@ -193,12 +195,18 @@ func _has_item(item_id: StringName) -> bool:
 	return player != null and player.is_holding() and player.held_item.item_id == item_id
 
 func _next_step(id: StringName) -> void:
+	_hand_over_item(current_step(id))
 	_step[id] += 1
 	if _step[id] >= get_mission(id).steps.size():
 		_finish(id)
 	else:
 		changed.emit()
 		_check_items()
+
+## A talk that hands over a mission item (the doll to Kairi, the sap to Cedar) takes it from the bag
+func _hand_over_item(step: MissionStep) -> void:
+	if step != null and step.kind == MissionStep.Kind.TALK and step.item != &"" and Inventory.count(step.item) > 0:
+		Inventory.remove(step.item, 1)
 
 func _finish(id: StringName) -> void:
 	var mission := get_mission(id)

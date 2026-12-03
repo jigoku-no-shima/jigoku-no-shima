@@ -20,6 +20,7 @@ const SafeZone := preload("res://characters/enemies/safe_zone.gd")
 @export var rescued_conversation: Array[String] = []
 ## Said on later talks after rescue. Empty repeats rescued_conversation
 @export_multiline var rescued_repeat_line: String = ""
+## Speech bubbles once home. With gives_mission set, only while that mission is on offer
 @export var rescued_barks: Array[String] = []
 
 @export_group("While Lost")
@@ -67,6 +68,8 @@ var _player_watched: Player
 var _lost_audio: AudioStreamPlayer3D
 var _lost_gap_left: float = 0.0
 var _stranger_audio: AudioStreamPlayer3D
+# Found by the player: stops crying and stands calmly until she runs off lost again
+var _calmed: bool = false
 
 func _ready() -> void:
 	super._ready()
@@ -96,6 +99,7 @@ func _ready() -> void:
 	stats.died.connect(_on_fainted)
 	hurtbox.hit_received.connect(_on_hit_received)
 	Missions.changed.connect(_sync_escort)
+	Missions.changed.connect(_refresh_rescued_barks)
 	_sync_escort.call_deferred()
 
 func is_escorting() -> bool:
@@ -117,7 +121,7 @@ func _update_lost_sound(delta: float) -> void:
 		return
 	_lost_gap_left = maxf(_lost_gap_left - delta, 0.0)
 	var distance := distance_to_player()
-	var wanted := _being_searched_for() or (lost_sound_before_mission and is_lost())
+	var wanted := not _calmed and (_being_searched_for() or (lost_sound_before_mission and is_lost()))
 	if not wanted or distance > lost_sound_range:
 		_lost_audio.stop()
 		_lost_gap_left = 0.0
@@ -130,7 +134,7 @@ func _update_lost_sound(delta: float) -> void:
 func _on_lost_sound_finished() -> void:
 	_lost_gap_left = lost_sound_gap
 	# Restart right away, since _process doesn't run while a conversation pauses the game
-	if lost_sound_gap <= 0.0 and is_lost() and get_tree().paused:
+	if lost_sound_gap <= 0.0 and is_lost() and not _calmed and get_tree().paused:
 		_lost_audio.play()
 
 ## Not yet found and brought home
@@ -143,6 +147,16 @@ func start_dialogue(player: Player) -> void:
 	# Only once a mission has sent the player to find her, when she notices what they brought
 	if _stranger_audio != null and _talking and not was_talking and _being_searched_for():
 		_stranger_audio.play()
+		_calm_down()
+
+## Found at last: the startle replaces the crying, and she stands still instead of crying
+func _calm_down() -> void:
+	_calmed = true
+	if _lost_audio != null:
+		_lost_audio.stop()
+	# The conversation has paused the game, so switch the clip now rather than in _process
+	if anim_player != null and anim_player.has_animation(idle_anim):
+		anim_player.play(idle_anim, 0.2)
 
 func _being_searched_for() -> bool:
 	if _escorting or rescued or npc_id == &"":
@@ -199,7 +213,18 @@ func _set_rescued(spot: Vector3, yaw: float) -> void:
 		# The lost repeat line (like "a stranger, don't hurt me") no longer fits once home
 		repeat_line = rescued_repeat_line
 		_heard_conversation = false
-	bark_lines = rescued_barks.duplicate()
+	_refresh_rescued_barks()
+
+## Once home, say rescued_barks. An NPC that offers a mission (gives_mission) says them only
+## while that offer is open, so a hint like "Psst... can you help me?" stops once it's taken
+func _refresh_rescued_barks() -> void:
+	if not rescued or _escorting:
+		return
+	var offer_open := can_offer_mission() and not _offer_locked()
+	if gives_mission == &"" or offer_open:
+		bark_lines = rescued_barks.duplicate()
+	else:
+		bark_lines.clear()
 
 func fail_escort(reason: String) -> void:
 	if not _escorting:
@@ -214,6 +239,8 @@ func _send_back() -> void:
 	rotation.y = lost_yaw
 	home_position = lost_position
 	home_yaw = lost_yaw
+	# Lost again, so she cries until found again
+	_calmed = false
 	stats.heal(stats.get_stat(StatNames.MAX_HEALTH))
 	if not _talking:
 		state_machine.change_state(&"Idle")
@@ -270,7 +297,7 @@ func _update_anim() -> void:
 	anim_player.process_mode = Node.PROCESS_MODE_ALWAYS if keep_going else Node.PROCESS_MODE_INHERIT
 	var flat := Vector2(velocity.x, velocity.z).length()
 	var anim := idle_anim
-	if is_lost() and lost_anim != &"":
+	if is_lost() and lost_anim != &"" and not _calmed:
 		anim = lost_anim
 	if flat > (escort_speed + catch_up_speed) * 0.5 and anim_player.has_animation(run_anim):
 		anim = run_anim

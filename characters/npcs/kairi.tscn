@@ -35,6 +35,7 @@ bark_lines = Array[String]([])
 conversation = Array[String](["Ahhhh a stranger please dont hurt me"])
 repeat_line = "Ahhhh a stranger please dont hurt me"
 npc_id = &"kairi"
+mission_glow = false
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
 visible = false

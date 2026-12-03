@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://systems/items/smithing_cube.tscn" id="2_model"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"smithing_cube"
+display_name = "Smithing Cube"
+description = "Tetsu's iron smithing cube. Heavier than it looks."
+category = 3
+buyable = false
+sellable = false
+max_stack = 1
+model = ExtResource("2_model")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

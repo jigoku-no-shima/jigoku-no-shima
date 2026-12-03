@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"baby_doll"
+display_name = "Baby Doll"
+description = "Kairi's baby doll. Showing it to her should help her trust you."
+category = 3
+buyable = false
+sellable = false
+max_stack = 1
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

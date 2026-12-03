@@ -6,6 +6,7 @@
 [sub_resource type="Resource" id="Resource_find"]
 script = ExtResource("2_step")
 target = &"kairi"
+item = &"baby_doll"
 line = "My baby doll...! please take me home I'm scared"
 reply = "Follow me"
 text = "Find Kairi in the forest"
@@ -32,8 +33,7 @@ script = ExtResource("1_data")
 id = &"lost_kairi"
 title = "Lost in the Forest"
 description = "Kazuo's little girl, Kairi, wandered into the forest and hasn't come back. Find her, show her the baby doll so she knows she can trust you, and bring her home safely."
-start_notice = "Obtained 1 Baby Doll"
-start_items = Array[StringName]([&"torch"])
+start_items = Array[StringName]([&"torch", &"baby_doll"])
 steps = Array[ExtResource("2_step")]([SubResource("Resource_find"), SubResource("Resource_escort"), SubResource("Resource_return")])
 complete_text = "You brought Kairi home safely. Kazuo and Hisako won't forget this."
 reward_money = 200
