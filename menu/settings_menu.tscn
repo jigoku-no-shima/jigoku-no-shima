@@ -148,6 +148,27 @@ custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 mouse_filter = 2
 
+[node name="Resolution" type="HBoxContainer" parent="Column/Rows" unique_id=1024243320]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Rows/Resolution" unique_id=1134290591]
+custom_minimum_size = Vector2(92, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Resolution"
+vertical_alignment = 1
+
+[node name="Picker" parent="Column/Rows/Resolution" unique_id=746414532 instance=ExtResource("3_ctk4e")]
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Render resolution"
+
+[node name="Gap" type="Control" parent="Column/Rows/Resolution" unique_id=1311260627]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+
 [node name="Gap" type="Control" parent="Column" unique_id=109221114]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2

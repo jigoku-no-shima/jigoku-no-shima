@@ -9,6 +9,7 @@ const _WINDOW_MODES := {
 	"windowed": DisplayServer.WINDOW_MODE_WINDOWED,
 	"fullscreen": DisplayServer.WINDOW_MODE_FULLSCREEN,
 }
+const RENDER_SCALES := [1.0, 0.75, 0.5]
 const LOOK_DEVICES := ["mouse", "stick"]
 const LOOK_MIN := 0.1
 const LOOK_MAX := 2.0
@@ -24,6 +25,7 @@ func _ready() -> void:
 		_apply(bus, get_volume(bus))
 	_limit_window()
 	_apply_display(get_display_mode())
+	_apply_render_scale(get_render_scale())
 
 ## Write unsaved changes on window close, since Godot quits right after
 func _notification(what: int) -> void:
@@ -53,6 +55,17 @@ func set_display_mode(mode: String) -> void:
 	_config.set_value("display", "mode", mode)
 	_changed = true
 	_apply_display(mode)
+
+func get_render_scale() -> float:
+	return float(_config.get_value("display", "render_scale", 1.0))
+
+func set_render_scale(scale: float) -> void:
+	if scale not in RENDER_SCALES:
+		push_error("Settings: unknown render scale %s" % scale)
+		return
+	_config.set_value("display", "render_scale", scale)
+	_changed = true
+	_apply_render_scale(scale)
 
 func get_look_speed(device: String) -> float:
 	return clampf(float(_config.get_value("controls", device, 1.0)), LOOK_MIN, LOOK_MAX)
@@ -86,6 +99,10 @@ func _load() -> void:
 	if mode not in DISPLAY_MODES:
 		push_error("Settings: unknown display mode '%s' in %s, using windowed" % [mode, PATH])
 		_config.erase_section_key("display", "mode")
+	var scale = _config.get_value("display", "render_scale", 1.0)
+	if not (scale is float or scale is int) or float(scale) not in RENDER_SCALES:
+		push_error("Settings: unknown render scale '%s' in %s, using 1" % [scale, PATH])
+		_config.erase_section_key("display", "render_scale")
 
 ## Move the bus fader. At 0 mute the bus instead since faders have no true zero dB
 func _apply(bus: String, linear: float) -> void:
@@ -104,6 +121,11 @@ func _limit_window() -> void:
 	get_window().min_size = Vector2i(
 		ProjectSettings.get_setting("display/window/size/viewport_width"),
 		ProjectSettings.get_setting("display/window/size/viewport_height"))
+
+func _apply_render_scale(scale: float) -> void:
+	var root := get_tree().root
+	root.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if scale < 1.0 else Viewport.SCALING_3D_MODE_BILINEAR
+	root.scaling_3d_scale = scale
 
 ## Switch window to mode. Nothing in editor's Game tab, which cannot switch
 func _apply_display(mode: String) -> void:

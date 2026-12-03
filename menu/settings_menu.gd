@@ -6,6 +6,7 @@ signal closed
 @onready var _column: VBoxContainer = $Column
 @onready var _rows: VBoxContainer = $Column/Rows
 @onready var _display: OptionPicker = $Column/Rows/Display/Picker
+@onready var _resolution: OptionPicker = $Column/Rows/Resolution/Picker
 @onready var _controls: ControlsMenu = $ControlsMenu
 
 ## Wire every slider, display picker, Controls, and Back
@@ -17,6 +18,11 @@ func _ready() -> void:
 		names.append(mode.capitalize())
 	_display.options = names
 	_display.changed.connect(_on_display_changed)
+	var scales := PackedStringArray()
+	for scale: float in Settings.RENDER_SCALES:
+		scales.append("%d%%" % roundi(scale * 100.0))
+	_resolution.options = scales
+	_resolution.changed.connect(_on_resolution_changed)
 	$Column/Buttons/Controls.pressed.connect(_on_controls_pressed)
 	$Column/Buttons/Back.pressed.connect(close)
 	_controls.closed.connect(_column.show)
@@ -28,6 +34,7 @@ func open() -> void:
 		_slider(bus).set_value_no_signal(volume)
 		_show_percent(bus, volume)
 	_display.select(Settings.DISPLAY_MODES.find(Settings.get_display_mode()))
+	_resolution.select(Settings.RENDER_SCALES.find(Settings.get_render_scale()))
 	show()
 
 ## Write settings file, hide, then emit closed. Reopens on main page
@@ -59,6 +66,9 @@ func _on_volume_changed(value: float, bus: String) -> void:
 ## Apply picked mode now. Saved on close
 func _on_display_changed(index: int) -> void:
 	Settings.set_display_mode(Settings.DISPLAY_MODES[index])
+
+func _on_resolution_changed(index: int) -> void:
+	Settings.set_render_scale(Settings.RENDER_SCALES[index])
 
 func _on_controls_pressed() -> void:
 	_column.hide()
