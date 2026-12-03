@@ -13,6 +13,9 @@ const _MISSIONS: Array = [
 	preload("res://systems/missions/splinter.tres"),
 	preload("res://systems/missions/smithing_cube.tres"),
 	preload("res://systems/missions/find_joen.tres"),
+	preload("res://systems/missions/the_seal.tres"),
+	preload("res://systems/missions/warden.tres"),
+	preload("res://systems/missions/the_summit.tres"),
 	preload("res://systems/missions/jigoku_no_shima.tres"),
 	preload("res://systems/missions/the_truth.tres")
 ]
@@ -86,6 +89,7 @@ func start(id: StringName) -> void:
 			_popups.append({"speaker": "", "text": "Your bag is full, so you couldn't take the %s." % item.display_name, "centered": true})
 	changed.emit()
 	_check_items()
+	_skip_beaten(id)
 
 func talked_to(npc_id: StringName) -> void:
 	_step_done(MissionStep.Kind.TALK, npc_id)
@@ -223,6 +227,18 @@ func _next_step(id: StringName) -> void:
 	else:
 		changed.emit()
 		_check_items()
+		_skip_beaten(id)
+
+func _skip_beaten(id: StringName) -> void:
+	var step := current_step(id)
+	if step != null and step.kind == MissionStep.Kind.DEFEAT and get_tree().get_first_node_in_group(&"player") != null and not _enemy_standing(step.target):
+		_next_step(id)
+
+func _enemy_standing(enemy_id: StringName) -> bool:
+	for node in get_tree().get_nodes_in_group(LockOnComponent.GROUP):
+		if node.get(&"enemy_id") == enemy_id and not node.is_queued_for_deletion() and node.has_method(&"is_alive") and node.is_alive():
+			return true
+	return false
 
 ## A talk that hands over a mission item (the doll to Kairi, the sap to Cedar) takes it from the bag
 func _hand_over_item(step: MissionStep) -> void:

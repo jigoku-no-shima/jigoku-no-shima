@@ -104,6 +104,7 @@ func _on_talk_choice(_index: int) -> void:
 	_talk_player = null
 	player.exit_dialogue()
 	# The mission's Defeat step wakes him, and he goes straight for the player
+	Missions.talked_to(enemy_id)
 	Missions.start(story_mission)
 	_target = player
 	state_machine.change_state(&"Alert")

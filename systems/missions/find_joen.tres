@@ -35,4 +35,5 @@ start_text = "Tetsu's brother Joen went through the passage and never came back.
 steps = Array[ExtResource("2_step")]([SubResource("Resource_find"), SubResource("Resource_escort"), SubResource("Resource_return")])
 complete_text = "You brought Joen home. Tetsu is grateful."
 reward_money = 400
+next_mission = &"the_seal"
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

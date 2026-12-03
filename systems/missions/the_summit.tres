@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://605pbh5l8sum"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_talk"]
+script = ExtResource("2_step")
+target = &"enma"
+text = "Face Enma at the summit"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"the_summit"
+title = "The Summit"
+description = "Past the cave, a path climbs to the summit, where the King of Jigoku waits on his throne."
+start_text = "Climb to the summit and face Enma."
+steps = Array[ExtResource("2_step")]([SubResource("Resource_talk")])
+complete_text = "The King of Jigoku rises from his throne."
+next_mission = &"jigoku_no_shima"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

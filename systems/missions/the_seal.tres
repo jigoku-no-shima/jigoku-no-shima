@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://k0q8070t4kb8"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_defeat"]
+script = ExtResource("2_step")
+kind = 5
+target = &"mezu"
+text = "Defeat Mezu at the pass"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"the_seal"
+title = "The Sealed Cave"
+description = "Joen said a horse-headed demon, Mezu, guards the pass. The cave behind him leads deeper into the island."
+start_text = "Defeat Mezu at the pass."
+steps = Array[ExtResource("2_step")]([SubResource("Resource_defeat")])
+complete_text = "Mezu has fallen and the rope seal burned away. The cave is open."
+next_mission = &"warden"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

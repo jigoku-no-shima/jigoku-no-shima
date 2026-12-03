@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://6hct8g770nls"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_defeat"]
+script = ExtResource("2_step")
+kind = 5
+target = &"gozu"
+text = "Defeat Gozu in the cave"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"warden"
+title = "Warden of the Gate"
+description = "Gozu, the ox-headed brute, guards the cave. He carries the seal to the great gate on the summit."
+start_text = "Find Gozu in the cave and defeat him."
+steps = Array[ExtResource("2_step")]([SubResource("Resource_defeat")])
+complete_text = "Gozu has fallen. The way to the summit is open."
+next_mission = &"the_summit"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"
