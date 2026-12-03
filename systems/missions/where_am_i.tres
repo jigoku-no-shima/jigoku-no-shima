@@ -17,5 +17,6 @@ title = "Where Am I?"
 description = "I think the Fisherman saw me wash up on shore. Maybe he knows where I am..."
 start_text = "Your ship wrecked and the current pulled you into this strange island. Your are lost and confused. Seek out the Fisherman he saw you wash up onshore and can help you find out where you are."
 steps = Array[ExtResource("2_88hj8")]([SubResource("Resource_0jpuw")])
+next_mission = &"seek_the_elder"
 complete_text = "The Fisherman says you're on Jigoku No Shima, an island plagued by demons. He told you to speak to Kazuo, the village elder."
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

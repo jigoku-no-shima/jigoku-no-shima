@@ -6,7 +6,11 @@ const _MISSIONS: Array = [
 	preload("res://systems/missions/lost_himeko.tres"),
 	preload("res://systems/missions/where_am_i.tres"),
 	preload("res://systems/missions/lost_kairi.tres"),
-	preload("res://systems/missions/sticky_situation.tres")
+	preload("res://systems/missions/sticky_situation.tres"),
+	preload("res://systems/missions/field_work.tres"),
+	preload("res://systems/missions/seek_the_elder.tres"),
+	preload("res://systems/missions/broken_twig.tres"),
+	preload("res://systems/missions/splinter.tres")
 ]
 
 const FIRST_MISSION := &"where_am_i"
@@ -121,6 +125,25 @@ func _escort_restart(id: StringName) -> int:
 			return at - 1
 	return at
 
+## Every page a TALK step makes this NPC say: line, then more_lines. Empty if none
+func talk_lines(npc_id: StringName) -> Array[String]:
+	var lines: Array[String] = []
+	for id in active():
+		var step := current_step(id)
+		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.line != "":
+			lines.append(step.line)
+			lines.append_array(step.more_lines)
+			break
+	return lines
+
+## Button for the last page of this NPC's TALK step. Empty if none
+func talk_reply(npc_id: StringName) -> String:
+	for id in active():
+		var step := current_step(id)
+		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.line != "":
+			return step.reply
+	return ""
+
 func talk_line(npc_id: StringName) -> String:
 	for id in active():
 		var step := current_step(id)
@@ -184,6 +207,8 @@ func _finish(id: StringName) -> void:
 		Money.add(mission.reward_money)
 		text += "\n\nReceived: %d coins" % mission.reward_money
 	_popups.append({"speaker": "Mission Complete", "text": text})
+	if mission.complete_notice != "":
+		_popups.append({"speaker": "", "text": mission.complete_notice, "centered": true})
 	changed.emit()
 	if mission.next_mission != &"":
 		start(mission.next_mission)

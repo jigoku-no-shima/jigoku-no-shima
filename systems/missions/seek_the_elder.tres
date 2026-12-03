@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_kazuo"]
+script = ExtResource("2_step")
+target = &"kazuo"
+text = "Talk to Kazuo"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"seek_the_elder"
+title = "Seek the Elder"
+description = "The Fisherman said Kazuo, the village elder, can explain everything. I should find him."
+start_text = "The Fisherman told you to speak to Kazuo, the village elder. He can explain what is happening on this island."
+steps = Array[ExtResource("2_step")]([SubResource("Resource_kazuo")])
+complete_text = "You found Kazuo, the village elder."
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

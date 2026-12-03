@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_kazuo"]
+script = ExtResource("2_step")
+target = &"kazuo"
+line = "Thank you for snapping that twig. If you're up to it we have more lost villagers deep within the island. Talk to Tetsu to clear the Passage and removed the Thorn Wall. I had to protect my remaining villagers, but I think you can be the one to help us regain our island"
+reply = "Great"
+text = "Tell Kazuo that Cedar is defeated"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"broken_twig"
+title = "Broken Twig"
+description = "I think I got a splinter defeating that tree branch. I need to tell Kazuo Cedar is no longer harming the forest."
+start_text = "Cedar is defeated. Talk to Kazuo to let him know."
+steps = Array[ExtResource("2_step")]([SubResource("Resource_kazuo")])
+complete_text = "Kazuo knows the forest is safe now. He wants you to talk to Tetsu about the Thorn Wall."
+next_mission = &"splinter"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

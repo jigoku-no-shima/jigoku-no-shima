@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="MissionData" format=3]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="Resource_farmer"]
+script = ExtResource("2_step")
+target = &"farmer"
+text = "Talk to the Farmer"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_data")
+id = &"field_work"
+title = "Field Work"
+description = "Kazuo said the Farmer can help me understand what is happening on this island. I should go find him."
+start_text = "Kazuo says the Farmer can help you understand what is happening on this island. Seek out the Farmer."
+steps = Array[ExtResource("2_step")]([SubResource("Resource_farmer")])
+complete_text = "You found the Farmer. He has a favor to ask."
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

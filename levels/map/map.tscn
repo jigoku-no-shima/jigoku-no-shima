@@ -78,7 +78,7 @@
 [ext_resource type="PackedScene" uid="uid://cprb4yct06osm" path="res://assets/village/laundry_line.tscn" id="62_j6sly"]
 [ext_resource type="PackedScene" uid="uid://cdtcbu70nb8af" path="res://assets/village/firewood_stack.tscn" id="63_ren5t"]
 [ext_resource type="PackedScene" path="res://characters/npcs/fisherman.tscn" id="69_811lm"]
-[ext_resource type="PackedScene" uid="uid://be1puh6iyepmh" path="res://assets/npcs/tetsu.tscn" id="70_4polm"]
+[ext_resource type="PackedScene" path="res://characters/npcs/tetsu.tscn" id="70_4polm"]
 [ext_resource type="PackedScene" uid="uid://d3wcb0kedwcav" path="res://assets/npcs/yohei.tscn" id="71_kiel4"]
 [ext_resource type="PackedScene" path="res://characters/npcs/kazuo.tscn" id="72_pyqm6"]
 [ext_resource type="PackedScene" path="res://characters/npcs/hisako.tscn" id="73_pj7vt"]
@@ -108,6 +108,7 @@
 [ext_resource type="AudioStream" uid="uid://cnjktjf2onr6a" path="res://assets/music/chilly_island.mp3" id="97_chilly"]
 [ext_resource type="AudioStream" uid="uid://b2draahu8ge4s" path="res://assets/music/yippi_island.mp3" id="98_yippi"]
 [ext_resource type="Script" uid="uid://ch045nx4k3crg" path="res://levels/map/ocean_ambience.gd" id="99_ocean"]
+[ext_resource type="Script" path="res://levels/map/thorn_wall.gd" id="101_thornwall"]
 [ext_resource type="AudioStream" uid="uid://fipfthlco5ci" path="res://assets/sfx/world/ocean1.wav" id="100_ocean_wav"]
 
 [sub_resource type="Gradient" id="Gradient_6jrsx"]
@@ -4513,6 +4514,8 @@ transform = Transform3D(0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, 0.64
 rescued_spot = NodePath("../../Village/NPCs/KairiHomeSpot")
 
 [node name="ThornWall" type="Node3D" parent="Forest" unique_id=975790335]
+script = ExtResource("101_thornwall")
+removed_by_mission = &"splinter"
 
 [node name="Thorn1" parent="Forest/ThornWall" unique_id=2052471904 instance=ExtResource("85_y0xto")]
 transform = Transform3D(-5.6365195e-08, -2.3830822e-08, 1.4, -0.5451857, 1.2894853, 0, -1.2894853, -0.5451857, -6.119594e-08, 204.4, 14.031, 299.4)

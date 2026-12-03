@@ -11,6 +11,11 @@ height = 0.97
 display_name = "Fisherman"
 prompt = "Go speak to Kazuo, our elder. He can help you understand this island."
 npc_id = &"fisherman"
+active_mission_lines = Dictionary[StringName, String]({
+&"seek_the_elder": "I know you're scared, but Kazuo will explain everything",
+&"lost_kairi": "Kairi has been missing for a long time now. I saw her go into the forest, but I didn't know she was alone...",
+&"field_work": "If you're looking for the farmer he stays by Kazuo home just beside the ocean. He has so many yummy crops to eat"
+})
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
 visible = false

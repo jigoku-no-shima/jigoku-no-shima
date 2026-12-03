@@ -18,6 +18,8 @@ const SafeZone := preload("res://characters/enemies/safe_zone.gd")
 @export_group("After Rescue")
 @export var rescued_spot: Node3D
 @export var rescued_conversation: Array[String] = []
+## Said on later talks after rescue. Empty repeats rescued_conversation
+@export_multiline var rescued_repeat_line: String = ""
 @export var rescued_barks: Array[String] = []
 
 @export_group("While Lost")
@@ -194,6 +196,9 @@ func _set_rescued(spot: Vector3, yaw: float) -> void:
 	home_yaw = yaw
 	if not rescued_conversation.is_empty():
 		conversation = rescued_conversation.duplicate()
+		# The lost repeat line (like "a stranger, don't hurt me") no longer fits once home
+		repeat_line = rescued_repeat_line
+		_heard_conversation = false
 	bark_lines = rescued_barks.duplicate()
 
 func fail_escort(reason: String) -> void:

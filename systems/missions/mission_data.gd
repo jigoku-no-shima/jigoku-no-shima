@@ -14,6 +14,8 @@ extends Resource
 @export var steps: Array[MissionStep] = []
 
 @export_multiline var complete_text: String = ""
+## Shown on its own after the Mission Complete popup, before any next mission. Empty shows nothing
+@export_multiline var complete_notice: String = ""
 
 @export var reward_item: StringName = &""
 ## Coins paid when the mission is complete

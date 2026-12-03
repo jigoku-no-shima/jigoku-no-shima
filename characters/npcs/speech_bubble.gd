@@ -6,6 +6,8 @@ var _tween: Tween
 
 func _ready() -> void:
 	visible = false
+	# Runs while talking pauses the game, so it can get out of the way of the dialogue camera
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func say(line: String, duration: float = 3.0) -> void:
 	text = line
@@ -27,7 +29,12 @@ func is_showing() -> bool:
 	return visible and _time_left > 0.0
 
 func _process(delta: float) -> void:
-	if _time_left <= 0.0:
+	# A bark left over from before a conversation would sit huge in front of a dialogue camera
+	if Dialogue.active:
+		if visible:
+			hide_now()
+		return
+	if get_tree().paused or _time_left <= 0.0:
 		return
 	_time_left -= delta
 	if _time_left <= 0.0:

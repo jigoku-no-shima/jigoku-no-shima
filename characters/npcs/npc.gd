@@ -48,6 +48,10 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var npc_id: StringName = &""
 ## Mission this NPC hands out. It starts once the player hears mission_offer
 @export var gives_mission: StringName = &""
+## Said before mission_offer, to set it up. Empty skips straight to the offer
+@export_multiline var mission_offer_lead_in: String = ""
+## Button on the lead-in page. Empty shows "..."
+@export var mission_offer_lead_in_reply: String = ""
 ## What the NPC says when asking for help. The mission starts after this line
 @export_multiline var mission_offer: String = ""
 ## Button the player presses to accept mission_offer. Empty shows "Goodbye"
@@ -64,6 +68,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var hint_mission: StringName = &""
 ## What the NPC says before that mission has started
 @export_multiline var mission_waiting_line: String = ""
+## Lines said while a mission is active, by mission id. A mission step's own line or this NPC's offer comes first
+@export var active_mission_lines: Dictionary[StringName, String] = {}
 
 @export_group("Shop")
 ## Sold and bought when the player picks the Shop option
@@ -93,6 +99,8 @@ var _page: int = 0
 var _heard_conversation: bool = false
 var _mission_talk: bool = false
 var _offering: bool = false
+# Button text for each page, matching _pages. Empty uses "..." or "Goodbye"
+var _buttons: Array[String] = []
 
 func _ready() -> void:
 	home_position = global_position
@@ -223,12 +231,20 @@ func start_dialogue(player: Player) -> void:
 
 	_offering = can_offer_mission() and not _offer_locked()
 	var mission_line := ""
+	var more_lines: Array[String] = []
+	var last_reply := ""
 	if _offering:
 		mission_line = mission_offer
 	elif can_offer_mission() and offer_locked_line != "":
 		mission_line = offer_locked_line
 	elif npc_id != &"":
-		mission_line = Missions.talk_line(npc_id)
+		var lines := Missions.talk_lines(npc_id)
+		if not lines.is_empty():
+			mission_line = lines[0]
+			more_lines.assign(lines.slice(1))
+			last_reply = Missions.talk_reply(npc_id)
+	if mission_line == "":
+		mission_line = _active_mission_line()
 	# A mission step's own line wins, so the hint never covers the final talk
 	var hint_for := hint_mission if hint_mission != &"" else gives_mission
 	if mission_line == "" and hint_for != &"":
@@ -240,15 +256,26 @@ func start_dialogue(player: Player) -> void:
 	if _mission_talk:
 		_mode = TalkMode.CONVERSATION
 		_pages.clear()
-		_pages.append(mission_line)
-		if _offering and mission_offer_thanks != "":
-			_pages.append(mission_offer_thanks)
+		_buttons.clear()
+		if _offering:
+			if mission_offer_lead_in != "":
+				_add_page(mission_offer_lead_in, mission_offer_lead_in_reply)
+			_add_page(mission_offer, mission_offer_reply)
+			if mission_offer_thanks != "":
+				_add_page(mission_offer_thanks)
+		else:
+			_add_page(mission_line)
+			for line in more_lines:
+				_add_page(line)
+			if last_reply != "":
+				_buttons[_buttons.size() - 1] = last_reply
 		_page = 0
 	elif conversation.is_empty():
 		_mode = TalkMode.NORMAL
 	else:
 		_mode = TalkMode.CONVERSATION
 		_pages.clear()
+		_buttons.clear()
 		if _heard_conversation and repeat_line != "":
 			_pages.append(repeat_line)
 		else:
@@ -258,6 +285,16 @@ func start_dialogue(player: Player) -> void:
 	_talking = true
 	_player = player
 	state_machine.change_state(&"Interact")
+
+func _active_mission_line() -> String:
+	for id in Missions.active():
+		if active_mission_lines.has(id):
+			return active_mission_lines[id]
+	return ""
+
+func _add_page(text: String, button: String = "") -> void:
+	_pages.append(text)
+	_buttons.append(button)
 
 func begin_talking() -> void:
 	if is_instance_valid(_player):
@@ -276,9 +313,8 @@ func _show_current() -> void:
 		TalkMode.CONVERSATION:
 			var is_last := _page >= _pages.size() - 1
 			var option := "Goodbye" if is_last else "..."
-			# The reply button sits on the offer itself, the first page
-			if _offering and _page == 0 and mission_offer_reply != "":
-				option = mission_offer_reply
+			if _page < _buttons.size() and _buttons[_page] != "":
+				option = _buttons[_page]
 			var page_options: Array[String] = [option]
 			Dialogue.show_dialogue(_pages[_page], page_options, display_name)
 		_:

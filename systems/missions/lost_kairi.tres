@@ -7,6 +7,7 @@
 script = ExtResource("2_step")
 target = &"kairi"
 line = "My baby doll...! please take me home I'm scared"
+reply = "Follow me"
 text = "Find Kairi in the forest"
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 
@@ -22,6 +23,7 @@ metadata/_custom_type_script = "uid://cnecj72cd6gav"
 script = ExtResource("2_step")
 target = &"kazuo"
 line = "Kairi! You're safe... Thank you, truly. I don't know what we would have done without her."
+more_lines = Array[String](["Im sure you saw Cedar on the way to find Kairi... I know this all doesn't make sense right now but talk to our Farmer he'll help you understand. Im sorry you arrived like this but in time you'll understand"])
 text = "Return to Kazuo"
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 
@@ -35,4 +37,6 @@ start_items = Array[StringName]([&"torch"])
 steps = Array[ExtResource("2_step")]([SubResource("Resource_find"), SubResource("Resource_escort"), SubResource("Resource_return")])
 complete_text = "You brought Kairi home safely. Kazuo and Hisako won't forget this."
 reward_money = 200
+complete_notice = "Village merchant available"
+next_mission = &"field_work"
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

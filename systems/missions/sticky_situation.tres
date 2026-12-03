@@ -25,4 +25,5 @@ start_text = "Go into the forest and give Cedar Tree Sap as a peace offering"
 start_notice = "Obtained 1 Tree Sap"
 steps = Array[ExtResource("2_step")]([SubResource("Resource_give"), SubResource("Resource_defeat")])
 complete_text = "Cedar has been defeated. The forest is finally quiet."
+next_mission = &"broken_twig"
 metadata/_custom_type_script = "uid://bjses15ylb1ik"

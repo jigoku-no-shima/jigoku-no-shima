@@ -9,15 +9,21 @@ height = 0.97
 
 [node name="Kazuo" unique_id=1377888347 instance=ExtResource("1_villager")]
 display_name = "Kazuo"
-prompt = "Im sure you saw Cedar on the way to find Kairi... I know this all doesn't make sense right now but talk to our Farmer he'll help you understand. Im sorry you arrived like this but in time you'll understand"
+prompt = "Thank you so much. Seek the merchant if you want to buy anything for your journey"
 npc_id = &"kazuo"
 gives_mission = &"lost_kairi"
+mission_offer_lead_in = "Our Fisherman told us everything. I know you're lost but right now the island is in shambles. I can explain everything soon but right now we could use your help"
+mission_offer_lead_in_reply = "What do you need"
 mission_offer = "Please we cant find our daughter. If you see her please give her this to know she can trust you. Its her favorite doll that she only gives us to take care of"
 mission_offer_reply = "Ill help you find her"
 mission_offer_thanks = "Thank you! Take this torch it can get dark out there."
 offer_requires_mission = &"where_am_i"
 offer_locked_line = "None of my villagers say they know you. Please check in with my trusted Fisherman I'm sorry, but I have a lot on my mind"
 mission_hint = "Im a horrible father. How could I let this happen. My heart is breaking..."
+active_mission_lines = Dictionary[StringName, String]({
+&"field_work": "Thank you so much. Seek the merchant if you want to buy anything for your journey",
+&"sticky_situation": "Ahhh tree sap. I heard Cedar has been wanting some for some years now"
+})
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
 visible = false

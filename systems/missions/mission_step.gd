@@ -7,5 +7,9 @@ enum Kind { TALK, GO_TO, PICK_UP, GIVE, ESCORT, DEFEAT }
 @export var target: StringName = &""
 @export var item: StringName = &""
 @export_multiline var line: String = ""
+## Pages said after line, in the same conversation
+@export var more_lines: Array[String] = []
+## Button on the last page of this talk. Empty shows "Goodbye"
+@export var reply: String = ""
 @export var text: String = ""
 @export var destination: StringName = &""

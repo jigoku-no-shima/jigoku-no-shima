@@ -16,8 +16,21 @@ const UPPER := &"attackUpperpunch"
 
 @export_group("Dialogue")
 @export var speaker_name: String = "Cedar"
-## Said when talked to before any mission brings him an offering
-@export_multiline var dormant_line: String = "My problem is with the villagers. I suggest you leave now"
+## Said when talked to before any mission brings him an offering, one per visit.
+## After the last one he keeps repeating it
+@export var dormant_lines: Array[String] = [
+	"Uhh? I dont know you my problem is with the villagers. I suggest you leave now",
+	"LEAVE NOW",
+	"LEAVE ME ALONE DRIFTWOOD",
+	"You're really starting to get under my roots",
+	"Can't you see I'm busy!",
+	"Okay now you're just starting to get annoying",
+	"Bro...",
+	"Seriously?",
+	"Come on man just leave me alone",
+	"Look you don't understand The villagers are keeping a secret from you. If you knew you would feel the same way I do. I wasn't always like this. I used to be happy until I discovered the truth behind this island. It just isnt fair...",
+	"Sup",
+]
 ## Said when a mission step is to talk to him, then the player replies and he wakes up angry
 @export_multiline var offering_line: String = "OOoooo Tree Sap for me!? Thank you"
 @export var offering_reply: String = "Yeah its so tasty"
@@ -56,6 +69,13 @@ var _talk_pages: Array = []
 var _talk_page: int = 0
 var _talk_player: Player
 var _talk_wakes: bool = false
+# Visits so far before the offering, to pick the next dormant line
+var _dormant_talks: int = 0
+
+func _ready() -> void:
+	super._ready()
+	# Remembers how many times the player has bothered him
+	Save.register("cedar_spirit", self)
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
@@ -92,7 +112,7 @@ func start_dialogue(player: Player) -> void:
 	if _talk_wakes:
 		_talk_pages = [[offering_line, offering_reply], [angry_line, "..."]]
 	else:
-		_talk_pages = [[dormant_line, "Goodbye"]]
+		_talk_pages = [[_next_dormant_line(), "Goodbye"]]
 	_talk_page = 0
 	player.enter_dialogue()
 	_show_talk_page()
@@ -116,6 +136,20 @@ func _on_talk_choice(_index: int) -> void:
 		Missions.talked_to(enemy_id)
 		_target = player
 		state_machine.change_state(&"Alert")
+
+## Each visit before the offering gets the next line, then the last one forever
+func _next_dormant_line() -> String:
+	if dormant_lines.is_empty():
+		return "..."
+	var line := dormant_lines[mini(_dormant_talks, dormant_lines.size() - 1)]
+	_dormant_talks += 1
+	return line
+
+func save_state() -> Dictionary:
+	return {"dormant_talks": _dormant_talks}
+
+func load_state(data: Dictionary) -> void:
+	_dormant_talks = int(data.get("dormant_talks", 0))
 
 func _on_died() -> void:
 	super._on_died()
