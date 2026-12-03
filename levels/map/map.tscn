@@ -147,6 +147,66 @@
 [ext_resource type="Material" uid="uid://vlxlxyoauc80" path="res://assets/summit/lava.tres" id="144_gou5a"]
 [ext_resource type="Script" uid="uid://bpixgh11m6x4h" path="res://levels/map/lava.gd" id="144_bnd2w"]
 [ext_resource type="Script" uid="uid://culofptjwxbnu" path="res://levels/map/summit_mood.gd" id="145_bnd2w"]
+[ext_resource type="Script" uid="uid://btsyhr6nw2bg4" path="res://levels/map/sea_return.gd" id="21_8ysnu"]
+[ext_resource type="Texture2D" uid="uid://bsm3ru0wqy5fm" path="res://levels/map/sea_depth.png" id="21_ky1wh"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ky1wh"]
+size = Vector2(712, 712)
+subdivide_width = 355
+subdivide_depth = 355
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3xmu1"]
+render_priority = 0
+shader = ExtResource("8_v3jdv")
+shader_parameter/floor_depth = ExtResource("21_ky1wh")
+shader_parameter/floor_depth_range = 2.0
+shader_parameter/calm_depth = 0.3
+shader_parameter/full_depth = 1.2
+shader_parameter/shallow_color = Color(0.41, 0.82, 0.85, 1)
+shader_parameter/deep_color = Color(0.05, 0.3, 0.56, 1)
+shader_parameter/crest_color = Color(0.45, 0.85, 0.92, 1)
+shader_parameter/rim_color = Color(0.75, 0.9, 1, 1)
+shader_parameter/deep_depth = 1.3
+shader_parameter/shallow_alpha = 0.55
+shader_parameter/foam_color = Color(0.95, 0.98, 1, 1)
+shader_parameter/foam_width = 0.14
+shader_parameter/foam_speed = 0.6
+shader_parameter/whitecaps = 0.8
+shader_parameter/wave_height = 0.9
+shader_parameter/wave_speed = 1.0
+shader_parameter/wave_scale = 1.0
+shader_parameter/crest_sharpness = 1.6
+shader_parameter/near_center = Vector2(256, 256)
+shader_parameter/near_half = 356.0
+shader_parameter/far_plane = false
+shader_parameter/map_min = Vector2(0, 0)
+shader_parameter/map_max = Vector2(512, 512)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4vmqe"]
+render_priority = 0
+shader = ExtResource("8_v3jdv")
+shader_parameter/floor_depth_range = 2.0
+shader_parameter/calm_depth = 0.3
+shader_parameter/full_depth = 1.2
+shader_parameter/shallow_color = Color(0.41, 0.82, 0.85, 1)
+shader_parameter/deep_color = Color(0.05, 0.3, 0.56, 1)
+shader_parameter/crest_color = Color(0.45, 0.85, 0.92, 1)
+shader_parameter/rim_color = Color(0.75, 0.9, 1, 1)
+shader_parameter/deep_depth = 1.3
+shader_parameter/shallow_alpha = 0.55
+shader_parameter/foam_color = Color(0.95, 0.98, 1, 1)
+shader_parameter/foam_width = 0.14
+shader_parameter/foam_speed = 0.6
+shader_parameter/whitecaps = 0.8
+shader_parameter/wave_height = 0.55
+shader_parameter/wave_speed = 1.0
+shader_parameter/wave_scale = 1.0
+shader_parameter/crest_sharpness = 2.2
+shader_parameter/near_center = Vector2(256, 256)
+shader_parameter/near_half = 356.0
+shader_parameter/far_plane = true
+shader_parameter/map_min = Vector2(0, 0)
+shader_parameter/map_max = Vector2(512, 512)
 
 [sub_resource type="Gradient" id="Gradient_6jrsx"]
 offsets = PackedFloat32Array(0.2, 1)
@@ -357,16 +417,6 @@ uv_scale = 0.25
 [sub_resource type="Terrain3DAssets" id="Terrain3DAssets_ycmeg"]
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_7nodo"), SubResource("Terrain3DMeshAsset_mn824"), SubResource("Terrain3DMeshAsset_bgf2e"), SubResource("Terrain3DMeshAsset_vftb5"), SubResource("Terrain3DMeshAsset_43n31"), SubResource("Terrain3DMeshAsset_651jr"), SubResource("Terrain3DMeshAsset_s208s"), SubResource("Terrain3DMeshAsset_811lm"), SubResource("Terrain3DMeshAsset_veysn"), SubResource("Terrain3DMeshAsset_y0xto")])
 texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_g1ck5"), SubResource("Terrain3DTextureAsset_huavg"), SubResource("Terrain3DTextureAsset_mcc2m"), SubResource("Terrain3DTextureAsset_vng4p"), SubResource("Terrain3DTextureAsset_5c7vl"), SubResource("Terrain3DTextureAsset_v3jdv"), SubResource("Terrain3DTextureAsset_1hpwd"), SubResource("Terrain3DTextureAsset_i2vuy")])
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ushrv"]
-render_priority = 0
-shader = ExtResource("8_v3jdv")
-shader_parameter/water_color = Color(0.03, 0.2, 0.55, 1)
-shader_parameter/speed = 0.18
-shader_parameter/scale = 0.6
-shader_parameter/strength = 0.03
-shader_parameter/fade_start = 60.0
-shader_parameter/fade_end = 250.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_jkjjq"]
 size = Vector2(6000, 6000)
@@ -1376,8 +1426,17 @@ metadata/_edit_lock_ = true
 
 [node name="Sea" type="MeshInstance3D" parent="." unique_id=106077738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 255.96483, 0.5431442, 255.99878)
-material_override = SubResource("ShaderMaterial_ushrv")
+material_override = SubResource("ShaderMaterial_4vmqe")
+cast_shadow = 0
 mesh = SubResource("PlaneMesh_jkjjq")
+
+[node name="Near" type="MeshInstance3D" parent="Sea" unique_id=1025304776]
+material_override = SubResource("ShaderMaterial_3xmu1")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ky1wh")
+
+[node name="Return" type="Node" parent="Sea" unique_id=1302755138]
+script = ExtResource("21_8ysnu")
 
 [node name="Bounds" type="StaticBody3D" parent="." unique_id=1599132905]
 
