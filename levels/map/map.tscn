@@ -1465,6 +1465,79 @@ shader_parameter/glow = Color(0.8, 0.83, 0.82, 1)
 shader_parameter/glow_strength = 1.0
 shader_parameter/brightness = 1.0
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_0lk5e"]
+size = Vector3(152, 90, 19)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5rgxd"]
+size = Vector3(220, 90, 101)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_id0ke"]
+size = Vector3(38, 90, 19)
+
+[sub_resource type="Gradient" id="Gradient_x0gr6"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_q25di"]
+gradient = SubResource("Gradient_x0gr6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2hh67"]
+emission_shape = 3
+emission_box_extents = Vector3(24, 0.6, 24)
+direction = Vector3(1, 0, 0.2)
+spread = 15.0
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+gravity = Vector3(0.3, 0, 0.05)
+scale_min = 0.8
+scale_max = 1.8
+color_ramp = SubResource("GradientTexture1D_q25di")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 6.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4quad"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.78, 0.72, 0.6, 0.22)
+albedo_texture = ExtResource("105_3xmu1")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 0.4
+
+[sub_resource type="QuadMesh" id="QuadMesh_7cbt7"]
+material = SubResource("StandardMaterial3D_4quad")
+size = Vector2(5, 1.6)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i81nh"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 2, 14)
+direction = Vector3(1, 0.05, 0.2)
+spread = 10.0
+initial_velocity_min = 4.0
+initial_velocity_max = 7.0
+gravity = Vector3(0.5, -0.3, 0)
+scale_min = 0.6
+scale_max = 1.2
+turbulence_enabled = true
+turbulence_noise_strength = 0.5
+turbulence_noise_scale = 3.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5kc0j"]
+shading_mode = 0
+albedo_color = Color(0.55, 0.5, 0.42, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_1xa5a"]
+material = SubResource("StandardMaterial3D_5kc0j")
+size = Vector2(0.06, 0.03)
+
 [node name="Map" type="Node3D" unique_id=1950631818]
 
 [node name="Player" parent="." unique_id=105948607 instance=ExtResource("88_player")]
@@ -2033,6 +2106,49 @@ transform = Transform3D(1.2812617, 0, 0.21992782, 0, 1.3, 0, -0.21992782, 0, 1.2
 
 [node name="Mezu" parent="Pass" unique_id=978724355 instance=ExtResource("37_q6xub")]
 transform = Transform3D(0.7264684, 0, -0.6871999, 0, 1, 0, 0.6871999, 0, 0.7264684, 362, 31.864508, 279)
+
+[node name="Mood" type="Area3D" parent="Pass" unique_id=1756579918 node_paths=PackedStringArray("air")]
+monitorable = false
+script = ExtResource("145_bnd2w")
+sky_top = Color(0.5, 0.62, 0.72, 1)
+sky_horizon = Color(0.78, 0.8, 0.8, 1)
+fog_color = Color(0.76, 0.74, 0.66, 1)
+fog_on_sky = 0.25
+ramp_from_edge = true
+ramp_start = 0.0
+ramp_end = 8.0
+air = [NodePath("Dust"), NodePath("Grit")]
+air_height = 1.5
+
+[node name="Box1" type="CollisionShape3D" parent="Pass/Mood" unique_id=1914373419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 296, 25, 245.5)
+shape = SubResource("BoxShape3D_0lk5e")
+
+[node name="Box2" type="CollisionShape3D" parent="Pass/Mood" unique_id=1618339570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 25, 305.5)
+shape = SubResource("BoxShape3D_5rgxd")
+
+[node name="Box3" type="CollisionShape3D" parent="Pass/Mood" unique_id=1062625572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 421, 25, 245.5)
+shape = SubResource("BoxShape3D_id0ke")
+
+[node name="Dust" type="GPUParticles3D" parent="Pass/Mood" unique_id=264827560]
+cast_shadow = 0
+amount = 24
+lifetime = 6.0
+preprocess = 6.0
+visibility_aabb = AABB(-30, -4, -30, 60, 10, 60)
+process_material = SubResource("ParticleProcessMaterial_2hh67")
+draw_pass_1 = SubResource("QuadMesh_7cbt7")
+
+[node name="Grit" type="GPUParticles3D" parent="Pass/Mood" unique_id=105812263]
+cast_shadow = 0
+amount = 160
+lifetime = 2.5
+preprocess = 2.5
+visibility_aabb = AABB(-16, -4, -16, 32, 10, 32)
+process_material = SubResource("ParticleProcessMaterial_i81nh")
+draw_pass_1 = SubResource("QuadMesh_1xa5a")
 
 [node name="Beach" type="Node3D" parent="." unique_id=1747724311]
 
