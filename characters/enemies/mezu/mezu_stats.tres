@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_stats")
 display_name = "Mezu"
-max_health = 140.0
+max_health = 220.0
 attack_power = 30.0
 move_speed = 4.5
 metadata/_custom_type_script = "uid://dq7ot2q2osxfw"

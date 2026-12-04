@@ -18,6 +18,9 @@ death_pop_delay = 0.25
 coin_reward = 8
 drop_item_id = &"samishi_bone"
 drop_chance = 0.5
+aggro_range = 16.0
+leash_distance = 24.0
+eye_height = 1.5
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false
