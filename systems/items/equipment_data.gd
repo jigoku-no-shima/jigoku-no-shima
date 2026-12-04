@@ -5,6 +5,8 @@ extends ItemData
 @export_custom(PROPERTY_HINT_ENUM, "slot,right_hand,left_hand,head,waist_right,waist_left") var attach_point: StringName = &"slot"
 @export var modifiers: Array[StatModifier] = []
 @export var parry_window: float = 0.0
+## Share of a hit (0 to 1) that gets through while blocking with this shield. Below 0 uses the player's
+@export var block_damage_multiplier: float = -1.0
 ## Worn, enemies leave the player alone, even when the player hits them
 @export var calms_enemies: bool = false
 

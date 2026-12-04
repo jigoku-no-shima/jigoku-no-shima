@@ -31,7 +31,8 @@ signal eat_refused(reason: String)
 @export var combo_window: float = 0.15
 @export var attack_recoil: float = 2.5
 @export var block_multiplier: float = 0.5
-@export var block_damage_multiplier: float = 0.4
+## Share of a hit that gets through while blocking without a shield. A shield sets its own
+@export var block_damage_multiplier: float = 0.6
 ## Stamina each blocked hit costs, per point of damage that gets through.
 ## Running out breaks the guard and staggers the player
 @export var block_stamina_per_damage: float = 0.5
@@ -453,11 +454,18 @@ func set_blocking(on: bool)-> void:
 	if on:
 		_block_started_msec = Time.get_ticks_msec()
 	hurtbox.parry_active = is_parry_open()
-	hurtbox.damage_multiplier = block_damage_multiplier if on else 1.0
+	hurtbox.damage_multiplier = guard_damage_share() if on else 1.0
 	if _block_tween != null:
 		_block_tween.kill()
 	_block_tween = create_tween()
 	_block_tween.tween_property(anim_tree, "parameters/Block/blend_amount", 1.0 if on else 0.0, block_blend_time)
+
+## Share of a hit that gets through the guard: the shield's own, or block_damage_multiplier without one
+func guard_damage_share() -> float:
+	var item: EquipmentData = equipment.get_equipped(&"left_hand")
+	if item != null and item.block_damage_multiplier >= 0.0:
+		return item.block_damage_multiplier
+	return block_damage_multiplier
 
 func parry_window() -> float:
 	var item: EquipmentData = equipment.get_equipped(&"left_hand")

@@ -9,6 +9,7 @@
 script = ExtResource("2_rc04q")
 slot = &"left_hand"
 parry_window = 0.25
+block_damage_multiplier = 0.45
 id = &"shield"
 display_name = "Shield"
 description = "A simple wooden shield."
