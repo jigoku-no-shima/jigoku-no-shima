@@ -433,7 +433,8 @@ func _buy(entry: Dictionary, amount: int) -> bool:
 	if not Money.spend(cost):
 		return false
 	if not Inventory.add(item.id, amount):
-		Money.add(cost)
+		# Now, so the refund shows straight away beside the purchase it undoes
+		Money.add(cost, true)
 		push_error("Shop: could not add %s after taking the money, refunded" % item.id)
 		return false
 	if entry["limit"] > 0 and not _is_one_time(item):
@@ -468,7 +469,8 @@ func _sell(entry: Dictionary, amount: int) -> void:
 		return
 	if not Inventory.remove(item.id, amount):
 		return
-	Money.add(entry["price"] * amount)
+	# Now, so the HUD's coin drop and its sound play while the shop is open
+	Money.add(entry["price"] * amount, true)
 	if entry["limit"] > 0:
 		_count(_bought, item.id, amount)
 

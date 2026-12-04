@@ -3,6 +3,26 @@
 [ext_resource type="Script" uid="uid://dip0s7yni15db" path="res://ui/inventory/inventory_screen.gd" id="1_aep7w"]
 [ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_m8vvc"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_gnmoy"]
+[ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="4_blur"]
+[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="5_bold"]
+[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="6_semi"]
+[ext_resource type="FontFile" uid="uid://c7m16v36wao7h" path="res://menu/fonts/OpenSans-Regular.ttf" id="7_regular"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("4_blur")
+shader_parameter/blur = 3.0
+shader_parameter/brightness = 0.3
+shader_parameter/saturation = 0.75
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
+
+[sub_resource type="FontVariation" id="FontVariation_title"]
+base_font = ExtResource("5_bold")
+spacing_glyph = 16
+
+[sub_resource type="FontVariation" id="FontVariation_caps"]
+base_font = ExtResource("6_semi")
+spacing_glyph = 3
 
 [node name="InventoryScreen" type="CanvasLayer" unique_id=195472003]
 process_mode = 3
@@ -10,13 +30,13 @@ layer = 20
 script = ExtResource("1_aep7w")
 
 [node name="Dim" type="ColorRect" parent="." unique_id=1267076763]
+material = SubResource("ShaderMaterial_blur")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_m8vvc")
-color = Color(0, 0, 0, 0.6)
 
 [node name="Center" type="CenterContainer" parent="Dim" unique_id=780615794]
 layout_mode = 1
@@ -26,10 +46,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+offset_transform_enabled = true
 
 [node name="Panel" type="PanelContainer" parent="Dim/Center" unique_id=1385442740]
 layout_mode = 2
 mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
 
 [node name="VBox" type="VBoxContainer" parent="Dim/Center/Panel" unique_id=1381149252]
 layout_mode = 2
@@ -37,23 +59,51 @@ theme_override_constants/separation = 0
 
 [node name="Title" type="Label" parent="Dim/Center/Panel/VBox" unique_id=1301817765]
 layout_mode = 2
-theme_type_variation = &"HeaderLabel"
+theme_override_fonts/font = SubResource("FontVariation_title")
+theme_override_font_sizes/font_size = 40
 text = "Inventory"
 horizontal_alignment = 1
 uppercase = true
 
 [node name="TitleRule" parent="Dim/Center/Panel/VBox" unique_id=618914199 instance=ExtResource("3_gnmoy")]
 layout_mode = 2
-theme_override_constants/margin_top = 14
-theme_override_constants/margin_bottom = 22
+theme_override_constants/margin_bottom = 24
 
 [node name="Body" type="HBoxContainer" parent="Dim/Center/Panel/VBox" unique_id=919121785]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 32
 
 [node name="Slots" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body" unique_id=176047411]
 layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="BagHeader" type="HBoxContainer" parent="Dim/Center/Panel/VBox/Body/Slots" unique_id=1772051893]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Dim/Center/Panel/VBox/Body/Slots/BagHeader" unique_id=1283114756]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_fonts/font = SubResource("FontVariation_caps")
+theme_override_font_sizes/font_size = 11
+text = "Bag"
+uppercase = true
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="Dim/Center/Panel/VBox/Body/Slots/BagHeader" unique_id=1934477082]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(1, 1, 1, 0.12)
+
+[node name="BagGap" type="Control" parent="Dim/Center/Panel/VBox/Body/Slots" unique_id=1203385417]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
 
 [node name="Grid" type="GridContainer" parent="Dim/Center/Panel/VBox/Body/Slots" unique_id=1953151326]
 layout_mode = 2
@@ -63,12 +113,30 @@ columns = 5
 
 [node name="Bar" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body/Slots" unique_id=297879781]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
-[node name="BarRule" type="HSeparator" parent="Dim/Center/Panel/VBox/Body/Slots/Bar" unique_id=673863787]
+[node name="BarHeader" type="HBoxContainer" parent="Dim/Center/Panel/VBox/Body/Slots/Bar" unique_id=673863787]
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 9
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Dim/Center/Panel/VBox/Body/Slots/Bar/BarHeader" unique_id=1559613224]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_fonts/font = SubResource("FontVariation_caps")
+theme_override_font_sizes/font_size = 11
+text = "Hotbar"
+uppercase = true
+
+[node name="Line" type="ColorRect" parent="Dim/Center/Panel/VBox/Body/Slots/Bar/BarHeader" unique_id=1066305932]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 8
+mouse_filter = 2
+color = Color(1, 1, 1, 0.12)
 
 [node name="HotbarRow" type="HBoxContainer" parent="Dim/Center/Panel/VBox/Body/Slots/Bar" unique_id=1967900115]
 layout_mode = 2
@@ -79,15 +147,32 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Missions" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body" unique_id=1437715516]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(210, 0)
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
-[node name="MissionTitle" type="Label" parent="Dim/Center/Panel/VBox/Body/Missions" unique_id=1960867529]
+[node name="Header" type="HBoxContainer" parent="Dim/Center/Panel/VBox/Body/Missions" unique_id=1960867529]
+custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
-theme_type_variation = &"SubheaderLabel"
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Dim/Center/Panel/VBox/Body/Missions/Header" unique_id=1795064319]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_fonts/font = SubResource("FontVariation_caps")
+theme_override_font_sizes/font_size = 11
 text = "Mission items"
 uppercase = true
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="Dim/Center/Panel/VBox/Body/Missions/Header" unique_id=1449153640]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(1, 1, 1, 0.12)
 
 [node name="Scroll" type="ScrollContainer" parent="Dim/Center/Panel/VBox/Body/Missions" unique_id=1490305820]
 layout_mode = 2
@@ -97,4 +182,14 @@ horizontal_scroll_mode = 0
 [node name="MissionList" type="VBoxContainer" parent="Dim/Center/Panel/VBox/Body/Missions/Scroll" unique_id=1114758457]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
+
+[node name="Hint" type="Label" parent="Dim/Center/Panel/VBox" unique_id=1370768113]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.62)
+theme_override_fonts/font = ExtResource("7_regular")
+theme_override_font_sizes/font_size = 13
+text = "Tab or Esc to close"
+horizontal_alignment = 1
+vertical_alignment = 2

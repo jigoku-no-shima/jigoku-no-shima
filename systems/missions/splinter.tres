@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="Resource_tetsu"]
 script = ExtResource("2_step")
 target = &"tetsu"
-line = "Kazuo told me how you defeated Cedar. I can remove the Thorn Wall, but understand the deeper you venture the more of the island you discover."
+line = "Kazuo told me how you defeated Cedar. I can remove the Thorn Wall, but understand that the deeper you venture, the more of the island you'll discover."
 more_lines = Array[String](["I need to ask you something. My brother Joen went through the passage and never came back. Please, find him and bring him home."])
 reply = "I'll find him"
 text = "Talk to Tetsu about removing the Thorn Wall"

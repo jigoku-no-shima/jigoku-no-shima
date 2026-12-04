@@ -1,19 +1,45 @@
 extends CanvasLayer
 
 const ROW_SCENE := preload("res://systems/missions/mission_row.tscn")
-const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept"]
-const DONE_COLOR := Color(0.45, 1.0, 0.45)
+## Shown in place of steps the player hasn't reached
+const AHEAD_TEXT := "???"
+const STEP_COLORS := {
+	StepMarker.State.DONE: Color(1, 1, 1, 0.45),
+	StepMarker.State.CURRENT: Color(1, 1, 1, 1),
+	StepMarker.State.AHEAD: Color(1, 1, 1, 0.25),
+}
+const MARKER_WIDTH := 15.0
+const OPEN_TIME := 0.3
+const OPEN_RISE := 14.0
+const SWAP_TIME := 0.18
 
-@onready var _list: VBoxContainer = $Dim/Panel/VBox/Body/Scroll/List
-@onready var _name: Label = $Dim/Panel/VBox/Body/Detail/Name
-@onready var _description: Label = $Dim/Panel/VBox/Body/Detail/Description
-@onready var _steps: VBoxContainer = $Dim/Panel/VBox/Body/Detail/Steps
+@onready var _screen: Control = $Screen
+@onready var _column: Control = $Screen/Column
+@onready var _active_header: Control = $Screen/Column/Body/Scroll/List/ActiveHeader
+@onready var _active_list: VBoxContainer = $Screen/Column/Body/Scroll/List/Active
+@onready var _done_gap: Control = $Screen/Column/Body/Scroll/List/DoneGap
+@onready var _done_header: Control = $Screen/Column/Body/Scroll/List/DoneHeader
+@onready var _done_list: VBoxContainer = $Screen/Column/Body/Scroll/List/Done
+@onready var _detail: Control = $Screen/Column/Body/Detail
+@onready var _status: Label = $Screen/Column/Body/Detail/Status
+@onready var _name: Label = $Screen/Column/Body/Detail/Name
+@onready var _description: Label = $Screen/Column/Body/Detail/Description
+@onready var _objectives_header: Control = $Screen/Column/Body/Detail/ObjectivesHeader
+@onready var _steps: VBoxContainer = $Screen/Column/Body/Detail/Steps
 
-var _rows: Array[Button] = []
+var _rows: Dictionary = {}
+var _selected: StringName = &""
 var _mouse_mode_before: Input.MouseMode
+# Column's resting offsets from the scene, so opening can rise into them
+var _column_top: float
+var _column_bottom: float
+var _open_tween: Tween
+var _swap_tween: Tween
 
 func _ready() -> void:
 	Missions.changed.connect(_redraw)
+	_column_top = _column.offset_top
+	_column_bottom = _column.offset_bottom
 	visible = false
 
 func _input(event: InputEvent) -> void:
@@ -26,27 +52,27 @@ func _input(event: InputEvent) -> void:
 	elif visible and event.is_action_pressed("ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()
-	elif visible and event is InputEventMouseMotion:
-		if get_viewport().gui_get_focus_owner() != null:
-			get_viewport().gui_release_focus()
+	elif visible:
+		MenuFocus.on_input(event, get_viewport())
 
+## First key press highlights the mission already shown, not the top of the list
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or get_viewport().gui_get_focus_owner() != null or _rows.is_empty():
+	if not visible or get_viewport().gui_get_focus_owner() != null or not _rows.has(_selected):
 		return
-	for action in NAV_ACTIONS:
-		if event.is_action_pressed(action):
-			_rows[0].grab_focus()
-			get_viewport().set_input_as_handled()
-			return
+	if MenuFocus.NAV_ACTIONS.any(event.is_action_pressed):
+		(_rows[_selected] as Button).grab_focus()
+		get_viewport().set_input_as_handled()
 
 func open() -> void:
 	if visible or Dialogue.active or get_tree().paused:
 		return
+	_selected = &""
 	_redraw()
 	_mouse_mode_before = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	visible = true
+	_play_open()
 
 func close() -> void:
 	if not visible:
@@ -56,49 +82,114 @@ func close() -> void:
 	Input.set_mouse_mode(_mouse_mode_before)
 	get_tree().set_deferred(&"paused", false)
 
-func _redraw() -> void:
-	for child in _list.get_children():
-		_list.remove_child(child)
-		child.queue_free()
-	_rows.clear()
-	for id in Missions.active():
-		_add_row(id)
-	for id in Missions.done():
-		_add_row(id)
-	if _rows.is_empty():
-		_show_mission(&"")
-	else:
-		_show_mission(Missions.active()[0] if not Missions.active().is_empty() else Missions.done()[0])
+## Fade in while the column rises a little into place
+func _play_open() -> void:
+	if _open_tween:
+		_open_tween.kill()
+	_screen.modulate.a = 0.0
+	_column.offset_top = _column_top + OPEN_RISE
+	_column.offset_bottom = _column_bottom + OPEN_RISE
+	_open_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_open_tween.tween_property(_screen, ^"modulate:a", 1.0, OPEN_TIME * 0.6)
+	_open_tween.tween_property(_column, ^"offset_top", _column_top, OPEN_TIME)
+	_open_tween.tween_property(_column, ^"offset_bottom", _column_bottom, OPEN_TIME)
 
-func _add_row(id: StringName) -> void:
-	var row: Button = ROW_SCENE.instantiate()
+func _redraw() -> void:
+	for list in [_active_list, _done_list]:
+		for child in list.get_children():
+			list.remove_child(child)
+			child.queue_free()
+	_rows.clear()
+	var active := Missions.active()
+	var done := Missions.done()
+	# Newest finished first, since that's the one the player just did
+	done.reverse()
+	for id in active:
+		_add_row(id, _active_list)
+	for id in done:
+		_add_row(id, _done_list)
+	_active_header.visible = not active.is_empty()
+	_done_header.visible = not done.is_empty()
+	_done_gap.visible = not active.is_empty() and not done.is_empty()
+	var keep := _selected if _rows.has(_selected) else &""
+	if keep == &"" and not _rows.is_empty():
+		keep = active[0] if not active.is_empty() else done[0]
+	_selected = &""
+	_show_mission(keep, false)
+
+func _add_row(id: StringName, list: VBoxContainer) -> void:
+	var row: MissionRow = ROW_SCENE.instantiate()
 	row.text = Missions.get_mission(id).title
-	if Missions.is_done(id):
-		row.modulate = Color(1, 1, 1, 0.5)
+	row.done = Missions.is_done(id)
 	row.pressed.connect(_show_mission.bind(id))
 	row.focus_entered.connect(_show_mission.bind(id))
-	_list.add_child(row)
-	_rows.append(row)
+	list.add_child(row)
+	_rows[id] = row
 
-func _show_mission(id: StringName) -> void:
+func _show_mission(id: StringName, animate: bool = true) -> void:
+	if id == _selected and id != &"":
+		return
+	if _rows.has(_selected):
+		_rows[_selected].selected = false
+	_selected = id
+	if _rows.has(id):
+		_rows[id].selected = true
+	_fill_detail(id)
+	if animate:
+		_play_swap()
+
+## Fade the new mission's details in, so switching reads as a change
+func _play_swap() -> void:
+	if _swap_tween:
+		_swap_tween.kill()
+	_detail.modulate.a = 0.0
+	_swap_tween = create_tween()
+	_swap_tween.tween_property(_detail, ^"modulate:a", 1.0, SWAP_TIME)
+
+func _fill_detail(id: StringName) -> void:
 	for child in _steps.get_children():
 		_steps.remove_child(child)
 		child.queue_free()
-	if id == &"":
-		_name.text = "No missions yet"
-		_description.text = ""
-		return
 	var mission := Missions.get_mission(id)
+	_description.visible = mission != null
+	_objectives_header.visible = mission != null
+	if mission == null:
+		_status.text = ""
+		_name.text = "No missions yet"
+		return
+	var finished := Missions.is_done(id)
+	var total := mission.steps.size()
+	var reached := Missions.step_number(id)
 	_name.text = mission.title
-	_description.text = mission.description
+	_description.text = mission.complete_text if finished and mission.complete_text != "" else mission.description
+	if finished:
+		_status.text = "Complete"
+	else:
+		_status.text = "In progress   ·   Step %d of %d" % [reached + 1, total]
+	for i in total:
+		var state := StepMarker.State.AHEAD
+		if i < reached:
+			state = StepMarker.State.DONE
+		elif i == reached:
+			state = StepMarker.State.CURRENT
+		var text := mission.steps[i].text if state != StepMarker.State.AHEAD else AHEAD_TEXT
+		_add_step(text, state, i == 0, i == total - 1, i + 1 <= reached)
 
-	var current := Missions.step_number(id)
-	for i in mini(current + 1, mission.steps.size()):
-		var label := Label.new()
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		if i < current:
-			label.text = "[x]  " + mission.steps[i].text
-			label.modulate = DONE_COLOR
-		else:
-			label.text = "[  ]  " + mission.steps[i].text
-		_steps.add_child(label)
+func _add_step(text: String, state: StepMarker.State, first: bool, last: bool, lit_below: bool) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	var marker := StepMarker.new()
+	marker.custom_minimum_size = Vector2(MARKER_WIDTH, 0)
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marker.state = state
+	marker.joins_up = not first
+	marker.reach_below = 0.0 if last else float(_steps.get_theme_constant(&"separation"))
+	marker.lit_below = lit_below
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.add_theme_color_override(&"font_color", STEP_COLORS[state])
+	row.add_child(marker)
+	row.add_child(label)
+	_steps.add_child(row)

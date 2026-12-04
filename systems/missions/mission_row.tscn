@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://e7wigudbu1e6"]
 
+[ext_resource type="Script" path="res://systems/missions/mission_row.gd" id="1_row"]
+
 [node name="MissionRow" type="Button" unique_id=1912240733]
-custom_minimum_size = Vector2(0, 44)
-theme_type_variation = &"MissionRow"
+custom_minimum_size = Vector2(0, 40)
+theme_override_font_sizes/font_size = 16
 alignment = 0
 text_overrun_behavior = 3
 clip_text = true
+script = ExtResource("1_row")

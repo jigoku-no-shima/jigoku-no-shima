@@ -32,8 +32,8 @@ lost_sound_range = 40.0
 lost_sound_falloff = 3.0
 display_name = "Kairi"
 bark_lines = Array[String]([])
-conversation = Array[String](["Ahhhh a stranger please dont hurt me"])
-repeat_line = "Ahhhh a stranger please dont hurt me"
+conversation = Array[String](["Ahhhh, a stranger! Please don't hurt me!"])
+repeat_line = "Ahhhh, a stranger! Please don't hurt me!"
 npc_id = &"kairi"
 mission_glow = false
 

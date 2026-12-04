@@ -23,22 +23,22 @@ const BEATEN_BY := &"sticky_situation"
 ## Said when talked to before any mission brings him an offering, one per visit.
 ## After the last one he keeps repeating it
 @export var dormant_lines: Array[String] = [
-	"Uhh? I dont know you my problem is with the villagers. I suggest you leave now",
-	"LEAVE NOW",
-	"LEAVE ME ALONE DRIFTWOOD",
-	"You're really starting to get under my roots",
+	"Uhh? I don't know you. My problem is with the villagers. I suggest you leave now.",
+	"LEAVE NOW!",
+	"LEAVE ME ALONE, DRIFTWOOD!",
+	"You're really starting to get under my roots.",
 	"Can't you see I'm busy!",
-	"Okay now you're just starting to get annoying",
+	"Okay, now you're just starting to get annoying.",
 	"Bro...",
 	"Seriously?",
-	"Come on man just leave me alone",
-	"Look you don't understand The villagers are keeping a secret from you. If you knew you would feel the same way I do. I wasn't always like this. I used to be happy until I discovered the truth behind this island. It just isnt fair...",
+	"Come on, man, just leave me alone.",
+	"Look, you don't understand. The villagers are keeping a secret from you. If you knew, you would feel the same way I do. I wasn't always like this. I used to be happy until I discovered the truth behind this island. It just isn't fair...",
 	"Sup",
 ]
 ## Said when a mission step is to talk to him, then the player replies and he wakes up angry
-@export_multiline var offering_line: String = "OOoooo Tree Sap for me!? Thank you"
-@export var offering_reply: String = "Yeah its so tasty"
-@export_multiline var angry_line: String = "Ewwwww this is so nasty! You will pay for this"
+@export_multiline var offering_line: String = "Oooooo, Tree Sap for me!? Thank you!"
+@export var offering_reply: String = "Yeah, it's so tasty"
+@export_multiline var angry_line: String = "Ewwwww, this is so nasty! You will pay for this!"
 
 ## Playback speed of every attack clip; all attack times are divided by it
 @export var attack_speed: float = 1.0

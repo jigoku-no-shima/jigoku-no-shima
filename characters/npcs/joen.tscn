@@ -14,7 +14,7 @@ height = 1.0
 [node name="Joen" unique_id=1117012812 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_himeko")]
 faint_text = "Joen took too many hits and fled back to the camp. Find him and try again."
 player_down_text = "You went down, and Joen ran back to the camp to hide. Find him and try again."
-escort_barks = Array[String](["I'm in so much trouble...", "Cedar is actually gone?", "Thank you for helping me"])
+escort_barks = Array[String](["I'm in so much trouble...", "Cedar is actually gone?", "Thank you for helping me."])
 hurt_barks = Array[String](["Ow!", "Watch it!", "Help!"])
 anim_player = NodePath("Model/AnimationPlayer")
 idle_anim = &"idle"
@@ -31,7 +31,7 @@ done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "My brother and I were conmen. We stole from everyone we came across. I guess it all caught up with us."
 })
 gives_mission = &"smithing_cube"
-mission_offer = "Don't tell my brother but i left his smithing cube inside the cave. I tossed it up a mushroom so Gozu couldn't get it. Please bring it back my brother is going to be so mad..."
+mission_offer = "Don't tell my brother, but I left his Smithing Cube inside the cave. I tossed it up a mushroom so Gozu couldn't get it. Please bring it back. My brother is going to be so mad..."
 mission_offer_reply = "I'll find it"
 offer_requires_mission = &"find_joen"
 

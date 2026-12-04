@@ -23,6 +23,8 @@ const _MISSIONS: Array = [
 const FIRST_MISSION := &"where_am_i"
 ## Plays with every "Obtained" popup
 const OBTAINED_SOUND := preload("res://assets/sfx/ui/chime3.wav")
+## Follows the coins on a reward line, so the payout stands out
+const COIN_ICON := preload("res://shop/coin.svg")
 
 var _by_id: Dictionary = {}
 var _active: Array[StringName] = []
@@ -76,7 +78,7 @@ func start(id: StringName) -> void:
 	_active.append(id)
 	_step[id] = 0
 	var intro := mission.start_text if mission.start_text != "" else mission.description
-	_popups.append({"speaker": "New Mission", "text": "%s\n\n%s\n\n(Press M to see your missions)" % [mission.title, intro]})
+	_popups.append({"speaker": "New Mission", "heading": mission.title, "text": intro, "note": "Press M to see your missions"})
 	if mission.start_notice != "":
 		_popups.append({"speaker": "", "text": mission.start_notice, "centered": true, "sound": OBTAINED_SOUND})
 	for item_id in mission.start_items:
@@ -260,18 +262,22 @@ func _finish(id: StringName) -> void:
 	_active.erase(id)
 	_step.erase(id)
 	_done.append(id)
-	var text := "%s\n\n%s" % [mission.title, mission.complete_text]
+	var text := mission.complete_text
+	var received := PackedStringArray()
 	var reward := Items.get_item(mission.reward_item) if mission.reward_item != &"" else null
 	# A one-of-a-kind reward already in the bag isn't given again
 	if reward != null and not (reward.unique and Inventory.count(reward.id) > 0):
 		if Inventory.add(mission.reward_item, 1):
-			text += "\n\nReceived: %s" % Items.get_item(mission.reward_item).display_name
+			received.append(reward.display_name)
 		else:
-			text += "\n\nYour bag is full, so you couldn't take the %s." % Items.get_item(mission.reward_item).display_name
+			text += "\n\nYour bag is full, so you couldn't take the %s." % reward.display_name
 	if mission.reward_money > 0:
 		Money.add(mission.reward_money)
-		text += "\n\nReceived: %d coins" % mission.reward_money
-	_popups.append({"speaker": "Mission Complete", "text": text, "sound": mission.complete_sound})
+		received.append("%d coins" % mission.reward_money)
+	var note := "Received  \u2014  %s" % "   \u00b7   ".join(received) if not received.is_empty() else ""
+	# Coins come last, so the coin sits right after them
+	var coin: Texture2D = COIN_ICON if mission.reward_money > 0 else null
+	_popups.append({"speaker": "Mission Complete", "heading": mission.title, "text": text, "note": note, "note_icon": coin, "sound": mission.complete_sound})
 	if mission.complete_notice != "":
 		_popups.append({"speaker": "", "text": mission.complete_notice, "centered": true})
 	changed.emit()
@@ -288,7 +294,7 @@ func _process(_delta: float) -> void:
 	var options: Array[String] = ["OK"]
 	player.enter_dialogue()
 	Dialogue.choice_made.connect(_on_popup_closed.bind(player), CONNECT_ONE_SHOT)
-	Dialogue.show_dialogue(popup["text"], options, popup["speaker"], popup.get("centered", false))
+	Dialogue.show_dialogue(popup["text"], options, popup["speaker"], popup.get("centered", false), popup.get("heading", ""), popup.get("note", ""), popup.get("note_icon"))
 	var sound: AudioStream = popup.get("sound")
 	if sound != null:
 		_popup_audio.stream = sound

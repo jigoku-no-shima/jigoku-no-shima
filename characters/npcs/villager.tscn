@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dmmbw2eu8dwjn" path="res://characters/npcs/npc.tscn" id="1_tmlwy"]
 
 [node name="NPC" unique_id=1272932533 instance=ExtResource("1_tmlwy")]
-prompt = "Be careful. There are monsters out there"
+prompt = "Be careful. There are monsters out there."
 options = Array[String](["Goodbye"])
 move_speed = 1.2
 track_range = 0.0

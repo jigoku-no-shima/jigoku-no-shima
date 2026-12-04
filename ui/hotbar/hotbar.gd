@@ -12,6 +12,9 @@ const COUNT_FONT := 13
 const NOTE_FONT := 18
 const NOTE_HOLD := 1.5
 const NOTE_FADE := 0.5
+## Highlighted slot swells this much then settles, so a switch is easy to catch
+const POP_SCALE := 1.1
+const POP_TIME := 0.22
 
 @onready var _tray: PanelContainer = $Tray
 @onready var _row: HBoxContainer = $Tray/Row
@@ -24,6 +27,8 @@ var _highlight: int = 0
 var _equipped: Dictionary[StringName, StringName] = {}
 var _note := Label.new()
 var _note_tween: Tween
+# Slot the highlight last popped on. -1 before the first draw, which doesn't pop
+var _popped: int = -1
 
 ## First bag slot shown on bar
 static func first_slot() -> int:
@@ -41,9 +46,11 @@ func _ready() -> void:
 		slot.focus_mode = Control.FOCUS_NONE
 		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.custom_minimum_size = Vector2(SLOT_PX, SLOT_PX)
-		slot.theme_type_variation = &"BarSlot"
+		slot.theme_type_variation = &"HudSlot"
 		slot.add_theme_font_size_override(&"font_size", NAME_FONT)
 		slot.get_node(^"Count").add_theme_font_size_override(&"font_size", COUNT_FONT)
+		slot.offset_transform_enabled = true
+		slot.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
 		_row.add_child(slot)
 		slot.show_key(i + 1)
 		_slots.append(slot)
@@ -159,6 +166,14 @@ func _redraw() -> void:
 		var slot := _slots[i]
 		slot.show_stack(Inventory.slot(slot.index))
 		slot.mark(hands.get(i, &""), i == _highlight)
+	if _highlight != _popped:
+		if _popped != -1:
+			_pop(_slots[_highlight])
+		_popped = _highlight
+
+func _pop(slot: Control) -> void:
+	slot.offset_transform_scale = Vector2.ONE * POP_SCALE
+	slot.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(slot, ^"offset_transform_scale", Vector2.ONE, POP_TIME)
 
 func marked_slot(item_id: StringName) -> int:
 	var i := _slot_of(item_id)

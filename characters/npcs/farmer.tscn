@@ -9,13 +9,13 @@ height = 1.04
 
 [node name="Farmer" unique_id=682298468 instance=ExtResource("1_villager")]
 display_name = "Farmer"
-prompt = "Its about to be Harvest time. I need to get back to work"
+prompt = "It's about to be harvest time. I need to get back to work."
 npc_id = &"farmer"
 gives_mission = &"sticky_situation"
 mission_offer = "Cedar has been causing chaos in the forest. We have asked for peace since I was a child, so I offer him this last offering. Give him this tree sap and ask him to please leave."
 mission_offer_reply = "okay"
 offer_requires_mission = &"lost_kairi"
-offer_locked_line = "Its about to be Harvest time. I need to get back to work"
+offer_locked_line = "It's about to be harvest time. I need to get back to work."
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
 visible = false

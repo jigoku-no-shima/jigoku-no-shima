@@ -7,8 +7,8 @@
 script = ExtResource("2_step")
 target = &"kairi"
 item = &"baby_doll"
-line = "My baby doll...! please take me home I'm scared"
-retry_line = "You came back for me... Please take me home, I'm still scared"
+line = "My baby doll...! Please take me home. I'm scared."
+retry_line = "You came back for me... Please take me home. I'm still scared."
 reply = "Follow me"
 text = "Find Kairi in the forest"
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://cnecj72cd6gav"
 script = ExtResource("2_step")
 target = &"kazuo"
 line = "Kairi! You're safe... Thank you, truly. I don't know what we would have done without her."
-more_lines = Array[String](["Im sure you saw Cedar on the way to find Kairi... I know this all doesn't make sense right now but talk to our Farmer he'll help you understand. Im sorry you arrived like this but in time you'll understand"])
+more_lines = Array[String](["I'm sure you saw Cedar on the way to find Kairi... I know this all doesn't make sense right now, but talk to our Farmer. He'll help you understand. I'm sorry you arrived like this, but in time you'll understand."])
 text = "Return to Kazuo"
 metadata/_custom_type_script = "uid://cnecj72cd6gav"
 

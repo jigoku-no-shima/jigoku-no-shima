@@ -15,9 +15,9 @@ npc_id = &"hisako"
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "Kazuo and I envied our family and friends. They gave us nothing but love and care, and we felt only hatred."
 })
-mission_hint = "We always told Kairi to never go to the forest alone. She always liked the view of the ocean at the edge of the cliff"
+mission_hint = "We always told Kairi to never go to the forest alone. She always liked the view of the ocean at the edge of the cliff."
 hint_mission = &"lost_kairi"
-mission_waiting_line = "Please talk to my husband we are worried sick"
+mission_waiting_line = "Please talk to my husband. We are worried sick."
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
 visible = false

@@ -500,8 +500,8 @@ bones/11/rotation = Quaternion(-0.5819477, -9.4672006e-11, 6.7747606e-11, 0.8132
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.126915, -0.051820517, -9.043268)
 display_name = "Old Hisako"
 prompt = ""
-bark_lines = Array[String](["Young one, watch where you are going.", "I lived long enough to know that the outside is dangerous."])
-conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima\". Also known as \"Hell Island\". That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
+bark_lines = Array[String](["Young one, watch where you are going.", "I've lived long enough to know that the outside is dangerous."])
+conversation = Array[String](["You're not from here. I can tell because you look weird.", "They call this place \"Jigoku No Shima,\" also known as \"Hell Island.\" That name came long before the monsters did.", "Stay near the fountain. Whatever lives here doesn't fw water."])
 repeat_line = "I would suggest you follow my advice: don't enter the forest."
 npc_id = &"hisako"
 

@@ -1,6 +1,42 @@
 [gd_scene format=3 uid="uid://cayncq28b68dv"]
 
 [ext_resource type="Script" uid="uid://bofd7enncx2ww" path="res://systems/dialogue.gd" id="1_dialogue"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_menu"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_rule"]
+[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="4_semi"]
+[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="5_bold"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+content_margin_left = 40.0
+content_margin_top = 24.0
+content_margin_right = 40.0
+content_margin_bottom = 26.0
+bg_color = Color(0.047, 0.047, 0.059, 0.62)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.18)
+shadow_size = 12
+
+[sub_resource type="FontVariation" id="FontVariation_caps"]
+base_font = ExtResource("4_semi")
+spacing_glyph = 3
+
+[sub_resource type="FontVariation" id="FontVariation_heading"]
+base_font = ExtResource("5_bold")
+spacing_glyph = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.047, 0.047, 0.059, 0.55)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Dialogue" type="CanvasLayer" unique_id=243675251]
 layer = 10
@@ -10,35 +46,91 @@ script = ExtResource("1_dialogue")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -252.0
-offset_right = 252.0
-offset_bottom = 180.0
+offset_left = -310.0
+offset_top = 28.0
+offset_right = 310.0
+offset_bottom = 28.0
 grow_horizontal = 2
+theme = ExtResource("2_menu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
 offset_transform_enabled = true
 
-[node name="Margin" type="MarginContainer" parent="Panel" unique_id=173297828]
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1689325752]
 layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 24
+theme_override_constants/separation = 0
 
-[node name="VBox" type="VBoxContainer" parent="Panel/Margin" unique_id=1689325752]
+[node name="Speaker" type="Label" parent="Panel/VBox" unique_id=1333958332]
 layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="Speaker" type="Label" parent="Panel/Margin/VBox" unique_id=1333958332]
-layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_fonts/font = SubResource("FontVariation_caps")
+theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
+uppercase = true
 
-[node name="Text" type="Label" parent="Panel/Margin/VBox" unique_id=187625980]
+[node name="Rule" parent="Panel/VBox" unique_id=618914200 instance=ExtResource("3_rule")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 16
+
+[node name="Heading" type="Label" parent="Panel/VBox" unique_id=1406639261]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_heading")
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HeadingGap" type="Control" parent="Panel/VBox" unique_id=1960417553]
+visible = false
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Panel/VBox" unique_id=187625980]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_constants/line_spacing = 5
+theme_override_font_sizes/font_size = 20
 text = "Dialogue text goes here."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Options" type="VBoxContainer" parent="Panel/Margin/VBox" unique_id=774041136]
+[node name="Note" type="MarginContainer" parent="Panel/VBox" unique_id=1110943205]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 18
+
+[node name="Row" type="HBoxContainer" parent="Panel/VBox/Note" unique_id=1735529384]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBox/Note/Row" unique_id=1597410272]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_fonts/font = SubResource("FontVariation_caps")
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Icon" type="TextureRect" parent="Panel/VBox/Note/Row" unique_id=1068230497]
+visible = false
+modulate = Color(0.898, 0.376, 0.29, 1)
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OptionsGap" type="Control" parent="Panel/VBox" unique_id=1325510977]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Options" type="VBoxContainer" parent="Panel/VBox" unique_id=774041136]
 layout_mode = 2
 theme_override_constants/separation = 4
 
@@ -48,23 +140,18 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -180.0
-offset_top = -216.0
-offset_right = 180.0
-offset_bottom = -152.0
+offset_top = -196.0
+offset_bottom = -196.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("2_menu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
 
-[node name="PromptMargin" type="MarginContainer" parent="PromptPanel" unique_id=126046378]
+[node name="Prompt" type="Label" parent="PromptPanel" unique_id=235593377]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 10
-
-[node name="Prompt" type="Label" parent="PromptPanel/PromptMargin" unique_id=235593377]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_constants/line_spacing = 4
+theme_override_font_sizes/font_size = 17
 text = "Press T to talk"
 horizontal_alignment = 1
 vertical_alignment = 1

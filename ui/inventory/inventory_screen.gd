@@ -8,8 +8,12 @@ const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept", "t
 const STICK_SCROLL_SPEED := 600.0
 ## Carried copy shift off highlighted slot, in slot sizes
 const CARRY_OFFSET := Vector2(0.3, -0.3)
+const OPEN_TIME := 0.3
+const OPEN_RISE := 14.0
+const COUNT_COLOR := Color(1, 1, 1, 0.45)
 
 @onready var _dim: ColorRect = $Dim
+@onready var _center: Control = $Dim/Center
 @onready var _grid: GridContainer = $Dim/Center/Panel/VBox/Body/Slots/Grid
 @onready var _hotbar_row: HBoxContainer = $Dim/Center/Panel/VBox/Body/Slots/Bar/HotbarRow
 @onready var _mission_rule: VSeparator = $Dim/Center/Panel/VBox/Body/Rule
@@ -35,6 +39,7 @@ var _scroll_tilt: float = 0.0
 var _info := ItemInfo.new()
 var _info_slot: int = -1
 var _hold_on_release: bool = false
+var _open_tween: Tween
 
 ## Build every slot, fill and number bar row, then listen to bag. Starts hidden
 func _ready() -> void:
@@ -137,6 +142,17 @@ func open() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	visible = true
+	_play_open()
+
+## Fade in while the bag rises a little into place, like the other menus
+func _play_open() -> void:
+	if _open_tween:
+		_open_tween.kill()
+	_dim.modulate.a = 0.0
+	_center.offset_transform_position = Vector2(0, OPEN_RISE)
+	_open_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_open_tween.tween_property(_dim, ^"modulate:a", 1.0, OPEN_TIME * 0.6)
+	_open_tween.tween_property(_center, ^"offset_transform_position", Vector2.ZERO, OPEN_TIME)
 
 ## Drop any carried stack, hide the bag, give the mouse back, then unfreeze the game
 func close() -> void:
@@ -166,7 +182,7 @@ func _redraw() -> void:
 	var ids := pocket.keys()
 	ids.sort()
 	for id in ids:
-		_add_mission_row("%s x%d" % [Items.get_item(id).display_name, pocket[id]])
+		_add_mission_row(Items.get_item(id).display_name, pocket[id])
 	_missions.visible = not ids.is_empty()
 	_mission_rule.visible = _missions.visible
 	_show_info(true)
@@ -181,11 +197,20 @@ func _show_info(force := false) -> void:
 		return
 	_info.show_item(Items.get_item(Inventory.slot(i)["id"]), _slots[i].get_global_rect())
 
-## Add row to mission list
-func _add_mission_row(text: String) -> void:
-	var row := Label.new()
-	row.text = text
-	row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+## Add row to mission list: the item's name, then how many in a dimmer weight
+func _add_mission_row(item_name: String, count: int) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
+	var label := Label.new()
+	label.text = item_name
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var amount := Label.new()
+	amount.text = "\u00d7%d" % count
+	amount.add_theme_color_override(&"font_color", COUNT_COLOR)
+	amount.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(label)
+	row.add_child(amount)
 	_mission_list.add_child(row)
 
 ## Scroll mission list one page. -1 up, 1 down
