@@ -10,6 +10,7 @@ const _ITEMS: Array = [
 	preload("res://systems/items/data/shield.tres"),
 	preload("res://systems/items/data/axe.tres"),
 	preload("res://systems/items/data/katana.tres"),
+	preload("res://systems/items/data/destiny_sword.tres"),
 	preload("res://systems/items/data/oni_club.tres"),
 	preload("res://systems/items/data/iron_shield.tres"),
 	preload("res://systems/items/data/monk_hood.tres"),

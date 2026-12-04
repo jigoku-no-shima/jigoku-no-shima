@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://20gnfokgmagi"]
+
+[ext_resource type="PackedScene" uid="uid://t8o3msm56d8p" path="res://assets/3dMesh/destiny_sword.glb" id="1_model"]
+
+[node name="DestinySword" type="Node3D"]
+
+[node name="destiny_sword" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0.57750845, -0.2639377, -0.7725418, -0.42524317, 0.7105295, -0.56063896, 0.6968875, 0.6522919, 0.2980991, 0.096, -0.256, -0.275)

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://eg5q6srtmty0"]
+
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="1_mod"]
+[ext_resource type="PackedScene" uid="uid://2zgnfokgl9gi" path="res://systems/items/models/destiny_sword.tscn" id="2_model"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_equip"]
+[ext_resource type="Texture2D" uid="uid://cbw0olso1g3xg" path="res://assets/icons/destiny_sword.png" id="4_icon"]
+
+[sub_resource type="Resource" id="Resource_attack"]
+script = ExtResource("1_mod")
+value = 22.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[resource]
+script = ExtResource("3_equip")
+modifiers = Array[ExtResource("1_mod")]([SubResource("Resource_attack")])
+id = &"destiny_sword"
+display_name = "Destiny Sword"
+description = "A blade that seems to know where it's going before you do."
+category = 1
+max_stack = 1
+icon = ExtResource("4_icon")
+model = ExtResource("2_model")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"
