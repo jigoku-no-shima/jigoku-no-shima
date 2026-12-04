@@ -77,6 +77,7 @@ var is_blocking: bool = false
 var _block_tween: Tween
 var _death_audio: AudioStreamPlayer
 var _hurt_audio: AudioStreamPlayer
+var _block_audio: AudioStreamPlayer
 var _block_started_msec: int = 0
 var _arm_length: float = 0.0
 var _shoulder: float = 0.0
@@ -479,6 +480,7 @@ func is_parry_open() -> bool:
 	
 func _on_parried(_source_position: Vector3) -> void:
 	print("%s parried!" % name)
+	play_block_sound()
 
 func play_hurt() -> void:
 	anim_tree.set("parameters/Hurt/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
@@ -503,11 +505,15 @@ func respawn_position() -> Vector3:
 
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
-	if stats.current_health > 0.0:
-		play_hurt_sound()
-	if stats.current_health <= 0.0 or is_talking:
+	var alive := stats.current_health > 0.0
+	# A hit the guard holds against clangs off the shield instead of hurting
+	if alive and not is_talking and is_blocking and not _guard_breaks(damage):
+		if not play_block_sound():
+			play_hurt_sound()
 		return
-	if is_blocking and not _guard_breaks(damage):
+	if alive:
+		play_hurt_sound()
+	if not alive or is_talking:
 		return
 	play_hurt()
 	if state_machine.current_state.name == &"Hurt":
@@ -557,6 +563,19 @@ func play_death_sound() -> void:
 	_death_audio.stream = death_sound
 	_death_audio.volume_db = death_sound_volume_db
 	_death_audio.play()
+
+## Plays the held shield's block_sound. False when the shield has none (or there is no shield)
+func play_block_sound() -> bool:
+	var item: EquipmentData = equipment.get_equipped(&"left_hand")
+	if item == null or item.block_sound == null:
+		return false
+	if _block_audio == null:
+		_block_audio = AudioStreamPlayer.new()
+		_block_audio.bus = &"SFX"
+		add_child(_block_audio)
+	_block_audio.stream = item.block_sound
+	_block_audio.play()
+	return true
 
 func play_hurt_sound() -> void:
 	if hurt_sound == null:

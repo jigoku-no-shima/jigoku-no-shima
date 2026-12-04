@@ -3,12 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://btxxc1om36mkg" path="res://systems/items/models/iron_shield.tscn" id="1_kl0s8"]
 [ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="2_drp73"]
 [ext_resource type="Texture2D" uid="uid://brpxwvnkh1lrp" path="res://assets/icons/iron_shield.png" id="3_ddv74"]
+[ext_resource type="AudioStream" uid="uid://b0hvmcw2k81tj" path="res://assets/sfx/combat/block3.wav" id="5_block"]
 
 [resource]
 script = ExtResource("2_drp73")
 slot = &"left_hand"
 parry_window = 0.35
 block_damage_multiplier = 0.25
+block_sound = ExtResource("5_block")
 id = &"iron_shield"
 display_name = "Iron Shield"
 description = "A heavy iron shield."

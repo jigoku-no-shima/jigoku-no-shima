@@ -7,6 +7,8 @@ extends ItemData
 @export var parry_window: float = 0.0
 ## Share of a hit (0 to 1) that gets through while blocking with this shield. Below 0 uses the player's
 @export var block_damage_multiplier: float = -1.0
+## Plays when a hit lands on the guard (or is parried) while this shield is held
+@export var block_sound: AudioStream
 ## Worn, enemies leave the player alone, even when the player hits them
 @export var calms_enemies: bool = false
 
