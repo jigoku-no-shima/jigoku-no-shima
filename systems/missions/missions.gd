@@ -350,3 +350,11 @@ func load_state(data: Dictionary) -> void:
 			start(get_mission(id).next_mission)
 	changed.emit()
 	_check_items()
+	# The level removes beaten bosses in its own load_state, which runs after this one
+	_skip_all_beaten.call_deferred()
+
+## After loading, a Defeat step whose enemy is already gone counts as done (a save from
+## before that mission followed the one the player was on, with its boss already beaten)
+func _skip_all_beaten() -> void:
+	for id in active():
+		_skip_beaten(id)
