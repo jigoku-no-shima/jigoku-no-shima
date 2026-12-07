@@ -86,7 +86,7 @@ func start(id: StringName) -> void:
 		if item == null:
 			push_error("Missions.start: %s gives unknown item %s" % [id, item_id])
 		elif Inventory.add(item_id, 1):
-			_popups.append({"speaker": "", "text": "Obtained 1 %s" % item.display_name, "centered": true, "sound": OBTAINED_SOUND})
+			_popups.append(_obtained_popup(item))
 		else:
 			_popups.append({"speaker": "", "text": "Your bag is full, so you couldn't take the %s." % item.display_name, "centered": true})
 	changed.emit()
@@ -268,25 +268,32 @@ func _finish(id: StringName) -> void:
 	_done.append(id)
 	var text := mission.complete_text
 	var received := PackedStringArray()
+	# An item reward gets its own "Obtained" popup right after Mission Complete
+	var obtained: Array[Dictionary] = []
 	var reward := Items.get_item(mission.reward_item) if mission.reward_item != &"" else null
 	# A one-of-a-kind reward already in the bag isn't given again
 	if reward != null and not (reward.unique and Inventory.count(reward.id) > 0):
 		if Inventory.add(mission.reward_item, 1):
-			received.append(reward.display_name)
+			obtained.append(_obtained_popup(reward))
 		else:
 			text += "\n\nYour bag is full, so you couldn't take the %s." % reward.display_name
 	if mission.reward_money > 0:
 		Money.add(mission.reward_money)
 		received.append("%d coins" % mission.reward_money)
 	var note := "Received  \u2014  %s" % "   \u00b7   ".join(received) if not received.is_empty() else ""
-	# Coins come last, so the coin sits right after them
+	# The coin icon sits right after the coin amount
 	var coin: Texture2D = COIN_ICON if mission.reward_money > 0 else null
 	_popups.append({"speaker": "Mission Complete", "heading": mission.title, "text": text, "note": note, "note_icon": coin, "sound": mission.complete_sound})
+	_popups.append_array(obtained)
 	if mission.complete_notice != "":
 		_popups.append({"speaker": "", "text": mission.complete_notice, "centered": true})
 	changed.emit()
 	if mission.next_mission != &"":
 		start(mission.next_mission)
+
+## "Obtained 1 <item>" with the chime, as every item given by a mission shows it
+func _obtained_popup(item: ItemData) -> Dictionary:
+	return {"speaker": "", "text": "Obtained 1 %s" % item.display_name, "centered": true, "sound": OBTAINED_SOUND}
 
 func _process(_delta: float) -> void:
 	if _popups.is_empty() or Dialogue.active:
