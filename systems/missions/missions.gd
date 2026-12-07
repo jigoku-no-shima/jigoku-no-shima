@@ -193,10 +193,14 @@ func gave(npc_id: StringName, item_id: StringName) -> void:
 			_next_step(id)
 
 func wants_item(npc_id: StringName, item_id: StringName) -> bool:
+	return give_step(npc_id, item_id) != null
+
+## The active Give step that wants this item handed to this NPC, or null
+func give_step(npc_id: StringName, item_id: StringName) -> MissionStep:
 	for id in active():
 		if _wants(id, npc_id, item_id):
-			return true
-	return false
+			return current_step(id)
+	return null
 
 func _wants(id: StringName, npc_id: StringName, item_id: StringName) -> bool:
 	var step := current_step(id)

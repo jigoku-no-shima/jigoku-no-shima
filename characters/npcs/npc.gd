@@ -94,6 +94,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 const lerp_value := 0.15
 ## Option text that opens the shop
 const SHOP_OPTION := "Shop"
+## Said when handed an item and neither the mission step nor item_prompt has a line
+const ITEM_THANKS := "Oh! You brought this for me? Thank you!"
 
 var _player: Player
 var _talking: bool = false
@@ -101,6 +103,9 @@ var following: bool = false
 var has_received_item: bool = false
 var _mode: TalkMode = TalkMode.NORMAL
 var _received_item_id: StringName = &""
+# Line and buttons for the item just handed over
+var _item_line: String = ""
+var _item_replies: Array[String] = []
 var waypoint_index: int = 0
 var home_position: Vector3
 var home_yaw: float
@@ -364,7 +369,7 @@ func _show_current() -> void:
 	Dialogue.choice_made.connect(_on_choice_made, CONNECT_ONE_SHOT)
 	match _mode:
 		TalkMode.ITEM:
-			Dialogue.show_dialogue(item_prompt, item_options, display_name)
+			Dialogue.show_dialogue(_item_line, _item_replies, display_name)
 		TalkMode.CONVERSATION:
 			var is_last := _page >= _pages.size() - 1
 			var option := "Goodbye" if is_last else "..."
@@ -431,12 +436,29 @@ func receive_item(player: Player, item: CarryItem) -> bool:
 		return false
 	has_received_item = true
 	_received_item_id = item.item_id
+	_choose_item_talk(item.item_id)
 	item.consume(self)
 	_mode = TalkMode.ITEM
 	_talking = true
 	_player = player
 	state_machine.change_state(&"Interact")
 	return true
+
+## A mission's Give step line (and reply) wins, then item_prompt and item_options.
+## Villagers clear those, so there is always a fallback line and a Goodbye button
+func _choose_item_talk(item_id: StringName) -> void:
+	var step := Missions.give_step(npc_id, item_id) if npc_id != &"" else null
+	_item_line = item_prompt
+	_item_replies = item_options.duplicate()
+	if step != null and step.line != "":
+		_item_line = step.line
+		_item_replies.clear()
+	if step != null and step.reply != "":
+		_item_replies.assign([step.reply])
+	if _item_line == "":
+		_item_line = ITEM_THANKS
+	if _item_replies.is_empty():
+		_item_replies.assign(["Goodbye"])
 
 func _end_dialogue() -> void:
 	_talking = false
