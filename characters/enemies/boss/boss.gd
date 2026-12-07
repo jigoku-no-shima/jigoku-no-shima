@@ -112,6 +112,10 @@ func player_in_arena() -> bool:
 		return false
 	return arena == null or arena.overlaps_body(player)
 
+## True while the player is in this boss's fight, so its bar and fight music show
+func holds_player() -> bool:
+	return player_in_arena()
+
 ## True while the boss is in a fight, so the boss bar shows. Bosses that sleep override this
 func is_fighting() -> bool:
 	return is_alive()
@@ -134,7 +138,7 @@ func _physics_process(delta: float) -> void:
 func _update_fight_music() -> void:
 	if fight_music == null:
 		return
-	var wanted := is_fighting() and player_in_arena()
+	var wanted := is_fighting() and holds_player()
 	if wanted == _music_playing:
 		return
 	var music := get_tree().get_first_node_in_group(&"biome_music")

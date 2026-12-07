@@ -5,6 +5,8 @@
 ## It rushes a far-off player, charges down a lane shown on the ground (aimed where the player
 ## is heading), chains attacks into combos, and attacks faster once its health runs low.
 ## Keeps attacking through hits (no retreat, no flinch); only a parry stuns it.
+## Gives up and walks home (healing there) only once the player has stayed out of its area for
+## leave_grace seconds; a player who comes back while it walks home gets the fight back as it was.
 ## When beaten it removes the nodes in removed_on_defeat (a seal, a door),
 ## and WorldState keeps it and them gone after loading.
 class_name ArenaBoss
@@ -29,6 +31,9 @@ const GUARD_BREAK_WEIGHT := 2.0
 @export var charge_attack: BossAttack
 ## Nodes removed when the boss is beaten, and kept gone after loading
 @export var removed_on_defeat: Array[Node3D] = []
+## Seconds the player can stay outside the area before the boss gives up the fight and walks
+## home, so stepping over the edge (dodging, being chased) doesn't reset it
+@export var leave_grace: float = 3.0
 
 @export_group("Charge Moves")
 ## Closest the player can be for the boss to start a charge
@@ -76,12 +81,32 @@ var current_attack: BossAttack
 var current_pace: float = 1.0
 var _last_attack: BossAttack
 var _shapes: Dictionary[BossAttack, Shape3D] = {}
+## Seconds the player has been outside the area without a break
+var _outside_time: float = INF
 
 func _ready() -> void:
 	super._ready()
 	for attack in attacks + [charge_attack]:
 		if attack != null and not has_anim(attack.anim):
 			push_error("%s: no animation %s for its attacks" % [name, attack.anim])
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	var inside := player_in_arena()
+	_outside_time = 0.0 if inside else _outside_time + delta
+	# Back in the area before it got home: the fight goes on, with no heal
+	if inside and is_fighting() and state_machine.current_state.name == &"Return":
+		_target = get_player()
+		state_machine.change_state(&"Chase")
+
+## True once the player has been out of the area for leave_grace seconds,
+## or at once when they put on gear that calms enemies (the Halo)
+func player_gone() -> bool:
+	return get_player() == null or player_calms_enemies() or _outside_time >= leave_grace
+
+## The fight (boss bar, music) lasts through the grace time outside the area
+func holds_player() -> bool:
+	return not player_gone()
 
 func can_notice_target() -> bool:
 	return is_alive() and player_in_arena() and super.can_notice_target()

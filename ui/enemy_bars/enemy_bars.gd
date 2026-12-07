@@ -183,7 +183,7 @@ func _fighting_boss() -> Boss:
 	for boss in _bosses:
 		if not is_instance_valid(boss) or not boss.is_fighting():
 			continue
-		var inside := boss.player_in_arena() if boss.arena != null else _in_boss_room
+		var inside := boss.holds_player() if boss.arena != null else _in_boss_room
 		if inside:
 			return boss
 	return null
