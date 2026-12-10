@@ -7,6 +7,9 @@ extends Control
 @onready var _picker: SlotPicker = $SlotPicker
 @onready var _settings: SettingsMenu = $SettingsMenu
 
+var _error := AcceptDialog.new()
+var _error_dim := ColorRect.new()
+
 ## Wire every button then show the title screen
 func _ready() -> void:
 	_new_game.pressed.connect(_on_new_game_pressed)
@@ -16,7 +19,27 @@ func _ready() -> void:
 	$Main/Column/Buttons/Quit.pressed.connect(get_tree().quit)
 	_picker.closed.connect(_show_main)
 	_settings.closed.connect(_show_main)
+	_add_error_dialog()
+	Save.open_failed.connect(_on_open_failed)
 	_show_main()
+
+## Build the dialog that says why the game would not open, styled like the slot picker's
+func _add_error_dialog() -> void:
+	_error_dim.color = Color(0, 0, 0, 0.5)
+	_error_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_error_dim.hide()
+	add_child(_error_dim)
+	_error.title = "Cannot Start"
+	_error.borderless = true
+	_error.get_label().horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_error.visibility_changed.connect(func() -> void: _error_dim.visible = _error.visible)
+	add_child(_error)
+
+## The game could not open. Say why, instead of leaving the menu sitting there
+func _on_open_failed(message: String) -> void:
+	_error.dialog_text = message
+	_error.popup_centered()
+	_error.get_ok_button().grab_focus()
 
 ## Escape or B steps back a page. Mouse moved? Drop the highlight
 func _input(event: InputEvent) -> void:

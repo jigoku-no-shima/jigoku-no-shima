@@ -8,9 +8,14 @@ const GAME_SCENE := "res://game.tscn"
 const BACKUP_MIN_AGE_SEC := 60 # Trust saves this old to be on disk
 const RENAME_RETRY_MSEC := 100 # Retry this long, since antivirus briefly locks fresh files
 const SLOW_SAVE_USEC := 16667 # Warn past one frame at 60 fps
+const NO_TERRAIN_TEXT := "The island could not load.\nKeep libterrain.windows.release.x86_64.dll in the same folder as the game, then open the game again."
+const OPEN_FAILED_TEXT := "The game could not open.\nTry downloading the game again."
 
 ## Fires after each save, true if it worked. Background saves fire once written
 signal saved(ok: bool)
+
+## Fires when the game cannot open, with a message for the player
+signal open_failed(message: String)
 
 var _systems: Dictionary = {}
 var _slot: int = 0
@@ -74,7 +79,7 @@ func last_slot() -> int:
 
 ## Reset slot to defaults then enter game fresh
 func start_new_game(slot: int) -> bool:
-	if not _valid_slot(slot):
+	if not _valid_slot(slot) or not _can_open_game():
 		return false
 	_wait_for_write()
 	# Clear old game first, so it never becomes backup
@@ -93,7 +98,7 @@ func start_new_game(slot: int) -> bool:
 
 ## Read slot and start game
 func start_slot(slot: int) -> bool:
-	if not _valid_slot(slot):
+	if not _valid_slot(slot) or not _can_open_game():
 		return false
 	_wait_for_write()
 	var data := _read_slot(slot)
@@ -216,6 +221,15 @@ func delete_slot(slot: int) -> bool:
 			return false
 	return true
 
+## Check the island can load before touching any slot. Tells the menu why if not
+func _can_open_game() -> bool:
+	# Terrain3D ships as a DLL beside the exe, never inside it. Without it the island cannot load
+	if not ClassDB.class_exists(&"Terrain3D"):
+		push_error("Save: Terrain3D is missing, so %s cannot load" % GAME_SCENE)
+		open_failed.emit(NO_TERRAIN_TEXT)
+		return false
+	return true
+
 ## Check if slot is 1 to 3. Errors if not
 func _valid_slot(slot: int) -> bool:
 	if slot < 1 or slot > SLOT_COUNT:
@@ -306,6 +320,7 @@ func _enter_game(apply_pending: bool) -> void:
 			tree.scene_changed.disconnect(_on_game_scene_ready)
 		_pending = {}
 		push_error("Save: cannot open %s (%s)" % [GAME_SCENE, error_string(err)])
+		open_failed.emit(OPEN_FAILED_TEXT)
 
 ## Hands the loaded slot to every system once the game scene is ready
 func _on_game_scene_ready() -> void:
