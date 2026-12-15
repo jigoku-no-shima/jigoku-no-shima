@@ -17,6 +17,7 @@ var current_stamina: float
 var _base: Dictionary = {}
 var _modifiers: Dictionary = {}
 var _regen_wait: float = 0.0
+var _health_refill_rate: float = 0.0 # Health per second from refill_health. 0 when not refilling
 
 func _ready() -> void:
 	assert(base_stats != null, "StatsComponent needs a CharacterStats resource.")
@@ -25,6 +26,8 @@ func _ready() -> void:
 	current_stamina = get_stat(StatNames.MAX_STAMINA)
 	
 func _process(delta: float) -> void:
+	if _health_refill_rate > 0.0:
+		_refill_health_step(delta)
 	if _regen_wait > 0.0:
 		_regen_wait -= delta
 		return
@@ -76,6 +79,19 @@ func take_damage(amount: float) -> void:
 func heal(amount: float) -> void:
 	current_health = minf(current_health + amount, get_stat(StatNames.MAX_HEALTH))
 	health_changed.emit(current_health, get_stat(StatNames.MAX_HEALTH))
+
+## Fill health up to full over time, per_second at a time, like stamina regen. Stops if they die
+func refill_health(per_second: float) -> void:
+	if current_health <= 0.0:
+		return
+	_health_refill_rate = per_second
+
+func _refill_health_step(delta: float) -> void:
+	var maximum := get_stat(StatNames.MAX_HEALTH)
+	if current_health <= 0.0 or current_health >= maximum:
+		_health_refill_rate = 0.0
+		return
+	heal(_health_refill_rate * delta)
 
 func restore_stamina(amount: float) -> void:
 	current_stamina = minf(current_stamina + amount, get_stat(StatNames.MAX_STAMINA))
