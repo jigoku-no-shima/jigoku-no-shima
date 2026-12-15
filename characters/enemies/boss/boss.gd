@@ -16,9 +16,16 @@ extends Enemy
 ## Health the boss gets back when it kills the player
 @export var victory_heal: float = 40.0
 ## After killing the player it keeps healing this much every victory_regen_interval seconds,
-## until the player hits it again
+## until the player hits it again. 0 turns this off
 @export var victory_regen_amount: float = 2.0
 @export var victory_regen_interval: float = 5.0
+
+@export_group("Rest Heal")
+## Seconds without being hurt before it starts healing on its own. 0 turns this off
+@export var rest_heal_delay: float = 0.0
+## Health it gets back every rest_heal_interval seconds once rest_heal_delay has passed
+@export var rest_heal_amount: float = 2.0
+@export var rest_heal_interval: float = 10.0
 
 @export_group("Scratch")
 @export var scratch_duration: float = 1.0
@@ -47,6 +54,8 @@ var _charge_wait: float = 0.0
 var marker: DangerMarker
 var _victory_regen: bool = false
 var _victory_regen_wait: float = 0.0
+var _since_hurt: float = 0.0
+var _rest_heal_wait: float = 0.0
 var _music_playing: bool = false
 
 ## The killing blow counts as this boss's when it came from within this many metres of it
@@ -80,9 +89,25 @@ func _on_player_died() -> void:
 
 func _on_struck(_damage: float) -> void:
 	_victory_regen = false
+	_since_hurt = 0.0
+	_rest_heal_wait = 0.0
+
+## Once it has gone rest_heal_delay seconds without being hurt, heals rest_heal_amount
+## every rest_heal_interval seconds
+func _update_rest_heal(delta: float) -> void:
+	if rest_heal_delay <= 0.0 or not is_alive():
+		return
+	_since_hurt += delta
+	if _since_hurt < rest_heal_delay or stats.current_health >= stats.get_stat(StatNames.MAX_HEALTH):
+		_rest_heal_wait = 0.0
+		return
+	_rest_heal_wait += delta
+	if _rest_heal_wait >= rest_heal_interval:
+		_rest_heal_wait -= rest_heal_interval
+		stats.heal(rest_heal_amount)
 
 func _update_victory_regen(delta: float) -> void:
-	if not _victory_regen or not is_alive():
+	if not _victory_regen or victory_regen_amount <= 0.0 or not is_alive():
 		return
 	_victory_regen_wait += delta
 	if _victory_regen_wait >= victory_regen_interval:
@@ -131,6 +156,7 @@ func can_target_escorts() -> bool:
 func _physics_process(delta: float) -> void:
 	_charge_wait = maxf(_charge_wait - delta, 0.0)
 	_update_victory_regen(delta)
+	_update_rest_heal(delta)
 	_update_fight_music()
 
 ## Starts fight_music when the fight is on with the player in the arena, and hands the
