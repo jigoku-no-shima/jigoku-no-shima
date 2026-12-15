@@ -38,6 +38,7 @@ var _swap_tween: Tween
 
 func _ready() -> void:
 	Missions.changed.connect(_redraw)
+	Missions.tracked_changed.connect(_on_tracked_changed)
 	_column_top = _column.offset_top
 	_column_bottom = _column.offset_bottom
 	visible = false
@@ -121,10 +122,23 @@ func _add_row(id: StringName, list: VBoxContainer) -> void:
 	var row: MissionRow = ROW_SCENE.instantiate()
 	row.text = Missions.get_mission(id).title
 	row.done = Missions.is_done(id)
-	row.pressed.connect(_show_mission.bind(id))
+	row.tracked = id == Missions.tracked()
+	row.pressed.connect(_on_row_pressed.bind(id))
 	row.focus_entered.connect(_show_mission.bind(id))
 	list.add_child(row)
 	_rows[id] = row
+
+## Clicking an active mission also shows it in the corner tracker
+func _on_row_pressed(id: StringName) -> void:
+	_show_mission(id)
+	if id in Missions.active():
+		Missions.track(id)
+
+## Move the Tracking label, keeping the list (and keyboard focus) as it is
+func _on_tracked_changed() -> void:
+	for id in _rows:
+		_rows[id].tracked = id == Missions.tracked()
+	_fill_detail(_selected)
 
 func _show_mission(id: StringName, animate: bool = true) -> void:
 	if id == _selected and id != &"":
@@ -166,6 +180,8 @@ func _fill_detail(id: StringName) -> void:
 		_status.text = "Complete"
 	else:
 		_status.text = "In progress   ·   Step %d of %d" % [reached + 1, total]
+		if id == Missions.tracked():
+			_status.text += "   ·   Tracking"
 	for i in total:
 		var state := StepMarker.State.AHEAD
 		if i < reached:

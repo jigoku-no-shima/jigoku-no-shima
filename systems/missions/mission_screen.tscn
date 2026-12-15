@@ -238,6 +238,6 @@ theme_override_constants/separation = 14
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 theme_type_variation = &"MenuNote"
-text = "M or Esc to close"
+text = "Click an active mission to track it   ·   M or Esc to close"
 horizontal_alignment = 1
 vertical_alignment = 2

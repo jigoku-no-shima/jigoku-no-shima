@@ -46,11 +46,12 @@ func _ready() -> void:
 	hide()
 	# Wait for the frame's last change, since finishing one mission starts the next in the same call
 	Missions.changed.connect(_refresh, CONNECT_DEFERRED)
+	Missions.tracked_changed.connect(_refresh, CONNECT_DEFERRED)
 	_refresh()
 
 func _refresh() -> void:
 	var active := Missions.active()
-	var id: StringName = active[0] if not active.is_empty() else &""
+	var id := Missions.tracked()
 	var step := Missions.step_number(id) if id != &"" else 0
 	var fresh := not _first and not id in _known
 	_known = active

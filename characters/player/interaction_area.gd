@@ -66,7 +66,8 @@ func _input(event: InputEvent) -> void:
 		_update_prompt()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Dialogue.active or player.is_talking:
+	# Mission popups open one after another. A press between two must not talk to whoever is near
+	if Dialogue.active or player.is_talking or Missions.has_popups():
 		return
 
 	if event.is_action_pressed("interact"):

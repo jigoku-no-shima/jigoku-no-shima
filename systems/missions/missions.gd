@@ -1,6 +1,8 @@
 extends Node
 
 signal changed
+## The player picked another mission for the corner tracker
+signal tracked_changed
 
 const _MISSIONS: Array = [
 	preload("res://systems/missions/lost_himeko.tres"),
@@ -33,6 +35,8 @@ var _popups: Array[Dictionary] = []
 var _step: Dictionary = {}
 # Missions sent back to an earlier talk by a failed escort, so that talk says its retry_line
 var _retrying: Array[StringName] = []
+# Mission the player picked to show in the corner tracker. Empty shows the oldest active one
+var _tracked: StringName = &""
 var _popup_audio: AudioStreamPlayer
 
 func _ready() -> void:
@@ -54,6 +58,23 @@ func active() -> Array[StringName]:
 
 func done() -> Array[StringName]:
 	return _done.duplicate()
+
+## Show this active mission in the corner tracker, ahead of the others
+func track(id: StringName) -> void:
+	if not id in _active or id == _tracked:
+		return
+	_tracked = id
+	tracked_changed.emit()
+
+## Mission the corner tracker shows: the one the player picked while it's active, else the oldest
+func tracked() -> StringName:
+	if _tracked in _active:
+		return _tracked
+	return _active[0] if not _active.is_empty() else &""
+
+## True while popups (Mission Complete, New Mission) are still waiting to show
+func has_popups() -> bool:
+	return not _popups.is_empty()
 
 func is_done(id: StringName) -> bool:
 	return id in _done
@@ -326,7 +347,7 @@ func save_state() -> Dictionary:
 	var retrying := []
 	for id in _retrying:
 		retrying.append(String(id))
-	return {"active": active_ids, "done": done_ids, "steps": steps, "retrying": retrying}
+	return {"active": active_ids, "done": done_ids, "steps": steps, "retrying": retrying, "tracked": String(_tracked)}
 
 func load_state(data: Dictionary) -> void:
 	_active.clear()
@@ -334,6 +355,7 @@ func load_state(data: Dictionary) -> void:
 	_step.clear()
 	_popups.clear()
 	_retrying.clear()
+	_tracked = StringName(data.get("tracked", ""))
 	if data.is_empty():
 		start(FIRST_MISSION)
 		return
