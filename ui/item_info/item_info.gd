@@ -15,8 +15,8 @@ const BETTER := Color(0.56, 0.84, 0.5)
 const WORSE := Color(0.94, 0.47, 0.42)
 const SOFT_ALPHA := 0.62
 const DESCRIPTION_ALPHA := 0.6
-const KINDS := {&"right_hand": "Main hand", &"left_hand": "Off hand", &"both_hands": "Two hands", &"head": "Head", &"chest": "Chest", &"legs": "Legs", &"feet": "Feet"}
-const STATS := {&"attack_power": "Attack", &"max_health": "Max Health", &"max_stamina": "Max Stamina"}
+const KINDS := {&"right_hand": "Main hand", &"left_hand": "Off hand", &"both_hands": "Two hands", &"head": "Head", &"chest": "Chest", &"legs": "Legs", &"feet": "Feet", &"waist_right": "Waist"}
+const STATS := {&"attack_power": "Attack", &"max_health": "Max Health", &"max_stamina": "Max Stamina", &"move_speed": "Move Speed", &"jump_velocity": "Jump"}
 const PARRY := "Parry window"
 const HANDS: Array[StringName] = [&"right_hand", &"left_hand"]
 

@@ -277,7 +277,7 @@ func _keep_backup(slot: int) -> bool:
 	if current.is_empty(): # Missing or broken? Keep old backup
 		return true
 	var age := int(Time.get_unix_time_from_system()) - int(current.get("saved_at", 0))
-	if age < BACKUP_MIN_AGE_SEC and not _read_file(backup).is_empty(): # Too new to replace good backup?
+	if age >= 0 and age < BACKUP_MIN_AGE_SEC and not _read_file(backup).is_empty(): # Too new to replace good backup?
 		return true
 	var give_up := Time.get_ticks_msec() + RENAME_RETRY_MSEC
 	while DirAccess.rename_absolute(path, backup) != OK:
@@ -345,6 +345,7 @@ func _process(_delta: float) -> void:
 			_swap_to_game(ResourceLoader.load_threaded_get(GAME_SCENE))
 		_:
 			set_process(false)
+			ResourceLoader.load_threaded_get(GAME_SCENE)
 			_open_failed(ERR_CANT_OPEN)
 
 ## Swap to the loaded game scene, apply pending data if any, then let the loading screen go
@@ -360,6 +361,7 @@ func _swap_to_game(scene: PackedScene) -> void:
 		_open_failed(err)
 		return
 	await tree.scene_changed
+	tree.root.move_child(_loading, -1)
 	for i in LOADING_HOLD_FRAMES:
 		await tree.process_frame
 	_loading.close()

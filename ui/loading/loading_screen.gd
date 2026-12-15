@@ -86,7 +86,7 @@ func _unlight_menu() -> void:
 	_hover_check = InputEventMouseMotion.new()
 	_hover_check.position = viewport.get_mouse_position()
 	_hover_check.global_position = _hover_check.position
-	viewport.push_input(_hover_check)
+	viewport.push_input(_hover_check, true)
 	_hover_check = null
 
 ## Share loaded so far, 0 to 1. The line eases toward it

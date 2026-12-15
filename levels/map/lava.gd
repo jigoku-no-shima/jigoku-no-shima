@@ -58,7 +58,7 @@ func _burn() -> void:
 	_wait = burn_gap
 	var max_health := _player.stats.get_stat(StatNames.MAX_HEALTH)
 	_player.hurtbox.take_hit(max_health * damage_share, _player.global_position, true)
-	if not _player.is_alive() or _last_safe == Vector3.INF:
+	if not _player.is_alive():
 		return
 	_player.velocity = Vector3.ZERO
-	_player.global_position = _last_safe
+	_player.global_position = _last_safe if _last_safe != Vector3.INF else _player.respawn_position()
