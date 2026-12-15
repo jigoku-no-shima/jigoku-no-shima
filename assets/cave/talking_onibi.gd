@@ -1,7 +1,7 @@
 ## A cave Onibi that never fights. Given a line, the player can walk up and talk to it
 extends StaticBody3D
 
-const INTERACT_LAYER := 8 # Layer 4, which the player's interaction area looks for
+const INTERACT_LAYER := 8
 
 @export var speaker: String = "Onibi"
 ## What it says. Empty means it cannot be talked to

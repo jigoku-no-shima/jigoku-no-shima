@@ -44,7 +44,6 @@ func _on_held_item_changed(item: CarryItem) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body == player:
 		return
-	# NPCs, carry items, and anything else that can talk, such as a boss you can speak to
 	if not (body is NPC or body is CarryItem or body.has_method(&"start_dialogue")):
 		return
 	if body in _nearby:
@@ -66,8 +65,7 @@ func _input(event: InputEvent) -> void:
 		_update_prompt()
 
 func _unhandled_input(event: InputEvent) -> void:
-	# Mission popups open one after another. A press between two must not talk to whoever is near
-	if Dialogue.active or player.is_talking or Missions.has_popups():
+	if Dialogue.active or player.is_talking or Missions.has_popups() or not player.is_alive():
 		return
 
 	if event.is_action_pressed("interact"):
@@ -109,7 +107,6 @@ func _update_prompt() -> void:
 	if target is CarryItem:
 		lines.append(pickup_prompt.format(talk_key) % target.display_name)
 	elif target != null:
-		# Things like shrines can ask for their own wording, such as "Press T to pray"
 		var custom: String = target.get(&"interact_prompt") if &"interact_prompt" in target else ""
 		lines.append((custom if custom != "" else prompt_text).format(talk_key))
 

@@ -35,7 +35,6 @@ var _popups: Array[Dictionary] = []
 var _step: Dictionary = {}
 # Missions sent back to an earlier talk by a failed escort, so that talk says its retry_line
 var _retrying: Array[StringName] = []
-# Mission the player picked to show in the corner tracker. Empty shows the oldest active one
 var _tracked: StringName = &""
 var _popup_audio: AudioStreamPlayer
 

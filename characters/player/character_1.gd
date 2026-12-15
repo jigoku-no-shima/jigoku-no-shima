@@ -221,7 +221,7 @@ func free_hands() -> void:
 	for slot: StringName in [&"right_hand", &"left_hand", &"both_hands"]:
 		equipment.unequip(slot)
 
-## Empty both hands
+## Take off everything, worn gear included
 func unequip() -> void:
 	equipment.unequip_all()
 
@@ -258,7 +258,7 @@ func _on_equipment_changed(slot: StringName, item: EquipmentData) -> void:
 	equipped_changed.emit(slot, item.id if item != null else &"")
 	_apply_weapon_profile()
 
-## List items in hand, position, facing, health, stamina for Save
+## List everything equipped, position, facing, health, stamina for Save
 func save_state() -> Dictionary:
 	var ids: Array[String] = []
 	for item in equipment.equipped_items():
@@ -333,7 +333,6 @@ func is_holding() -> bool:
 func pick_up(item: CarryItem) -> bool:
 	if is_holding() or item == null or item.is_held:
 		return false
-	# Carrying takes both hands, so put away what they hold. Worn gear stays on
 	free_hands()
 	held_item = item
 	item.pick_up(self, _hold_point)
@@ -506,7 +505,6 @@ func respawn_position() -> Vector3:
 func _on_hit_received(damage: float) -> void:
 	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
 	var alive := stats.current_health > 0.0
-	# A hit the guard holds against clangs off the shield instead of hurting
 	if alive and not is_talking and is_blocking and not _guard_breaks(damage):
 		if not play_block_sound():
 			play_hurt_sound()

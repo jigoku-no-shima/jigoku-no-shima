@@ -10,11 +10,10 @@ var _velocity := Vector3.ZERO
 var _ignore: Array[RID] = []
 var _done := false
 
-func launch(from: Vector3, velocity: Vector3, shooter_stats: CharacterStats, ignore: Array[RID]) -> void:
+func launch(from: Vector3, velocity: Vector3, ignore: Array[RID]) -> void:
 	global_position = from
 	_velocity = velocity
 	_ignore = ignore
-	(get_node(^"Stats") as StatsComponent).base_stats = shooter_stats
 	if velocity.length_squared() > 0.0001 and absf(velocity.normalized().y) < 0.99:
 		look_at(from + velocity)
 

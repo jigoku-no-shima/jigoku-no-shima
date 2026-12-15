@@ -117,6 +117,7 @@ func start_slot(slot: int) -> bool:
 	if data.is_empty():
 		return false
 	_slot = slot
+	play_opening = false
 	# Flag outlives game scene, so last game's failure never shows in this one
 	_failed = false
 	_write_last_slot(slot)

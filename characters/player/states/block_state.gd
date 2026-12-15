@@ -1,5 +1,5 @@
 extends State
-## Hold to block, slow walk, guard pose on upper body, 40% damage
+## Hold to block, slow walk, guard pose on upper body, guard_damage_share of damage gets through
 ## Drains stamina while held and per blocked hit; heavy attacks break through
 
 func enter(_previous_state: State) -> void:
@@ -10,6 +10,7 @@ func exit() -> void:
 	
 func physics_update(delta: float) -> void:
 	actor.hurtbox.parry_active = actor.is_parry_open()
+	actor.hurtbox.damage_multiplier = actor.guard_damage_share()
 	actor.apply_gravity(delta)
 	actor.apply_movement(actor.get_move_direction(), actor.block_speed())
 	actor.update_run_blend()

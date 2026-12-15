@@ -80,7 +80,7 @@ func note_text() -> String:
 
 ## Number key equips its slot. Scroll and D-pad move highlight, equip key toggles it
 func _unhandled_input(event: InputEvent) -> void:
-	if Dialogue.active or _player.is_holding():
+	if _player == null or Dialogue.active or _player.is_holding():
 		return
 	for i in Inventory.hotbar_size():
 		if event.is_action_pressed(KEY_ACTIONS[i]):
@@ -105,7 +105,7 @@ func _toggle(i: int) -> void:
 		for hand in _equipped.keys():
 			if hand in [&"right_hand", &"both_hands"]:
 				_player.unequip_item(_equipped[hand])
-	elif _player.has_method(&"equip"):
+	elif _player.has_method(&"equip") and Items.get_item(entry["id"]) is EquipmentData:
 		var other_copy: bool = entry["id"] in _equipped.values() and _slot_of(entry["id"]) != i
 		Inventory.mark_equipped(_slots[i].index)
 		if not other_copy:

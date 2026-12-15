@@ -47,7 +47,7 @@ func _ready() -> void:
 	# Wait for the frame's last change, since finishing one mission starts the next in the same call
 	Missions.changed.connect(_refresh, CONNECT_DEFERRED)
 	Missions.tracked_changed.connect(_refresh, CONNECT_DEFERRED)
-	_refresh()
+	_refresh.call_deferred()
 
 func _refresh() -> void:
 	var active := Missions.active()

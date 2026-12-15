@@ -258,11 +258,11 @@ func load_state(data: Dictionary) -> void:
 		_equipped_at[id] = int(at)
 	changed.emit()
 
-## True if the item goes in the pocket, not the grid
 ## A unique item already held, or more than one asked for
 func _over_unique(item: ItemData, amount: int) -> bool:
 	return item.unique and count(item.id) + amount > 1
 
+## True if the item goes in the pocket, not the grid
 func _is_mission(item: ItemData) -> bool:
 	return item.category == ItemData.Category.MISSION
 

@@ -5,7 +5,7 @@
 ## It rushes a far-off player, charges down a lane shown on the ground (aimed where the player
 ## is heading), chains attacks into combos, and attacks faster once its health runs low.
 ## Keeps attacking through hits (no retreat, no flinch); only a parry stuns it.
-## Gives up and walks home (healing there) only once the player has stayed out of its area for
+## Gives up and walks home (healing there if heal_on_return) only once the player has stayed out of its area for
 ## leave_grace seconds; a player who comes back while it walks home gets the fight back as it was.
 ## When beaten it removes the nodes in removed_on_defeat (a seal, a door),
 ## and WorldState keeps it and them gone after loading.

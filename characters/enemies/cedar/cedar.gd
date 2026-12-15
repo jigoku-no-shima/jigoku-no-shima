@@ -14,8 +14,8 @@ const STOMP_MARK_LINGER := 0.2
 
 @onready var hitbox_shape: CollisionShape3D = $HitboxComponent/CollisionShape3D
 
-## Id missions use for this boss. It only fights while a mission says to defeat it
 const BEATEN_BY := &"sticky_situation"
+## Id missions use for this boss. It only fights while a mission says to defeat it
 @export var enemy_id: StringName = &"cedar"
 
 @export_group("Dialogue")
@@ -99,6 +99,8 @@ func _physics_process(delta: float) -> void:
 		hurtbox.monitorable = awake
 	if awake:
 		_update_regen(delta)
+	if awake and player_in_arena() and state_machine.current_state.name == &"Return":
+		state_machine.change_state(&"Chase")
 
 ## Fighting only while a mission step says to defeat him
 func is_awake() -> bool:
@@ -228,7 +230,7 @@ func stomp() -> void:
 
 ## Roots bursting from the ground around him as the stomp lands. Visual only
 func burst_roots() -> void:
-	RootBurst.spawn(get_parent(), global_position, stomp_radius, [get_rid()])
+	RootBurst.spawn(get_parent(), global_position, stomp_radius, _self_and_player())
 
 ## Danger marker for the attack just chosen: the stomp's ring, or the hitbox box
 func show_attack_marker() -> void:

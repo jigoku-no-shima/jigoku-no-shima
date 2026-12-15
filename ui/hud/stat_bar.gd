@@ -42,7 +42,7 @@ func set_values(current: float, maximum: float) -> void:
 		_flash = FLASH_TIME
 		set_process(true)
 	_fraction = fraction
-	_chip = maxf(_chip, fraction)
+	_chip = maxf(_chip, fraction) if chip else fraction
 	queue_redraw()
 
 func _process(delta: float) -> void:

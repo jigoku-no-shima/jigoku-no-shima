@@ -29,7 +29,7 @@ func strike(area: HurtboxComponent) -> void:
 	
 func _on_area_entered(area: Area3D) -> void:
 	if area is HurtboxComponent and area not in _targets_hit:
-		if area.stats == stats:
+		if area.stats == stats or area.stats.current_health <= 0.0:
 			return
 		_targets_hit.append(area)
 		var damage := damage_override if damage_override >= 0.0 else stats.get_stat(StatNames.ATTACK_POWER)

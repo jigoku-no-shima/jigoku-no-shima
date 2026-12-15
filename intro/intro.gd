@@ -115,7 +115,7 @@ func _drop_title() -> void:
 	var t := _title_tween
 	t.tween_property(_title, "position:y", rest_y, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	t.parallel().tween_property(_title, "scale", Vector2.ONE, 0.35)
-	t.tween_callback(func(): _shake = 1.0)
+	t.tween_callback(func() -> void: _shake = 1.0)
 	t.tween_property(_title, "scale", Vector2(1.18, 0.78), 0.06)
 	t.tween_property(_title, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
@@ -173,7 +173,7 @@ func _reveal_menu(instant := false) -> void:
 	if _music:
 		t.tween_property(_music, "volume_db", -40.0, d)
 
-	t.chain().tween_callback(func():
+	t.chain().tween_callback(func() -> void:
 		menu_title.modulate.a = 1.0
 		_title.hide()
 		if _music:
@@ -187,7 +187,7 @@ func _skip() -> void:
 			tw.kill()
 	var t := create_tween()
 	t.tween_property(_fade, "color:a", 1.0, 0.25)
-	t.tween_callback(func():
+	t.tween_callback(func() -> void:
 		_jump_to_end()
 		_reveal_menu(true)
 	)

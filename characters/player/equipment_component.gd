@@ -77,12 +77,12 @@ func unequip(slot: StringName) -> void:
 	_equipped.erase(slot)
 	equipment_changed.emit(slot, null)
 
-## Empty every hand
+## Remove everything equipped
 func unequip_all() -> void:
 	for slot in _equipped.keys():
 		unequip(slot)
 
-## List items in hand, oldest first
+## List everything equipped, oldest first
 func equipped_items() -> Array[EquipmentData]:
 	var items: Array[EquipmentData] = []
 	items.assign(_equipped.values())

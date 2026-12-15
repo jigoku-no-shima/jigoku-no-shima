@@ -295,7 +295,7 @@ func _wearable(index: int) -> bool:
 	return _player != null and not entry.is_empty() and Items.get_item(entry["id"]) is EquipmentData
 
 func _toggle_equip(index: int) -> void:
-	if not _wearable(index):
+	if not _wearable(index) or _player.is_holding():
 		return
 	var id: StringName = Inventory.slot(index)["id"]
 	var other_copy := _equipped(id) and _shown_slot(id) != index

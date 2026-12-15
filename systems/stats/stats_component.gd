@@ -17,7 +17,7 @@ var current_stamina: float
 var _base: Dictionary = {}
 var _modifiers: Dictionary = {}
 var _regen_wait: float = 0.0
-var _health_refill_rate: float = 0.0 # Health per second from refill_health. 0 when not refilling
+var _health_refill_rate: float = 0.0
 
 func _ready() -> void:
 	assert(base_stats != null, "StatsComponent needs a CharacterStats resource.")

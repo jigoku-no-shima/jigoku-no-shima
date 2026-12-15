@@ -18,7 +18,7 @@ func physics_update(delta: float) -> void:
 
 	var target: Node3D = actor.get_target()
 	if target == null:
-		state_machine.change_state(&"Idle")
+		actor.give_up_chase()
 		return
 
 	var speed: float = actor.stats.get_stat(StatNames.MOVE_SPEED)

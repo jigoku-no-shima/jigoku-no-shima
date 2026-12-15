@@ -64,13 +64,14 @@ func away_point(from: Vector3) -> Vector3:
 
 func shoot() -> void:
 	var player := get_player()
-	if player == null or fireball_scene == null:
+	if player == null or fireball_scene == null or player_calms_enemies():
 		return
 	var from := _flame.global_position
 	var to := player.global_position + Vector3.UP * aim_height
 	var fireball := fireball_scene.instantiate()
+	(fireball.get_node(^"Stats") as StatsComponent).base_stats = stats.base_stats
 	get_parent().add_child(fireball)
-	fireball.launch(from, (to - from).normalized() * fireball_speed, stats.base_stats, _bodies_to_skip())
+	fireball.launch(from, (to - from).normalized() * fireball_speed, _bodies_to_skip())
 
 func _bodies_to_skip() -> Array[RID]:
 	var skip := _self_and_player()
