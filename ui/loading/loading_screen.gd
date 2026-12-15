@@ -25,6 +25,7 @@ var _screen: Control
 var _fill: ColorRect
 var _target := 0.0
 var _shown := 0.0
+var _hover_check: InputEventMouseMotion # Let through _input, so the GUI moves hover onto this screen
 
 func _init() -> void:
 	layer = 120
@@ -32,6 +33,11 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _ready() -> void:
+	# Fresh copy of the screen for the blur to read. Without it the Compatibility renderer (web)
+	# hands the blur an older copy, taken before the menu's buttons were drawn
+	var copy := BackBufferCopy.new()
+	copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	add_child(copy)
 	_screen = Control.new()
 	_screen.theme = MENU_THEME
 	_screen.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -70,6 +76,18 @@ func _ready() -> void:
 	_fill.color = FILL_COLOR
 	_fill.size = Vector2(0, BAR_SIZE.y)
 	track.add_child(_fill)
+	_unlight_menu.call_deferred()
+
+## The button just pressed keeps its highlight while it has focus or the mouse sits on it, and
+## would glow through the blur. Drop focus, and send a mouse move so hover lands on this screen
+func _unlight_menu() -> void:
+	var viewport := get_viewport()
+	viewport.gui_release_focus()
+	_hover_check = InputEventMouseMotion.new()
+	_hover_check.position = viewport.get_mouse_position()
+	_hover_check.global_position = _hover_check.position
+	viewport.push_input(_hover_check)
+	_hover_check = null
 
 ## Share loaded so far, 0 to 1. The line eases toward it
 func set_progress(value: float) -> void:
@@ -80,7 +98,9 @@ func _process(delta: float) -> void:
 	_fill.size.x = BAR_SIZE.x * _shown
 
 ## Keys and buttons go nowhere while loading
-func _input(_event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
+	if event == _hover_check:
+		return
 	get_viewport().set_input_as_handled()
 
 ## Fade out, then free itself
