@@ -18,7 +18,7 @@ func physics_update(delta: float) -> void:
 	
 	if not actor.is_on_floor():
 		state_machine.change_state(&"Fall")
-	elif not Input.is_action_pressed("block"):
+	elif not Input.is_action_pressed("block") or actor.is_holding() or actor.equipment.get_equipped(&"both_hands") != null:
 		state_machine.change_state(&"Idle")
 	elif not actor.stats.try_spend_stamina(actor.block_stamina_per_second * delta):
 		state_machine.change_state(&"Idle")

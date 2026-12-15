@@ -19,6 +19,7 @@ const HURT_TINT := Color(1.0, 0.85, 0.8)
 @export var chip := true
 
 var _fraction := 1.0
+var _current := -1.0
 var _chip := 1.0
 var _chip_wait := 0.0
 var _flash := 0.0
@@ -36,13 +37,14 @@ func _ready() -> void:
 
 func set_values(current: float, maximum: float) -> void:
 	var fraction := clampf(current / maximum, 0.0, 1.0) if maximum > 0.0 else 0.0
-	if chip and fraction < _fraction:
+	if chip and _current >= 0.0 and current < _current:
 		_chip = maxf(_chip, _fraction)
 		_chip_wait = CHIP_DELAY
 		_flash = FLASH_TIME
 		set_process(true)
+	_current = current
 	_fraction = fraction
-	_chip = maxf(_chip, fraction) if chip else fraction
+	_chip = maxf(_chip, fraction) if chip and is_processing() else fraction
 	queue_redraw()
 
 func _process(delta: float) -> void:

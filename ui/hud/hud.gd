@@ -25,6 +25,9 @@ func _ready() -> void:
 	_stats = player.stats
 	_stats.health_changed.connect(_on_health_changed)
 	_stats.stamina_changed.connect(_on_stamina_changed)
+	_show_bars.call_deferred()
+
+func _show_bars() -> void:
 	_on_health_changed(_stats.current_health, _stats.get_stat(StatNames.MAX_HEALTH))
 	_on_stamina_changed(_stats.current_stamina, _stats.get_stat(StatNames.MAX_STAMINA))
 	
@@ -39,7 +42,7 @@ func _on_stamina_changed(current: float, maximum: float) -> void:
 ## Show what a kill dropped. Empty id means no drop. Its coins show as the coin counter's drop
 func show_reward(_coins: int, item_id: StringName, kept: bool) -> void:
 	var parts := PackedStringArray()
-	if item_id != &"":
+	if Items.exists(item_id):
 		var item_name := Items.get_item(item_id).display_name
 		parts.append("+1 %s" % item_name if kept else "Bag full, lost %s" % item_name)
 	if parts.is_empty():

@@ -229,7 +229,7 @@ func _wants(id: StringName, npc_id: StringName, item_id: StringName) -> bool:
 func _step_done(kind: MissionStep.Kind, target: StringName) -> void:
 	for id in active():
 		var step := current_step(id)
-		if step != null and step.kind == kind and step.target == target and not _reward_blocked(id):
+		if step != null and step.kind == kind and step.target == target and (kind == MissionStep.Kind.DEFEAT or not _reward_blocked(id)):
 			_next_step(id)
 
 func _reward_blocked(id: StringName) -> bool:

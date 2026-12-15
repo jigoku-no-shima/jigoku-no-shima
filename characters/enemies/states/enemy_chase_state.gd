@@ -26,7 +26,7 @@ func physics_update(delta: float) -> void:
 	actor.move_and_slide()
 
 	var distance: float = actor.distance_to_target()
-	if distance <= actor.attack_range:
+	if distance <= actor.attack_range and not actor.is_target_safe():
 		state_machine.change_state(&"Attack")
 	elif distance > actor.aggro_range or actor.is_target_safe() or actor.is_far_from_home():
 		actor.give_up_chase()

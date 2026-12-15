@@ -78,6 +78,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif target.has_method(&"start_dialogue"):
 			hide_prompt_now()
 			target.start_dialogue(player)
+			if not (target is NPC or player.is_talking):
+				_update_prompt()
 
 	elif event.is_action_pressed("drop"):
 		if not player.is_holding():

@@ -220,7 +220,7 @@ func is_stomping() -> bool:
 ## Ground slam. Hits a grounded player in range, and blocking doesn't help, only jumping
 func stomp() -> void:
 	var player := get_player() as Player
-	if player == null or not player.is_on_floor():
+	if player == null or not player.is_on_floor() or player_calms_enemies():
 		return
 	if horizontal_distance_to(player.global_position) > stomp_radius:
 		return

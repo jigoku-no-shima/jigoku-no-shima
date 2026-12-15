@@ -56,6 +56,7 @@ func _grow() -> void:
 	tween.set_parallel(false)
 	tween.tween_interval(HOLD_TIME)
 	tween.set_parallel(true)
+	tween.chain()
 	for root in _roots:
 		var spike := root.get_child(0) as Node3D
 		var height: float = spike.get_meta(&"height")

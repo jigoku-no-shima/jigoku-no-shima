@@ -197,7 +197,12 @@ func _end_escort() -> void:
 	remove_from_group(Enemy.TARGET_GROUP)
 	var arrived := stats.current_health > 0.0 and SafeZone.covers(get_tree(), global_position)
 	if arrived:
-		_set_rescued(rescued_spot.global_position if rescued_spot != null else global_position, rotation.y)
+		if rescued_spot != null:
+			_set_rescued(rescued_spot.global_position, rescued_spot.global_rotation.y)
+		else:
+			_set_rescued(global_position, rotation.y)
+		if not rescued_conversation.is_empty():
+			_heard_conversation = false
 	else:
 		bark_lines = _lost_barks.duplicate()
 	if not _talking:
@@ -212,7 +217,6 @@ func _set_rescued(spot: Vector3, yaw: float) -> void:
 		conversation = rescued_conversation.duplicate()
 		# The lost repeat line (like "a stranger, don't hurt me") no longer fits once home
 		repeat_line = rescued_repeat_line
-		_heard_conversation = false
 	_refresh_rescued_barks()
 
 ## Once home, say rescued_barks. An NPC that offers a mission (gives_mission) says them only

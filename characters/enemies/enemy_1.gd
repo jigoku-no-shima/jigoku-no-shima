@@ -210,7 +210,7 @@ func _self_and_player() -> Array[RID]:
 	var player := get_player() as CollisionObject3D
 	if player != null:
 		exclude.append(player.get_rid())
-	for node in get_tree().get_nodes_in_group(TARGET_GROUP):
+	for node in get_tree().get_nodes_in_group(TARGET_GROUP) + get_tree().get_nodes_in_group(LockOnComponent.GROUP):
 		if node is CollisionObject3D:
 			exclude.append((node as CollisionObject3D).get_rid())
 	return exclude

@@ -282,7 +282,8 @@ func save_state() -> Dictionary:
 ## Re-equip saved items still in bag, then restore position, facing, and bars
 func load_state(data: Dictionary) -> void:
 	equipment.unequip_all()
-	_has_checkpoint = data.get("checkpoint") is Array
+	var checkpoint = data.get("checkpoint")
+	_has_checkpoint = checkpoint is Array and checkpoint.size() == 3 and checkpoint.all(_is_number)
 	_checkpoint = _saved_vector(data, "checkpoint", Vector3.ZERO) if _has_checkpoint else Vector3.ZERO
 	for saved in data.get("equipped", []):
 		var id := StringName(str(saved))
