@@ -9079,12 +9079,14 @@ transform = Transform3D(0.98642737, 0, -0.16419818, 0, 1, 0, 0.16419818, 0, 0.98
 
 [node name="Onibi1" parent="Cave/Onibi" unique_id=1543900141 instance=ExtResource("118_sx5yl")]
 transform = Transform3D(-1, 0, -7.2399803e-06, 0, 1, 0, 7.2399803e-06, 0, -1, 240, 49.7, 216.7)
+line = "I'm pretty sure you can get on top of that mushroom if you jump high enough."
 
 [node name="Onibi2" parent="Cave/Onibi" unique_id=1164174843 instance=ExtResource("118_sx5yl")]
 transform = Transform3D(0.9993911, 0, -0.034892913, 0, 1, 0, 0.034892913, 0, 0.9993911, 245.34, 54.93, 155.21)
 
 [node name="Onibi3" parent="Cave/Onibi" unique_id=289444350 instance=ExtResource("118_sx5yl")]
 transform = Transform3D(0.7660648, 0, 0.6427633, 0, 1, 0, -0.6427633, 0, 0.7660648, 287.43, 53.34, 153.94)
+line = "Is it me or is it cold in here?"
 
 [node name="Onibi4" parent="Cave/Onibi" unique_id=983183021 instance=ExtResource("118_sx5yl")]
 transform = Transform3D(0.9122233, 0, 0.40969348, 0, 1, 0, -0.40969348, 0, 0.9122233, 295.23685, 45.59963, 197.25)
@@ -9109,6 +9111,7 @@ transform = Transform3D(-0.8556661, 0, 0.5175283, 0, 1, 0, -0.5175283, 0, -0.855
 
 [node name="Onibi11" parent="Cave/Onibi" unique_id=1171323485 instance=ExtResource("118_sx5yl")]
 transform = Transform3D(0.89878774, 0, 0.4383841, 0, 1, 0, -0.4383841, 0, 0.89878774, 375.22, 41, 220.36)
+line = "Some of us are a little more hot headed than others."
 
 [node name="Onibi12" parent="Cave/Onibi" unique_id=1106777077 instance=ExtResource("118_sx5yl")]
 transform = Transform3D(-0.34976164, 0, 0.93683875, 0, 1, 0, -0.93683875, 0, -0.34976164, 381.5, 47.803604, 156)

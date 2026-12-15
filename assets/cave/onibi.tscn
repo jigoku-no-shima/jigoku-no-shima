@@ -2,11 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://dlgjr16htc6dg" path="res://assets/cave/onibi.glb" id="1_3ac44"]
 [ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="2_3fd1q"]
+[ext_resource type="Script" uid="uid://di35a5q155rh2" path="res://assets/cave/talking_onibi.gd" id="3_talk"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_uli6t"]
 radius = 0.3
 
 [node name="Onibi" type="StaticBody3D" unique_id=1543900141]
+script = ExtResource("3_talk")
 
 [node name="Body" type="CollisionShape3D" parent="." unique_id=1791043527]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
