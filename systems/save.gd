@@ -10,6 +10,9 @@ const RENAME_RETRY_MSEC := 100 # Retry this long, since antivirus briefly locks 
 const SLOW_SAVE_USEC := 16667 # Warn past one frame at 60 fps
 const NO_TERRAIN_TEXT := "The island could not load.\nKeep libterrain.windows.release.x86_64.dll in the same folder as the game, then open the game again."
 const OPEN_FAILED_TEXT := "The game could not open.\nTry downloading the game again."
+const LOADING_SCREEN := preload("res://ui/loading/loading_screen.gd")
+## Frames the loading screen stays up after the game appears, while its first frames compile shaders
+const LOADING_HOLD_FRAMES := 3
 
 ## Fires after each save, true if it worked. Background saves fire once written
 signal saved(ok: bool)
@@ -24,6 +27,8 @@ var _failed: bool = false
 var _task: int = -1 # Background write under way. -1 if none
 var _task_ok: bool = false # Set by worker, read once its task is done
 var play_opening := false
+var _loading: CanvasLayer = null # Loading screen while the game scene loads in the background
+var _apply_pending := false # Hand _pending to the systems once the loading game scene is in
 
 var active_slot: int:
 	get:
@@ -44,6 +49,13 @@ func register(id: String, system: Object) -> void:
 		push_error("Save.register: '%s' must implement save_state() and load_state(data)" % id)
 		return
 	_systems[id] = system
+
+## True while the game scene loads in the background, behind the loading screen
+func is_loading() -> bool:
+	return _loading != null
+
+func _ready() -> void:
+	set_process(false) # Only polls while the game scene is loading
 
 ## Builds slot path
 func slot_path(slot: int) -> String:
@@ -79,7 +91,7 @@ func last_slot() -> int:
 
 ## Reset slot to defaults then enter game fresh
 func start_new_game(slot: int) -> bool:
-	if not _valid_slot(slot) or not _can_open_game():
+	if not _valid_slot(slot) or is_loading() or not _can_open_game():
 		return false
 	_wait_for_write()
 	# Clear old game first, so it never becomes backup
@@ -98,7 +110,7 @@ func start_new_game(slot: int) -> bool:
 
 ## Read slot and start game
 func start_slot(slot: int) -> bool:
-	if not _valid_slot(slot) or not _can_open_game():
+	if not _valid_slot(slot) or is_loading() or not _can_open_game():
 		return false
 	_wait_for_write()
 	var data := _read_slot(slot)
@@ -309,18 +321,57 @@ func _apply_systems(systems: Dictionary) -> void:
 	for id in _live_systems():
 		_systems[id].load_state(systems.get(id, {}))
 
-## Swap to game scene then apply pending data if any
+## Load the game scene on a background thread behind a loading screen, so the window keeps
+## drawing (on the web a one-go load froze the page for over a minute). _process swaps it in
 func _enter_game(apply_pending: bool) -> void:
-	var tree := get_tree()
-	if apply_pending: # If data is waiting to be applied
-		tree.scene_changed.connect(_on_game_scene_ready, CONNECT_ONE_SHOT)
-	var err := tree.change_scene_to_file(GAME_SCENE) # Try to swap scenes.
+	var err := ResourceLoader.load_threaded_request(GAME_SCENE)
 	if err != OK:
-		if apply_pending:
+		_open_failed(err)
+		return
+	_apply_pending = apply_pending
+	_loading = LOADING_SCREEN.new()
+	get_tree().root.add_child(_loading)
+	set_process(true)
+
+## Move the loading line along, and swap to the game scene once it has loaded
+func _process(_delta: float) -> void:
+	var progress := []
+	match ResourceLoader.load_threaded_get_status(GAME_SCENE, progress):
+		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			_loading.set_progress(progress[0])
+		ResourceLoader.THREAD_LOAD_LOADED:
+			set_process(false)
+			_swap_to_game(ResourceLoader.load_threaded_get(GAME_SCENE))
+		_:
+			set_process(false)
+			_open_failed(ERR_CANT_OPEN)
+
+## Swap to the loaded game scene, apply pending data if any, then let the loading screen go
+func _swap_to_game(scene: PackedScene) -> void:
+	var tree := get_tree()
+	_loading.set_progress(1.0)
+	if _apply_pending: # If data is waiting to be applied
+		tree.scene_changed.connect(_on_game_scene_ready, CONNECT_ONE_SHOT)
+	var err := tree.change_scene_to_packed(scene)
+	if err != OK:
+		if _apply_pending:
 			tree.scene_changed.disconnect(_on_game_scene_ready)
-		_pending = {}
-		push_error("Save: cannot open %s (%s)" % [GAME_SCENE, error_string(err)])
-		open_failed.emit(OPEN_FAILED_TEXT)
+		_open_failed(err)
+		return
+	await tree.scene_changed
+	for i in LOADING_HOLD_FRAMES:
+		await tree.process_frame
+	_loading.close()
+	_loading = null
+
+## The game scene would not load. Drop the loading screen and tell the menu
+func _open_failed(err: Error) -> void:
+	_pending = {}
+	if _loading != null:
+		_loading.queue_free()
+		_loading = null
+	push_error("Save: cannot open %s (%s)" % [GAME_SCENE, error_string(err)])
+	open_failed.emit(OPEN_FAILED_TEXT)
 
 ## Hands the loaded slot to every system once the game scene is ready
 func _on_game_scene_ready() -> void:
