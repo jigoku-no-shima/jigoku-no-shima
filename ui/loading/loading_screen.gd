@@ -1,13 +1,22 @@
-## Full screen "Loading" overlay with a progress line, shown while Save loads the game in the
-## background. Sits above everything and swallows input, so the menu under it can't be used.
-## Save adds it to the root, so it stays up across the scene change until close() fades it out.
+## Full screen "Loading" overlay, in the same look as the menus: whatever is behind it blurred and
+## darkened (the title screen's island), a spaced title over the line and diamond rule, and a thin
+## progress line under it.
+## Shown while Save loads the game in the background. Sits above everything and swallows input,
+## so the menu under it can't be used. Save adds it to the root, so it stays up across the
+## scene change until close() fades it out.
 extends CanvasLayer
 
 const MENU_THEME := preload("res://menu/menu_theme.tres")
-const BACK_COLOR := Color(0.067, 0.067, 0.078)
+const MENU_RULE := preload("res://menu/menu_rule.tscn")
+const BLUR := preload("res://menu/blur.gdshader")
+## Like the title screen's blur, a little darker so the menu under it fades back
+const BLUR_AMOUNT := 3.0
+const BLUR_BRIGHTNESS := 0.35
+const BLUR_SATURATION := 0.8
+## Matches the rule's side lines
 const TRACK_COLOR := Color(1, 1, 1, 0.15)
-const BAR_SIZE := Vector2(320, 2)
-const LABEL_GAP := 14
+const FILL_COLOR := Color(1, 1, 1, 0.7)
+const BAR_SIZE := Vector2(220, 1)
 ## How fast the line catches up with the real progress, per second
 const CATCH_UP := 4.0
 const FADE_TIME := 0.35
@@ -28,29 +37,37 @@ func _ready() -> void:
 	_screen.mouse_filter = Control.MOUSE_FILTER_STOP
 	_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_screen)
-	var back := ColorRect.new()
-	back.color = BACK_COLOR
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_screen.add_child(back)
+	var blur := ColorRect.new()
+	var blur_material := ShaderMaterial.new()
+	blur_material.shader = BLUR
+	blur_material.set_shader_parameter(&"blur", BLUR_AMOUNT)
+	blur_material.set_shader_parameter(&"brightness", BLUR_BRIGHTNESS)
+	blur_material.set_shader_parameter(&"saturation", BLUR_SATURATION)
+	blur.material = blur_material
+	blur.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	blur.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_screen.add_child(blur)
 	var center := CenterContainer.new()
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_screen.add_child(center)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override(&"separation", LABEL_GAP)
+	column.add_theme_constant_override(&"separation", 0)
 	center.add_child(column)
-	var label := Label.new()
-	label.text = "L O A D I N G"
-	label.theme_type_variation = &"MenuNote"
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(label)
+	var title := Label.new()
+	title.text = "Loading"
+	title.uppercase = true
+	title.theme_type_variation = &"MenuTitle"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(title)
+	column.add_child(MENU_RULE.instantiate())
 	var track := ColorRect.new()
 	track.color = TRACK_COLOR
 	track.custom_minimum_size = BAR_SIZE
+	track.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	column.add_child(track)
 	_fill = ColorRect.new()
-	_fill.color = Color.WHITE
+	_fill.color = FILL_COLOR
 	_fill.size = Vector2(0, BAR_SIZE.y)
 	track.add_child(_fill)
 
