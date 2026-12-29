@@ -1,0 +1,128 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://c4mi0y81h8ib"
+path="res://.godot/imported/mitsu_stall.glb-7b1e2a4734eb4592d62abde077469040.scn"
+
+[deps]
+
+source_file="res://assets/village/mitsu_stall.glb"
+dest_files=["res://.godot/imported/mitsu_stall.glb-7b1e2a4734eb4592d62abde077469040.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path="res://assets/paint/draw_less.gd"
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"bright_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_red.tres",
+"use_external/path": "uid://oec05b3esp8x"
+},
+"canvas": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_cloth_cream.tres",
+"use_external/path": "uid://wcnn87qmhey1"
+},
+"gold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_gold.tres",
+"use_external/path": "uid://q35rn7gflbxg"
+},
+"indigo": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_cloth_indigo.tres",
+"use_external/path": "uid://xf6er3jrf571"
+},
+"lacquer": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_lacquer_black.tres",
+"use_external/path": "uid://m6mnq8q71f6n"
+},
+"log": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_log.tres",
+"use_external/path": "uid://v1lxog2khvuk"
+},
+"noren_maroon": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_cloth_maroon.tres",
+"use_external/path": "uid://f5cdur6j0dso"
+},
+"paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_paper.tres",
+"use_external/path": "uid://rlmg3prq70fv"
+},
+"plaster": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_plaster.tres",
+"use_external/path": "uid://si3bek7so4qu"
+},
+"rope": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_rope.tres",
+"use_external/path": "uid://s1bfpmecd08k"
+},
+"steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_steel.tres",
+"use_external/path": "uid://kfgfsi4raqcn"
+},
+"still": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_glaze.tres",
+"use_external/path": "uid://cd3m7yrv5hq1p"
+},
+"timber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_timber.tres",
+"use_external/path": "uid://uk1djr7kuo81"
+},
+"torch_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_cloth_red.tres",
+"use_external/path": "uid://i0wlwm4d1rhp"
+},
+"window": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/window.tres",
+"use_external/path": "uid://byptdyxncxor"
+},
+"wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_wood.tres",
+"use_external/path": "uid://q2ivd7fvpc3c"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

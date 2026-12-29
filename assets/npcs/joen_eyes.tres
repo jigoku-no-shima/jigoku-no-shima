@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://lc02qm3y05lu"]
+
+[ext_resource type="Texture2D" uid="uid://i02rw3lxyenx" path="res://assets/npcs/joen_paint.png" id="1_ntryt"]
+
+[resource]
+resource_name = "eyes"
+albedo_texture = ExtResource("1_ntryt")
+metallic_specular = 0.5
+roughness = 0.9
+texture_repeat = false

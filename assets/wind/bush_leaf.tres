@@ -1,15 +1,20 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://vtex3pn817g1"]
 
-[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+[ext_resource type="Shader" uid="uid://m3h43j0n6pdi" path="res://assets/wind/leaves.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://xrtyi4wbgj5m" path="res://assets/wind/leaves_bush.png" id="2_flook"]
 
 [resource]
 resource_name = "bush_leaf"
 render_priority = 0
-shader = ExtResource("1_k3wqd")
-shader_parameter/albedo = Color(0.1254902, 0.3764706, 0.0941176, 1)
+shader = ExtResource("1_flook")
 shader_parameter/bend = 0.1
+shader_parameter/dark = Color(0.0784, 0.1373, 0.0510, 1)
 shader_parameter/flutter = 0.015
 shader_parameter/full_height = 0.9
+shader_parameter/leaves = ExtResource("2_flook")
+shader_parameter/light = Color(0.3725, 0.5020, 0.2235, 1)
+shader_parameter/mid = Color(0.2078, 0.3529, 0.1255, 1)
+shader_parameter/mixed = 0.35
+shader_parameter/other = Color(0.4353, 0.4353, 0.2039, 1)
 shader_parameter/pace = 1.9
-shader_parameter/roughness = 0.85
 shader_parameter/still_height = 0.1

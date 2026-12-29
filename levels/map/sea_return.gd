@@ -38,7 +38,7 @@ func _send_back() -> void:
 
 
 func _move_player() -> void:
-	if not is_instance_valid(_player):
+	if not is_instance_valid(_player) or not _player.is_alive():
 		return
 	_player.velocity = Vector3.ZERO
 	_player.global_position = _player.respawn_position()

@@ -12,6 +12,7 @@ signal hit_withheld
 ## Hits ignore blocking and can't be parried, for heavy attacks
 var unblockable: bool = false
 
+var last_hit: HurtboxComponent
 var _targets_hit: Array[HurtboxComponent] = []
 
 func _ready() -> void:
@@ -40,11 +41,14 @@ func _on_area_entered(area: Area3D) -> void:
 		if area.ignores_hits:
 			area.hit_ignored.emit()
 			return
+		if area.is_spared():
+			return
 		var damage := damage_override if damage_override >= 0.0 else stats.get_stat(StatNames.ATTACK_POWER)
 		var was_parried: bool = area.take_hit(damage, global_position, unblockable)
 		if was_parried:
 			hit_parried.emit(area)
 			return
+		last_hit = area
 		var direction: Vector3 = area.global_position - global_position
 		direction.y = 0.0
 		var killed: bool = area.stats.current_health <= 0.0

@@ -2,24 +2,23 @@
 
 [ext_resource type="Script" uid="uid://c0djebhi8j0ra" path="res://systems/missions/mission_screen.gd" id="1_tyxcd"]
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_menu"]
-[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_gnmoy"]
+[ext_resource type="Shader" path="res://systems/missions/mission_page.gdshader" id="3_p4gek"]
 [ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="4_blur"]
-[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="5_semi"]
-[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="6_bold"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="5_ru1e"]
+[ext_resource type="Script" path="res://systems/missions/mission_picture.gd" id="6_p1cts"]
+[ext_resource type="Shader" path="res://systems/missions/mission_picture.gdshader" id="7_p1csh"]
+[ext_resource type="Shader" path="res://ui/travel/painting.gdshader" id="8_p4int"]
+[ext_resource type="Script" path="res://ui/hud/ink_back.gd" id="9_b7ack"]
+[ext_resource type="Material" path="res://ui/hud/ink_slot.tres" id="10_s7ot"]
+[ext_resource type="AudioStream" uid="uid://bhkw2um56umf" path="res://assets/sfx/ui/missions_open.wav" id="11_bswmq"]
+[ext_resource type="AudioStream" uid="uid://dsq8xw14fx7i" path="res://assets/sfx/ui/track.wav" id="12_b8dqi"]
+[ext_resource type="AudioStream" uid="uid://bm1xhss0ejd6" path="res://assets/sfx/ui/stamp.wav" id="13_y8kcv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("4_blur")
 shader_parameter/blur = 3.0
 shader_parameter/brightness = 0.3
 shader_parameter/saturation = 0.75
-
-[sub_resource type="FontVariation" id="FontVariation_caps"]
-base_font = ExtResource("5_semi")
-spacing_glyph = 3
-
-[sub_resource type="FontVariation" id="FontVariation_name"]
-base_font = ExtResource("6_bold")
-spacing_glyph = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
 content_margin_left = 3.0
@@ -35,9 +34,17 @@ expand_margin_left = 0.0
 content_margin_left = 2.0
 bg_color = Color(1, 1, 1, 0.6)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h3ads"]
+content_margin_left = 16.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d4one"]
+content_margin_left = 26.0
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w2pcf"]
-content_margin_left = 14.0
-content_margin_right = 8.0
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
 
 [sub_resource type="Theme" id="Theme_scroll"]
 ScrollContainer/styles/panel = SubResource("StyleBoxEmpty_w2pcf")
@@ -47,32 +54,18 @@ VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_grabber_lit")
 VScrollBar/styles/scroll = SubResource("StyleBoxFlat_track")
 VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_track")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4qtw"]
-content_margin_left = 14.0
-content_margin_top = 3.0
-content_margin_right = 14.0
-content_margin_bottom = 3.0
-bg_color = Color(1, 1, 1, 0.06)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 0.3)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p4gem"]
+shader = ExtResource("3_p4gek")
+shader_parameter/size = Vector2(980, 548)
+shader_parameter/from = Vector2(490, 274)
+shader_parameter/open = 1.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7rke"]
-content_margin_left = 14.0
-content_margin_top = 3.0
-content_margin_right = 14.0
-content_margin_bottom = 3.0
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1cma"]
+shader = ExtResource("7_p1csh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p4ima"]
+shader = ExtResource("8_p4int")
+shader_parameter/dim = 0.8
 
 [node name="MissionScreen" type="CanvasLayer" unique_id=195472003]
 process_mode = 3
@@ -97,6 +90,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Page" type="ColorRect" parent="Screen"]
+material = SubResource("ShaderMaterial_p4gem")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -490.0
+offset_top = -244.0
+offset_right = 490.0
+offset_bottom = 304.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="Column" type="VBoxContainer" parent="Screen" unique_id=1381149252]
 layout_mode = 1
 anchors_preset = 8
@@ -104,191 +113,280 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -390.0
-offset_top = -272.0
-offset_right = 390.0
-offset_bottom = 272.0
+offset_left = -442.0
+offset_top = -314.0
+offset_right = 442.0
+offset_bottom = 270.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="Title" type="Label" parent="Screen/Column" unique_id=1301817765]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_type_variation = &"MenuTitle"
 text = "Missions"
 horizontal_alignment = 1
+vertical_alignment = 1
 uppercase = true
 
-[node name="Rule" parent="Screen/Column" unique_id=1846205731 instance=ExtResource("3_gnmoy")]
+[node name="Rule" parent="Screen/Column" instance=ExtResource("5_ru1e")]
 layout_mode = 2
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_bottom = 35
 
-[node name="Body" type="HBoxContainer" parent="Screen/Column" unique_id=1829406067]
+[node name="View" type="Control" parent="Screen/Column"]
+custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 0
+mouse_filter = 2
 
-[node name="Scroll" type="ScrollContainer" parent="Screen/Column/Body" unique_id=1349619414]
-custom_minimum_size = Vector2(294, 0)
+[node name="Picture" type="Control" parent="Screen/Column/View"]
+clip_children = 1
+material = SubResource("ShaderMaterial_p1cma")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_p1cts")
+
+[node name="Painting" type="Control" parent="Screen/Column/View/Picture"]
+material = SubResource("ShaderMaterial_p4ima")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Screen/Column/View" unique_id=1397360635]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -54.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"MenuItemName"
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+
+[node name="Ink" type="Control" parent="Screen/Column/View/Name" node_paths=PackedStringArray("words")]
+show_behind_parent = true
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("9_b7ack")
+words = NodePath("..")
+left = 24.0
+right = 20.0
+tall = 46.0
+
+[node name="Seal" type="Control" parent="Screen/Column/View"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 20.0
+offset_right = -28.0
+offset_bottom = 84.0
+grow_horizontal = 0
+rotation = -0.14
+pivot_offset = Vector2(32, 32)
+mouse_filter = 2
+
+[node name="Ink" type="Control" parent="Screen/Column/View/Seal"]
+material = ExtResource("10_s7ot")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sign" type="Label" parent="Screen/Column/View/Seal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"MenuItemName"
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 38
+text = "済"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Detail" type="MarginContainer" parent="Screen/Column"]
+custom_minimum_size = Vector2(0, 108)
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+
+[node name="Rows" type="HBoxContainer" parent="Screen/Column/Detail"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="Words" type="VBoxContainer" parent="Screen/Column/Detail/Rows"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Objective" type="Label" parent="Screen/Column/Detail/Rows/Words"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+theme_override_font_sizes/font_size = 19
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Status" type="Label" parent="Screen/Column/Detail/Rows/Words"]
+layout_mode = 2
+theme_type_variation = &"MenuNote"
+
+[node name="Description" type="Label" parent="Screen/Column/Detail/Rows/Words"]
+layout_mode = 2
+theme_type_variation = &"MenuNote"
+theme_override_constants/line_spacing = 0
+autowrap_mode = 3
+
+[node name="Side" type="VBoxContainer" parent="Screen/Column/Detail/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Reward" type="HBoxContainer" parent="Screen/Column/Detail/Rows/Side"]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Screen/Column/Detail/Rows/Side/Reward"]
+layout_mode = 2
+theme_type_variation = &"MenuSection"
+text = "Reward"
+uppercase = true
+
+[node name="Items" type="HBoxContainer" parent="Screen/Column/Detail/Rows/Side/Reward"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Track" type="Button" parent="Screen/Column/Detail/Rows/Side"]
+custom_minimum_size = Vector2(118, 32)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_font_sizes/font_size = 15
+text = "Track"
+
+[node name="Below" type="MarginContainer" parent="Screen/Column"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 8
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Column/Below"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Line" type="MarginContainer" parent="Screen/Column/Below/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="Ink" type="ColorRect" parent="Screen/Column/Below/Rows/Line"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.14)
+
+[node name="Lists" type="HBoxContainer" parent="Screen/Column/Below/Rows"]
+custom_minimum_size = Vector2(0, 184)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Others" type="VBoxContainer" parent="Screen/Column/Below/Rows/Lists"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="Title" type="Label" parent="Screen/Column/Below/Rows/Lists/Others"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_type_variation = &"MenuSection"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h3ads")
+text = "Side missions"
+vertical_alignment = 1
+uppercase = true
+
+[node name="Scroll" type="ScrollContainer" parent="Screen/Column/Below/Rows/Lists/Others"]
+custom_minimum_size = Vector2(604, 0)
+layout_mode = 2
+size_flags_vertical = 3
 theme = SubResource("Theme_scroll")
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="List" type="VBoxContainer" parent="Screen/Column/Body/Scroll" unique_id=581219992]
+[node name="Cards" type="GridContainer" parent="Screen/Column/Below/Rows/Lists/Others/Scroll"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Done" type="VBoxContainer" parent="Screen/Column/Below/Rows/Lists"]
+offset_transform_enabled = true
+offset_transform_visual_only = false
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 0
+mouse_filter = 2
+theme_override_constants/separation = -4
 
-[node name="ActiveHeader" type="HBoxContainer" parent="Screen/Column/Body/Scroll/List" unique_id=304917266]
+[node name="Title" type="Label" parent="Screen/Column/Below/Rows/Lists/Done"]
 custom_minimum_size = Vector2(0, 26)
 layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Label" type="Label" parent="Screen/Column/Body/Scroll/List/ActiveHeader" unique_id=1688419517]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.5)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 11
-text = "Active"
-uppercase = true
-vertical_alignment = 1
-
-[node name="Line" type="ColorRect" parent="Screen/Column/Body/Scroll/List/ActiveHeader" unique_id=1109472638]
-custom_minimum_size = Vector2(0, 1)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(1, 1, 1, 0.12)
-
-[node name="Active" type="VBoxContainer" parent="Screen/Column/Body/Scroll/List" unique_id=885216402]
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="DoneGap" type="Control" parent="Screen/Column/Body/Scroll/List" unique_id=1572340987]
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="DoneHeader" type="HBoxContainer" parent="Screen/Column/Body/Scroll/List" unique_id=1442689513]
-custom_minimum_size = Vector2(0, 26)
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Label" type="Label" parent="Screen/Column/Body/Scroll/List/DoneHeader" unique_id=1236694817]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.5)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 11
+theme_type_variation = &"MenuSection"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_d4one")
 text = "Completed"
-uppercase = true
 vertical_alignment = 1
-
-[node name="Line" type="ColorRect" parent="Screen/Column/Body/Scroll/List/DoneHeader" unique_id=1987016325]
-custom_minimum_size = Vector2(0, 1)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(1, 1, 1, 0.12)
-
-[node name="Done" type="VBoxContainer" parent="Screen/Column/Body/Scroll/List" unique_id=1960350721]
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Divider" type="MarginContainer" parent="Screen/Column/Body" unique_id=802318273]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_right = 32
-
-[node name="Line" type="ColorRect" parent="Screen/Column/Body/Divider" unique_id=1440925173]
-custom_minimum_size = Vector2(1, 0)
-layout_mode = 2
-mouse_filter = 2
-color = Color(1, 1, 1, 0.12)
-
-[node name="Detail" type="VBoxContainer" parent="Screen/Column/Body" unique_id=1977467984]
-custom_minimum_size = Vector2(410, 0)
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 6
-
-[node name="Header" type="HBoxContainer" parent="Screen/Column/Body/Detail" unique_id=1530482716]
-custom_minimum_size = Vector2(0, 26)
-layout_mode = 2
-
-[node name="Status" type="Label" parent="Screen/Column/Body/Detail/Header" unique_id=712646217]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(1, 1, 1, 0.5)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 11
-uppercase = true
-vertical_alignment = 1
-
-[node name="Track" type="Button" parent="Screen/Column/Body/Detail/Header" unique_id=942175038]
-custom_minimum_size = Vector2(104, 0)
-layout_mode = 2
-focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath(".")
-theme_override_font_sizes/font_size = 14
-theme_override_styles/normal = SubResource("StyleBoxFlat_m4qtw")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_h7rke")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h7rke")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_h7rke")
-theme_override_styles/focus = SubResource("StyleBoxFlat_h7rke")
-text = "Track"
-
-[node name="Name" type="Label" parent="Screen/Column/Body/Detail" unique_id=1397360635]
-layout_mode = 2
-theme_override_fonts/font = SubResource("FontVariation_name")
-theme_override_font_sizes/font_size = 26
-autowrap_mode = 3
-
-[node name="Description" type="Label" parent="Screen/Column/Body/Detail" unique_id=1816843063]
-layout_mode = 2
-theme_type_variation = &"MenuLabel"
-theme_override_constants/line_spacing = 4
-autowrap_mode = 3
-
-[node name="ObjectivesHeader" type="MarginContainer" parent="Screen/Column/Body/Detail" unique_id=1123902855]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_top = 26
-theme_override_constants/margin_bottom = 16
-
-[node name="Row" type="HBoxContainer" parent="Screen/Column/Body/Detail/ObjectivesHeader" unique_id=1749350241]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="Label" type="Label" parent="Screen/Column/Body/Detail/ObjectivesHeader/Row" unique_id=1361927348]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.5)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 11
-text = "Objectives"
 uppercase = true
 
-[node name="Line" type="ColorRect" parent="Screen/Column/Body/Detail/ObjectivesHeader/Row" unique_id=1015874431]
-custom_minimum_size = Vector2(0, 1)
+[node name="Scroll" type="ScrollContainer" parent="Screen/Column/Below/Rows/Lists/Done"]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_scroll")
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="List" type="GridContainer" parent="Screen/Column/Below/Rows/Lists/Done/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(1, 1, 1, 0.12)
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 0
 
-[node name="Steps" type="VBoxContainer" parent="Screen/Column/Body/Detail" unique_id=712646216]
-layout_mode = 2
-theme_override_constants/separation = 14
+[node name="OpenSound" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("11_bswmq")
 
-[node name="Hint" type="Label" parent="Screen/Column" unique_id=1370768112]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_type_variation = &"MenuNote"
-text = "Click a mission, then Track to follow it   ·   J or Esc to close"
-horizontal_alignment = 1
-vertical_alignment = 2
+[node name="TrackSound" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("12_b8dqi")
+
+[node name="StampSound" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+stream = ExtResource("13_y8kcv")

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://c37s3y3gojn8n"
+path="res://.godot/imported/blue_comet.glsl-cc8d23512993ec9285b02fecafaa0992.res"
+
+[deps]
+
+source_file="res://cine/kit/blue_comet.glsl"
+dest_files=["res://.godot/imported/blue_comet.glsl-cc8d23512993ec9285b02fecafaa0992.res"]
+
+[params]
+

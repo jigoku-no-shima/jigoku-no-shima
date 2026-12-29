@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b4gt0ngu3dat"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+[ext_resource type="Texture2D" uid="uid://c7gt0ngu3p1c" path="res://assets/icons/giant_tongue.png" id="2_gtngu"]
+
+[resource]
+script = ExtResource("1_l0t2e")
+id = &"giant_tongue"
+display_name = "Giant's Tongue"
+description = "The giant's own tongue, thick as an arm and rolled up tight. Still sticky."
+category = 5
+buyable = false
+icon = ExtResource("2_gtngu")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

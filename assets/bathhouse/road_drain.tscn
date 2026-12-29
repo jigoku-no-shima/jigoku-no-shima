@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bm2rvu8nwui6"]
+
+[ext_resource type="PackedScene" uid="uid://b1egbu3icsim" path="res://assets/bathhouse/road_drain.glb" id="1_oocbj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ky5o"]
+size = Vector3(3.3, 1.2, 3.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f1c0u"]
+size = Vector3(0.6, 0.75, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aelhb"]
+size = Vector3(0.6, 0.75, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d4rk1"]
+transparency = 1
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.012, 0.015, 0.015, 0.36)
+distance_fade_mode = 1
+distance_fade_min_distance = 13.0
+distance_fade_max_distance = 5.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_d4rk2"]
+material = SubResource("StandardMaterial3D_d4rk1")
+size = Vector2(1.7, 0.62)
+
+[node name="RoadDrain" type="StaticBody3D" unique_id=346915629]
+
+[node name="Model" parent="." unique_id=1834076200 instance=ExtResource("1_oocbj")]
+
+[node name="road_drain" parent="Model" index="0"]
+cast_shadow = 0
+instance_shader_parameters/wet_height = 0.1
+visibility_range_end = 75.0
+
+[node name="Head" type="CollisionShape3D" parent="." unique_id=676817326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -1.5)
+shape = SubResource("BoxShape3D_3ky5o")
+
+[node name="Wing1" type="CollisionShape3D" parent="." unique_id=763468848]
+transform = Transform3D(0.8829476, 0, -0.4694716, 0, 1, 0, 0.4694716, 0, 0.8829476, -1.72, -0.12, 0.35)
+shape = SubResource("BoxShape3D_f1c0u")
+
+[node name="Wing2" type="CollisionShape3D" parent="." unique_id=1212190324]
+transform = Transform3D(0.8829476, 0, 0.4694716, 0, 1, 0, -0.4694716, 0, 0.8829476, 1.72, -0.12, 0.35)
+shape = SubResource("BoxShape3D_aelhb")
+
+[node name="Dark1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -0.3)
+cast_shadow = 0
+sorting_offset = 2.0
+visibility_range_end = 15.0
+mesh = SubResource("QuadMesh_d4rk2")
+
+[node name="Dark2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -0.55)
+cast_shadow = 0
+sorting_offset = 2.0
+visibility_range_end = 15.0
+mesh = SubResource("QuadMesh_d4rk2")
+
+[node name="Dark3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -0.8)
+cast_shadow = 0
+sorting_offset = 2.0
+visibility_range_end = 15.0
+mesh = SubResource("QuadMesh_d4rk2")
+
+[node name="Dark4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -1.1)
+cast_shadow = 0
+sorting_offset = 2.0
+visibility_range_end = 15.0
+mesh = SubResource("QuadMesh_d4rk2")
+
+[node name="Dark5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -1.45)
+cast_shadow = 0
+sorting_offset = 2.0
+visibility_range_end = 15.0
+mesh = SubResource("QuadMesh_d4rk2")
+
+[node name="Dark6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, -1.8)
+cast_shadow = 0
+sorting_offset = 2.0
+visibility_range_end = 15.0
+mesh = SubResource("QuadMesh_d4rk2")
+
+[editable path="Model"]

@@ -4,7 +4,7 @@ signal fov_changed(fov: float)
 signal bindings_changed
 
 const PATH := "user://settings.cfg"
-const BUSES := ["Master", "Music", "SFX"]
+const BUSES := ["Master", "Music", "Ambience", "SFX"]
 ## Mode names in picker order. Saved as words to keep file readable
 const DISPLAY_MODES := ["windowed", "fullscreen"]
 # Borderless fullscreen on purpose: exclusive needs windowed hop that flashes
@@ -30,6 +30,7 @@ var _set_vsync_mode: Callable = DisplayServer.window_set_vsync_mode
 
 ## Read file then apply volumes, display, frame pacing and bindings. No file means full volume, windowed
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_load()
 	for bus in BUSES:
 		_apply(bus, get_volume(bus))
@@ -38,8 +39,13 @@ func _ready() -> void:
 	_apply_render_scale(get_render_scale())
 	_apply_vsync(get_vsync())
 	Engine.max_fps = get_frame_cap()
+	_keep_old_dodge()
 	_apply_bindings()
 	get_tree().node_added.connect(_on_node_added)
+
+func _process(_delta: float) -> void:
+	AudioServer.lock()
+	AudioServer.unlock()
 
 ## Write unsaved changes on window close, since Godot quits right after
 func _notification(what: int) -> void:
@@ -195,9 +201,13 @@ static func is_pad(event: InputEvent) -> bool:
 func _load() -> void:
 	_config = ConfigFile.new()
 	_changed = false
-	var err := _config.load(PATH)
-	if err != OK and err != ERR_FILE_NOT_FOUND:
-		push_error("Settings: cannot read %s (%s)" % [PATH, error_string(err)])
+	var text := FileAccess.get_file_as_string(PATH) if FileAccess.file_exists(PATH) else ""
+	if text.contains("Object") or text.contains("Resource"):
+		push_error("Settings: %s holds more than plain values, using defaults" % PATH)
+	else:
+		var err := _config.parse(text)
+		if err != OK:
+			push_error("Settings: cannot read %s (%s)" % [PATH, error_string(err)])
 	var mode = _config.get_value("display", "mode", "windowed")
 	if mode not in DISPLAY_MODES:
 		push_error("Settings: unknown display mode '%s' in %s, using windowed" % [mode, PATH])
@@ -241,6 +251,15 @@ func _apply_display(mode: String) -> void:
 func _apply_vsync(on: bool) -> void:
 	_set_vsync_mode.call(DisplayServer.VSYNC_ENABLED if on else DisplayServer.VSYNC_DISABLED)
 
+## Leave dodge on its old key if a saved binding already uses the new one
+func _keep_old_dodge() -> void:
+	if not _config.has_section("bindings"):
+		return
+	for key in _config.get_section_keys("bindings"):
+		var data = _config.get_value("bindings", key)
+		if data is Dictionary and int(data.get("key", KEY_NONE)) == KEY_CTRL:
+			_bind(&"dodge", false, _event_from({"key": KEY_F}))
+
 func _on_node_added(node: Node) -> void:
 	if node is WorldEnvironment:
 		_brighten(node)
@@ -253,6 +272,7 @@ func _brighten(world: WorldEnvironment) -> void:
 func _apply_bindings() -> void:
 	if not _config.has_section("bindings"):
 		return
+	_keep_old_interact()
 	for key in _config.get_section_keys("bindings"):
 		var action := StringName(key.get_slice("/", 0))
 		var side := key.get_slice("/", 1)
@@ -261,6 +281,16 @@ func _apply_bindings() -> void:
 			push_error("Settings: unknown binding '%s' in %s" % [key, PATH])
 			continue
 		_bind(action, side == "pad", _event_from(data))
+
+## Leave interact on its old key if a saved binding already uses the new one
+func _keep_old_interact() -> void:
+	if _config.has_section_key("bindings", "interact/keys"):
+		return
+	for key in _config.get_section_keys("bindings"):
+		var data = _config.get_value("bindings", key)
+		if data is Dictionary and int(data.get("key", KEY_NONE)) == KEY_E:
+			_bind(&"interact", false, _event_from({"key": KEY_T}))
+			return
 
 func _bind(action: StringName, pad: bool, event: InputEvent) -> void:
 	for old in InputMap.action_get_events(action):

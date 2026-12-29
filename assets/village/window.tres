@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://byptdyxncxor"]
+
+[ext_resource type="Shader" path="res://assets/village/lamp.gdshader" id="1_j15b0"]
+[ext_resource type="Texture2D" uid="uid://p3bw0wkeme24" path="res://assets/paint/painted_mineral.png" id="2_qan5u"]
+
+[resource]
+resource_name = "window"
+render_priority = 0
+shader = ExtResource("1_j15b0")
+shader_parameter/albedo = Color(0.76, 0.69, 0.56, 1)
+shader_parameter/glow = Color(1, 0.679976, 0.34919, 1)
+shader_parameter/strength = 1.15
+shader_parameter/lit = 0.0
+shader_parameter/swing = 0.0
+shader_parameter/paper = ExtResource("2_qan5u")
+shader_parameter/paper_depth = 1.0

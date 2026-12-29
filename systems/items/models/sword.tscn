@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://1gex7mpvlrbw"]
 
-[ext_resource type="PackedScene" uid="uid://bulrdnrvvwo8x" path="res://assets/3dMesh/sword_item.glb" id="1_j5uf7"]
+[ext_resource type="PackedScene" uid="uid://bulrdnrvvwo8x" path="res://assets/3dMesh/sword_item.glb" id="1_jqevt"]
 
-[node name="Sword" type="Node3D" unique_id=1521662710]
+[node name="Sword" type="Node3D" unique_id=1855353794]
 
-[node name="sword_item" parent="." unique_id=1731197473 instance=ExtResource("1_j5uf7")]
-transform = Transform3D(0.57750845, -0.2639377, -0.7725418, -0.42524317, 0.7105295, -0.56063896, 0.6968875, 0.6522919, 0.2980991, 0.096, -0.256, -0.275)
+[node name="sword_item" parent="." unique_id=1395168855 instance=ExtResource("1_jqevt")]
+
+[node name="Base" type="Marker3D" parent="." unique_id=1358728775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+
+[node name="Tip" type="Marker3D" parent="." unique_id=107265190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, 0)

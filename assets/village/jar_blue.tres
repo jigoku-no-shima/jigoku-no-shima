@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d1cqx6pw11io"]
+
+[ext_resource type="Shader" path="res://assets/village/lamp.gdshader" id="1_j15b0"]
+
+[resource]
+resource_name = "jar_blue"
+render_priority = 0
+shader = ExtResource("1_j15b0")
+shader_parameter/albedo = Color(0.313304, 0.767376, 0.809468, 1)
+shader_parameter/glow = Color(0.313304, 0.797738, 0.880825, 1)
+shader_parameter/strength = 0.55
+shader_parameter/lit = 0.0
+shader_parameter/swing = 0.0
+shader_parameter/glaze = 1.0

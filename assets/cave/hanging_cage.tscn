@@ -1,14 +1,39 @@
 [gd_scene format=3 uid="uid://djnhor2smpo47"]
 
 [ext_resource type="PackedScene" uid="uid://y4o7edtpcn22" path="res://assets/cave/hanging_cage.glb" id="1_f201f"]
+[ext_resource type="Script" path="res://levels/map/hanging_cage.gd" id="2_hc4rw"]
+[ext_resource type="AudioStream" path="res://assets/sfx/ambience/chain_1.ogg" id="3_hc7dn"]
+[ext_resource type="AudioStream" uid="uid://d1g1q80fsbrj" path="res://assets/sfx/spirit/door.wav" id="4_hc8fk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hf87y"]
 size = Vector3(1.1, 1.45, 1.1)
 
-[node name="HangingCage" type="StaticBody3D" unique_id=1806191707]
+[sub_resource type="BoxShape3D" id="BoxShape3D_hf88z"]
+size = Vector3(1, 1.3, 0.62)
+
+[node name="HangingCage" type="StaticBody3D" unique_id=1806191707 node_paths=PackedStringArray("lock")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("2_hc4rw")
+mission = &"lantern_night"
+spot_id = &"last_spirit"
+door_sound = ExtResource("4_hc8fk")
+sway_sound = ExtResource("3_hc7dn")
+lock = NodePath("Model/hanging_cage_lock")
 
 [node name="Model" parent="." unique_id=1866970448 instance=ExtResource("1_f201f")]
 
-[node name="Cage" type="CollisionShape3D" parent="." unique_id=708802995]
+[node name="Body" type="StaticBody3D" parent="." unique_id=934127705]
+
+[node name="Cage" type="CollisionShape3D" parent="Body" unique_id=708802995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.905, 0)
 shape = SubResource("BoxShape3D_hf87y")
+
+[node name="OpenBack" type="CollisionShape3D" parent="Body" unique_id=708802996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.98, -0.2)
+shape = SubResource("BoxShape3D_hf88z")
+disabled = true
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=1290447631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.9, 0)
+bus = &"SFX"

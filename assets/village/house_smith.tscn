@@ -1,0 +1,276 @@
+[gd_scene format=3 uid="uid://cu88mmlx1lhk"]
+
+[ext_resource type="PackedScene" uid="uid://bcl83sachkpp" path="res://assets/village/house_smith.glb" id="1_ouwwl"]
+[ext_resource type="Material" uid="uid://cq1723dj8750" path="res://assets/village/lantern_wood.tres" id="2_iitbv"]
+[ext_resource type="Material" uid="uid://b33vc2h36er4" path="res://assets/village/lantern_timber.tres" id="3_05ayh"]
+[ext_resource type="Material" uid="uid://bs2wv3sfvh6n" path="res://assets/village/lantern_paper.tres" id="4_u7eub"]
+[ext_resource type="Shader" uid="uid://y0drjm5ojr65" path="res://assets/paint/painted_cloth.gdshader" id="5_eccct"]
+[ext_resource type="PackedScene" uid="uid://c7ueuwm1tkta" path="res://assets/vfx/chimney_smoke.tscn" id="6_3yb0t"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="7_eccct"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="8_eccct"]
+[ext_resource type="QuadMesh" uid="uid://qmf8n58jygkv" path="res://assets/vfx/ember.tres" id="9_giyc2"]
+[ext_resource type="Shader" path="res://assets/village/hot_coals.gdshader" id="10_2xcru"]
+[ext_resource type="PackedScene" path="res://assets/vfx/live_fire/hearth_fire.tscn" id="11_cr2fj"]
+[ext_resource type="AudioStream" uid="uid://b5nlocl18lcj" path="res://assets/sfx/world/furnace.wav" id="12_h380r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h0so2"]
+size = Vector3(6.65, 0.55, 4.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k52ih"]
+size = Vector3(3.9, 2.8, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wawvr"]
+size = Vector3(2.4, 2.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g75op"]
+size = Vector3(0.92, 1.4, 0.92)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqcxp"]
+size = Vector3(1.25, 0.74, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jap74"]
+size = Vector3(1.24, 0.2, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wiuwr"]
+size = Vector3(5.15, 0.25, 3.711)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vmrri"]
+size = Vector3(5.874, 0.25, 5.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rlnxi"]
+size = Vector3(0.2, 1.9, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wyppo"]
+size = Vector3(0.84, 1.02, 0.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xui54"]
+size = Vector3(0.88, 0.5, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqdx4"]
+size = Vector3(0.73, 0.98, 1.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sldjw"]
+size = Vector3(0.72, 1.24, 0.7)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r6v2j"]
+render_priority = 0
+shader = ExtResource("5_eccct")
+shader_parameter/picture = ExtResource("7_eccct")
+shader_parameter/blots = ExtResource("8_eccct")
+shader_parameter/sway = 0.05
+shader_parameter/color = Color(0.66, 0.48, 0.2, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgcto"]
+render_priority = 0
+shader = ExtResource("5_eccct")
+shader_parameter/picture = ExtResource("7_eccct")
+shader_parameter/blots = ExtResource("8_eccct")
+shader_parameter/sway = 0.05
+shader_parameter/color = Color(0.3, 0.19, 0.12, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4hac1"]
+render_priority = 0
+shader = ExtResource("10_2xcru")
+shader_parameter/bottom = 0.55
+shader_parameter/height = 0.23
+shader_parameter/grain = 13.0
+shader_parameter/heat = 0.95
+
+[sub_resource type="Gradient" id="Gradient_shg24"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 0.85, 0.45, 0, 1, 0.8, 0.4, 1, 1, 0.42, 0.1, 0.9, 0.7, 0.12, 0.03, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y2kf6"]
+gradient = SubResource("Gradient_shg24")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_f6k3d"]
+emission_shape = 3
+emission_box_extents = Vector3(0.22, 0.03, 0.12)
+direction = Vector3(0, 1, 0.35)
+spread = 15.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.35
+gravity = Vector3(0, 0.12, 0)
+scale_min = 0.5
+color_ramp = SubResource("GradientTexture1D_y2kf6")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="Animation" id="Animation_p0m7m"]
+resource_name = "burn"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light:light_energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7, 1.1, 1.5, 1.9, 2.15, 2.6, 3.0, 3.5, 3.9, 4.4, 4.9, 5.15, 5.6, 6.1, 6.6, 7.0, 7.5, 8.0, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.3, 1.42, 1.2, 1.38, 1.2, 1.34, 1.75, 1.38, 1.2, 1.42, 1.2, 1.38, 1.24, 1.16, 1.38, 1.2, 1.34, 1.8, 1.38, 1.2, 1.38]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hr1s1"]
+_data = {
+&"burn": SubResource("Animation_p0m7m")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tub7l"]
+size = Vector3(1.65, 1.1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aa13t"]
+size = Vector3(0.34, 0.42, 5.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr01"]
+size = Vector3(1.24, 0.1, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr02"]
+size = Vector3(1.24, 0.1, 0.15)
+
+[node name="HouseSmith" type="StaticBody3D" unique_id=457035294 groups=["wood_floor"]]
+
+[node name="Model" parent="." unique_id=1343455690 instance=ExtResource("1_ouwwl")]
+
+[node name="house_smith" parent="Model" index="0"]
+surface_material_override/11 = SubResource("ShaderMaterial_4hac1")
+
+[node name="lantern" parent="Model" index="1"]
+cast_shadow = 0
+surface_material_override/0 = ExtResource("2_iitbv")
+surface_material_override/1 = ExtResource("3_05ayh")
+surface_material_override/2 = ExtResource("4_u7eub")
+
+[node name="noren" parent="Model" index="2"]
+cast_shadow = 0
+surface_material_override/0 = SubResource("ShaderMaterial_r6v2j")
+surface_material_override/1 = SubResource("ShaderMaterial_dgcto")
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1953081823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.425, -0.075, -0.225)
+shape = SubResource("BoxShape3D_h0so2")
+
+[node name="Walls" type="CollisionShape3D" parent="." unique_id=1225150534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 1.6, -0.3)
+shape = SubResource("BoxShape3D_k52ih")
+
+[node name="ShopBack" type="CollisionShape3D" parent="." unique_id=261175304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.4, -2.02)
+shape = SubResource("BoxShape3D_wawvr")
+
+[node name="Hearth" type="CollisionShape3D" parent="." unique_id=1149877872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.54, 0.9, -1.46)
+shape = SubResource("BoxShape3D_g75op")
+
+[node name="Bench" type="CollisionShape3D" parent="." unique_id=697208971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.775, 0.57, -1.51)
+shape = SubResource("BoxShape3D_kqcxp")
+
+[node name="StepRamp" type="CollisionShape3D" parent="." unique_id=415498699 groups=["stairs"]]
+transform = Transform3D(1, 0, 0, 0, 0.92847935, -0.37138404, 0, 0.37138404, 0.92847935, -0.92, -0.013, 2.238)
+shape = SubResource("BoxShape3D_jap74")
+
+[node name="RoofLeft" type="CollisionShape3D" parent="." unique_id=829720098]
+transform = Transform3D(0, -0.7626703, -0.6467875, 0, 0.6467875, -0.7626703, 1, 0, 0, -2.0547, 3.5842, -0.175)
+shape = SubResource("BoxShape3D_wiuwr")
+
+[node name="RoofRight" type="CollisionShape3D" parent="." unique_id=1227750678]
+transform = Transform3D(0.85973641, 0.510738, 0, -0.510738, 0.85973641, 0, 0, 0, 1, 1.511, 3.513, -0.175)
+shape = SubResource("BoxShape3D_vmrri")
+
+[node name="ShopPostFront" type="CollisionShape3D" parent="." unique_id=1156131829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.15, 1.7)
+shape = SubResource("BoxShape3D_rlnxi")
+
+[node name="Grindstone" type="CollisionShape3D" parent="." unique_id=1994368040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.33, 0.71, 0.675)
+shape = SubResource("BoxShape3D_wyppo")
+
+[node name="CoalSacks" type="CollisionShape3D" parent="." unique_id=32384688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.56, 0.45, 1.06)
+shape = SubResource("BoxShape3D_xui54")
+
+[node name="Firewood" type="CollisionShape3D" parent="." unique_id=1573141091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.085, 0.44, 0.64)
+shape = SubResource("BoxShape3D_kqdx4")
+
+[node name="Chimney" type="CollisionShape3D" parent="." unique_id=1527181253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.54, 4.62, -1.49)
+shape = SubResource("BoxShape3D_sldjw")
+
+[node name="Gable" type="CollisionShape3D" parent="." unique_id=452861504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.625, 3.55, -0.3)
+shape = SubResource("BoxShape3D_tub7l")
+
+[node name="Ridge" type="CollisionShape3D" parent="." unique_id=1947766795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 5.11, -0.175)
+shape = SubResource("BoxShape3D_aa13t")
+
+[node name="Smoke" parent="." unique_id=2109108229 instance=ExtResource("6_3yb0t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.54, 5.3, -1.5)
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=1022892037 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.0900001, 2.32)
+visible = false
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 5.5
+omni_attenuation = 1.2
+
+[node name="Flame" parent="." instance=ExtResource("11_cr2fj")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.55, 0.63, -1.22)
+
+[node name="Embers" type="GPUParticles3D" parent="." unique_id=1836166634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.74, -1.12)
+cast_shadow = 0
+visibility_range_end = 40.0
+amount = 7
+process_material = SubResource("ParticleProcessMaterial_f6k3d")
+draw_pass_1 = ExtResource("9_giyc2")
+lifetime = 1.6
+visibility_aabb = AABB(-3, -2, -3, 6, 6, 6)
+
+[node name="Furnace" type="AudioStreamPlayer3D" parent="." unique_id=1111782391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1, -1.1)
+stream = ExtResource("12_h380r")
+unit_size = 4.0
+max_distance = 14.0
+autoplay = true
+bus = &"SFX"
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1520909038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, -0.4)
+light_color = Color(1, 0.56, 0.24, 1)
+light_energy = 1.3
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
+omni_range = 4.0
+omni_attenuation = 1.3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=603004063]
+libraries/ = SubResource("AnimationLibrary_hr1s1")
+autoplay = &"burn"
+
+[editable path="Model"]
+
+[node name="Treads" type="StaticBody3D" parent="." unique_id=7730040]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Tread1" type="CollisionShape3D" parent="Treads" unique_id=7730041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.05, 2.135)
+shape = SubResource("BoxShape3D_tr01")
+
+[node name="Tread2" type="CollisionShape3D" parent="Treads" unique_id=7730042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.15, 1.87)
+shape = SubResource("BoxShape3D_tr02")

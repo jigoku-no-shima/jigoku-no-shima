@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://p0ld0acemlxd"]
+
+[ext_resource type="PackedScene" uid="uid://rkk50qexjgi6" path="res://assets/village/life/jars.glb" id="1_42r8y"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dwe33"]
+height = 0.7
+radius = 0.24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_0lypw"]
+height = 0.48
+radius = 0.27
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f2ujr"]
+height = 0.24
+radius = 0.13
+
+[node name="Jars" type="StaticBody3D" unique_id=224859441]
+
+[node name="Model" parent="." unique_id=103240015 instance=ExtResource("1_42r8y")]
+
+[node name="jars" parent="Model" index="0"]
+visibility_range_end = 100.0
+
+[node name="JarTall" type="CollisionShape3D" parent="." unique_id=140971008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0.35, -0.02)
+shape = SubResource("CylinderShape3D_dwe33")
+
+[node name="JarRound" type="CollisionShape3D" parent="." unique_id=199529870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.24, 0.03)
+shape = SubResource("CylinderShape3D_0lypw")
+
+[node name="JarSmall" type="CollisionShape3D" parent="." unique_id=3371540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.12, 0.27)
+shape = SubResource("CylinderShape3D_f2ujr")
+
+[editable path="Model"]

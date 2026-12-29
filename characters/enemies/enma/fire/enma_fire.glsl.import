@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://be1okua23ar7w"
+path="res://.godot/imported/enma_fire.glsl-9b609468fb9afcc242383d744b881ea6.res"
+
+[deps]
+
+source_file="res://characters/enemies/enma/fire/enma_fire.glsl"
+dest_files=["res://.godot/imported/enma_fire.glsl-9b609468fb9afcc242383d744b881ea6.res"]
+
+[params]
+

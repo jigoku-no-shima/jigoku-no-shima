@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cav052boicrd2"]
+
+[ext_resource type="Shader" path="res://assets/cave/cave_water.gdshader" id="1_kwq4e"]
+
+[resource]
+resource_name = "well_water"
+render_priority = 0
+shader = ExtResource("1_kwq4e")
+shader_parameter/deep = Color(0.1121, 0.1897, 0.2348, 1)
+shader_parameter/shallow = Color(0.1897, 0.2934, 0.3492, 1)
+shader_parameter/gleam = Color(0.3492, 0.4614, 0.5064, 1)

@@ -19,6 +19,7 @@ id = &"hat"
 display_name = "Hat"
 description = "A simple traveler's hat."
 category = 4
+sell_price = 25
 max_stack = 1
 icon = ExtResource("4_18726")
 model = ExtResource("1_7awsp")

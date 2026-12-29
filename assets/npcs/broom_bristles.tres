@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c5vtr2kq8wbnh"]
+
+[ext_resource type="Shader" path="res://assets/npcs/broom_bristles.gdshader" id="1_br6sl"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="2_fb4rt"]
+
+[resource]
+resource_name = "broom_bristles"
+render_priority = 0
+shader = ExtResource("1_br6sl")
+shader_parameter/picture = ExtResource("2_fb4rt")
+shader_parameter/ground = -10000.0
+shader_parameter/drag = Vector3(0, 0, 0)
+shader_parameter/splay = 0.8

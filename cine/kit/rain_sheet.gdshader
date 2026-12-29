@@ -26,6 +26,9 @@ void fragment() {
 	for (int i = 0; i < 2; i++) {
 		float x = i == 0 ? round_way : round_way - 90.0;
 		float share = i == 0 ? 1.0 - smoothstep(80.0, 90.0, round_way) : smoothstep(80.0, 90.0, round_way);
+		if (share <= 0.0) {
+			continue;
+		}
 		x += height * slant * 0.2 + shift * 31.0;
 		fine += noise(vec2(x * 6.0, height * 0.06 + clock * 1.9)) * noise(vec2(x * 2.3 + 40.0, height * 0.03 + clock * 1.2)) * share;
 		veil += noise(vec2(x * 0.22 - clock * 0.22, height * 0.012 + shift * 9.0)) * share;

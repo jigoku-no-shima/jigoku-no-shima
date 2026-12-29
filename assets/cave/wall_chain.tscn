@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://br2p3wallch4"]
+
+[ext_resource type="PackedScene" uid="uid://cr3amkdo7xh27" path="res://assets/cave/wall_chain.glb" id="1_wch4n"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pycpi"]
+size = Vector3(0.2, 1.96, 0.2)
+
+[node name="WallChain" type="StaticBody3D" unique_id=903311742]
+
+[node name="Model" parent="." unique_id=903311743 instance=ExtResource("1_wch4n")]
+
+[node name="Chain" type="CollisionShape3D" parent="." unique_id=1208062432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.82, 0.1)
+shape = SubResource("BoxShape3D_pycpi")

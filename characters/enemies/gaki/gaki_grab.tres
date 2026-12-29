@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://bdo7y167rg51s"]
+
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="1_rs4mb"]
+[ext_resource type="AudioStream" uid="uid://b2j301mdh83j" path="res://assets/sfx/enemies/gaki/grab_warn.tres" id="2_b6tr8"]
+[ext_resource type="AudioStream" uid="uid://c76idul6sceh" path="res://assets/sfx/enemies/gaki/grab.tres" id="3_xq73f"]
+
+[resource]
+script = ExtResource("1_rs4mb")
+anim = &"grab"
+duration = 1.625
+hit_start = 0.67
+hit_end = 0.83
+damage = 4.0
+turn_until = 0.55
+turn_rate = 220.0
+max_distance = 2.3
+area = 0
+width = 1.2
+near_edge = 0.1
+length = 1.2
+hit_height = 1.4
+leap = 1.0
+leap_start = 0.6
+leap_end = 0.75
+leap_stop = 1.0
+warn_sound = ExtResource("2_b6tr8")
+strike_sound = ExtResource("3_xq73f")

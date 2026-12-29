@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://x0y1lkjeoujm"]
+
+[ext_resource type="Shader" path="res://assets/terrain/painted_rock.gdshader" id="1_kwq4e"]
+[ext_resource type="Texture2D" uid="uid://di1ykugdabt3l" path="res://assets/terrain/cliff.png" id="2_txm3r"]
+[ext_resource type="Texture2D" uid="uid://bet28hoionmnr" path="res://assets/terrain/stone.png" id="3_txm3r"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_txm3r"]
+
+[resource]
+resource_name = "stream_stone"
+render_priority = 0
+shader = ExtResource("1_kwq4e")
+shader_parameter/side_paint = ExtResource("2_txm3r")
+shader_parameter/top_paint = ExtResource("3_txm3r")
+shader_parameter/blots = ExtResource("4_txm3r")
+shader_parameter/tint = Color(0.56, 0.55, 0.52, 1)
+shader_parameter/size = 1.6
+shader_parameter/moss_level = -9.0

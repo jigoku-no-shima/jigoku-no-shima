@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dqk5t2rlvn7wm"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_plt3c"]
+[ext_resource type="Texture2D" uid="uid://bq3ln7kr0vtxm" path="res://assets/icons/paper_lantern.png" id="2_plk8d"]
+
+[resource]
+script = ExtResource("1_plt3c")
+id = &"paper_lantern"
+display_name = "Paper Lantern"
+description = "Made by hand, for someone who was hurt."
+category = 3
+buyable = false
+sellable = false
+icon = ExtResource("2_plk8d")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

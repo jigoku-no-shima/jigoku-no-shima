@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://h2qlbxqwm2x5"]
+
+[ext_resource type="Texture2D" uid="uid://h5vdprcbdrcp" path="res://assets/npcs/farmer_paint.png" id="1_c0mxk"]
+
+[resource]
+resource_name = "skin"
+albedo_texture = ExtResource("1_c0mxk")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false
+metadata/lid_color = Color(0.792, 0.579, 0.402, 1)

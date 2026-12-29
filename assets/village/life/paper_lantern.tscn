@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://im6wssixcg86"]
+
+[ext_resource type="PackedScene" uid="uid://sur2symddtxm" path="res://assets/village/life/paper_lantern.glb" id="1_0bypk"]
+[ext_resource type="Material" uid="uid://cq1723dj8750" path="res://assets/village/lantern_wood.tres" id="2_lrwqs"]
+[ext_resource type="Material" uid="uid://b33vc2h36er4" path="res://assets/village/lantern_timber.tres" id="3_goixi"]
+[ext_resource type="Material" uid="uid://bs2wv3sfvh6n" path="res://assets/village/lantern_paper.tres" id="4_8luh5"]
+
+[node name="PaperLantern" type="Node3D" unique_id=156385712]
+
+[node name="Model" parent="." unique_id=94041057 instance=ExtResource("1_0bypk")]
+
+[node name="paper_lantern" parent="Model" index="0"]
+visibility_range_end = 130.0
+cast_shadow = 0
+instance_shader_parameters/hang = -0.29
+surface_material_override/0 = ExtResource("2_lrwqs")
+surface_material_override/1 = ExtResource("3_goixi")
+surface_material_override/2 = ExtResource("4_8luh5")
+
+[editable path="Model"]

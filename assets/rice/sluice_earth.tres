@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cypj2sggymop"]
+
+[ext_resource type="Shader" path="res://assets/terrain/painted_rock.gdshader" id="1_gkkx4"]
+[ext_resource type="Texture2D" uid="uid://cgo0ss8p7txki" path="res://assets/terrain/dirt.png" id="2_gkkx4"]
+[ext_resource type="Texture2D" uid="uid://cgo0ss8p7txki" path="res://assets/terrain/dirt.png" id="3_gkkx4"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_gkkx4"]
+
+[resource]
+resource_name = "sluice_earth"
+render_priority = 0
+shader = ExtResource("1_gkkx4")
+shader_parameter/blots = ExtResource("4_gkkx4")
+shader_parameter/side_paint = ExtResource("2_gkkx4")
+shader_parameter/size = 5.0
+shader_parameter/tint = Color(0.59, 0.571, 0.404, 1)
+shader_parameter/top_paint = ExtResource("3_gkkx4")
+shader_parameter/wet_line = -50.0

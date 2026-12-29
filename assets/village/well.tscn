@@ -12,6 +12,18 @@ size = Vector3(0.2, 2.64, 0.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_u7r24"]
 size = Vector3(0.2, 2.64, 0.2)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ld5wq"]
+height = 0.12
+radius = 0.92
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bk3rt"]
+height = 0.3
+radius = 0.17
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hg7rp"]
+height = 1.0
+radius = 0.17
+
 [node name="Well" type="StaticBody3D" unique_id=1928347391]
 
 [node name="Model" parent="." unique_id=737773045 instance=ExtResource("1_slhvg")]
@@ -27,3 +39,15 @@ shape = SubResource("BoxShape3D_86aoi")
 [node name="PostR" type="CollisionShape3D" parent="." unique_id=414124576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 1.32, 0)
 shape = SubResource("BoxShape3D_u7r24")
+
+[node name="Lid" type="CollisionShape3D" parent="." unique_id=1583920417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_ld5wq")
+
+[node name="Bucket" type="CollisionShape3D" parent="." unique_id=1720384956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 1, 0.84)
+shape = SubResource("CylinderShape3D_bk3rt")
+
+[node name="Hanging" type="CollisionShape3D" parent="." unique_id=1904827361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.14)
+shape = SubResource("CylinderShape3D_hg7rp")

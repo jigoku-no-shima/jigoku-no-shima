@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+render_mode unshaded, blend_premul_alpha, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 
 uniform vec3 color : source_color = vec3(1.0, 0.3, 0.05);
 uniform vec3 hot : source_color = vec3(1.0, 0.85, 0.4);
@@ -41,7 +41,7 @@ float vnoise(vec2 p, float per) {
 float fbm(vec2 p, float per) {
 	float v = 0.0;
 	float amp = 0.5;
-	for (int k = 0; k < 4; k++) {
+	for (int k = 0; k < 3; k++) {
 		v += vnoise(p, per) * amp;
 		p *= 2.0;
 		per *= 2.0;
@@ -62,7 +62,7 @@ void fragment() {
 	float warp = fbm(p * vec2(0.5, 0.7) + vec2(seed, -t * 0.6), period * 0.5);
 	p.x += (warp - 0.5) * 2.4;
 	float n = fbm(p * vec2(1.0, 0.55), period);
-	float lick = fbm(p * vec2(2.0, 0.9) + vec2(0.0, -t * 1.3), period * 2.0);
+	float lick = fbm(p * vec2(3.0, 0.8) + vec2(0.0, -t * 1.3), period * 3.0);
 	float ang = atan(lpos.x, lpos.z) / 6.2831853;
 	float boost = 0.0;
 	for (int k = 0; k < 4; k++) {
@@ -72,14 +72,17 @@ void fragment() {
 	float h = y01 / max(rise * (1.0 + 0.75 * boost), 0.001);
 	float f = n * 0.75 + lick * 0.45 - h * 1.05 + 0.18 + (1.0 - smoothstep(0.0, 0.18, h)) * 0.3 + boost * 0.1;
 	f -= smoothstep(0.78, 1.0, h) * 0.6;
-	float outer = smoothstep(0.0, 0.04, f);
-	float mid = smoothstep(0.17, 0.21, f);
-	float core = smoothstep(0.34, 0.38, f);
-	vec3 col = color * 0.75;
-	col = mix(col, mix(color, hot, 0.55) * 1.3, mid);
-	col = mix(col, hot * 1.35, core);
+	float fold = 1.0 - smoothstep(0.0, 0.3, abs(vnoise(p * vec2(4.0, 1.1) + vec2(0.0, -t * 0.8), period * 4.0) - 0.5) * 2.0);
+	f -= fold * 0.08 * smoothstep(0.0, 0.2, f);
+	float outer = smoothstep(0.0, 0.11, f);
+	float mid = smoothstep(0.05, 0.27, f);
+	float core = smoothstep(0.24, 0.52, f);
+	vec3 col = color * mix(0.35, 0.8, smoothstep(0.0, 0.16, f));
+	col = mix(col, mix(color, hot, 0.4) * 1.1, mid);
+	col = mix(col, hot * 1.15, core);
 	float a = outer * (0.4 + 0.35 * mid) * layer;
 	float d = length(wpos.xz - CAMERA_POSITION_WORLD.xz);
 	a *= smoothstep(near_start, near_end, d);
 	ALBEDO = col * a * strength;
+	ALPHA = a * 0.6 * min(strength, 1.0);
 }

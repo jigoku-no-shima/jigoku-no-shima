@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bt2446pwjiqn"]
+
+[ext_resource type="PackedScene" uid="uid://dc4fk18crn5o" path="res://assets/bathhouse/bath_tub.glb" id="1_c3e4j"]
+[ext_resource type="Material" uid="uid://mj0c3o1nhd0x" path="res://assets/bathhouse/tub_water.tres" id="2_wj5ph"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uw7ft"]
+height = 0.32
+radius = 1.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kq4sy"]
+size = Vector3(0.92, 1, 0.14)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rm6cv"]
+material = ExtResource("2_wj5ph")
+top_radius = 0.97
+bottom_radius = 0.97
+height = 0.02
+radial_segments = 28
+rings = 1
+cap_bottom = false
+
+[node name="BathTub" type="StaticBody3D" unique_id=712010900]
+
+[node name="Model" parent="." unique_id=946138194 instance=ExtResource("1_c3e4j")]
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=1520368471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.735, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_rm6cv")
+
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=1384414584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("CylinderShape3D_uw7ft")
+
+[node name="Wall1" type="CollisionShape3D" parent="." unique_id=1384414590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.44, 1.03)
+shape = SubResource("BoxShape3D_kq4sy")
+
+[node name="Wall2" type="CollisionShape3D" parent="." unique_id=1384414667]
+transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 0.72832, 0.44, 0.72832)
+shape = SubResource("BoxShape3D_kq4sy")
+
+[node name="Wall3" type="CollisionShape3D" parent="." unique_id=1384414744]
+transform = Transform3D(6.123234e-17, 0, 1, 0, 1, 0, -1, 0, 6.123234e-17, 1.03, 0.44, 6.306931e-17)
+shape = SubResource("BoxShape3D_kq4sy")
+
+[node name="Wall4" type="CollisionShape3D" parent="." unique_id=1384414821]
+transform = Transform3D(-0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, -0.7071068, 0.72832, 0.44, -0.72832)
+shape = SubResource("BoxShape3D_kq4sy")
+
+[node name="Wall5" type="CollisionShape3D" parent="." unique_id=1384414898]
+transform = Transform3D(-1, 0, 1.224647e-16, 0, 1, 0, -1.224647e-16, 0, -1, 1.261386e-16, 0.44, -1.03)
+shape = SubResource("BoxShape3D_kq4sy")
+
+[node name="Wall6" type="CollisionShape3D" parent="." unique_id=1384414975]
+transform = Transform3D(-0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, -0.7071068, -0.72832, 0.44, -0.72832)
+shape = SubResource("BoxShape3D_kq4sy")
+
+[node name="Wall7" type="CollisionShape3D" parent="." unique_id=1384415052]
+transform = Transform3D(-1.83697e-16, 0, -1, 0, 1, 0, 1, 0, -1.83697e-16, -1.03, 0.44, -1.892079e-16)
+shape = SubResource("BoxShape3D_kq4sy")
+
+[node name="Wall8" type="CollisionShape3D" parent="." unique_id=1384415129]
+transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, -0.72832, 0.44, 0.72832)
+shape = SubResource("BoxShape3D_kq4sy")

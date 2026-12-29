@@ -18,7 +18,7 @@ func physics_update(delta: float) -> void:
 
 	if actor.notice_player_range > 0.0 and actor.distance_to_player() <= actor.notice_player_range:
 		actor.stop_moving()
-		actor.look_at_player()
+		actor.notice_player()
 		actor.move_and_slide()
 		return
 

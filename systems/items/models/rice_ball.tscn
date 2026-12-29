@@ -5,4 +5,4 @@
 [node name="RiceBall" type="Node3D" unique_id=1183764250]
 
 [node name="rice_ball_item" parent="." unique_id=1865824342 instance=ExtResource("1_05a4s")]
-transform = Transform3D(0.57750845, 0.2639377, 0.7725418, -0.42524317, -0.7105295, 0.56063896, 0.6968875, -0.6522919, -0.2980991, -0.037, 0.088, 0.045)
+transform = Transform3D(-0.9615314, 0, -0.274695, -0.274695, 0, 0.9615312, 0, 1, 0, -0.02251862, 0.02153319, -0.0294346)

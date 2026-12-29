@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bqumpmhs5pj7a"]
+
+[ext_resource type="Shader" path="res://assets/summit/lava_splash.gdshader" id="1_t5gwq"]
+[ext_resource type="Texture2D" uid="uid://byvokysryapb3" path="res://assets/summit/lava_plates.png" id="2_vk3nt"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_t5gwq")
+shader_parameter/plates = ExtResource("2_vk3nt")

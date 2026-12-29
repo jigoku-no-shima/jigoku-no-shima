@@ -6,6 +6,10 @@ signal finished
 const Fx := preload("res://characters/enemies/onibi/spirit_fx.gd")
 const RAYS := preload("res://levels/map/chest_rays.gdshader")
 const RING := preload("res://characters/enemies/onibi/spirit_burst.gdshader")
+const Spot := preload("res://systems/audio/spot_sound.gd")
+const RATTLE_SOUND := preload("res://assets/sfx/world/chest_rattle.wav")
+const LID_SOUND := preload("res://assets/sfx/world/chest_lid.wav")
+const PAYOFF_SOUND := preload("res://assets/sfx/world/chest_payoff.wav")
 const GOLD := Color(1.0, 0.66, 0.16)
 const HOT := Color(1.0, 0.92, 0.66)
 const COIN := Color(0.85, 0.48, 0.06)
@@ -85,13 +89,17 @@ func _ready() -> void:
 	_shine(0.0)
 	_start_shimmer()
 
-func open(to: Node3D, coins: int, item: ItemData, count: int) -> void:
+func open(to: Node3D, coins: int, item: ItemData, count: int, at_once := false) -> void:
 	_shimmer.kill()
+	if not at_once:
+		Spot.play_at(self, RATTLE_SOUND, global_position)
 	_tween = create_tween()
-	_tween.tween_method(_rattle, 0.0, 1.0, RATTLE_SECONDS)
+	if not at_once:
+		_tween.tween_method(_rattle, 0.0, 1.0, RATTLE_SECONDS)
 	_tween.tween_callback(_snap)
-	_tween.tween_property(_lid, ^"rotation:x", deg_to_rad(CRACK_DEGREES), CRACK_SECONDS).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
-	_tween.parallel().tween_method(_shine, 0.0, CRACK_GLOW, CRACK_SECONDS)
+	var crack := CRACK_SECONDS * (0.1 if at_once else 1.0)
+	_tween.tween_property(_lid, ^"rotation:x", deg_to_rad(CRACK_DEGREES), crack).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	_tween.parallel().tween_method(_shine, 0.0, CRACK_GLOW, crack)
 	_tween.tween_callback(_pour.bind(to, coins, item, count))
 	_tween.tween_property(_lid, ^"rotation:x", deg_to_rad(SWING_DEGREES), SWING_SECONDS).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	_tween.parallel().tween_method(_shine, CRACK_GLOW, BURST_GLOW, SWING_SECONDS)
@@ -134,6 +142,7 @@ func _rattle(progress: float) -> void:
 func _snap() -> void:
 	_model.transform = Transform3D.IDENTITY
 	_crack.show()
+	Spot.play_at(self, LID_SOUND, global_position)
 	_spray(22, 0.5, 0.09, 2.2, Vector3(0.0, 0.26, 0.24))
 	var fall := create_tween().set_parallel()
 	for i in 2:
@@ -155,6 +164,7 @@ func _pour(to: Node3D, coins: int, item: ItemData, count: int) -> void:
 	if not _tween.is_valid():
 		return
 	_crack.hide()
+	Spot.play_at(self, PAYOFF_SOUND, global_position)
 	_flash()
 	_spray(40, 0.9, 0.11, 3.4, Vector3(0.0, 0.32, 0.0))
 	_motes.amount_ratio = 1.0

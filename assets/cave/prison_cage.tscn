@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bi1lbsprpsfeu" path="res://assets/cave/prison_cage.glb" id="1_cmjqw"]
 [ext_resource type="Script" path="res://levels/map/spirit_cage.gd" id="2_87y6a"]
+[ext_resource type="AudioStream" uid="uid://d1g1q80fsbrj" path="res://assets/sfx/spirit/door.wav" id="3_smbgt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xpi7i"]
 size = Vector3(3.04, 2.25, 2.05)
@@ -12,6 +13,7 @@ script = ExtResource("2_87y6a")
 doors = Dictionary[NodePath, Vector3]({
 NodePath("Model/prison_cage_door"): Vector3(0, 110, 0)
 })
+door_sound = ExtResource("3_smbgt")
 
 [node name="Model" parent="." unique_id=437980947 instance=ExtResource("1_cmjqw")]
 

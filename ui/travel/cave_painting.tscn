@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cq4v7hn2wkd3y"]
+
+[ext_resource type="Script" path="res://ui/travel/cave_painting.gd" id="1_n6kdw"]
+[ext_resource type="Texture2D" path="res://ui/travel/cave.png" id="2_t3hvy"]
+[ext_resource type="Shader" path="res://ui/travel/cave_painting.gdshader" id="3_q8mxe"]
+[ext_resource type="Texture2D" path="res://ui/travel/cave_spots.png" id="4_b5rju"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w2pfo"]
+resource_local_to_scene = true
+shader = ExtResource("3_q8mxe")
+shader_parameter/spots = ExtResource("4_b5rju")
+
+[node name="CavePainting" type="Control" unique_id=1127350846]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 580.0
+offset_bottom = 410.0
+script = ExtResource("1_n6kdw")
+
+[node name="Painting" type="TextureRect" parent="." unique_id=604118257]
+texture_filter = 4
+material = SubResource("ShaderMaterial_w2pfo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_t3hvy")
+expand_mode = 1
+
+[node name="Exits" type="Control" parent="." unique_id=1873026495]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Mouth" type="Label" parent="Exits" unique_id=292740163]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.815
+anchor_top = 0.91
+anchor_right = 0.815
+anchor_bottom = 0.91
+grow_horizontal = 2
+theme_type_variation = &"MenuNote"
+text = "Mountain Pass"
+horizontal_alignment = 1
+metadata/cell = Vector2i(194, 115)
+
+[node name="Summit" type="Label" parent="Exits" unique_id=1648395027]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.31
+anchor_top = 0.05
+anchor_right = 0.31
+anchor_bottom = 0.05
+grow_horizontal = 2
+theme_type_variation = &"MenuNote"
+text = "Summit Path"
+horizontal_alignment = 1
+metadata/cell = Vector2i(10, 11)
+
+[node name="Marks" type="Control" parent="." unique_id=538204711]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

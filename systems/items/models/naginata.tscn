@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://k4pkcmbof0xt"]
+
+[ext_resource type="PackedScene" uid="uid://8d78ifqnmkuf" path="res://assets/3dMesh/naginata_item.glb" id="1_c65wa"]
+
+[node name="Naginata" type="Node3D" unique_id=1016949058]
+
+[node name="naginata_item" parent="." unique_id=1109717953 instance=ExtResource("1_c65wa")]
+
+[node name="Base" type="Marker3D" parent="." unique_id=745418854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+
+[node name="Tip" type="Marker3D" parent="." unique_id=1430291764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.915, 0)

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://q0evtby18d1s"]
+
+[ext_resource type="Shader" uid="uid://lbtugnghpeqa" path="res://assets/wind/falling_leaves.gdshader" id="1_f4lng"]
+[ext_resource type="Shader" uid="uid://w5efey87mycl" path="res://assets/wind/leaf.gdshader" id="2_l3afy"]
+[ext_resource type="Script" path="res://levels/map/falling_leaves.gd" id="3_l4nds"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b6dru"]
+shader = ExtResource("1_f4lng")
+shader_parameter/room = Vector3(17, 5, 17)
+shader_parameter/lift = 3.0
+shader_parameter/size = Vector2(0.13, 0.21)
+shader_parameter/leaf_a = Color(0.74, 0.33, 0.16, 1)
+shader_parameter/leaf_b = Color(0.84, 0.56, 0.2, 1)
+shader_parameter/leaf_c = Color(0.42, 0.47, 0.2, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n1wks"]
+render_priority = 0
+shader = ExtResource("2_l3afy")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e3gvo"]
+material = SubResource("ShaderMaterial_n1wks")
+size = Vector2(1, 1)
+subdivide_width = 1
+
+[node name="FallingLeaves" type="GPUParticles3D" unique_id=1220945187]
+cast_shadow = 0
+amount = 130
+process_material = SubResource("ShaderMaterial_b6dru")
+draw_pass_1 = SubResource("PlaneMesh_e3gvo")
+lifetime = 11.0
+preprocess = 11.0
+visibility_aabb = AABB(-24, -12, -24, 48, 26, 48)
+script = ExtResource("3_l4nds")

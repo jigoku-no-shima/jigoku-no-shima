@@ -26,14 +26,12 @@ const TIMES: Array[float] = [0.0, 0.1, 0.33, 0.42, 0.6, 0.69, 0.83, 0.92, 1.0]
 @export_range(0.0, 1.0) var untied := 0.0
 
 var _poses: Array[PackedVector3Array] = []
-var _rights: Array[Vector3] = []
-var _lefts: Array[Vector3] = []
+var _laid := PackedVector3Array()
+var _near := PackedVector3Array()
 var _start := 4
 var _woven := 0
 
 @onready var _rope: RopeLine = %Rope
-@onready var _right: Marker3D = %HandRight
-@onready var _left: Marker3D = %HandLeft
 
 
 func _ready() -> void:
@@ -54,8 +52,8 @@ func seek(t: float) -> void:
 		points[i].y += 0.012 * sin(t * 1.4) * (1.0 - float(i) / _start)
 	var laid := rings(points)
 	_rope.lay(laid)
-	_right.position = _grip(laid, _rights[k].lerp(_rights[k + 1], s))
-	_left.position = _grip(laid, _lefts[k].lerp(_lefts[k + 1], s))
+	_laid = laid
+	_near = points
 
 
 func rings(points: PackedVector3Array) -> PackedVector3Array:
@@ -71,18 +69,17 @@ func rings(points: PackedVector3Array) -> PackedVector3Array:
 	return out
 
 
-func _grip(laid: PackedVector3Array, hand: Vector3) -> Vector3:
-	var sum := Vector3.ZERO
-	var weight := 0.0001
-	var near := 1.0
-	for at in laid:
-		var gap := at.distance_to(hand)
-		near = minf(near, gap)
-		if gap < 0.12:
-			var w := pow(1.0 - gap / 0.12, 6.0)
-			sum += at * w
-			weight += w
-	return hand.lerp(sum / weight, smoothstep(0.12, 0.05, near))
+func rope_at(point: int) -> Transform3D:
+	var near := _near[_woven + point if point >= 0 else _start - point]
+	var laid := _laid
+	var best := 3
+	var spot := laid[3]
+	for i in range(3, laid.size() - 4):
+		var at := Geometry3D.get_closest_point_to_segment(near, laid[i], laid[i + 1])
+		if at.distance_squared_to(near) < spot.distance_squared_to(near):
+			best = i
+			spot = at
+	return Transform3D(Basis(Quaternion(Vector3.UP, laid[best - 3].direction_to(laid[best + 4]))), spot)
 
 
 func _mix(k: int, s: float) -> PackedVector3Array:
@@ -103,33 +100,31 @@ func _mix(k: int, s: float) -> PackedVector3Array:
 
 func _make_poses() -> void:
 	var tight := _pose(_knot(BEND, 1.14), _knot(TAIL, 1.0), 1.14, _ring(POST + THICK + 0.002, 0.0, Vector3.ZERO), 0.0)
-	_add(tight, KNOT + Vector3(0.045, 0.06, 0.03), KNOT + Vector3(-0.09, -0.03, 0.03))
+	_poses.append(tight)
 	var loose := _pose(_knot(BEND, 1.34), _knot(TAIL, 1.15), 1.34, _ring(POST + THICK + 0.006, 0.0, Vector3.ZERO), 0.04)
-	_add(loose, KNOT + Vector3(0.05, 0.085, 0.035), KNOT + Vector3(-0.1, -0.02, 0.035))
+	_poses.append(loose)
 	var reach := _solve(loose, _pull_up, _woven + 10)
 	var up := _pull_up(loose, reach)
-	_add(up, up[_woven + 7], KNOT + Vector3(-0.09, -0.02, 0.05))
+	_poses.append(up)
 	var over := up.duplicate()
-	var hand := up[_woven + 7]
 	_drape(over, _woven + 8, Vector3(0.75, 0.0, 0.65))
-	_add(over, hand, KNOT + Vector3(-0.13, 0.02, 0.02))
+	_poses.append(over)
 	var pull := _solve(over, _pull_out, _woven + 3)
 	var out := _pull_out(over, pull)
-	_add(out, KNOT + Vector3(0.05, 0.05, 0.05), out[_woven + 1])
+	_poses.append(out)
 	var free := out.duplicate()
-	var grip := out[_woven + 1]
-	_drape(free, _woven + 2, Vector3(-0.45, 0.0, 0.9))
+	_drape(free, _woven + 2, Vector3(-0.5, 0.0, -0.85))
 	_sag(free, 0.12)
 	for i in BEND.size():
 		var s := (i + 1.0) / (BEND.size() + 1.0)
 		free[_start + i] = free[3].lerp(Vector3(POST + THICK + 0.012, 0.325, 0.03), s) + Vector3(0.0, -0.03, 0.05) * sin(s * PI)
-	_add(free, KNOT + Vector3(0.12, -0.03, 0.03), grip)
+	_poses.append(free)
 	var lifted := free.duplicate()
 	var high := _ring(0.185, 0.31, Vector3(0.02, 0.0, 0.01))
 	_place(lifted, high)
 	_carry(lifted, free, Vector3(0.03, 0.25, 0.05))
 	_sag(lifted, 0.1)
-	_add(lifted, high[2] + Vector3(0.0, 0.0, 0.05), high[STEPS - 1] + Vector3(0.0, 0.0, 0.04))
+	_poses.append(lifted)
 	var aside := lifted.duplicate()
 	var fallen := _ring(0.15, 0.06, Vector3(0.66, 0.0, 0.14))
 	for i in fallen.size():
@@ -144,19 +139,13 @@ func _make_poses() -> void:
 	for i in BEND.size():
 		var s := (i + 1.0) / (BEND.size() + 1.0)
 		aside[_start + i] = aside[3].lerp(fallen[0], s) + Vector3(0.0, 0.1, 0.0) * s * (1.0 - s)
-	_add(aside, KNOT + Vector3(0.2, 0.12, 0.12), KNOT + Vector3(0.04, 0.14, 0.12))
+	_poses.append(aside)
 	var gone := PackedVector3Array()
 	var last := aside.size() - 1
 	for i in aside.size():
 		var s := 5.2 * i / last
 		gone.append(Vector3(2.0 - 0.6 * smoothstep(0.0, 1.8, s), 0.28 - minf(s, 1.9), 0.05 + 0.1 * s + maxf(s - 1.7, 0.0)))
-	_add(gone, KNOT + Vector3(0.05, 0.02, 0.16), KNOT + Vector3(-0.08, 0.0, 0.14))
-
-
-func _add(points: PackedVector3Array, right: Vector3, left: Vector3) -> void:
-	_poses.append(points)
-	_rights.append(right)
-	_lefts.append(left)
+	_poses.append(gone)
 
 
 func _knot(points: Array[Vector3], grow: float) -> PackedVector3Array:
@@ -212,17 +201,17 @@ func _sag(points: PackedVector3Array, by: float) -> void:
 
 func _pull_up(from: PackedVector3Array, reach: float) -> PackedVector3Array:
 	var out := from.duplicate()
-	out[_woven + 6] += Vector3(-0.17, 0.62, 0.52) * reach
-	out[_woven + 7] += Vector3(-0.02, 0.88, 0.8) * reach
-	out[_woven + 8] += Vector3(0.14, 0.58, 0.4) * reach
+	out[_woven + 6] += Vector3(-0.3, 0.3, 0.55) * reach
+	out[_woven + 7] += Vector3(-0.3, 0.42, 0.9) * reach
+	out[_woven + 8] += Vector3(0.0, 0.3, 0.45) * reach
 	return out
 
 
 func _pull_out(from: PackedVector3Array, reach: float) -> PackedVector3Array:
 	var out := from.duplicate()
-	out[_woven] += Vector3(-0.5, 0.17, 0.46) * reach
-	out[_woven + 1] += Vector3(-0.8, 0.0, 0.62) * reach
-	out[_woven + 2] += Vector3(-0.46, -0.16, 0.28) * reach
+	out[_woven] += Vector3(-0.3, 0.25, -0.12) * reach
+	out[_woven + 1] += Vector3(-0.6, 0.34, -0.38) * reach
+	out[_woven + 2] += Vector3(-0.35, 0.05, -0.26) * reach
 	return out
 
 

@@ -17,10 +17,17 @@ var last_hit_unblockable: bool = false
 var armor: float = 0.0
 ## Least share of a hit's damage that still gets through armor
 var armor_floor: float = 0.15
+var _spared_until: int = 0
+
+func spare(seconds: float) -> void:
+	_spared_until = Engine.get_physics_frames() + ceili(seconds * Engine.physics_ticks_per_second)
+
+func is_spared() -> bool:
+	return Engine.get_physics_frames() < _spared_until
 
 ## unblockable skips parry and block reduction, for hits like a ground stomp
 func take_hit(damage: float, source_position: Vector3, unblockable: bool = false) -> bool:
-	if stats.current_health <= 0.0:
+	if stats.current_health <= 0.0 or is_spared():
 		return false
 	last_hit_from = source_position
 	last_hit_unblockable = unblockable

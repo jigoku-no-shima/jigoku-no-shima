@@ -14,6 +14,9 @@ size = Vector3(0.14, 1.7018813, 0.065)
 [sub_resource type="BoxShape3D" id="BoxShape3D_6ecbj"]
 size = Vector3(0.14, 1.7018813, 0.065)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_d08po"]
+size = Vector3(1.6, 0.8, 0.14)
+
 [node name="DryingRack" type="StaticBody3D" unique_id=1172053961]
 
 [node name="Model" parent="." unique_id=2139422058 instance=ExtResource("1_4d03p")]
@@ -33,3 +36,7 @@ shape = SubResource("BoxShape3D_rs4mb")
 [node name="LegRight2" type="CollisionShape3D" parent="." unique_id=18944882]
 transform = Transform3D(1, 0, 0, 0, 0.9401361, -0.3407993, 0, 0.3407993, 0.9401361, 0.85, 0.8, -0.16)
 shape = SubResource("BoxShape3D_6ecbj")
+
+[node name="Fish" type="CollisionShape3D" parent="." unique_id=1329785202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, 0)
+shape = SubResource("BoxShape3D_d08po")

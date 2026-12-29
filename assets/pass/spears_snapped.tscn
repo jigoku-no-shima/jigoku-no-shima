@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ce63dgqe1hkh3"]
+
+[ext_resource type="PackedScene" uid="uid://cidju6o42t31l" path="res://assets/pass/spears_snapped.glb" id="1_injom"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w4t6e"]
+radius = 0.05
+height = 1.388
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5yyxh"]
+radius = 0.05
+height = 2.5085
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pa3uk"]
+radius = 0.05
+height = 1.1115
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5cfs4"]
+radius = 0.045
+height = 1.8373
+
+[node name="SpearsSnapped" type="StaticBody3D" unique_id=1798782274]
+
+[node name="Model" parent="." unique_id=1665822682 instance=ExtResource("1_injom")]
+
+[node name="Spear1" type="CollisionShape3D" parent="." unique_id=120822303]
+transform = Transform3D(0.9794144, -0.2018599, 0, 0.2000186, 0.9704805, 0.1347595, -0.0272025, -0.1319853, 0.9908783, -0.5, 0.475, -0.085)
+shape = SubResource("CapsuleShape3D_w4t6e")
+
+[node name="Spear2" type="CollisionShape3D" parent="." unique_id=1533692250]
+transform = Transform3D(0.9975059, 0.0705826, 0, -0.0705086, 0.9964599, -0.0457853, -0.0032316, 0.0456711, 0.9989513, 0.185, 1, -0.145)
+shape = SubResource("CapsuleShape3D_5yyxh")
+
+[node name="Spear3" type="CollisionShape3D" parent="." unique_id=1162874780]
+transform = Transform3D(0.8906165, 0.4547551, 0, -0.4543066, 0.8897382, -0.0444006, -0.0201914, 0.0395439, 0.9990138, 0.77, 0.35, 0.23)
+shape = SubResource("CapsuleShape3D_pa3uk")
+
+[node name="Shaft" type="CollisionShape3D" parent="." unique_id=700710446]
+transform = Transform3D(-0.091567, 0.9957948, -0.0028736, -0.0002631, 0.0028615, 0.9999959, 0.9957989, 0.0915673, 0, 0.15, 0.0475, 0.7)
+shape = SubResource("CapsuleShape3D_5cfs4")

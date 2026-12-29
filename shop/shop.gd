@@ -3,13 +3,13 @@ extends CanvasLayer
 
 signal closed
 
-const COIN := preload("res://shop/coin.svg")
-const COIN_COLOR := Color(0.898, 0.376, 0.29)
+const COIN := preload("res://ui/hud/coin_big.png")
 ## Hand slots that get In hand tag. Head is worn, not held
 const HANDS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands"]
 const ROW_HEIGHT := 58
 const ROW_PADDING := 12
-const COIN_SIZE := 14
+const ROW_FIRE := 0.7
+const COIN_SIZE := 20
 const ICON_SIZE := 46
 ## Seconds money change or message stays before fading
 const NOTE_TIME := 1.6
@@ -25,7 +25,7 @@ const Details := preload("res://shop/item_details.gd")
 const MerchantNews := preload("res://shop/merchant_news.gd")
 
 ## Played when the player can't afford an item
-@export var deny_sound: AudioStream = preload("res://assets/sfx/ui/deny3.wav")
+@export var deny_sound: AudioStream = preload("res://assets/sfx/ui/deny.wav")
 @export var deny_volume_db: float = 0.0
 
 @onready var _switch: Control = $Screen/Panel/Header/Switch
@@ -89,7 +89,7 @@ func _ready() -> void:
 	Inventory.changed.connect(_refresh)
 	Money.balance_changed.connect(_on_balance_changed)
 	Save.register("shop", self)
-	add_child(MerchantNews.new(COIN, COIN_COLOR))
+	add_child(MerchantNews.new(COIN))
 	_show_hint()
 	visible = false
 
@@ -151,9 +151,15 @@ func open(stock: ShopStock, title: String, camera: Camera3D = null) -> void:
 	get_tree().paused = true
 	visible = true
 	Dialogue.shade_hud(true)
+	_show_hud(false)
 	_open_tween = MenuFocus.play_open(_open_tween, $Screen, _panel)
 	_aim(camera)
 	_show_side(not for_sale.is_empty())
+
+func _show_hud(on: bool) -> void:
+	for hud in get_tree().get_nodes_in_group(&"hud"):
+		for part: NodePath in [^"Coins", ^"Margin"]:
+			(hud.get_node(part) as CanvasItem).visible = on
 
 ## Hide shop, give camera and mouse back, then unfreeze game
 func close() -> void:
@@ -164,6 +170,7 @@ func close() -> void:
 	_trade_box.close()
 	visible = false
 	Dialogue.shade_hud(false)
+	_show_hud(true)
 	if is_instance_valid(_camera):
 		_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 	_camera = null
@@ -196,7 +203,7 @@ func load_state(data: Dictionary) -> void:
 
 ## Switch side unless already on it
 func _on_tab_pressed(buying: bool) -> void:
-	if buying != _buying:
+	if buying != _buying and not _trade_box.visible:
 		_show_side(buying)
 
 ## Rebuild list for side, draw it, then choose open row nearest near
@@ -230,15 +237,32 @@ func _show_side(buying: bool, near := 0) -> void:
 		var open_row := _nearest_open(near)
 		_choose(open_row if open_row != -1 else mini(near, _rows.size() - 1))
 
-## Rows the Sell tab shows: all of them, or only items held if the stock asks for that
+## Rows the Sell tab shows: all of them, or only items held if the stock asks for that, then the player's own gear
 func _sellable_now() -> Array[Dictionary]:
-	if _stock == null or not _stock.sell_list_held_only:
-		return _all_wanted.duplicate()
-	var held: Array[Dictionary] = []
+	var rows: Array[Dictionary] = []
 	for entry in _all_wanted:
-		if Inventory.count((entry["item"] as ItemData).id) > 0:
-			held.append(entry)
-	return held
+		if not _stock.sell_list_held_only or Inventory.count((entry["item"] as ItemData).id) > 0:
+			rows.append(entry)
+	if not _all_wanted.is_empty():
+		rows.append_array(_old_gear(_items_of(rows)))
+	return rows
+
+## Weapons and armor in the bag that aren't in listed yet. None a running mission needs
+func _old_gear(listed: Array) -> Array[Dictionary]:
+	var gear: Array[Dictionary] = []
+	for i in Inventory.capacity():
+		var entry := Inventory.slot(i)
+		if entry.is_empty() or entry["id"] in listed:
+			continue
+		var item := Items.get_item(entry["id"])
+		if _is_one_time(item) and item.sellable and item.sell_price > 0 and not _is_needed(item.id):
+			listed.append(item.id)
+			gear.append({"item": item, "price": item.sell_price, "limit": 0})
+	return gear
+
+func _is_needed(id: StringName) -> bool:
+	return Missions.active().any(func(mission: StringName) -> bool:
+		return Missions.get_mission(mission).steps.any(func(step: MissionStep) -> bool: return id in [step.target, step.item]))
 
 func _items_of(entries: Array[Dictionary]) -> Array:
 	return entries.map(func(entry: Dictionary) -> StringName: return (entry["item"] as ItemData).id)
@@ -257,6 +281,14 @@ func _add_row(i: int) -> Button:
 	row.mouse_exited.connect(_on_row_hovered.bind(row, false))
 	row.focus_entered.connect(_update_choice)
 	row.focus_exited.connect(_update_choice)
+	var ink := Control.new()
+	ink.name = "Ink"
+	ink.show_behind_parent = true
+	ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ink.material = InventorySlot.LOOK
+	ink.draw.connect(_draw_row_ink.bind(row, ink, i))
+	row.draw.connect(ink.queue_redraw)
+	row.add_child(ink)
 	var line := _box(14)
 	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	line.offset_left = ROW_PADDING
@@ -285,10 +317,22 @@ func _add_row(i: int) -> Button:
 	line.add_child(gain)
 	var price := _box(6)
 	line.add_child(price)
-	price.add_child(_picture("Coin", COIN, COIN_SIZE))
+	var coin := _picture("Coin", COIN, COIN_SIZE)
+	coin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	price.add_child(coin)
 	price.add_child(_new_label("Amount", &"ShopPrice"))
 	_list.add_child(row)
 	return row
+
+## Rows are painted like the bag's slots. The theme's row boxes only give the line its strength
+func _draw_row_ink(row: Button, ink: Control, i: int) -> void:
+	var chosen := row.has_focus() or row.theme_type_variation == &"ShopRowChosen"
+	var box := row.get_theme_stylebox(&"hover" if row.is_hovered() else &"normal") as StyleBoxFlat
+	ink.set_instance_shader_parameter(&"box", row.size)
+	ink.set_instance_shader_parameter(&"seed", (i % 7) * 13.7)
+	ink.set_instance_shader_parameter(&"line", minf(box.border_color.a * 2.0, 1.0))
+	ink.set_instance_shader_parameter(&"fire", ROW_FIRE if chosen else 0.0)
+	ink.draw_rect(Rect2(Vector2.ZERO, row.size).grow(StatBar.PAD), Color.WHITE)
 
 func _picture(part: String, texture: Texture2D, px: int) -> TextureRect:
 	var picture := TextureRect.new()
@@ -325,7 +369,9 @@ func _refresh() -> void:
 	if _items_of(sellable) != _items_of(_wanted):
 		_wanted = sellable
 		if not _buying:
+			var at := _scroll.scroll_vertical
 			_show_side(false, _chosen)
+			_keep_scroll(at)
 			return
 	var hands := _in_hand()
 	var entries := _entries()
@@ -336,6 +382,13 @@ func _refresh() -> void:
 			_draw_sell_row(_rows[i], entries[i], hands)
 	_link_focus()
 	_show_details()
+
+func _keep_scroll(at: int) -> void:
+	_scroll.scroll_vertical = at
+	await get_tree().process_frame
+	if visible and _chosen >= 0 and _chosen < _rows.size():
+		_scroll.scroll_vertical = at
+		_scroll.ensure_control_visible(_rows[_chosen])
 
 func _on_row_hovered(row: Button, inside: bool) -> void:
 	if inside:
@@ -363,14 +416,16 @@ func _show_details() -> void:
 		return
 	var entry := _entries()[_chosen]
 	var closed_text := ""
-	if _left(_sold if _buying else _bought, entry) == 0:
+	if _left(_sold if _buying else _bought, entry) == 0 or (not _buying and _is_all_worn(entry["item"])):
 		closed_text = _closed_text(entry)
 	var need := maxi(entry["price"] - Money.balance, 0) if _buying and closed_text == "" else 0
 	_details.show_item(entry["item"], entry["price"], need, closed_text)
 
 func _closed_text(entry: Dictionary) -> String:
 	if not _buying:
-		return "Not buying"
+		if not _is_all_worn(entry["item"]):
+			return "Not buying"
+		return "In hand" if _in_hand().has((entry["item"] as ItemData).id) else "Worn"
 	return "Owned" if _is_one_time(entry["item"]) else "Sold out"
 
 func _link_focus() -> void:
@@ -399,7 +454,7 @@ func _draw_buy_row(row: Button, entry: Dictionary) -> void:
 ## Draw sell row: count and In hand, dim if none. Not buying at limit
 func _draw_sell_row(row: Button, entry: Dictionary, hands: Dictionary) -> void:
 	var item: ItemData = entry["item"]
-	var out := _left(_bought, entry) == 0
+	var out := _left(_bought, entry) == 0 or _is_all_worn(item)
 	var held := Inventory.count(item.id)
 	var meta := _label_of(row, "Meta")
 	meta.text = "×%d" % held
@@ -431,7 +486,7 @@ func _draw_name_and_price(row: Button, entry: Dictionary, out: bool) -> void:
 	amount.modulate.a = CLOSED_ALPHA if out else 1.0
 	var coin := _coin_of(row)
 	coin.visible = not out
-	coin.modulate = COIN_COLOR
+	coin.modulate = Color.WHITE
 	MenuFocus.set_enabled(row, not out)
 
 ## Find row's label by name
@@ -453,7 +508,7 @@ func _ask_trade(i: int) -> void:
 	_asked_with_focus = _rows[i].has_focus()
 	var item: ItemData = entry["item"]
 	var most := _most_to_buy(entry) if _buying else _most_to_sell(entry)
-	_trade_box.ask(item, _buying, entry["price"], Inventory.count(item.id), most)
+	_trade_box.ask(item, _buying, entry["price"], Inventory.count(item.id), most, 0 if _buying else _last_weapon_at(item))
 
 func _on_answered(amount: int) -> void:
 	if amount > 0:
@@ -476,9 +531,27 @@ func _most_to_buy(entry: Dictionary) -> int:
 	return most
 
 func _most_to_sell(entry: Dictionary) -> int:
-	var held := Inventory.count((entry["item"] as ItemData).id)
+	var spare := _spare(entry["item"])
 	var left := _left(_bought, entry)
-	return held if left == -1 else mini(held, left)
+	return spare if left == -1 else mini(spare, left)
+
+## Copies the player isn't wearing or holding
+func _spare(item: ItemData) -> int:
+	var worn := _player != null and item is EquipmentData and _player.equipment.is_equipped(item)
+	return maxi(Inventory.count(item.id) - int(worn), 0)
+
+func _is_all_worn(item: ItemData) -> bool:
+	return Inventory.count(item.id) > 0 and _spare(item) == 0
+
+## How many sold of item leave the player with no weapon. 0 if some other weapon stays
+func _last_weapon_at(item: ItemData) -> int:
+	if item.category != ItemData.Category.WEAPON:
+		return 0
+	for i in Inventory.capacity():
+		var entry := Inventory.slot(i)
+		if not entry.is_empty() and entry["id"] != item.id and Items.get_item(entry["id"]).category == ItemData.Category.WEAPON:
+			return 0
+	return Inventory.count(item.id)
 
 ## Buy or sell amount of row i's item
 func _trade(i: int, amount: int) -> void:
@@ -518,7 +591,7 @@ func _can_buy(entry: Dictionary, amount := 1) -> bool:
 		_play_deny()
 		return false
 	if not Inventory.can_add((entry["item"] as ItemData).id, amount):
-		_say("Bag full")
+		_say("Inventory full")
 		return false
 	return true
 
@@ -546,7 +619,7 @@ func _can_sell(entry: Dictionary, amount := 1) -> bool:
 	var left := _left(_bought, entry)
 	if left == 0 or (left != -1 and left < amount):
 		return false
-	if not Inventory.has((entry["item"] as ItemData).id, amount):
+	if _spare(entry["item"]) < amount:
 		_say("None to sell")
 		return false
 	return true

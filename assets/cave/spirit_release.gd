@@ -9,18 +9,26 @@ const Ribbon := preload("res://assets/cave/spirit_ribbon.gd")
 const SEAL := preload("res://assets/cave/spirit_seal.gdshader")
 const FIRE := preload("res://assets/cave/cage_fire.gdshader")
 const WAVE := preload("res://assets/cave/spirit_wave.gdshader")
+const Spot := preload("res://systems/audio/spot_sound.gd")
+const SEAL_SOUND := preload("res://assets/sfx/spirit/seal.wav")
+const LOCK_SOUND := preload("res://assets/sfx/spirit/lock.wav")
+const LEAVE_SOUND := preload("res://assets/sfx/spirit/leave.wav")
+const BURST_SOUND := preload("res://assets/sfx/spirit/burst.wav")
+const LAST_SOUND := preload("res://assets/sfx/spirit/last.wav")
 const SPARK := Color(0.55, 0.9, 1.0)
 const SPARK_END := Color(0.2, 0.45, 0.9, 0.0)
 const IRON := Color(0.12, 0.12, 0.14)
+const RUST := Color(0.6, 0.32, 0.17)
 const DUST_TINT := Color(0.3, 0.5, 0.75)
 const SEAL_SIZE := 1.35
 const DRAW_SECONDS := 0.35
 const BURN_SECONDS := 0.45
 const BREATH_SECONDS := 0.15
-const LEAVE_SECONDS := 0.25
-const TURN_SECONDS := 0.35
-const CIRCLE_SECONDS := 1.15
-const CLIMB_SECONDS := 0.7
+const DROP_SECONDS := 0.8
+const LEAVE_SECONDS := 0.6
+const TURN_SECONDS := 0.55
+const CIRCLE_SECONDS := 1.9
+const CLIMB_SECONDS := 1.15
 const FLIGHT_SECONDS := LEAVE_SECONDS + TURN_SECONDS + CIRCLE_SECONDS + CLIMB_SECONDS
 const WASH_SECONDS := 0.85
 const WAVE_SECONDS := 1.6
@@ -33,6 +41,11 @@ const OVER_CAGE := 2.75
 const OVER_DOOR := 2.25
 const DOOR_SPOT := Vector2(0.6, 1.4)
 const MAX_CEILING := 9.0
+const BAR_FLAME := Vector2(0.17, 1.1)
+const BAR_FLAMES := 22
+const SMALL_HALF := Vector2(0.75, 0.8)
+const OVER_SMALL := 2.1
+const FOLLOW := 11.0
 
 var cage: CollisionObject3D
 var spirit: CollisionObject3D
@@ -40,12 +53,15 @@ var player: Player
 var lock_spot := Vector3.ZERO
 var exit_spot := Vector3.ZERO
 var last := false
+var hangs := false
+var wood := IRON
 
 var _soul := Node3D.new()
 var _look: Look
 var _light: OmniLight3D
 var _ribbon: Ribbon
 var _fire := ShaderMaterial.new()
+var _flames: ShaderMaterial
 var _start := Vector3.ZERO
 var _center := Vector3.ZERO
 var _ceiling := 5.0
@@ -55,11 +71,14 @@ var _side := -1.0
 var _in_front := true
 var _camera: Camera3D
 var _might := 1.0
+var _half := CAGE_HALF
+var _over := OVER_CAGE
+var _drift := Vector3.ZERO
 
 func _ready() -> void:
 	_might = 1.5 if last else 1.0
 	_upward = exit_spot.y > OVER_CAGE
-	spirit.get_node(^"FlameSway").queue_free()
+	spirit.get_node(^"FlameSway").free()
 	var model := spirit.get_node(^"Model") as Node3D
 	add_child(_soul)
 	_soul.global_transform = model.global_transform
@@ -68,17 +87,41 @@ func _ready() -> void:
 	_light.reparent(_soul)
 	_start = _soul.position
 	_center = _player_spot()
+	if hangs:
+		_half = SMALL_HALF
+		_over = OVER_SMALL
+		_set_out_from_wreck()
+		return
 	_light_bars()
 	var seal := _draw_seal()
+	Spot.play_at(self, SEAL_SOUND, to_global(lock_spot))
 	var tween := create_tween()
 	tween.tween_method(_set_shader.bind(seal, &"drawn"), 0.0, 1.0, DRAW_SECONDS)
 	tween.parallel().tween_method(_set_shader.bind(_fire, &"power"), 0.0, 1.0, DRAW_SECONDS)
 	tween.tween_callback(_kindle)
 	tween.tween_method(_set_shader.bind(seal, &"burnt"), 0.0, 1.0, BURN_SECONDS)
 	tween.parallel().tween_method(_set_shader.bind(_fire, &"reach"), 0.4, 4.0, BURN_SECONDS)
+	tween.parallel().tween_method(_set_shader.bind(_flames, &"strength"), 0.0, 1.0, BURN_SECONDS)
 	tween.parallel().tween_method(_swell, 0.0, 1.0, BURN_SECONDS)
 	tween.tween_callback(_break_lock)
 	tween.tween_interval(BREATH_SECONDS)
+	_let_go(tween)
+
+func _set_out_from_wreck() -> void:
+	var at := to_global(lock_spot)
+	_kindle()
+	_throw_iron(at)
+	_throw_iron(at).material_override = GroundBurst.Debris.look(wood)
+	Sparks.burst(self, at, 30, 0.8, SPARK, SPARK_END, Vector3.ONE * 0.3, 1.5, 4.0, Vector3(0.0, -3.0, 0.0))
+	for side: Vector3 in [Vector3(0.0, 0.1, 0.6), Vector3(0.6, 0.1, -0.3), Vector3(-0.6, 0.1, -0.3)]:
+		_raise_dust(side)
+	_shake(0.06, 0.45)
+	var tween := create_tween()
+	tween.tween_method(_swell, 0.0, 1.0, DROP_SECONDS)
+	tween.tween_callback(func() -> void: _look.windup = 0.0)
+	_let_go(tween)
+
+func _let_go(tween: Tween) -> void:
 	tween.tween_callback(_set_out)
 	tween.tween_method(_fly, 0.0, FLIGHT_SECONDS, FLIGHT_SECONDS)
 	tween.tween_callback(_burst)
@@ -94,7 +137,23 @@ func _light_bars() -> void:
 	_fire.shader = FIRE
 	_fire.set_shader_parameter(&"source", to_global(lock_spot))
 	_fire.set_shader_parameter(&"reach", 0.4)
+	_fire.set_shader_parameter(&"glowing", 0.4)
 	_cover_cage(_fire)
+	_flames = Fx.flame_material(BAR_FLAME.x, 0.0, BAR_FLAME.y)
+	_flames.set_shader_parameter(&"push", 0.0)
+	_flames.set_shader_parameter(&"round_foot", 0.3)
+	_flames.set_shader_parameter(&"halo", 0.0)
+	_flames.set_shader_parameter(&"strength", 0.0)
+	var spots: Array[Transform3D] = []
+	for i in BAR_FLAMES:
+		var turn := TAU * i / BAR_FLAMES
+		var edge := Vector2.from_angle(turn)
+		edge *= minf(CAGE_HALF.x / maxf(absf(edge.x), 0.001), CAGE_HALF.y / maxf(absf(edge.y), 0.001))
+		spots.append(Transform3D(Basis.from_scale(Vector3.ONE * randf_range(0.75, 1.25)), Vector3(edge.x, 0.05 if i % 2 == 0 else 1.0, edge.y)))
+	var fires := Fx.cards(Fx.flame_box(BAR_FLAME.x, 0.0, BAR_FLAME.y), _flames, spots)
+	add_child(fires)
+	fires.global_transform = cage.global_transform
+	broke.connect(func() -> void: fires.create_tween().tween_method(_set_shader.bind(_flames, &"strength"), 1.0, 0.0, 0.9).finished.connect(fires.queue_free))
 
 func _cover_cage(look: Material) -> void:
 	for part: MeshInstance3D in cage.get_node(^"Model").find_children("*", "MeshInstance3D", true, false):
@@ -126,7 +185,8 @@ func _kindle() -> void:
 func _swell(progress: float) -> void:
 	_look.windup = progress * 0.7
 	_soul.scale = Vector3.ONE * REST_SCALE * (1.0 + 0.2 * progress)
-	_soul.position = _start + Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0)) * 0.03 * progress
+	var time := Time.get_ticks_msec() * 0.001
+	_soul.position = _start + Vector3(sin(time * 13.0), sin(time * 9.0) * 0.6, cos(time * 11.0)) * 0.02 * progress
 	_light.light_energy = 1.0 + 2.5 * progress
 	_light.omni_range = 3.0 + 3.0 * progress
 
@@ -134,6 +194,7 @@ func _break_lock() -> void:
 	broke.emit()
 	_look.windup = 0.0
 	var at := to_global(lock_spot)
+	Spot.play_at(self, LOCK_SOUND, at)
 	Fx.burst(self, at, 1.3, 0.45, 5.0)
 	Sparks.burst(self, at, 40, 0.9, SPARK, SPARK_END, Vector3.ONE * 0.25, 2.5, 5.5, Vector3(0.0, -3.0, 0.0))
 	_throw_iron(at)
@@ -149,7 +210,7 @@ func _raise_dust(at: Vector3) -> void:
 	var puffs := dust.get_child(0) as GPUParticles3D
 	((puffs.draw_pass_1 as QuadMesh).material as StandardMaterial3D).albedo_color = DUST_TINT
 
-func _throw_iron(at: Vector3) -> void:
+func _throw_iron(at: Vector3) -> GPUParticles3D:
 	var bits := GPUParticles3D.new()
 	bits.amount = 12
 	bits.lifetime = 0.7
@@ -163,26 +224,22 @@ func _throw_iron(at: Vector3) -> void:
 	motion.initial_velocity_min = 2.0
 	motion.initial_velocity_max = 4.5
 	motion.gravity = Vector3(0.0, -12.0, 0.0)
-	motion.particle_flag_rotate_y = true
-	motion.angular_velocity_min = -500.0
-	motion.angular_velocity_max = 500.0
 	motion.scale_min = 0.5
 	bits.process_material = motion
-	var bit := BoxMesh.new()
-	bit.size = Vector3(0.09, 0.05, 0.03)
-	var look := StandardMaterial3D.new()
-	look.albedo_color = IRON
-	bit.material = look
-	bits.draw_pass_1 = bit
+	bits.draw_pass_1 = GroundBurst.Debris.mesh(GroundBurst.Debris.Kind.CHIP, Vector3(0.14, 0.08, 0.06))
+	bits.material_override = GroundBurst.Debris.look(IRON)
 	add_child(bits)
 	bits.global_position = at
+	return bits
 
 func _set_out() -> void:
 	_center = _player_spot()
-	_in_front = _center.z > CAGE_HALF.y + 0.2
+	_in_front = _center.z > _half.y + 0.2
 	_side = 1.0 if _center.x < -0.35 else -1.0
 	var hit := _ray(_center + Vector3.UP * 1.5, _center + Vector3.UP * MAX_CEILING)
 	_ceiling = hit.y if hit != Vector3.INF else 5.0
+	_drift = Vector3.ZERO
+	Spot.play_at(self, LEAVE_SOUND, to_global(_center) + Vector3.UP)
 	_ribbon = Ribbon.new()
 	add_child(_ribbon)
 
@@ -203,7 +260,12 @@ func _fly(time: float) -> void:
 	var delta := get_process_delta_time()
 	_center = _center.lerp(_player_spot(), 1.0 - exp(-6.0 * delta))
 	var before := _soul.global_position
-	_soul.position = _spot_at(time)
+	var left := delta
+	while left > 0.0:
+		var step := minf(left, 0.008)
+		_drift += ((_spot_at(time) - _soul.position) * FOLLOW * FOLLOW - _drift * 2.0 * FOLLOW) * step
+		_soul.position += _drift * step
+		left -= step
 	var velocity := (_soul.global_position - before) / maxf(delta, 0.001)
 	_look.velocity = velocity
 	_ribbon.add_spot(_soul.global_position)
@@ -252,8 +314,8 @@ func _circle(progress: float) -> Vector3:
 	return _clear_cage(spot, smoothstep(0.2, 0.4, progress) if _in_front and not _upward else 1.0)
 
 func _clear_cage(spot: Vector3, amount: float) -> Vector3:
-	var over := OVER_CAGE * (1.0 - smoothstep(0.3, 0.9, Vector2(maxf(absf(spot.x) - CAGE_HALF.x, 0.0), maxf(absf(spot.z) - CAGE_HALF.y, 0.0)).length()))
-	if not _upward:
+	var over := _over * (1.0 - smoothstep(0.3, 0.9, Vector2(maxf(absf(spot.x) - _half.x, 0.0), maxf(absf(spot.z) - _half.y, 0.0)).length()))
+	if not _upward and not hangs:
 		over = maxf(over, OVER_DOOR * (1.0 - smoothstep(0.5, 1.0, Vector2(spot.x, spot.z).distance_to(DOOR_SPOT))))
 	spot.y = minf(maxf(spot.y, over * amount), _ceiling - 0.3)
 	return spot
@@ -261,6 +323,7 @@ func _clear_cage(spot: Vector3, amount: float) -> Vector3:
 func _burst() -> void:
 	var at := _soul.global_position
 	_soul.queue_free()
+	Spot.play_at(self, LAST_SOUND if last else BURST_SOUND, at)
 	Fx.burst(self, at, 1.7 * sqrt(_might), 0.6, 7.0 * _might)
 	Sparks.burst(self, at, int(60 * _might), 1.6, SPARK, SPARK_END, Vector3.ONE * 0.3, 2.5, 6.0, Vector3(0.0, -2.5, 0.0))
 	_send_wave(at, 15.0 * _might, WAVE_SECONDS, 1.0)

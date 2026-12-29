@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b46gs3v4g55n"]
+
+[ext_resource type="PackedScene" uid="uid://dvbnok2hupgw" path="res://assets/rice/straw_rack.glb" id="1_olhs7"]
+[ext_resource type="PackedScene" uid="uid://b6afnf4g6oe8" path="res://assets/rice/rice_sheaf.glb" id="2_o1csl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_urnb7"]
+size = Vector3(3.3, 1.38, 0.52)
+
+[node name="StrawRack" type="StaticBody3D" unique_id=466055858]
+
+[node name="Model" parent="." unique_id=417693245 instance=ExtResource("1_olhs7")]
+
+[node name="Rack" type="CollisionShape3D" parent="." unique_id=811960508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
+shape = SubResource("BoxShape3D_urnb7")
+
+[node name="Sheaves" type="Node3D" parent="." unique_id=212471959]
+
+[node name="Sheaf1" parent="Sheaves" unique_id=189126034 instance=ExtResource("2_o1csl")]
+transform = Transform3D(0.9876861, 0, 0.01206281, 0, 0.9805974, 0, -0.01206281, 0, 0.9876861, -1.244, 1.168, 0)
+
+[node name="Sheaf2" parent="Sheaves" unique_id=187691927 instance=ExtResource("2_o1csl")]
+transform = Transform3D(-1.007225, 0, -0.158396, 0, 1.014176, 0, 0.158396, 0, -1.007225, -0.9351, 1.168, 0)
+
+[node name="Sheaf3" parent="Sheaves" unique_id=220724323 instance=ExtResource("2_o1csl")]
+transform = Transform3D(0.9619305, 0, 0.05544312, 0, 0.9456902, 0, -0.05544312, 0, 0.9619305, -0.6095, 1.168, 0)
+
+[node name="Sheaf4" parent="Sheaves" unique_id=180468716 instance=ExtResource("2_o1csl")]
+transform = Transform3D(-1.044631, 0, 0.1655322, 0, 1.03097, 0, -0.1655322, 0, -1.044631, -0.3014, 1.168, 0)
+
+[node name="Sheaf5" parent="Sheaves" unique_id=256703881 instance=ExtResource("2_o1csl")]
+transform = Transform3D(0.9626638, 0, -0.1401926, 0, 1.033485, 0, 0.1401926, 0, 0.9626638, -0.002025, 1.168, 0)
+
+[node name="Sheaf6" parent="Sheaves" unique_id=6578572 instance=ExtResource("2_o1csl")]
+transform = Transform3D(-0.9626497, 0, -0.03928802, 0, 0.960497, 0, 0.03928802, 0, -0.9626497, 0.3099, 1.168, 0)
+
+[node name="Sheaf7" parent="Sheaves" unique_id=105671245 instance=ExtResource("2_o1csl")]
+transform = Transform3D(1.005907, 0, 0.08371221, 0, 0.9517568, 0, -0.08371221, 0, 1.005907, 0.631, 1.168, 0)
+
+[node name="Sheaf8" parent="Sheaves" unique_id=49032168 instance=ExtResource("2_o1csl")]
+transform = Transform3D(-0.9917325, 0, 0.1148654, 0, 1.004553, 0, -0.1148654, 0, -0.9917325, 0.9246, 1.168, 0)
+
+[node name="Sheaf9" parent="Sheaves" unique_id=114315288 instance=ExtResource("2_o1csl")]
+transform = Transform3D(1.047206, 0, -0.02746683, 0, 0.9899549, 0, 0.02746683, 0, 1.047206, 1.241, 1.168, 0)

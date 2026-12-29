@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c4c7h0okq2rt3"]
+
+[ext_resource type="Script" path="res://levels/map/cage_hook.gd" id="1_hook"]
+[ext_resource type="PackedScene" uid="uid://b4c7h0okq2rs8" path="res://assets/cave/cage_hook.glb" id="2_model"]
+[ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://systems/combat/hurtbox_component.gd" id="3_hurt"]
+[ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://systems/stats/stats_component.gd" id="4_stats"]
+[ext_resource type="Resource" path="res://assets/cave/cage_hook_stats.tres" id="5_base"]
+[ext_resource type="AudioStream" path="res://assets/sfx/seal/snap_big.wav" id="6_snap"]
+[ext_resource type="AudioStream" path="res://assets/sfx/world/hammer_2.wav" id="7_clang"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_post"]
+height = 1.3
+radius = 0.15
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hurt"]
+height = 1.7
+radius = 0.4
+
+[node name="CageHook" type="StaticBody3D" unique_id=1530991201]
+script = ExtResource("1_hook")
+snap_sound = ExtResource("6_snap")
+clang_sound = ExtResource("7_clang")
+
+[node name="Post" type="CollisionShape3D" parent="." unique_id=1530991202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CylinderShape3D_post")
+
+[node name="Model" parent="." unique_id=1530991203 instance=ExtResource("2_model")]
+
+[node name="End" type="Marker3D" parent="." unique_id=1530991204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.3)
+
+[node name="HurtboxComponent" type="Area3D" parent="." unique_id=1530991205 node_paths=PackedStringArray("stats")]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_hurt")
+stats = NodePath("../StatsComponent")
+
+[node name="Shape" type="CollisionShape3D" parent="HurtboxComponent" unique_id=1530991206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.05)
+shape = SubResource("CylinderShape3D_hurt")
+
+[node name="StatsComponent" type="Node" parent="." unique_id=1530991207]
+script = ExtResource("4_stats")
+base_stats = ExtResource("5_base")
+
+[node name="Glow" type="OmniLight3D" parent="." unique_id=1530991208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.55)
+light_color = Color(0.45, 0.75, 1, 1)
+light_energy = 0.8
+omni_range = 2.6

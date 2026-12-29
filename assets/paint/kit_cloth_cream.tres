@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://wcnn87qmhey1"]
+
+[ext_resource type="Shader" uid="uid://pxspbc5tbedu" path="res://assets/paint/kit_two_sided.gdshader" id="1_yy4dx"]
+[ext_resource type="Texture2D" uid="uid://ket1rcsanqbc" path="res://assets/paint/kit_weave.png" id="2_yy4dx"]
+[ext_resource type="Texture2D" uid="uid://x81iqdifjnc8" path="res://assets/paint/kit_weave_normal.png" id="3_yy4dx"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_yy4dx"]
+
+[resource]
+resource_name = "kit_cloth_cream"
+render_priority = 0
+shader = ExtResource("1_yy4dx")
+shader_parameter/picture = ExtResource("2_yy4dx")
+shader_parameter/relief = ExtResource("3_yy4dx")
+shader_parameter/blots = ExtResource("4_yy4dx")
+shader_parameter/tint = Color(0.6706, 0.6078, 0.4863, 1)
+shader_parameter/size = 0.6
+shader_parameter/relief_depth = 0.6
+shader_parameter/worn_light = 1.35
+shader_parameter/foot = 0.0
+shader_parameter/roughness = 0.96
+shader_parameter/vary = 0.08
+shader_parameter/wear = 0.45
+shader_parameter/edge_width = 0.01

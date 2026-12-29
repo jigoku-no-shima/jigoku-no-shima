@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://r446n0pjir6n"]
+
+[ext_resource type="Texture2D" uid="uid://wyt5diarcut5" path="res://assets/npcs/tetsu_paint.png" id="1_4nll1"]
+
+[resource]
+resource_name = "cloth"
+albedo_texture = ExtResource("1_4nll1")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false

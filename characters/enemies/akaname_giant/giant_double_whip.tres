@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="GiantAttack" format=3 uid="uid://0rw2u81hmuib"]
+
+[ext_resource type="Script" uid="uid://cikyuwl0obb0" path="res://characters/enemies/akaname_giant/giant_attack.gd" id="1_0rw2u"]
+[ext_resource type="AudioStream" uid="uid://drm8x21jki00" path="res://assets/sfx/enemies/akaname_giant/whip.tres" id="2_cdij6"]
+
+[resource]
+script = ExtResource("1_0rw2u")
+uses_tongue = true
+anim = &"tongue_whip_double"
+duration = 2.5
+hit_start = 0.67
+hit_end = 0.8
+damage = 18.0
+turn_until = 0.45
+turn_rate = 200.0
+min_distance = 3.8
+max_distance = 8.6
+from_chase = true
+width = 0.9
+near_edge = 0.6
+length = 8.4
+hit_bottom = 0.2
+hit_height = 1.6
+phase = 2
+cooldown = 7.0
+warning = 0.85
+more_hits = Array[Vector2]([Vector2(1.27, 1.43)])
+angles = PackedFloat32Array(9, -9)
+strike_sound = ExtResource("2_cdij6")

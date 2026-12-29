@@ -187,6 +187,25 @@ func gather(index: int) -> bool:
 	changed.emit()
 	return true
 
+## Sends a stack from the grid to the hotbar row or back: tops up the same item, then takes the first empty slot. False if nothing moved
+func quick_move(index: int) -> bool:
+	if not _valid_index(index) or _slots[index].is_empty():
+		return false
+	var id: StringName = _slots[index]["id"]
+	var limit: int = Items.get_item(id).max_stack
+	var bar := CAPACITY - HOTBAR_SIZE
+	var others := range(bar) if index >= bar else range(bar, CAPACITY)
+	var moved := false
+	for i: int in others:
+		if _slots[i].get("id") == id and _slots[i]["count"] < limit:
+			moved = move(index, i) or moved
+			if _slots[index].is_empty():
+				return true
+	for i: int in others:
+		if _slots[i].is_empty():
+			return move(index, i)
+	return moved
+
 func _follow_equipped(from: int, to: int) -> void:
 	for id in _equipped_at:
 		if _equipped_at[id] == from:
@@ -231,11 +250,10 @@ func load_state(data: Dictionary) -> void:
 		else:
 			_slots[i] = {"id": item.id, "count": mini(amount, item.max_stack)}
 			if amount > item.max_stack:
-				over.append([item, amount - item.max_stack])
+				over.append([item, amount - item.max_stack, i])
 	for pair in over:
 		var lost: int = pair[1] - _fill(pair[0], pair[1])
-		if lost > 0:
-			push_error("Inventory.load_state: no room for %d %s over its stack limit, dropped" % [lost, pair[0].id])
+		_slots[pair[2]]["count"] += lost
 	var pocket = data.get("mission", {})
 	if not (pocket is Dictionary):
 		push_error("Inventory.load_state: mission is not a map")
@@ -309,7 +327,7 @@ func _saved_item(raw_id, raw_count, where: String) -> ItemData:
 	if not Items.exists(id):
 		push_error("Inventory.load_state: unknown item %s in %s, skipped" % [id, where])
 		return null
-	if int(raw_count) < 1:
+	if not (raw_count is int or raw_count is float) or int(raw_count) < 1:
 		push_error("Inventory.load_state: bad count for %s in %s, skipped" % [id, where])
 		return null
 	return Items.get_item(id)

@@ -28,13 +28,15 @@ void vertex() {
 	middle = NODE_POSITION_WORLD + vec3(cos(turn) * spread * a, rise * pow(life, 0.8), sin(turn) * spread * a);
 	middle.xz += wind * pow(life, 1.7);
 	float big = mix(12.0, 48.0, pow(life, 0.75)) * (0.75 + 0.5 * b) * smoothstep(0.0, 0.07, life);
-	float lump = noise(VERTEX.xz * 3.1 + seed) * 0.5 + noise(VERTEX.yx * 4.3 + seed + 7.0) * 0.4;
+	vec3 ball = normalize(VERTEX);
+	float lump = noise(ball.xz * 2.2 + seed) * 0.5 + noise(ball.yx * 2.9 + seed + 7.0) * 0.4;
 	place = middle + VERTEX * vec3(1.0, 0.82, 1.0) * big * (0.5 + lump * 0.95);
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(place, 1.0)).xyz;
+	NORMAL = ball;
 }
 
 void fragment() {
-	vec3 n = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)));
+	vec3 n = normalize(mix(normalize(cross(dFdy(VERTEX), dFdx(VERTEX))), NORMAL, 0.9));
 	NORMAL = n;
 	vec3 up = normalize((INV_VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	float torn = noise(place.xz * 0.11 + seed) * 0.5 + noise(place.yx * 0.16 + seed) * 0.5;

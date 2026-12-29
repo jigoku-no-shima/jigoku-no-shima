@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://i5ypi6s2emyv"]
+
+[ext_resource type="Shader" uid="uid://mgs5halt2fa3" path="res://characters/enemies/painted_skin.gdshader" id="1_51de6"]
+[ext_resource type="Texture2D" uid="uid://xhm80mqggwuc" path="res://characters/animals/frog_paint.png" id="2_a51e1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_51de6")
+shader_parameter/picture = ExtResource("2_a51e1")
+shader_parameter/bump = 1.6
+shader_parameter/wet_look = 0.9

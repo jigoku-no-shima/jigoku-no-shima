@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://7ylsu2mx4b8a" path="res://ui/hotbar/hotbar.gd" id="1_7xt0j"]
 [ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_dkkw0"]
+[ext_resource type="AudioStream" uid="uid://bshiimn21jk1" path="res://assets/sfx/ui/slot.wav" id="3_6erd2"]
 
 [node name="Hotbar" type="CanvasLayer" unique_id=1384451603]
 script = ExtResource("1_7xt0j")
@@ -27,3 +28,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 alignment = 1
+
+[node name="SlotSound" type="AudioStreamPlayer" parent="." unique_id=903318264]
+stream = ExtResource("3_6erd2")
+bus = &"SFX"

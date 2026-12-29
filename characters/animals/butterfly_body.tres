@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://tesgthi2ydbb"]
+
+[ext_resource type="Texture2D" uid="uid://kpr1287380j0" path="res://characters/animals/butterfly_paint.png" id="1_c760x"]
+
+[resource]
+cull_mode = 2
+albedo_texture = ExtResource("1_c760x")
+metallic_specular = 0.2
+roughness = 0.9
+texture_repeat = false

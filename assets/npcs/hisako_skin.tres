@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://xsd7l77yfrsl"]
+
+[ext_resource type="Texture2D" uid="uid://htiyg0ncnvx2" path="res://assets/npcs/hisako_paint.png" id="1_c04s6"]
+
+[resource]
+resource_name = "skin"
+albedo_texture = ExtResource("1_c04s6")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false
+metadata/lid_color = Color(0.850, 0.661, 0.537, 1)

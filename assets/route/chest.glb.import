@@ -35,11 +35,84 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"chest_band": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_brass.tres",
+"use_external/path": "uid://ikhnv2qdyh43"
+},
+"chest_band_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_brass.tres",
+"use_external/path": "uid://ikhnv2qdyh43"
+},
+"chest_bone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_bone.tres",
+"use_external/path": "uid://lxlyn66fatbu"
+},
+"chest_gold": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_brass.tres",
+"use_external/path": "uid://ikhnv2qdyh43"
+},
+"chest_gold_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_brass.tres",
+"use_external/path": "uid://ikhnv2qdyh43"
+},
+"chest_iron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_iron.tres",
+"use_external/path": "uid://b6rlrpbb0wrh"
+},
+"chest_lining": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_cloth_maroon.tres",
+"use_external/path": "uid://f5cdur6j0dso"
+},
+"chest_oni": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_red.tres",
+"use_external/path": "uid://l1mlkmvc7wsm"
+},
+"chest_oni_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_red_dark.tres",
+"use_external/path": "uid://nm03lgfpdv1p"
+},
+"chest_paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_paper.tres",
+"use_external/path": "uid://rlmg3prq70fv"
+},
+"chest_rope": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_rope.tres",
+"use_external/path": "uid://olclahyvevlm"
+},
+"chest_rope_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_rope.tres",
+"use_external/path": "uid://olclahyvevlm"
+},
+"chest_wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_wood.tres",
+"use_external/path": "uid://gdswee5wn2fs"
+},
+"chest_wood_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_box_timber.tres",
+"use_external/path": "uid://h5xcfl7x8wdh"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

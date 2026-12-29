@@ -21,14 +21,15 @@ extends ItemData
 @export var attack_stamina_cost: float = -1.0
 
 @export var hold_anim: StringName = &""
+@export var block_anim: StringName = &""
 @export var draw_time: float = 0.0
-@export var slash_roll: float = 0.0
 @export var swing_sound: AudioStream
+@export var swing_sound_peak: float = 0.0
 @export var hit_sound: AudioStream
+@export var combo: Array[AttackStep] = []
+@export var slash: SlashStyle
+@export var pair: bool = false
 
 @export_group("Grip")
 @export var grip_offset: Vector3 = Vector3.ZERO
 @export var grip_rotation: Vector3 = Vector3.ZERO
-
-@export var swing_offset: Vector3 = Vector3.ZERO
-@export var swing_rotation: Vector3 = Vector3.ZERO

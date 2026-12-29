@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cg477xse0yef"]
+
+[ext_resource type="PackedScene" uid="uid://bhx4uesj051i" path="res://assets/3dMesh/mugwort_tonic_item.glb" id="1_dg0oq"]
+[ext_resource type="Script" uid="uid://cvr18okti4wb" path="res://systems/items/models/bottle.gd" id="2_lg8cs"]
+
+[node name="MugwortTonic" type="Node3D" unique_id=1312003156]
+script = ExtResource("2_lg8cs")
+grip = 0.0355
+girth = 0.0440
+spout = 0.0884
+neck = 0.044
+
+[node name="mugwort_tonic_item" parent="." unique_id=316755187 instance=ExtResource("1_dg0oq")]
+transform = Transform3D(0.74, 0, 0, 0, 0.74, 0, 0, 0, 0.74, 0, 0, 0)

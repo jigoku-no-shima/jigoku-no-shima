@@ -20,11 +20,25 @@ const BAR_SIZE := Vector2(220, 1)
 ## How fast the line catches up with the real progress, per second
 const CATCH_UP := 4.0
 const FADE_TIME := 0.35
+const CREEP := 0.12
+const DRAW_EVERY_USEC := 33000
+const UNLIT_FRAMES := 2
+const FLAME_LONGEST := 0.05
+const FLAME_EASE := 0.15
 
 var _screen: Control
 var _fill: ColorRect
 var _target := 0.0
 var _shown := 0.0
+var _ceiling := 0.0
+var covered := false
+var _drawn := 0
+var _unlit_frames := 0
+var _moved := 0
+var _flame: ShaderMaterial
+var _flame_clock := 0.0
+var _flame_step := 1.0 / 60.0
+var _backdrop: TextureRect
 var _hover_check: InputEventMouseMotion # Let through _input, so the GUI moves hover onto this screen
 
 func _init() -> void:
@@ -43,6 +57,13 @@ func _ready() -> void:
 	_screen.mouse_filter = Control.MOUSE_FILTER_STOP
 	_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_screen)
+	_backdrop = TextureRect.new()
+	_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_backdrop.hide()
+	add_child(_backdrop)
+	move_child(_backdrop, 0)
 	var blur := ColorRect.new()
 	var blur_material := ShaderMaterial.new()
 	blur_material.shader = BLUR
@@ -66,7 +87,12 @@ func _ready() -> void:
 	title.theme_type_variation = &"MenuTitle"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
-	column.add_child(MENU_RULE.instantiate())
+	var rule := MENU_RULE.instantiate()
+	column.add_child(rule)
+	var ink := rule.get_node(^"Line/Ink") as CanvasItem
+	_flame = ink.material.duplicate()
+	_flame.set_shader_parameter(&"clock", _flame_clock)
+	ink.material = _flame
 	var track := ColorRect.new()
 	track.color = TRACK_COLOR
 	track.custom_minimum_size = BAR_SIZE
@@ -74,8 +100,10 @@ func _ready() -> void:
 	column.add_child(track)
 	_fill = ColorRect.new()
 	_fill.color = FILL_COLOR
-	_fill.size = Vector2(0, BAR_SIZE.y)
+	_fill.size = BAR_SIZE
 	track.add_child(_fill)
+	RenderingServer.frame_post_draw.connect(_on_drawn)
+	_screen.modulate.a = 0.0
 	_unlight_menu.call_deferred()
 
 ## The button just pressed keeps its highlight while it has focus or the mouse sits on it, and
@@ -89,13 +117,45 @@ func _unlight_menu() -> void:
 	viewport.push_input(_hover_check, true)
 	_hover_check = null
 
-## Share loaded so far, 0 to 1. The line eases toward it
-func set_progress(value: float) -> void:
+## Share loaded so far, 0 to 1. The line eases toward it, then creeps toward ceiling
+func set_progress(value: float, ceiling := 0.0) -> void:
 	_target = clampf(value, _target, 1.0)
+	_ceiling = ceiling
 
-func _process(delta: float) -> void:
-	_shown = move_toward(_shown, _target, CATCH_UP * delta)
-	_fill.size.x = BAR_SIZE.x * _shown
+func _process(_delta: float) -> void:
+	_move_line()
+
+func _on_drawn() -> void:
+	_drawn = Time.get_ticks_usec()
+	_unlit_frames += 1
+	if _unlit_frames == UNLIT_FRAMES:
+		cover()
+
+func _move_line() -> void:
+	var now := Time.get_ticks_usec()
+	var delta := (now - _moved) / 1e6 if _moved > 0 else 0.0
+	_moved = now
+	_shown = move_toward(_shown, _target, CATCH_UP * delta) if _shown < _target else lerpf(_shown, maxf(_ceiling, _shown), 1.0 - exp(-CREEP * delta))
+	_flame_step = lerpf(_flame_step, minf(delta, FLAME_LONGEST), FLAME_EASE)
+	_flame_clock += _flame_step
+	_flame.set_shader_parameter(&"clock", _flame_clock)
+	RenderingServer.canvas_item_set_transform(_fill.get_canvas_item(), Transform2D(0.0, Vector2(_shown, 1.0), 0.0, Vector2.ZERO))
+
+func draw_now() -> void:
+	var waited := Time.get_ticks_usec() - _drawn
+	if waited < DRAW_EVERY_USEC:
+		return
+	_move_line()
+	RenderingServer.force_draw(true, waited / 1e6)
+
+func cover() -> void:
+	if covered:
+		return
+	covered = true
+	if _unlit_frames >= UNLIT_FRAMES and DisplayServer.get_name() != "headless":
+		_backdrop.texture = ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+		_backdrop.show()
+	_screen.modulate.a = 1.0
 
 ## Keys and buttons go nowhere while loading
 func _input(event: InputEvent) -> void:
@@ -108,4 +168,5 @@ func close() -> void:
 	set_process_input(false)
 	var tween := create_tween()
 	tween.tween_property(_screen, ^"modulate:a", 0.0, FADE_TIME)
+	tween.parallel().tween_property(_backdrop, ^"modulate:a", 0.0, FADE_TIME)
 	tween.tween_callback(queue_free)

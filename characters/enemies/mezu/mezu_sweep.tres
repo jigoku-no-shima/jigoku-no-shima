@@ -9,7 +9,6 @@ duration = 1.67
 hit_start = 0.58
 hit_end = 0.67
 damage = 40.0
-unlock_health = 165.0
 turn_until = 0.08
 speed = 0.75
 unblockable = true

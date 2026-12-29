@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://wwrxfyks7xql"]
+
+[ext_resource type="PackedScene" uid="uid://re54crros48k" path="res://assets/cave/bone_pile.glb" id="1_7pid1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_x7cao"]
+radius = 0.135
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_frfhm"]
+radius = 0.13
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mmeea"]
+size = Vector3(0.38, 0.27, 0.42)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_28xaj"]
+radius = 0.045
+height = 0.3335
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bfi4c"]
+radius = 0.045
+height = 0.6239
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bnohv"]
+radius = 0.045
+height = 0.5598
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f6tbb"]
+radius = 0.045
+height = 0.3748
+
+[node name="BonePile" type="StaticBody3D" unique_id=155671527]
+
+[node name="Model" parent="." unique_id=1375950380 instance=ExtResource("1_7pid1")]
+
+[node name="bone_pile" parent="Model" index="0" unique_id=2060901111]
+cast_shadow = 0
+
+[node name="Skull1" type="CollisionShape3D" parent="." unique_id=1132138117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.13, 0.07)
+shape = SubResource("SphereShape3D_x7cao")
+
+[node name="Skull2" type="CollisionShape3D" parent="." unique_id=1951547572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.09, -0.22)
+shape = SubResource("SphereShape3D_frfhm")
+
+[node name="Ribs" type="CollisionShape3D" parent="." unique_id=1331931353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.14, -0.15)
+shape = SubResource("BoxShape3D_mmeea")
+
+[node name="Bone1" type="CollisionShape3D" parent="." unique_id=987802202]
+transform = Transform3D(-0.4161493, 0.8996402, -0.1321637, -0.0554866, 0.119952, 0.9912279, 0.9076018, 0.4198321, 0, -0.55, 0.05, 0.09)
+shape = SubResource("CapsuleShape3D_28xaj")
+
+[node name="Bone2" type="CollisionShape3D" parent="." unique_id=1775957043]
+transform = Transform3D(-0.2723112, 0.9616323, -0.0333148, -0.009077, 0.0320544, 0.9994449, 0.9621664, 0.2724625, 0, -0.2, 0.04, 0.335)
+shape = SubResource("CapsuleShape3D_bfi4c")
+
+[node name="Bone3" type="CollisionShape3D" parent="." unique_id=887045412]
+transform = Transform3D(-0.6607378, 0.7502393, -0.0238028, -0.0157319, 0.0178628, 0.9997167, 0.7504519, 0.6609251, 0, 0.41, 0.045, -0.065)
+shape = SubResource("CapsuleShape3D_bnohv")
+
+[node name="Bone4" type="CollisionShape3D" parent="." unique_id=1829253455]
+transform = Transform3D(0.1600712, 0.9871055, 0, 0, 0, 1, 0.9871055, -0.1600712, 0, 0.535, 0.03, -0.33)
+shape = SubResource("CapsuleShape3D_f6tbb")
+
+[editable path="Model"]

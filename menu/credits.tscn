@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://s71gbsp50rmx" path="res://menu/credits.gd" id="1_ctcv6"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_048v1"]
+[ext_resource type="PackedScene" path="res://menu/ink_page.tscn" id="3_p4get"]
 
 [node name="Credits" type="Control" unique_id=1999821440]
 layout_mode = 3
@@ -11,6 +12,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ctcv6")
+
+[node name="Page" parent="." instance=ExtResource("3_p4get")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -396.0
+offset_top = 114.0
+offset_right = 396.0
+offset_bottom = 576.0
+grow_horizontal = 2
 
 [node name="Column" type="VBoxContainer" parent="." unique_id=567110526]
 layout_mode = 1

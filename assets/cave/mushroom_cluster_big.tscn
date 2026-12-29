@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://qbo6u6bysfdv"]
+
+[ext_resource type="PackedScene" uid="uid://b5ting2t3geru" path="res://assets/cave/mushroom_cluster.tscn" id="1_boksq"]
+[ext_resource type="Material" uid="uid://b8wd5r1jcu7ks" path="res://assets/cave/cave_mushroom.tres" id="2_h8ncx"]
+
+[node name="MushroomClusterBig" unique_id=1635849903 instance=ExtResource("1_boksq")]
+
+[node name="mushroom_cluster" parent="Model" index="0"]
+surface_material_override/0 = ExtResource("2_h8ncx")
+
+[editable path="Model"]

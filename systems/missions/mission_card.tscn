@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://c4mcard8inkp3"]
+
+[ext_resource type="Script" path="res://systems/missions/mission_card.gd" id="1_card"]
+[ext_resource type="Script" path="res://systems/missions/mission_picture.gd" id="2_pict"]
+[ext_resource type="Shader" path="res://systems/missions/mission_picture.gdshader" id="3_pshd"]
+[ext_resource type="Shader" path="res://ui/travel/painting.gdshader" id="4_pnt"]
+[ext_resource type="Shader" path="res://menu/ink_stroke.gdshader" id="5_ink"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_card"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_edge"]
+resource_local_to_scene = true
+shader = ExtResource("3_pshd")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_land"]
+resource_local_to_scene = true
+shader = ExtResource("4_pnt")
+shader_parameter/dim = 0.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lit"]
+shader = ExtResource("5_ink")
+
+[node name="MissionCard" type="Button"]
+custom_minimum_size = Vector2(288, 150)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_card")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_card")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_card")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_card")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_card")
+script = ExtResource("1_card")
+
+[node name="Picture" type="Control" parent="."]
+clip_children = 1
+material = SubResource("ShaderMaterial_edge")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -66.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_pict")
+
+[node name="Painting" type="Control" parent="Picture"]
+material = SubResource("ShaderMaterial_land")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Words" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -66.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="Words"]
+layout_mode = 2
+theme_type_variation = &"MenuItemName"
+theme_override_font_sizes/font_size = 18
+text_overrun_behavior = 3
+
+[node name="Ink" type="Control" parent="Words/Name"]
+visible = false
+material = SubResource("ShaderMaterial_lit")
+show_behind_parent = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Step" type="Label" parent="Words"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"MenuNote"
+theme_override_constants/line_spacing = 0
+autowrap_mode = 3
+text_overrun_behavior = 3

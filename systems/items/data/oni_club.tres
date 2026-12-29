@@ -1,30 +1,75 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bk5hekwdj63it"]
 
-[ext_resource type="PackedScene" uid="uid://cerov4fw81vjr" path="res://systems/items/models/oni_club.tscn" id="1_xw8vc"]
-[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_t24su"]
-[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_5gbbf"]
-[ext_resource type="Texture2D" uid="uid://c8uqp0crhfct0" path="res://assets/icons/oni_club.png" id="4_3lsvb"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_s4eta"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_2s5tj"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_k56vj"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_2deor"]
+[ext_resource type="PackedScene" uid="uid://cerov4fw81vjr" path="res://systems/items/models/oni_club.tscn" id="5_febv2"]
+[ext_resource type="Texture2D" uid="uid://c8uqp0crhfct0" path="res://assets/icons/oni_club.png" id="6_e06dh"]
+[ext_resource type="AudioStream" uid="uid://rphf1xaymc8h" path="res://assets/sfx/combat/oni_club_swing.wav" id="7_0ia2f"]
+[ext_resource type="AudioStream" uid="uid://7l63nosmuqqf" path="res://assets/sfx/combat/oni_club_hit.wav" id="8_u66wx"]
+[ext_resource type="AudioStream" uid="uid://c8wnexdbf5e7" path="res://assets/sfx/player/block_wood.tres" id="r2_wood"]
 
-[sub_resource type="Resource" id="Resource_ti40o"]
-script = ExtResource("2_t24su")
-value = 30.0
+[sub_resource type="Resource" id="Resource_hohis"]
+script = ExtResource("4_2deor")
+value = 49.0
 metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
+[sub_resource type="Resource" id="Resource_3jll1"]
+script = ExtResource("2_2s5tj")
+anim = &"club_1"
+duration = 0.6411
+hit_start = 0.268
+hit_end = 0.384
+chain_at = 0.4911
+
+[sub_resource type="Resource" id="Resource_kencg"]
+script = ExtResource("2_2s5tj")
+anim = &"club_2"
+duration = 0.6768
+hit_start = 0.321
+hit_end = 0.42
+chain_at = 0.5268
+contact = 0.8
+slam = true
+weight = 1.35
+
+[sub_resource type="Resource" id="Resource_yerdh"]
+script = ExtResource("3_k56vj")
+glow = 1.5
+reach = 1.15
+width = 0.55
+core_color = Color(1, 0.97, 0.88, 0.95)
+body_color = Color(1, 0.4, 0.14, 0.72)
+fill = 1
+torn = 0.42
+linger = 0.24
+spark_color = Color(1, 0.62, 0.28, 1)
+sparks = 12
+dust = 7
+flash_size = 1.45
+hit_stop = 0.07
+kick = 1.9
+
 [resource]
-script = ExtResource("3_5gbbf")
+script = ExtResource("1_s4eta")
 slot = &"both_hands"
-modifiers = Array[ExtResource("2_t24su")]([SubResource("Resource_ti40o")])
-attack_anim = &"dual_attack_over_head_swing"
-attack_duration = 0.46
-attack_hit_start = 0.27
-attack_hit_end = 0.4
-attack_stamina_cost = 12.0
-hold_anim = &"dual_hand"
+modifiers = Array[ExtResource("4_2deor")]([SubResource("Resource_hohis")])
+attack_stamina_cost = 19.5
+hold_anim = &"hold_club"
+block_sound = ExtResource("r2_wood")
+block_anim = &"block_club"
+swing_sound = ExtResource("7_0ia2f")
+swing_sound_peak = 0.09
+hit_sound = ExtResource("8_u66wx")
+combo = Array[ExtResource("2_2s5tj")]([SubResource("Resource_3jll1"), SubResource("Resource_kencg")])
+slash = SubResource("Resource_yerdh")
 id = &"oni_club"
 display_name = "Oni Club"
 description = "A spiked iron club. Oni fight with these."
 category = 1
+sell_price = 80
 max_stack = 1
-icon = ExtResource("4_3lsvb")
-model = ExtResource("1_xw8vc")
+icon = ExtResource("6_e06dh")
+model = ExtResource("5_febv2")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

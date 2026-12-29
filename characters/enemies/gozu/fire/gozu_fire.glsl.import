@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b6go0ufire0q1"
+path="res://.godot/imported/gozu_fire.glsl-3cc80d50f8f3a54891ca0ac640ff3681.res"
+
+[deps]
+
+source_file="res://characters/enemies/gozu/fire/gozu_fire.glsl"
+dest_files=["res://.godot/imported/gozu_fire.glsl-3cc80d50f8f3a54891ca0ac640ff3681.res"]
+
+[params]
+

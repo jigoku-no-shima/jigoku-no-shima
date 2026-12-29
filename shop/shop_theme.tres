@@ -1,78 +1,32 @@
 [gd_resource type="Theme" format=3 uid="uid://dphrpuutu1ppj"]
 
 [ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="2_qrvxe"]
+[ext_resource type="FontFile" uid="uid://c6smksnugaqc6" path="res://menu/fonts/ReggaeOne-Regular.ttf" id="4_r3gga"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubcfx"]
 draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
 border_color = Color(1, 1, 1, 0.08)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yvugk"]
 bg_color = Color(1, 1, 1, 0.08)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+draw_center = false
 border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tjiv8"]
 bg_color = Color(1, 1, 1, 0.04)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+draw_center = false
 border_color = Color(1, 1, 1, 0.45)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pxsqp"]
 draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
 border_color = Color(1, 1, 1, 0.16)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q4vte"]
 bg_color = Color(1, 1, 1, 0.08)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+draw_center = false
 border_color = Color(1, 1, 1, 0.7)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7hwb"]
-bg_color = Color(0.047, 0.047, 0.059, 0.5)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 0.16)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m7hwb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dkiuf"]
 content_margin_left = 2.0
@@ -90,7 +44,7 @@ bg_color = Color(1, 1, 1, 0.06)
 ScrollContainer/constants/scrollbar_h_separation = 10
 ShopBalance/base_type = &"Label"
 ShopBalance/font_sizes/font_size = 22
-ShopBalance/fonts/font = ExtResource("2_qrvxe")
+ShopBalance/fonts/font = ExtResource("4_r3gga")
 ShopChange/base_type = &"Label"
 ShopChange/colors/font_color = Color(0.898, 0.376, 0.29, 1)
 ShopChange/fonts/font = ExtResource("2_qrvxe")
@@ -111,7 +65,7 @@ ShopRowChosen/styles/hover_pressed = SubResource("StyleBoxFlat_q4vte")
 ShopRowChosen/styles/normal = SubResource("StyleBoxFlat_q4vte")
 ShopRowChosen/styles/pressed = SubResource("StyleBoxFlat_q4vte")
 ShopStage/base_type = &"PanelContainer"
-ShopStage/styles/panel = SubResource("StyleBoxFlat_m7hwb")
+ShopStage/styles/panel = SubResource("StyleBoxEmpty_m7hwb")
 VScrollBar/styles/grabber = SubResource("StyleBoxFlat_dkiuf")
 VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_orga2")
 VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_orga2")

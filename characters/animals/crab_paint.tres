@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://sh6ft3e0o22j"]
+
+[ext_resource type="Shader" uid="uid://mgs5halt2fa3" path="res://characters/enemies/painted_skin.gdshader" id="1_7ba18"]
+[ext_resource type="Texture2D" uid="uid://nnn8jwgm6u0b" path="res://characters/animals/crab_paint.png" id="2_ea25a"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7ba18")
+shader_parameter/picture = ExtResource("2_ea25a")
+shader_parameter/bump = 1.6
+shader_parameter/wet_look = 0.8

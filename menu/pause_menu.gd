@@ -2,6 +2,7 @@
 extends CanvasLayer
 
 const TITLE_SCENE := "res://intro/intro.tscn"
+const PATIENCE_MSEC := 200
 
 @onready var _main: Control = $Screen/Main
 @onready var _save: Button = $Screen/Main/Buttons/Save
@@ -14,6 +15,8 @@ var _debugger := EngineDebugger.is_active()
 # Last frame where click only brings window back. -1 if none
 var _ignore_clicks_until := -1
 var _open_tween: Tween
+var _leaving := false
+var _away := false
 
 func _ready() -> void:
 	$Screen/Main/Buttons/Resume.pressed.connect(close)
@@ -35,13 +38,22 @@ func _notification(what: int) -> void:
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			if Save.active_slot != 0:
 				Save.save_game()
+			_put_window_away()
 		NOTIFICATION_APPLICATION_FOCUS_OUT:
 			_on_focus_lost()
 		NOTIFICATION_APPLICATION_FOCUS_IN:
 			# Click that brought window back lands this frame or next
 			_ignore_clicks_until = Engine.get_process_frames() + 1
+			_away = false
+
+func _process(_delta: float) -> void:
+	if _away:
+		open()
 
 func _input(event: InputEvent) -> void:
+	if _leaving:
+		get_viewport().set_input_as_handled()
+		return
 	if not visible:
 		# Bag or mission screen paused the tree? Leave Escape to them
 		if event.is_action_pressed("pause") and not get_tree().paused:
@@ -81,6 +93,7 @@ func open() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	visible = true
+	_away = false
 	_open_tween = MenuFocus.play_open(_open_tween, $Screen, _main)
 
 func close() -> void:
@@ -93,9 +106,10 @@ func close() -> void:
 	Input.set_mouse_mode(_mouse_mode_before)
 	get_tree().paused = false
 
-## Pause once focus message is handled
+## Pause once focus message is handled. Film or talk running? Pause after it
 func _on_focus_lost() -> void:
 	if not _debugger:
+		_away = not visible
 		open.call_deferred()
 
 func _back() -> void:
@@ -125,9 +139,12 @@ func _on_settings_pressed() -> void:
 	_settings.open()
 
 func _on_quit_to_title_pressed() -> void:
-	if not _save_before_quit():
+	if _leaving or not _save_before_quit():
 		return
 	var tree := get_tree()
+	await _finish_shaders()
+	if not is_inside_tree():
+		return
 	var err := tree.change_scene_to_file(TITLE_SCENE)
 	if err != OK:
 		push_error("PauseMenu: cannot open %s (%s)" % [TITLE_SCENE, error_string(err)])
@@ -139,7 +156,25 @@ func _on_quit_to_title_pressed() -> void:
 
 func _on_quit_game_pressed() -> void:
 	if _save_before_quit():
+		_put_window_away()
 		get_tree().quit()
+
+func _finish_shaders() -> void:
+	_leaving = true
+	get_viewport().gui_disable_input = true
+	var last := WorkerThreadPool.add_task(func() -> void: pass)
+	var since := Time.get_ticks_msec()
+	while not WorkerThreadPool.is_task_completed(last):
+		if Time.get_ticks_msec() - since > PATIENCE_MSEC and not _status.is_busy():
+			_status.show_saving()
+		await get_tree().process_frame
+	WorkerThreadPool.wait_for_task_completion(last)
+	get_viewport().gui_disable_input = false
+	_leaving = false
+
+func _put_window_away() -> void:
+	AudioServer.set_bus_mute(0, true)
+	get_window().mode = Window.MODE_MINIMIZED
 
 ## Save active slot. True if saved or no slot open
 func _save_before_quit() -> bool:

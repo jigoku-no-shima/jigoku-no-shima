@@ -1,23 +1,77 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://eg5q6srtmty0"]
 
-[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="1_mod"]
-[ext_resource type="PackedScene" uid="uid://20gnfokgmagi" path="res://systems/items/models/destiny_sword.tscn" id="2_model"]
-[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_equip"]
-[ext_resource type="Texture2D" uid="uid://cbw0olso1g3xg" path="res://assets/icons/destiny_sword.png" id="4_icon"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_i1gk2"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_xjd1s"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_j4k84"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_6u5rs"]
+[ext_resource type="PackedScene" uid="uid://20gnfokgmagi" path="res://systems/items/models/destiny_sword.tscn" id="5_50jhy"]
+[ext_resource type="Texture2D" uid="uid://cbw0olso1g3xg" path="res://assets/icons/destiny_sword.png" id="6_l6vlf"]
+[ext_resource type="AudioStream" uid="uid://bcvi6h2nlg7gi" path="res://assets/sfx/combat/destiny_sword_swing.wav" id="7_wrw1w"]
+[ext_resource type="AudioStream" uid="uid://qwwq782fr3o7" path="res://assets/sfx/combat/destiny_sword_hit.wav" id="8_l3xv8"]
 
-[sub_resource type="Resource" id="Resource_attack"]
-script = ExtResource("1_mod")
-value = 22.0
+[sub_resource type="Resource" id="Resource_6r77x"]
+script = ExtResource("4_6u5rs")
+value = 32.0
 metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
+[sub_resource type="Resource" id="Resource_ewctx"]
+script = ExtResource("2_xjd1s")
+anim = &"destiny_1"
+duration = 0.4864
+hit_start = 0.15
+hit_end = 0.264
+chain_at = 0.3364
+
+[sub_resource type="Resource" id="Resource_r6qsv"]
+script = ExtResource("2_xjd1s")
+anim = &"destiny_2"
+duration = 0.5974
+hit_start = 0.237
+hit_end = 0.351
+chain_at = 0.4474
+weight = 1.1
+
+[sub_resource type="Resource" id="Resource_la5qu"]
+script = ExtResource("2_xjd1s")
+anim = &"destiny_3"
+duration = 0.6759
+hit_start = 0.302
+hit_end = 0.397
+chain_at = 0.5259
+contact = 0.8
+weight = 1.7
+
+[sub_resource type="Resource" id="Resource_r4s7w"]
+script = ExtResource("3_j4k84")
+reach = 1.25
+width = 0.5
+core_color = Color(0.85, 1, 1, 1)
+body_color = Color(0.12, 0.62, 1, 0.75)
+fill = 1
+torn = 0.45
+linger = 0.28
+glow = 2.2
+spark_color = Color(0.35, 0.85, 1, 1)
+sparks = 20
+flash_size = 1.38
+hit_stop = 0.05
+kick = 1
+
 [resource]
-script = ExtResource("3_equip")
-modifiers = Array[ExtResource("1_mod")]([SubResource("Resource_attack")])
+script = ExtResource("1_i1gk2")
+modifiers = Array[ExtResource("4_6u5rs")]([SubResource("Resource_6r77x")])
+attack_stamina_cost = 13.5
+swing_sound = ExtResource("7_wrw1w")
+swing_sound_peak = 0.104
+hit_sound = ExtResource("8_l3xv8")
+combo = Array[ExtResource("2_xjd1s")]([SubResource("Resource_ewctx"), SubResource("Resource_r6qsv"), SubResource("Resource_la5qu")])
+slash = SubResource("Resource_r4s7w")
 id = &"destiny_sword"
 display_name = "Destiny Sword"
 description = "A blade that seems to know where it's going before you do."
 category = 1
+sell_price = 60
 max_stack = 1
-icon = ExtResource("4_icon")
-model = ExtResource("2_model")
+icon = ExtResource("6_l6vlf")
+model = ExtResource("5_50jhy")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

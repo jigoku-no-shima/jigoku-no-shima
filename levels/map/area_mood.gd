@@ -1,5 +1,7 @@
 extends Area3D
 
+const WAYS := 16
+
 @export var sky_top := Color(0.45, 0.07, 0.05)
 @export var sky_horizon := Color(0.8, 0.28, 0.14)
 @export var fog_color := Color(0.65, 0.18, 0.1)
@@ -18,10 +20,7 @@ var _player: Node3D
 var _world_environment: WorldEnvironment
 var _original: Environment
 var _copy: Environment
-var _sky: ProceduralSkyMaterial
-var _base_top: Color
-var _base_horizon: Color
-var _base_ground: Color
+var _sky: ShaderMaterial
 var _weight := 0.0
 var _written := -1.0
 
@@ -46,6 +45,7 @@ func _process(delta: float) -> void:
 		return
 	if _world_environment.environment != _copy:
 		if _world_environment.environment != _original:
+			_weight = 0.0
 			return
 		_world_environment.environment = _copy
 	_copy.background_energy_multiplier = _original.background_energy_multiplier
@@ -56,9 +56,7 @@ func _process(delta: float) -> void:
 	if eased == _written:
 		return
 	_written = eased
-	_sky.sky_top_color = _base_top.lerp(sky_top, eased)
-	_sky.sky_horizon_color = _base_horizon.lerp(sky_horizon, eased)
-	_sky.ground_horizon_color = _base_ground.lerp(sky_horizon, eased)
+	_tint_sky(eased)
 	_copy.fog_density = fog_density * eased
 	_copy.fog_sky_affect = fog_on_sky * eased
 
@@ -75,15 +73,35 @@ func _target_weight() -> float:
 
 
 func _depth_inside() -> float:
-	var deepest := 0.0
+	var boxes: Array[Rect2] = []
 	for child in get_children():
 		var shape := child as CollisionShape3D
 		if shape == null or not shape.shape is BoxShape3D:
 			continue
-		var local := shape.global_transform.affine_inverse() * _player.global_position
-		var half: Vector3 = (shape.shape as BoxShape3D).size / 2.0
-		deepest = maxf(deepest, minf(half.x - absf(local.x), half.z - absf(local.z)))
-	return deepest
+		var size: Vector3 = (shape.shape as BoxShape3D).size
+		var corner := shape.global_position - size / 2.0
+		boxes.append(Rect2(corner.x, corner.z, size.x, size.z))
+	var from := Vector2(_player.global_position.x, _player.global_position.z)
+	var depth := INF
+	for i in WAYS:
+		depth = minf(depth, _way_out(boxes, from, Vector2.from_angle(TAU * i / WAYS)))
+	return depth
+
+
+func _way_out(boxes: Array[Rect2], from: Vector2, way: Vector2) -> float:
+	var out := 0.0
+	var more := true
+	while more:
+		more = false
+		for box in boxes:
+			var at := from + way * (out + 0.01)
+			if not box.has_point(at):
+				continue
+			var across := ((box.end.x if way.x > 0.0 else box.position.x) - from.x) / way.x if absf(way.x) > 0.001 else INF
+			var along := ((box.end.y if way.y > 0.0 else box.position.y) - from.y) / way.y if absf(way.y) > 0.001 else INF
+			out = maxf(minf(across, along), out + 0.01)
+			more = true
+	return out
 
 
 func _set_air(weight: float) -> void:
@@ -103,6 +121,13 @@ func _on_body_exited(body: Node3D) -> void:
 		_inside = false
 
 
+func _tint_sky(amount: float) -> void:
+	var top := sky_top.srgb_to_linear()
+	var low := sky_horizon.srgb_to_linear()
+	_sky.set_shader_parameter(&"mood_top", Vector4(top.r, top.g, top.b, amount))
+	_sky.set_shader_parameter(&"mood_low", Vector4(low.r, low.g, low.b, amount))
+
+
 func _swap_in() -> bool:
 	var scene := get_tree().current_scene
 	if scene == null:
@@ -113,15 +138,10 @@ func _swap_in() -> bool:
 	_world_environment = found[0]
 	var source = _world_environment.get_parent().get("environment")
 	_original = source if source is Environment else _world_environment.environment
-	if _original == null or _original.sky == null or not _original.sky.sky_material is ProceduralSkyMaterial:
+	if _original == null or _original.sky == null or not _original.sky.sky_material is ShaderMaterial:
 		return false
 	_copy = _original.duplicate()
-	_copy.sky = _original.sky.duplicate()
-	_sky = _original.sky.sky_material.duplicate()
-	_copy.sky.sky_material = _sky
-	_base_top = _sky.sky_top_color
-	_base_horizon = _sky.sky_horizon_color
-	_base_ground = _sky.ground_horizon_color
+	_sky = _original.sky.sky_material
 	_copy.fog_enabled = true
 	_copy.fog_light_color = fog_color
 	_copy.fog_density = 0.0
@@ -135,5 +155,6 @@ func _swap_out() -> void:
 		return
 	if _world_environment != null and _world_environment.environment == _copy:
 		_world_environment.environment = _original
+	_tint_sky(0.0)
 	_copy = null
 	_sky = null

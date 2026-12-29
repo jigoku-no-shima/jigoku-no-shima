@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cq1723dj8750"]
+
+[ext_resource type="Shader" path="res://assets/village/lamp.gdshader" id="1_j15b0"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_f8yow"]
+
+[resource]
+resource_name = "lantern_wood"
+render_priority = 0
+shader = ExtResource("1_j15b0")
+shader_parameter/albedo = Color(0.45, 0.32, 0.22, 1)
+shader_parameter/glow = Color(0, 0, 0, 1)
+shader_parameter/strength = 0.0
+shader_parameter/lit = 0.0
+shader_parameter/swing = 0.34
+shader_parameter/paper = ExtResource("2_f8yow")
+shader_parameter/paper_depth = 0.8

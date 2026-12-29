@@ -1,9 +1,11 @@
 extends StaticBody3D
 
+const Spot := preload("res://systems/audio/spot_sound.gd")
 const Release := preload("res://assets/cave/spirit_release.gd")
-const MISSION := &"caged_spirits"
 const GROUP := &"mission_spot"
 
+@export var mission: StringName = &"caged_spirits"
+@export var spot_id: StringName = &"caged_spirit"
 @export var spirit: StaticBody3D
 @export var door_sound: AudioStream
 @export var interact_prompt: String = "Press {key} to free the spirit"
@@ -15,7 +17,9 @@ const GROUP := &"mission_spot"
 
 @onready var _audio: AudioStreamPlayer3D = $Audio
 
-var spot_id: StringName = &"caged_spirit"
+const FREE_LOCK := 0.95
+const STAND_OFF := 0.45
+
 var is_open := false
 var _opening := false
 
@@ -23,7 +27,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 
 func is_interactable() -> bool:
-	var step := Missions.current_step(MISSION)
+	var step := Missions.current_step(mission)
 	return step != null and step.target == spot_id and not is_open and not _opening
 
 func start_dialogue(player: Player) -> void:
@@ -39,6 +43,9 @@ func start_dialogue(player: Player) -> void:
 	release.broke.connect(_throw_open)
 	release.freed.connect(_on_spirit_gone)
 	add_child(release)
+	var at := to_global(lock_spot)
+	var act := HandAct.quick(player, &"free", at, FREE_LOCK)
+	act.approach(at + ((player.global_position - at) * Vector3(1.0, 0.0, 1.0)).normalized() * STAND_OFF)
 
 func open_now() -> void:
 	is_open = true
@@ -58,6 +65,8 @@ func _throw_open() -> void:
 	if door_sound != null:
 		_audio.stream = door_sound
 		_audio.play()
+	if doors.is_empty():
+		return
 	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	for path in doors:
 		tween.tween_property(get_node(path), ^"rotation_degrees", doors[path], open_seconds)

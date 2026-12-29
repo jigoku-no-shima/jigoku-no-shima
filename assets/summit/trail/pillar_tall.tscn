@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ufcg6mr6q2qy"]
+
+[ext_resource type="PackedScene" uid="uid://hyj2lsdbxe1v" path="res://assets/summit/trail/pillar_tall.glb" id="1_2j7hl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jupm"]
+size = Vector3(1.75, 0.66, 1.75)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_x06vt"]
+height = 6.1
+radius = 0.56
+
+[node name="PillarTall" type="StaticBody3D" unique_id=1270722509]
+
+[node name="Model" parent="." unique_id=869820404 instance=ExtResource("1_2j7hl")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1742241165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_7jupm")
+
+[node name="Shaft" type="CollisionShape3D" parent="." unique_id=455965749]
+transform = Transform3D(0.999263, -0.038379, 0.000804, 0.038388, 0.999044, -0.020927, 0, 0.020942, 0.999781, -0.128571, 3.226797, 0.070157)
+shape = SubResource("CylinderShape3D_x06vt")

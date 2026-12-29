@@ -41,7 +41,10 @@ size = Vector3(1.58, 0.06, 0.26)
 [sub_resource type="BoxShape3D" id="BoxShape3D_oal2t"]
 size = Vector3(1.5, 0.06, 0.26)
 
-[node name="FishingBoat" type="StaticBody3D" unique_id=1568215356]
+[sub_resource type="BoxShape3D" id="BoxShape3D_11yfn"]
+size = Vector3(0.741, 0.114, 0.1129)
+
+[node name="FishingBoat" type="StaticBody3D" unique_id=1568215356 groups=["wood_floor"]]
 
 [node name="Model" parent="." unique_id=1285940997 instance=ExtResource("1_p6yse")]
 
@@ -96,3 +99,7 @@ shape = SubResource("BoxShape3D_wx7ii")
 [node name="Seat2" type="CollisionShape3D" parent="." unique_id=288759617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, -0.94)
 shape = SubResource("BoxShape3D_oal2t")
+
+[node name="Bow3" type="CollisionShape3D" parent="." unique_id=555806977]
+transform = Transform3D(0, 1, 0, 0.80969664, 0, -0.58684866, -0.58684866, 0, -0.80969664, 0, 1.3237873, -3.07293)
+shape = SubResource("BoxShape3D_11yfn")

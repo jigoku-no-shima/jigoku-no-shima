@@ -39,7 +39,20 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"mezu": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/pass/mezu_skin.tres",
+"use_external/path": "uid://fwcn2rbkgoej"
+},
+"mezu_spear": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/pass/mezu_spear.tres",
+"use_external/path": "uid://pjbewvgq0rs8"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

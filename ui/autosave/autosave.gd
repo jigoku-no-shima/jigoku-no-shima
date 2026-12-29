@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 
 ## Check player is on floor, so load never starts mid-air. False if no player
 func _on_ground() -> bool:
-	return _player != null and _player.is_on_floor()
+	return _player != null and _player.is_on_floor() and not _player.is_talking
 
 ## Show Saving, let it draw, then save in background
 func _autosave() -> void:

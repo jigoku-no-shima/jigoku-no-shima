@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://fqevtavetwt5"]
+
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_qw8b4"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_pdkhx"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_5pygp"]
+[ext_resource type="AudioStream" uid="uid://dk8se5ghrblq2" path="res://assets/sfx/combat/fists_swing.wav" id="4_mnlmy"]
+[ext_resource type="AudioStream" uid="uid://doiooakc54f8j" path="res://assets/sfx/combat/fists_hit.wav" id="5_tbx1k"]
+
+[sub_resource type="Resource" id="Resource_an1rl"]
+script = ExtResource("2_pdkhx")
+anim = &"fist_1"
+duration = 0.38
+hit_start = 0.08
+hit_end = 0.15
+chain_at = 0.23
+hand = "left"
+thrust = true
+weight = 0.8
+
+[sub_resource type="Resource" id="Resource_ykei3"]
+script = ExtResource("2_pdkhx")
+anim = &"fist_2"
+duration = 0.4
+hit_start = 0.09
+hit_end = 0.17
+chain_at = 0.25
+thrust = true
+
+[sub_resource type="Resource" id="Resource_iiaan"]
+script = ExtResource("2_pdkhx")
+anim = &"fist_3"
+duration = 0.5368
+hit_start = 0.17
+hit_end = 0.274
+chain_at = 0.3868
+weight = 1.7
+
+[sub_resource type="Resource" id="Resource_nkksu"]
+script = ExtResource("3_5pygp")
+glow = 1.4
+reach = 1
+width = 0.3
+ring = 0.7
+core_color = Color(1, 1, 1, 0.9)
+body_color = Color(0.95, 0.92, 0.84, 0.55)
+torn = 0.5
+linger = 0.14
+spark_color = Color(1, 0.93, 0.78, 1)
+sparks = 4
+dust = 3
+flash_size = 0.8
+hit_stop = 0.035
+kick = 0.5
+
+[resource]
+script = ExtResource("1_qw8b4")
+swing_sound = ExtResource("4_mnlmy")
+swing_sound_peak = 0.054
+hit_sound = ExtResource("5_tbx1k")
+block_anim = &"moves/guard_fists"
+combo = Array[ExtResource("2_pdkhx")]([SubResource("Resource_an1rl"), SubResource("Resource_ykei3"), SubResource("Resource_iiaan")])
+slash = SubResource("Resource_nkksu")
+id = &"fists"
+display_name = "Fists"
+category = 1
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

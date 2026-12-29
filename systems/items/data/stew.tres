@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_f4d0a")
 heal = 80.0
+stamina = 60.0
 id = &"stew"
 display_name = "Stew"
 description = "A hot bowl of stew."

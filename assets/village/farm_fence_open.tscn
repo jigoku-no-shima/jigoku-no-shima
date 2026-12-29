@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://enexsucdp2mi"]
+
+[ext_resource type="PackedScene" uid="uid://hbummo50na88" path="res://assets/village/farm_fence_open.glb" id="1_aeg8j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qgevp"]
+size = Vector3(2.64, 0.8, 0.14)
+
+[node name="FarmFenceOpen" type="StaticBody3D" unique_id=671792845]
+
+[node name="Model" parent="." unique_id=862397912 instance=ExtResource("1_aeg8j")]
+
+[node name="Box" type="CollisionShape3D" parent="." unique_id=1463145496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_qgevp")

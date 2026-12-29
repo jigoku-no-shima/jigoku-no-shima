@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://f83pv2ealdcp"]
+
+[ext_resource type="Texture2D" uid="uid://fyo4i3bk5pk0" path="res://assets/npcs/fisherman_paint.png" id="1_r0kam"]
+
+[resource]
+resource_name = "eyes"
+albedo_texture = ExtResource("1_r0kam")
+metallic_specular = 0.5
+roughness = 0.9
+texture_repeat = false

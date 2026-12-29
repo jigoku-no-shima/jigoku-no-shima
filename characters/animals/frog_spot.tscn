@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cdvbyxrtugjr"]
+
+[ext_resource type="Script" uid="uid://c0fm0y8yf100" path="res://characters/animals/frog_spot.gd" id="1_bts5p"]
+[ext_resource type="PackedScene" uid="uid://ddrsjrudtx3h" path="res://characters/animals/frog.tscn" id="2_ks2eb"]
+
+[node name="FrogSpot" type="Marker3D" unique_id=137220407]
+gizmo_extents = 1.0
+script = ExtResource("1_bts5p")
+animal = ExtResource("2_ks2eb")
+count = 4
+radius = 3.5
+return_time = 15.0
+walk_fright = 2.4
+run_fright = 4.5
+fight_fright = 7.0
+
+[node name="Check" type="Timer" parent="." unique_id=829050649]
+wait_time = 0.15
+autostart = true

@@ -12,6 +12,7 @@ height = 2.6
 [node name="Enma" type="StaticBody3D" unique_id=2135635772]
 
 [node name="Model" parent="." unique_id=454754906 instance=ExtResource("1_m4r7k")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=1585531150]
 autoplay = &"idle"

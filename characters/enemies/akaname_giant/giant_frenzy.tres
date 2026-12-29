@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GiantAttack" format=3 uid="uid://uggq4h8vkx7i"]
+
+[ext_resource type="Script" uid="uid://cikyuwl0obb0" path="res://characters/enemies/akaname_giant/giant_attack.gd" id="1_uggq4"]
+[ext_resource type="AudioStream" uid="uid://bbjkv7soch7m" path="res://assets/sfx/enemies/akaname_giant/claws.tres" id="2_s32d8"]
+
+[resource]
+script = ExtResource("1_uggq4")
+anim = &"claw_frenzy"
+duration = 2.0
+hit_start = 0.4
+hit_end = 0.5
+damage = 24.0
+turn_until = 0.28
+lunge = 1.6
+turn_rate = 230.0
+max_distance = 4.0
+width = 1.7
+near_edge = 0.0
+length = 3.0
+hit_height = 2.0
+phase = 2
+warning = 0.75
+more_hits = Array[Vector2]([Vector2(0.67, 0.8), Vector2(0.93, 1.07), Vector2(1.3, 1.43)])
+strike_sound = ExtResource("2_s32d8")

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://rvnqnit6qk8b"]
+
+[ext_resource type="Script" uid="uid://cmnxpr28g82i1" path="res://characters/player/leaf_hair.gd" id="1_lfh4r"]
+[ext_resource type="PackedScene" uid="uid://ck1oorfpbtw5u" path="res://characters/player/leaf_hair.glb" id="2_lfm7k"]
+[ext_resource type="Shader" uid="uid://bvohb6n1l38p7" path="res://characters/player/leaf_hair.gdshader" id="3_lfs2w"]
+[ext_resource type="Texture2D" uid="uid://oj3ouc8xxwqd" path="res://characters/player/character1_Uv.png" id="4_uvx6p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfw5p"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_lfs2w")
+shader_parameter/skin = ExtResource("4_uvx6p")
+
+[node name="LeafHair" type="BoneAttachment3D"]
+process_mode = 3
+bone_name = "head"
+bone_idx = 1
+script = ExtResource("1_lfh4r")
+
+[node name="Model" parent="." instance=ExtResource("2_lfm7k")]
+
+[node name="leaf_hair" parent="Model" index="0"]
+material_override = SubResource("ShaderMaterial_lfw5p")
+
+[editable path="Model"]

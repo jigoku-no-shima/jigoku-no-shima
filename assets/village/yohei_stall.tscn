@@ -2,7 +2,44 @@
 
 [ext_resource type="PackedScene" uid="uid://b36skdogc77nw" path="res://assets/village/yohei_stall.glb" id="1_o1yeo"]
 [ext_resource type="QuadMesh" uid="uid://uk5ofc2golhk" path="res://assets/vfx/smoke_puff.tres" id="2_xs8p5"]
-[ext_resource type="Shader" path="res://assets/village/cloth_sway.gdshader" id="3_esofv"]
+[ext_resource type="Shader" uid="uid://y0drjm5ojr65" path="res://assets/paint/painted_cloth.gdshader" id="3_esofv"]
+[ext_resource type="Material" uid="uid://cq1723dj8750" path="res://assets/village/lantern_wood.tres" id="4_1n5c1"]
+[ext_resource type="Material" uid="uid://b33vc2h36er4" path="res://assets/village/lantern_timber.tres" id="5_6iu5r"]
+[ext_resource type="Material" uid="uid://bs2wv3sfvh6n" path="res://assets/village/lantern_paper.tres" id="6_5pwy6"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="7_esofv"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="8_esofv"]
+[ext_resource type="PackedScene" uid="uid://dpinjlvhr6xhi" path="res://assets/3dMesh/katana_item.glb" id="20_tt68j"]
+[ext_resource type="PackedScene" uid="uid://t8o3msm56d8p" path="res://assets/3dMesh/destiny_sword.glb" id="21_s2s5t"]
+[ext_resource type="PackedScene" uid="uid://bulrdnrvvwo8x" path="res://assets/3dMesh/sword_item.glb" id="22_7henq"]
+[ext_resource type="PackedScene" uid="uid://csktlj8iitnxs" path="res://assets/3dMesh/oni_club_item.glb" id="23_ewcq5"]
+[ext_resource type="PackedScene" uid="uid://qxy2cwrtssaw" path="res://assets/3dMesh/axe_item.glb" id="24_pybec"]
+[ext_resource type="PackedScene" uid="uid://bhx4uesj051i" path="res://assets/3dMesh/mugwort_tonic_item.glb" id="25_bogcf"]
+[ext_resource type="PackedScene" uid="uid://bd1yxcwsha0b" path="res://assets/3dMesh/ginger_tonic_item.glb" id="26_7ro1e"]
+[ext_resource type="PackedScene" uid="uid://btiifrhtyvpt" path="res://assets/3dMesh/viper_tonic_item.glb" id="27_qo7kb"]
+[ext_resource type="PackedScene" uid="uid://bpn3etlqne63" path="res://assets/village/goods/armor_stand.glb" id="28_eovfb"]
+[ext_resource type="PackedScene" uid="uid://sq5nomefm3eg" path="res://systems/items/models/samurai_armor.tscn" id="29_f18n4"]
+[ext_resource type="PackedScene" uid="uid://c3bv8a6ggghua" path="res://assets/3dMesh/samurai_helmet_item.glb" id="30_3071n"]
+[ext_resource type="PackedScene" uid="uid://cdlu8w5g4wdre" path="res://assets/3dMesh/oni_mask_item.glb" id="31_vjgny"]
+[ext_resource type="PackedScene" uid="uid://dd0fba7d781uw" path="res://assets/3dMesh/hat.glb" id="32_2pnwd"]
+[ext_resource type="PackedScene" uid="uid://cn8eups3k4g11" path="res://assets/3dMesh/rice_hat.glb" id="33_6cg0h"]
+[ext_resource type="PackedScene" uid="uid://dvclkil531c6" path="res://assets/3dMesh/shield_item.glb" id="34_c0gso"]
+[ext_resource type="PackedScene" uid="uid://hyfv6llug328" path="res://assets/3dMesh/iron_shield_item.glb" id="35_u0t51"]
+[ext_resource type="PackedScene" uid="uid://dkm8v35f6nm86" path="res://assets/3dMesh/monk_hood_item.glb" id="36_66iyx"]
+[ext_resource type="PackedScene" uid="uid://qlubmsgchdv4" path="res://assets/3dMesh/frog_hat.glb" id="37_5u6s6"]
+[ext_resource type="PackedScene" uid="uid://diea58g6b7ldx" path="res://assets/3dMesh/travel_boots_item.glb" id="38_pmcrp"]
+[ext_resource type="PackedScene" uid="uid://h6lkquy1xh5n" path="res://assets/3dMesh/shin_guards_item.glb" id="39_gkrlj"]
+[ext_resource type="PackedScene" uid="uid://b4db7l6h1b64" path="res://assets/village/goods/stew_pot.glb" id="40_jqef4"]
+[ext_resource type="PackedScene" uid="uid://dgv8xvmpgsr5s" path="res://assets/3dMesh/stew_item.glb" id="41_dfd7o"]
+[ext_resource type="PackedScene" uid="uid://bt5reesapq3dm" path="res://assets/3dMesh/tree_sap.glb" id="42_xmbw6"]
+[ext_resource type="PackedScene" uid="uid://bgh630cjw44u" path="res://assets/village/goods/food_board.glb" id="43_rr2dd"]
+[ext_resource type="PackedScene" uid="uid://dg7jgppk7ftdb" path="res://assets/3dMesh/rice_ball_item.glb" id="44_oqter"]
+[ext_resource type="PackedScene" uid="uid://dsu5hr0llm42" path="res://assets/3dMesh/sushi_item.glb" id="45_1wx0h"]
+[ext_resource type="Script" uid="uid://bh1v8rob3m1c" path="res://shop/stall_goods.gd" id="46_squt5"]
+[ext_resource type="Resource" uid="uid://4tcafh62t862" path="res://shop/stocks/island_merchants.tres" id="47_ks0sw"]
+[ext_resource type="Script" uid="uid://bclsdsgn7k2mv" path="res://shop/closed_sign.gd" id="48_clsd"]
+[ext_resource type="PackedScene" uid="uid://bd4nabnpaxmgl" path="res://assets/route/signpost.glb" id="49_clsd"]
+[ext_resource type="FontFile" uid="uid://c6smksnugaqc6" path="res://menu/fonts/ReggaeOne-Regular.ttf" id="50_clsd"]
+[ext_resource type="Material" uid="uid://s1bfpmecd08k" path="res://assets/paint/kit_rope.tres" id="51_clsd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_34ngj"]
 size = Vector3(3.04, 2.31, 0.59)
@@ -30,22 +67,26 @@ height = 1.25
 radius = 0.17
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j6ysm"]
-size = Vector3(3.4, 0.15, 1.4)
+size = Vector3(3.48, 0.15, 1.425)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hvli4"]
-size = Vector3(3.4, 0.15, 1.3)
+size = Vector3(3.48, 0.15, 1.352)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lu2hx"]
 render_priority = 0
 shader = ExtResource("3_esofv")
+shader_parameter/picture = ExtResource("7_esofv")
+shader_parameter/blots = ExtResource("8_esofv")
 shader_parameter/sway = 0.1
-shader_parameter/color = Color(0.345098, 0.0627449, 0.2196077, 1)
+shader_parameter/color = Color(0.46, 0.15, 0.23, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oufq5"]
 render_priority = 0
 shader = ExtResource("3_esofv")
+shader_parameter/picture = ExtResource("7_esofv")
+shader_parameter/blots = ExtResource("8_esofv")
 shader_parameter/sway = 0.1
-shader_parameter/color = Color(0.972549, 0.972549, 0.972549, 1)
+shader_parameter/color = Color(0.72, 0.66, 0.55, 1)
 
 [sub_resource type="Curve" id="Curve_kr4dh"]
 _data = [Vector2(0, 0.4), 0.0, 0.0, 0, 0, Vector2(1, 1.3), 0.0, 0.0, 0, 0]
@@ -91,17 +132,50 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector3(0.09, 0, 0.025), Vector3(-0.05, 0, -0.03), Vector3(0.07, 0, 0.035), Vector3(-0.075, 0, -0.02)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ClosedSign:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.7, 3.3, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.04, 0, 0), Vector3(0.05, 0, 0), Vector3(-0.03, 0, 0), Vector3(0.045, 0, 0)]
+}
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_clsd"]
+material = ExtResource("51_clsd")
+top_radius = 0.013
+bottom_radius = 0.013
+height = 0.15
+radial_segments = 8
+rings = 1
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1qnjp"]
 _data = {
 &"sway": SubResource("Animation_sfpp5")
 }
 
-[node name="YoheiStall" type="StaticBody3D" unique_id=1740800005]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ch3st"]
+size = Vector3(0.5, 0.29, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kwgb4"]
+size = Vector3(3.6, 0.21, 0.24)
+
+[node name="YoheiStall" type="StaticBody3D" unique_id=1740800005 groups=["wood_floor"]]
 
 [node name="Model" parent="." unique_id=1274785262 instance=ExtResource("1_o1yeo")]
 
-[node name="stall_noren" parent="Model" index="0" unique_id=1926584306]
+[node name="lantern" parent="Model" index="0"]
+instance_shader_parameters/hang = -0.28
+cast_shadow = 0
+surface_material_override/0 = ExtResource("4_1n5c1")
+surface_material_override/1 = ExtResource("5_6iu5r")
+surface_material_override/2 = ExtResource("6_5pwy6")
+
+[node name="stall_noren" parent="Model" index="1"]
 surface_material_override/0 = SubResource("ShaderMaterial_lu2hx")
 surface_material_override/1 = SubResource("ShaderMaterial_oufq5")
 
@@ -133,20 +207,162 @@ shape = SubResource("BoxShape3D_skhwt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, -0.215)
 shape = SubResource("BoxShape3D_o1yeo")
 
-[node name="Torches" type="CollisionShape3D" parent="." unique_id=954511729]
+[node name="Bucket" type="CollisionShape3D" parent="." unique_id=954511729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.56, 0.595, 1.065)
 shape = SubResource("CylinderShape3D_o1yeo")
 
 [node name="RoofFront" type="CollisionShape3D" parent="." unique_id=576774414]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 2.56, 0.48)
+transform = Transform3D(1, 0, 0, 0, 0.8630145, -0.5051792, 0, 0.5051792, 0.8630145, 0, 2.6253, 0.4871)
 shape = SubResource("BoxShape3D_j6ysm")
 
 [node name="RoofBack" type="CollisionShape3D" parent="." unique_id=1616147195]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 2.58, -0.62)
+transform = Transform3D(-1, 0, 0, 0, 0.8508953, -0.5253353, 0, -0.5253353, -0.8508953, 0, 2.6312, -0.6256)
 shape = SubResource("BoxShape3D_hvli4")
 
-[node name="Steam" type="GPUParticles3D" parent="." unique_id=906952989]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.98, 0.7)
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=1385885904 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 1.25)
+visible = false
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 5.5
+omni_attenuation = 1.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=200755340]
+libraries/ = SubResource("AnimationLibrary_1qnjp")
+autoplay = &"sway"
+
+[node name="Chest" type="CollisionShape3D" parent="." unique_id=246567025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.495, -0.6)
+shape = SubResource("BoxShape3D_ch3st")
+
+[node name="Ridge" type="CollisionShape3D" parent="." unique_id=1710962027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.055, -0.09)
+shape = SubResource("BoxShape3D_kwgb4")
+
+[node name="ArmorStand" parent="." unique_id=247303811 instance=ExtResource("28_eovfb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.352, -0.6)
+
+[node name="Goods" type="Node3D" parent="." unique_id=55545279]
+script = ExtResource("46_squt5")
+stock = ExtResource("47_ks0sw")
+
+[node name="Katana" parent="Goods" unique_id=239406868 instance=ExtResource("20_tt68j")]
+transform = Transform3D(-0.0393354, 0.9992261, 0, 0.9992261, 0.0393354, 0, 0, 0, -1, -1.0692793, 1.5080459, -0.795)
+
+[node name="DestinySword" parent="Goods" unique_id=257714178 instance=ExtResource("21_s2s5t")]
+transform = Transform3D(0.0377689, 0.9992865, 0, -0.9992865, 0.0377689, 0, 0, 0, 1, -1.1489597, 1.2790024, -0.795)
+
+[node name="Sword" parent="Goods" unique_id=123240055 instance=ExtResource("22_7henq")]
+transform = Transform3D(0.0030951, 0.9999952, 0, -0.9999952, 0.0030951, 0, 0, 0, 1, -1.1223798, 1.0577009, -0.795)
+
+[node name="OniClub" parent="Goods" unique_id=46763748 instance=ExtResource("23_ewcq5")]
+transform = Transform3D(0.96365717, -0.052208468, 0.26199072, 0.068582213, 0.99619692, -0.053741696, -0.25818857, 0.069756474, 0.96357288, -1.545, 0.35322375, 1.095)
+
+[node name="Axe" parent="Goods" unique_id=143657411 instance=ExtResource("24_pybec")]
+transform = Transform3D(-0.98768834, -0.15641064, 0.0027301579, -0.15643447, 0.98753791, -0.017237538, 0, -0.017452406, -0.9998477, -1.655, 0.39183176, 1.06)
+
+[node name="MugwortTonic" type="Node3D" parent="Goods" unique_id=211209722]
+
+[node name="MugwortTonic1" parent="Goods/MugwortTonic" unique_id=127547596 instance=ExtResource("25_bogcf")]
+transform = Transform3D(0.98480775, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.98480775, -0.27, 1.2425, -0.765)
+
+[node name="MugwortTonic2" parent="Goods/MugwortTonic" unique_id=168290204 instance=ExtResource("25_bogcf")]
+transform = Transform3D(0.96592583, 0, -0.25881905, 0, 1, 0, 0.25881905, 0, 0.96592583, -0.13, 1.2425, -0.755)
+
+[node name="GingerTonic" type="Node3D" parent="Goods" unique_id=79670027]
+
+[node name="GingerTonic1" parent="Goods/GingerTonic" unique_id=266019586 instance=ExtResource("26_7ro1e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.2425, -0.765)
+
+[node name="GingerTonic2" parent="Goods/GingerTonic" unique_id=218798649 instance=ExtResource("26_7ro1e")]
+transform = Transform3D(0.90630779, 0, 0.42261826, 0, 1, 0, -0.42261826, 0, 0.90630779, 0.16, 1.2425, -0.755)
+
+[node name="ViperTonic" type="Node3D" parent="Goods" unique_id=82713922]
+
+[node name="ViperTonic1" parent="Goods/ViperTonic" unique_id=249206100 instance=ExtResource("27_qo7kb")]
+transform = Transform3D(0.98480775, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.98480775, 0.31, 1.2425, -0.765)
+
+[node name="ViperTonic2" parent="Goods/ViperTonic" unique_id=73923412 instance=ExtResource("27_qo7kb")]
+transform = Transform3D(0.9781476, 0, 0.20791169, 0, 1, 0, -0.20791169, 0, 0.9781476, 0.45, 1.2425, -0.755)
+
+[node name="SamuraiArmor" parent="Goods" unique_id=80806209 instance=ExtResource("29_f18n4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.454, -0.61)
+
+[node name="SamuraiHelmet" parent="Goods" unique_id=99243668 instance=ExtResource("30_3071n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 1.071, -0.6)
+
+[node name="OniMask" parent="Goods" unique_id=183917317 instance=ExtResource("31_vjgny")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.0464918, 0.7399832)
+
+[node name="Hat" parent="Goods" unique_id=168967948 instance=ExtResource("32_2pnwd")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -1.4, 1.2026452, 0.76572818)
+
+[node name="RiceHat" parent="Goods" unique_id=151882638 instance=ExtResource("33_6cg0h")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.27882814, 1.7003653, -0.90660564)
+
+[node name="Shield" parent="Goods" unique_id=60119151 instance=ExtResource("34_c0gso")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.91, 0.42415096, 0.945)
+
+[node name="IronShield" parent="Goods" unique_id=196715793 instance=ExtResource("35_u0t51")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.91, 0.42, 0.945)
+
+[node name="MonkHood" parent="Goods" unique_id=21996294 instance=ExtResource("36_66iyx")]
+transform = Transform3D(0.9781476, 0, 0.20791169, 0, 1, 0, -0.20791169, 0, 0.9781476, -1.05, 0.79729641, 0.68)
+
+[node name="FrogHat" parent="Goods" unique_id=20845062 instance=ExtResource("37_5u6s6")]
+transform = Transform3D(0.99756405, -0.012085565, -0.068701563, 0, 0.98487724, -0.17325366, 0.069756474, 0.17283163, 0.98247812, -0.605, 0.69587018, 0.7)
+
+[node name="TravelBoots" parent="Goods" unique_id=250727580 instance=ExtResource("38_pmcrp")]
+transform = Transform3D(0.9945219, 0, -0.10452846, 0, 1, 0, 0.10452846, 0, 0.9945219, -0.28, 0.8035, 0.88)
+
+[node name="ShinGuards" parent="Goods" unique_id=239978665 instance=ExtResource("39_gkrlj")]
+transform = Transform3D(0.99756405, 0, 0.069756474, 0, 1, 0, -0.069756474, 0, 0.99756405, -0.245, 0.7264224, 0.58)
+
+[node name="Stew" type="Node3D" parent="Goods" unique_id=70453028]
+
+[node name="Pot" parent="Goods/Stew" unique_id=130842579 instance=ExtResource("40_jqef4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.8, 0.68)
+
+[node name="Bowl" parent="Goods/Stew" unique_id=263301897 instance=ExtResource("41_dfd7o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.385, 0.8015, 0.855)
+
+[node name="TreeSap" parent="Goods" unique_id=45115644 instance=ExtResource("42_xmbw6")]
+transform = Transform3D(0.93969262, 0, 0.34202014, 0, 1, 0, -0.34202014, 0, 0.93969262, 0.36, 0.8015, 0.56)
+
+[node name="RiceBall" type="Node3D" parent="Goods" unique_id=200095404]
+
+[node name="Board" parent="Goods/RiceBall" unique_id=8824886 instance=ExtResource("43_rr2dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09, 0.8, 0.565)
+
+[node name="RiceBall1" parent="Goods/RiceBall" unique_id=235283232 instance=ExtResource("44_oqter")]
+transform = Transform3D(0.9961947, 0, -0.087155743, 0, 1, 0, 0.087155743, 0, 0.9961947, 0.978, 0.8335, 0.565)
+
+[node name="RiceBall2" parent="Goods/RiceBall" unique_id=74589359 instance=ExtResource("44_oqter")]
+transform = Transform3D(0.9998477, 0, -0.017452406, 0, 1, 0, 0.017452406, 0, 0.9998477, 1.09, 0.8335, 0.565)
+
+[node name="RiceBall3" parent="Goods/RiceBall" unique_id=68438292 instance=ExtResource("44_oqter")]
+transform = Transform3D(0.99862953, 0, 0.052335956, 0, 1, 0, -0.052335956, 0, 0.99862953, 1.202, 0.8335, 0.565)
+
+[node name="Sushi" type="Node3D" parent="Goods" unique_id=24645243]
+
+[node name="Board" parent="Goods/Sushi" unique_id=87222209 instance=ExtResource("43_rr2dd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.09, 0.8, 0.8)
+
+[node name="Sushi1" parent="Goods/Sushi" unique_id=135641326 instance=ExtResource("45_1wx0h")]
+transform = Transform3D(0.9961947, 0, -0.087155743, 0, 1, 0, 0.087155743, 0, 0.9961947, 0.975, 0.8765, 0.8)
+
+[node name="Sushi2" parent="Goods/Sushi" unique_id=48445947 instance=ExtResource("45_1wx0h")]
+transform = Transform3D(0.9998477, 0, -0.017452406, 0, 1, 0, 0.017452406, 0, 0.9998477, 1.09, 0.8765, 0.8)
+
+[node name="Sushi3" parent="Goods/Sushi" unique_id=11242801 instance=ExtResource("45_1wx0h")]
+transform = Transform3D(0.99862953, 0, 0.052335956, 0, 1, 0, -0.052335956, 0, 0.99862953, 1.205, 0.8765, 0.8)
+
+[node name="Steam" type="GPUParticles3D" parent="Goods/Stew" unique_id=906952989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.98, 0.68)
 cast_shadow = 0
 visibility_range_end = 25.0
 amount = 12
@@ -155,8 +371,36 @@ draw_pass_1 = ExtResource("2_xs8p5")
 lifetime = 2.6
 visibility_aabb = AABB(-1, -0.5, -1, 2, 2.5, 2)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=200755340]
-libraries/ = SubResource("AnimationLibrary_1qnjp")
-autoplay = &"sway"
+[node name="ClosedSign" type="Node3D" parent="." unique_id=835177301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 1)
+script = ExtResource("48_clsd")
+until = &"lost_kairi"
+
+[node name="Rope1" type="MeshInstance3D" parent="ClosedSign" unique_id=835177302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, -0.075, 0)
+mesh = SubResource("CylinderMesh_clsd")
+
+[node name="Rope2" type="MeshInstance3D" parent="ClosedSign" unique_id=835177303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, -0.075, 0)
+mesh = SubResource("CylinderMesh_clsd")
+
+[node name="Board" parent="ClosedSign" unique_id=835177304 instance=ExtResource("49_clsd")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, -1.31275, -0.07735)
+
+[node name="signpost_post" parent="ClosedSign/Board" index="1"]
+visible = false
+
+[node name="Text" type="Label3D" parent="ClosedSign" unique_id=835177305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28, 0.024)
+pixel_size = 0.00115
+shaded = true
+double_sided = false
+alpha_cut = 2
+modulate = Color(0.972549, 0.972549, 0.972549, 1)
+text = "Closed"
+font = ExtResource("50_clsd")
+font_size = 150
+outline_size = 0
 
 [editable path="Model"]
+[editable path="ClosedSign/Board"]

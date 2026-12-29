@@ -2,6 +2,9 @@ extends Node3D
 
 const SHAFT := preload("res://ui/ending/light_shaft.gdshader")
 const MUSIC := preload("res://assets/music/start.mp3")
+const Spot := preload("res://systems/audio/spot_sound.gd")
+const GLOW_SOUND := preload("res://assets/sfx/world/halo_glow.wav")
+const LAND_SOUND := preload("res://assets/sfx/world/halo_land.wav")
 const BIOME_MUSIC := &"biome_music"
 const HALO := &"halo"
 
@@ -46,22 +49,14 @@ const FAR_TILT := 10.5
 
 const DIM_ENERGY := 0.5
 const DIM_SUN := 0.4
-const DIM_SKY := {
-	&"sky_top_color": Color(0.1, 0.14, 0.27),
-	&"sky_horizon_color": Color(0.36, 0.36, 0.46),
-	&"ground_horizon_color": Color(0.36, 0.36, 0.46),
-	&"ground_bottom_color": Color(0.2, 0.2, 0.28),
-	&"ground_curve": 0.02,
-	&"sky_curve": 0.15,
+const DIM_TOP := Color(0.1, 0.14, 0.27)
+const DIM_LOW := Color(0.36, 0.36, 0.46)
+const DAWN_FILL := {
+	&"fill_top": Color(0.15, 0.27, 0.56),
+	&"fill_low": Color(1.0, 0.72, 0.46),
+	&"fill_ground": Color(0.62, 0.5, 0.62),
 }
-const DAWN_SKY := {
-	&"sky_top_color": Color(0.15, 0.27, 0.56),
-	&"sky_horizon_color": Color(1.0, 0.72, 0.46),
-	&"ground_horizon_color": Color(0.95, 0.7, 0.5),
-	&"ground_bottom_color": Color(0.62, 0.5, 0.62),
-	&"ground_curve": 0.05,
-	&"sky_curve": 0.075,
-}
+const DAWN_CLOCK := 612.0 / 720.0
 const WARM := Color(1.0, 0.8, 0.48)
 const DAWN_LIGHT := Color(1.0, 0.82, 0.58)
 const DAWN_ENERGY := 1.6
@@ -72,8 +67,8 @@ var _day_night: Node3D
 var _world: WorldEnvironment
 var _rest_environment: Environment
 var _environment: Environment
-var _sky: ProceduralSkyMaterial
-var _rest_sky: Dictionary = {}
+var _sky: ShaderMaterial
+var _rest_clock := 0.0
 var _rest_energy := 1.0
 var _rest_sun := 1.0
 var _sea: MeshInstance3D
@@ -100,6 +95,7 @@ var _side_view := Vector2.ZERO
 var _face_view := Vector2.ZERO
 var _crane_view := Vector2.ZERO
 var _side_reach := 3.0
+var _kindled := false
 var _settled := false
 var _worn := false
 
@@ -150,6 +146,9 @@ func show_at(time: float) -> void:
 	_show_halo(time)
 	_show_camera(time)
 	_show_sky(time)
+	if time >= KINDLE_AT and not _kindled:
+		_kindled = true
+		Spot.play_at(self, GLOW_SOUND, _head)
 	if time >= SETTLE_AT and not _settled:
 		_settle()
 
@@ -235,10 +234,8 @@ func _take_sky() -> void:
 	_environment.sky = _rest_environment.sky.duplicate()
 	_sky = _rest_environment.sky.sky_material.duplicate()
 	_environment.sky.sky_material = _sky
-	_sky.sun_angle_max = 14.0
+	_rest_clock = _day_night.clock()
 	_rest_energy = _environment.background_energy_multiplier
-	for property: StringName in DAWN_SKY:
-		_rest_sky[property] = _sky.get(property)
 	_environment.fog_enabled = true
 	_environment.fog_mode = Environment.FOG_MODE_DEPTH
 	_environment.fog_depth_begin = 620.0
@@ -531,7 +528,6 @@ func _show_sky(time: float) -> void:
 	if _sea != null:
 		var out := _ramp(time, CRANE_AT + 5.0, CRANE_AT + 11.0)
 		_sea.material_override.set_shader_parameter(&"whitecaps", lerpf(_rest_sea.get_shader_parameter(&"whitecaps"), 0.05, out))
-		_sea.material_override.set_shader_parameter(&"crest_sharpness", lerpf(_rest_sea.get_shader_parameter(&"crest_sharpness"), 6.0, out))
 		_sea.material_override.set_shader_parameter(&"wave_height", lerpf(_rest_sea.get_shader_parameter(&"wave_height"), 0.3, out))
 	if _environment == null:
 		return
@@ -539,12 +535,23 @@ func _show_sky(time: float) -> void:
 	_environment.background_energy_multiplier = energy
 	_environment.ambient_light_energy = energy
 	_day_night.sun_light.light_energy = lerpf(_rest_sun, DIM_SUN, dim) * (1.0 - dawn)
-	for property: StringName in DAWN_SKY:
-		_sky.set(property, lerp(lerp(_rest_sky[property], DIM_SKY[property], dim), DAWN_SKY[property], dawn))
+	if dim < 1.0:
+		_day_night.paint(_sky, _rest_clock, energy)
+	else:
+		_day_night.paint(_sky, DAWN_CLOCK, energy)
+		_sky.set_shader_parameter(&"sun_way", _sun.global_basis.z)
+		for part: StringName in DAWN_FILL:
+			_sky.set_shader_parameter(part, _day_night.linear(DAWN_FILL[part]))
+	var veil := dim * (1.0 - dawn)
+	var top: Vector3 = _day_night.linear(DIM_TOP)
+	var low: Vector3 = _day_night.linear(DIM_LOW)
+	_sky.set_shader_parameter(&"mood_top", Vector4(top.x, top.y, top.z, veil))
+	_sky.set_shader_parameter(&"mood_low", Vector4(low.x, low.y, low.z, veil))
 
 
 func _settle() -> void:
 	_settled = true
+	Spot.play_at(self, LAND_SOUND, _head)
 	_burst.restart()
 	for index in Inventory.capacity():
 		if Inventory.slot(index).get("id") == HALO:

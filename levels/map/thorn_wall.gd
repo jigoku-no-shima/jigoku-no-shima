@@ -7,7 +7,8 @@ const RING := preload("res://characters/enemies/onibi/spirit_burst.gdshader")
 const VINES := preload("res://levels/map/thorn_vines.gdshader")
 const SIGIL := preload("res://levels/map/thorn_sigil.gdshader")
 const SHAFTS := preload("res://levels/map/thorn_shafts.gdshader")
-const BUSH_SOUND := preload("res://assets/sfx/world/bushes.wav")
+const GATHER_SOUND := preload("res://assets/sfx/world/thorn_gather.wav")
+const BURST_SOUND := preload("res://assets/sfx/world/thorn_burst.wav")
 const GLOW := Color(0.5, 1.0, 0.3)
 const HOT := Color(0.9, 1.0, 0.72)
 const SUN := Color(0.97, 1.0, 0.78)
@@ -81,7 +82,7 @@ func _break_up() -> float:
 	light.global_position = heart + _front() * 2.0
 	var pool := _pool()
 	var motes := _motes()
-	_play_sound()
+	_play_sound(GATHER_SOUND)
 
 	var strain := gather_seconds
 	var burst := strain + strain_seconds
@@ -149,7 +150,7 @@ func _unblock() -> void:
 
 func _snap(motes: GPUParticles3D, heart: Vector3) -> void:
 	motes.emitting = false
-	_play_sound()
+	_play_sound(BURST_SOUND)
 	_shake(0.09, 0.7)
 	var ring := _look(RING)
 	ring.set_shader_parameter(&"color", GLOW.darkened(0.3))
@@ -240,6 +241,9 @@ func _drift(amount: int, lifetime: float, color: Color, other: Color, size: Vect
 	look.albedo_texture = GroundBurst._soft_dot()
 	look.proximity_fade_enabled = true
 	look.proximity_fade_distance = size.x * 0.8
+	look.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	look.distance_fade_min_distance = 0.8
+	look.distance_fade_max_distance = 2.6
 	var card := QuadMesh.new()
 	card.size = size
 	card.material = look
@@ -298,9 +302,9 @@ func _shake(strength: float, seconds: float) -> void:
 	if cutscene != null:
 		cutscene.shake(strength, seconds)
 
-func _play_sound() -> void:
+func _play_sound(stream: AudioStream) -> void:
 	var sound := AudioStreamPlayer3D.new()
-	sound.stream = BUSH_SOUND
+	sound.stream = stream
 	sound.bus = &"SFX"
 	sound.unit_size = 20.0
 	add_child(sound)

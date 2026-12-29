@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dgv3cgibxjsi3"]
+
+[ext_resource type="Shader" uid="uid://m3h43j0n6pdi" path="res://assets/wind/leaves.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://ydbe755j2s52" path="res://assets/wind/leaves_grass.png" id="2_flook"]
+
+[resource]
+resource_name = "pampas"
+render_priority = 0
+shader = ExtResource("1_flook")
+shader_parameter/bend = 0.36
+shader_parameter/dark = Color(0.2980, 0.2392, 0.1255, 1)
+shader_parameter/flutter = 0.03
+shader_parameter/full_height = 1.35
+shader_parameter/leaves = ExtResource("2_flook")
+shader_parameter/light = Color(0.8510, 0.7882, 0.6275, 1)
+shader_parameter/mid = Color(0.5608, 0.4784, 0.2706, 1)
+shader_parameter/mixed = 0.25
+shader_parameter/other = Color(0.6039, 0.5098, 0.2824, 1)
+shader_parameter/pace = 2.0
+shader_parameter/still_height = 0.0

@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://o3nw7k3u5tds"]
+
+[ext_resource type="Shader" uid="uid://gr1b61a7om0m" path="res://assets/paint/painted.gdshader" id="1_8hb7w"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="2_8hb7w"]
+[ext_resource type="Texture2D" uid="uid://xi6n5xtqaq3p" path="res://assets/paint/painted_fibre_normal.png" id="3_8hb7w"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_8hb7w"]
+
+[resource]
+resource_name = "painted_fibre"
+render_priority = 0
+shader = ExtResource("1_8hb7w")
+shader_parameter/picture = ExtResource("2_8hb7w")
+shader_parameter/relief = ExtResource("3_8hb7w")
+shader_parameter/blots = ExtResource("4_8hb7w")
+shader_parameter/size = 0.9
+shader_parameter/relief_depth = 1.0
+shader_parameter/worn_light = 1.4
+shader_parameter/dirt_height = 0.4
+shader_parameter/roughness = 0.95

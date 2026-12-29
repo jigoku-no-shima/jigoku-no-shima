@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://ctu6igmvso1o"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_vtjpv"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_hbrio"]
+
+[sub_resource type="Resource" id="Resource_1reme"]
+script = ExtResource("2_hbrio")
+kind = 1
+target = &"bathhouse"
+text = "Follow the foul water to where it comes from"
+
+[sub_resource type="Resource" id="Resource_1flwh"]
+script = ExtResource("2_hbrio")
+kind = 5
+target = &"akaname_giant"
+text = "Defeat the Giant Akaname"
+
+[sub_resource type="Resource" id="Resource_jxvwh"]
+script = ExtResource("2_hbrio")
+kind = 2
+target = &"wooden_mallet"
+text = "Take the Wooden Mallet from the changing room"
+
+[sub_resource type="Resource" id="Resource_l7qrn"]
+script = ExtResource("2_hbrio")
+target = &"water_gate"
+text = "Break the water gate with the Wooden Mallet"
+
+[sub_resource type="Resource" id="Resource_h3cyi"]
+script = ExtResource("2_hbrio")
+target = &"farmer"
+line = "The water runs clear again! My rice will live. Thank you. Now, about Cedar..."
+more_lines = Array[String](["Cedar has been causing chaos in the forest. For as long as I can remember, we have asked for peace, so I offer him this last offering. Give him this tree sap and ask him to please leave."])
+reply = "Okay"
+text = "Tell the Farmer the water is clean"
+
+[resource]
+script = ExtResource("1_vtjpv")
+id = &"foul_water"
+title = "Foul Water"
+big = true
+description = "The Farmer's rice fields are dying. The water that feeds them comes from the old bathhouse in the west, and it has turned foul."
+steps = Array[ExtResource("2_hbrio")]([SubResource("Resource_1reme"), SubResource("Resource_1flwh"), SubResource("Resource_jxvwh"), SubResource("Resource_l7qrn"), SubResource("Resource_h3cyi")])
+complete_text = "Clean water runs to the farm again, and the rice fields are green."
+reward_money = 80
+next_mission = &"sticky_situation"
+skipped_by = &"sticky_situation"

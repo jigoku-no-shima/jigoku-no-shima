@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bk68mv2myb4qh"
+path="res://.godot/imported/ring_fire.glsl-c90a473aaf3a4d971f5336bf93ac4e5d.res"
+
+[deps]
+
+source_file="res://systems/combat/ring_fire.glsl"
+dest_files=["res://.godot/imported/ring_fire.glsl-c90a473aaf3a4d971f5336bf93ac4e5d.res"]
+
+[params]
+

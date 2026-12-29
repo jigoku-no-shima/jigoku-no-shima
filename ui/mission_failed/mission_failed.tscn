@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/mission_failed/mission_failed.gd" id="1_fa1ed"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_th3me"]
+[ext_resource type="Shader" path="res://ui/mission_failed/failed_ink.gdshader" id="3_fa1nk"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="4_ru1e5"]
+[ext_resource type="Script" path="res://systems/missions/mission_picture.gd" id="5_p1cts"]
+[ext_resource type="Shader" path="res://systems/missions/mission_picture.gdshader" id="6_p1csh"]
+[ext_resource type="Shader" path="res://ui/travel/painting.gdshader" id="7_p4int"]
+[ext_resource type="AudioStream" path="res://assets/sfx/quest/new.wav" id="8_s0und"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fa1nk"]
+shader = ExtResource("3_fa1nk")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p1cma"]
+shader = ExtResource("6_p1csh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p4ima"]
+shader = ExtResource("7_p4int")
+shader_parameter/dim = 0.8
+
+[node name="MissionFailed" type="CanvasLayer"]
+process_mode = 3
+layer = 24
+script = ExtResource("1_fa1ed")
+
+[node name="Screen" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_th3me")
+
+[node name="Ink" type="ColorRect" parent="Screen"]
+material = SubResource("ShaderMaterial_fa1nk")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Column" type="VBoxContainer" parent="Screen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -190.0
+offset_right = 300.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Mission" type="Label" parent="Screen/Column"]
+layout_mode = 2
+theme_type_variation = &"MenuSection"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Title" type="Label" parent="Screen/Column"]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+text = "Mission Failed"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Rule" parent="Screen/Column" instance=ExtResource("4_ru1e5")]
+layout_mode = 2
+
+[node name="What" type="Label" parent="Screen/Column"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Why" type="Label" parent="Screen/Column"]
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Place" type="Control" parent="Screen/Column"]
+custom_minimum_size = Vector2(380, 92)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Picture" type="Control" parent="Screen/Column/Place"]
+clip_children = 1
+material = SubResource("ShaderMaterial_p1cma")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_p1cts")
+
+[node name="Painting" type="Control" parent="Screen/Column/Place/Picture"]
+material = SubResource("ShaderMaterial_p4ima")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Next" type="Label" parent="Screen/Column"]
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Gap" type="Control" parent="Screen/Column"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Again" type="Button" parent="Screen/Column"]
+custom_minimum_size = Vector2(320, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Try Again"
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_s0und")
+pitch_scale = 0.55
+bus = &"SFX"

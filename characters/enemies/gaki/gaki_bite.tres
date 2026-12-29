@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://d6ecbjafg7nf2"]
+
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="1_kgys4"]
+[ext_resource type="AudioStream" uid="uid://de0uqlpb17d3" path="res://assets/sfx/enemies/gaki/bite_warn.tres" id="2_0wlyk"]
+[ext_resource type="AudioStream" uid="uid://d8w1c233nbeh" path="res://assets/sfx/enemies/gaki/bite.tres" id="3_441bw"]
+
+[resource]
+script = ExtResource("1_kgys4")
+anim = &"bite"
+duration = 1.08
+hit_start = 0.5
+hit_end = 0.68
+damage = 16.0
+turn_until = 0.4
+turn_rate = 240.0
+max_distance = 1.5
+weight = 0.8
+area = 0
+width = 0.8
+near_edge = 0.1
+length = 1.15
+hit_height = 1.2
+leap = 0.5
+leap_start = 0.46
+leap_end = 0.6
+warn_sound = ExtResource("2_0wlyk")
+strike_sound = ExtResource("3_441bw")

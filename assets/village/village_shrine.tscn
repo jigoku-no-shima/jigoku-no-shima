@@ -1,49 +1,104 @@
 [gd_scene format=3 uid="uid://1ix76ub76lpn"]
 
-[ext_resource type="PackedScene" uid="uid://d25ahxq6xbhok" path="res://assets/village/village_shrine.glb" id="1_0tkte"]
+[ext_resource type="PackedScene" uid="uid://d25ahxq6xbhok" path="res://assets/village/village_shrine.glb" id="1_fy10r"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dc6ha"]
 size = Vector3(2.48, 0.6, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dl20a"]
-size = Vector3(1.24, 0.1, 1.19)
+size = Vector3(1.24, 0.1, 1.182)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_llkaj"]
+size = Vector3(0.2, 0.46, 0.56)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mmsib"]
+size = Vector3(0.2, 0.46, 0.56)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rnofn"]
 size = Vector3(1.94, 1.83, 1.74)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0tkte"]
-size = Vector3(3, 0.15, 1.88)
+size = Vector3(3, 0.15, 1.953)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qcy6d"]
-size = Vector3(3, 0.15, 1.4)
+size = Vector3(3, 0.15, 1.485)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_goj8m"]
-size = Vector3(2.6, 0.29, 0.26)
+size = Vector3(2.72, 0.3, 0.28)
 
-[node name="VillageShrine" type="StaticBody3D" unique_id=342694463]
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr01"]
+size = Vector3(1.24, 0.1, 0.21)
 
-[node name="Model" parent="." unique_id=1054027208 instance=ExtResource("1_0tkte")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr02"]
+size = Vector3(1.24, 0.1, 0.41)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr03"]
+size = Vector3(1.24, 0.1, 0.09)
+
+[node name="VillageShrine" type="StaticBody3D" unique_id=342694463 groups=["wood_floor"]]
+
+[node name="Model" parent="." unique_id=1054027208 instance=ExtResource("1_fy10r")]
 
 [node name="Base" type="CollisionShape3D" parent="." unique_id=1281586842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("BoxShape3D_dc6ha")
 
-[node name="StepsRamp" type="CollisionShape3D" parent="." unique_id=19244934]
-transform = Transform3D(1, 0, 0, 0, 0.7880108, -0.6156615, 0, 0.6156615, 0.7880108, 0, 0.2, 1.42)
+[node name="StepsRamp" type="CollisionShape3D" parent="." unique_id=19244934 groups=["stairs"]]
+transform = Transform3D(1, 0, 0, 0, 0.81201223, -0.58364042, 0, 0.58364042, 0.81201223, 0, 0.224, 1.451)
 shape = SubResource("BoxShape3D_dl20a")
+
+[node name="StepSideLeft" type="CollisionShape3D" parent="." unique_id=321908227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.23, 1.28)
+shape = SubResource("BoxShape3D_llkaj")
+
+[node name="StepSideRight" type="CollisionShape3D" parent="." unique_id=1994259943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.23, 1.28)
+shape = SubResource("BoxShape3D_mmsib")
 
 [node name="House" type="CollisionShape3D" parent="." unique_id=290053597]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.515, -0.05)
 shape = SubResource("BoxShape3D_rnofn")
 
 [node name="RoofFront" type="CollisionShape3D" parent="." unique_id=873811066]
-transform = Transform3D(1, 0, 0, 0, 0.79863554, -0.601815, 0, 0.601815, 0.79863554, 0, 2.84, 0.7)
+transform = Transform3D(1, 0, 0, 0, 0.81923212, -0.57346206, 0, 0.57346206, 0.81923212, 0, 3.06, 0.66)
 shape = SubResource("BoxShape3D_0tkte")
 
 [node name="RoofBack" type="CollisionShape3D" parent="." unique_id=625958410]
-transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 3.14, -0.63)
+transform = Transform3D(1, 0, 0, 0, 0.77426011, 0.6328675, 0, -0.6328675, 0.77426011, 0, 3.212, -0.628)
 shape = SubResource("BoxShape3D_qcy6d")
 
 [node name="Ridge" type="CollisionShape3D" parent="." unique_id=1424174674]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.59, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, -0.1)
 shape = SubResource("BoxShape3D_goj8m")
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=514535110 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.75, 1.35)
+visible = false
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 5.5
+omni_attenuation = 1.2
+
+[node name="Treads" type="StaticBody3D" parent="." unique_id=7730001]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Tread1" type="CollisionShape3D" parent="Treads" unique_id=7730002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.66)
+shape = SubResource("BoxShape3D_tr01")
+
+[node name="Tread2" type="CollisionShape3D" parent="Treads" unique_id=7730003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 1.45)
+shape = SubResource("BoxShape3D_tr01")
+
+[node name="Tread3" type="CollisionShape3D" parent="Treads" unique_id=7730004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1.14)
+shape = SubResource("BoxShape3D_tr02")
+
+[node name="Tread4" type="CollisionShape3D" parent="Treads" unique_id=7730005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5499, 0.8901)
+shape = SubResource("BoxShape3D_tr03")

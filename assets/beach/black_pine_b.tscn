@@ -18,6 +18,14 @@ height = 2.92
 radius = 0.285
 height = 2.465
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_coosu"]
+radius = 0.212
+height = 1.028
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_t6qs5"]
+radius = 0.221
+height = 5.112
+
 [node name="BlackPineB" type="StaticBody3D" unique_id=1481759403]
 
 [node name="Model" parent="." unique_id=193554547 instance=ExtResource("1_b4k2m")]
@@ -37,3 +45,11 @@ shape = SubResource("CapsuleShape3D_lgb6j")
 [node name="Trunk3" type="CollisionShape3D" parent="." unique_id=2000641844]
 transform = Transform3D(0.99981886, -0.009588747, 0.016267182, 0.0133633735, 0.96794665, -0.25078368, -0.013341096, 0.25095555, 0.96790546, 0.2929, 5.6201, 2.096)
 shape = SubResource("CapsuleShape3D_6ffpp")
+
+[node name="Root1" type="CollisionShape3D" parent="." unique_id=178977590]
+transform = Transform3D(-0.6288717, 0.2573111, -0.733697, 0, 0.9436508, 0.3309429, 0.7775091, 0.2081207, -0.5934353, -0.4946, 0.0186, -0.4986)
+shape = SubResource("CapsuleShape3D_coosu")
+
+[node name="Root2" type="CollisionShape3D" parent="." unique_id=798941087]
+transform = Transform3D(-0.7206733, -0.2192098, 0.6577059, 0, 0.9486943, 0.3161947, -0.6932748, 0.2278731, -0.6836987, 0.9677, -1.9752, -0.9862)
+shape = SubResource("CapsuleShape3D_t6qs5")

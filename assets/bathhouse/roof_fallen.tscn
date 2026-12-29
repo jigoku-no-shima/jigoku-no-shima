@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bkwo2h2tmcr1"]
+
+[ext_resource type="PackedScene" uid="uid://c7xycy833csn" path="res://assets/bathhouse/roof_fallen.glb" id="1_lpi6h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e4pkn"]
+size = Vector3(3.3, 0.55, 2.45)
+
+[node name="RoofFallen" type="StaticBody3D" unique_id=1982113157]
+
+[node name="Model" parent="." unique_id=1493915419 instance=ExtResource("1_lpi6h")]
+
+[node name="Roof" type="CollisionShape3D" parent="." unique_id=116541194]
+transform = Transform3D(0.9612617, 0.2756374, 0, -0.2735828, 0.9540966, -0.1218693, -0.0335917, 0.1171483, 0.9925462, 0, 0.62, 0)
+shape = SubResource("BoxShape3D_e4pkn")

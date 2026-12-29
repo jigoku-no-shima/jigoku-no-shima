@@ -5,7 +5,9 @@ extends Control
 const RADIUS := 4.0
 ## Space between the line's end and the diamond
 const LINE_GAP := 6.0
-const LINE_COLOR := Color(1, 1, 1, 0.6)
+const LINE_COLOR := Color(1, 1, 1, 0.85)
+## Thickest part of the line, a brush stroke that thins out to the left
+const BRUSH := 3.0
 const SHADOW := Color(0, 0, 0, 0.5)
 ## How far a ring spreads, in diamond sizes
 const RING_SPREAD := 3.4
@@ -36,9 +38,8 @@ func _draw() -> void:
 	var length := line_length * grow
 	if length >= 1.0:
 		var right := center.x - RADIUS - LINE_GAP
-		var y := floorf(center.y) + 0.5
-		draw_line(Vector2(right - length, y + 1.0), Vector2(right, y + 1.0), SHADOW, 1.0)
-		draw_line(Vector2(right - length, y), Vector2(right, y), LINE_COLOR, 1.0)
+		stroke(self, Vector2(right, center.y + 1.0), length, BRUSH + 1.5, SHADOW)
+		stroke(self, Vector2(right, center.y), length, BRUSH, LINE_COLOR)
 	draw_colored_polygon(StepMarker.diamond(center + Vector2(0, 1), RADIUS + 1.5), SHADOW)
 	var points := StepMarker.diamond(center, RADIUS)
 	if fill > 0.0:
@@ -47,3 +48,7 @@ func _draw() -> void:
 	if ring > 0.0 and ring < 1.0:
 		var spread := RADIUS * lerpf(1.0, RING_SPREAD, ease(ring, 0.4))
 		draw_polyline(StepMarker.diamond(center, spread), Color(1, 1, 1, 0.85 * (1.0 - ring)), 1.5, true)
+
+## Brush line running left from a point, thinning out
+static func stroke(canvas: CanvasItem, from: Vector2, length: float, thick: float, color: Color) -> void:
+	canvas.draw_colored_polygon(PackedVector2Array([from + Vector2(0, -thick * 0.2), from + Vector2(-length * 0.12, -thick * 0.5), from + Vector2(-length * 0.55, -thick * 0.28), from + Vector2(-length, 0), from + Vector2(-length * 0.6, thick * 0.3), from + Vector2(-length * 0.08, thick * 0.5)]), color)

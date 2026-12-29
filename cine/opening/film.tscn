@@ -314,14 +314,24 @@ multimesh = SubResource("MultiMesh_i5wib")
 [node name="Flames" type="Node3D" parent="."]
 
 [node name="Flame1" parent="Flames" instance=ExtResource("6_k2os7")]
+grid = Vector3i(48, 136, 48)
+streaming = 0.3
 
 [node name="Flame2" parent="Flames" instance=ExtResource("6_k2os7")]
+grid = Vector3i(48, 136, 48)
+streaming = 0.3
 
 [node name="Flame3" parent="Flames" instance=ExtResource("6_k2os7")]
+grid = Vector3i(48, 136, 48)
+streaming = 0.3
 
 [node name="Flame4" parent="Flames" instance=ExtResource("6_k2os7")]
+grid = Vector3i(48, 136, 48)
+streaming = 0.3
 
 [node name="Flame5" parent="Flames" instance=ExtResource("6_k2os7")]
+grid = Vector3i(48, 136, 48)
+streaming = 0.3
 
 [node name="FaceLight" type="SpotLight3D" parent="."]
 light_color = Color(0.62, 0.8, 1, 1)

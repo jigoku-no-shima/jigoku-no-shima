@@ -1,0 +1,93 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dsp5ba13f1qu"
+path="res://.godot/imported/house_l.glb-651f839ad397b39dcff9768e2c67cfd3.scn"
+
+[deps]
+
+source_file="res://assets/village/house_l.glb"
+dest_files=["res://.godot/imported/house_l.glb-651f839ad397b39dcff9768e2c67cfd3.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path="res://assets/paint/draw_less.gd"
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_roof_bark.tres",
+"use_external/path": "uid://k5eyeou284gi"
+},
+"bark_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_edge_bark.tres",
+"use_external/path": "uid://n8esop0bodds"
+},
+"leaf": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_leaf.tres",
+"use_external/path": "uid://b7cbmayvtd4p"
+},
+"persimmon": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_fruit_orange.tres",
+"use_external/path": "uid://phrpip8favgg"
+},
+"plaster": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_plaster_cream.tres",
+"use_external/path": "uid://nbj0cmoimhy6"
+},
+"stone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_stone.tres",
+"use_external/path": "uid://ff5qvlkhsqwf"
+},
+"timber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_timber.tres",
+"use_external/path": "uid://uk1djr7kuo81"
+},
+"window": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/window.tres",
+"use_external/path": "uid://byptdyxncxor"
+},
+"wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_wood.tres",
+"use_external/path": "uid://q2ivd7fvpc3c"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

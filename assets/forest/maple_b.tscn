@@ -30,6 +30,26 @@ height = 2.11
 radius = 0.185
 height = 1.865
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w77om"]
+radius = 0.198
+height = 0.8445
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ionx2"]
+radius = 0.145
+height = 0.5096
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cwv45"]
+radius = 0.2
+height = 0.6611
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1io4r"]
+radius = 0.133
+height = 0.6383
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ypj4u"]
+radius = 0.158
+height = 0.7539
+
 [node name="MapleB" type="StaticBody3D" unique_id=1650204480]
 
 [node name="Model" parent="." unique_id=611439386 instance=ExtResource("1_7eplj")]
@@ -61,3 +81,23 @@ shape = SubResource("CapsuleShape3D_3cg30")
 [node name="LimbD" type="CollisionShape3D" parent="." unique_id=1880257796]
 transform = Transform3D(0.9786382, 0.17716523, 0.10430699, -0.055393074, 0.7158123, -0.6960922, -0.19798756, 0.6754445, 0.71033496, 0.1854, 2.236, 0.9215)
 shape = SubResource("CapsuleShape3D_pnxcw")
+
+[node name="Root1" type="CollisionShape3D" parent="." unique_id=412164313]
+transform = Transform3D(0.9984289, -0.0444339, 0.0341372, 0, 0.6092315, 0.7929924, -0.0560332, -0.7917466, 0.6082743, -0.1606, -0.0639, 0.5043)
+shape = SubResource("CapsuleShape3D_w77om")
+
+[node name="Root2" type="CollisionShape3D" parent="." unique_id=945937129]
+transform = Transform3D(-0.3967869, 0.6588225, -0.6391503, 0, 0.6963098, 0.7177413, 0.9179107, 0.2847904, -0.2762866, -0.5182, -0.0031, -0.1427)
+shape = SubResource("CapsuleShape3D_ionx2")
+
+[node name="Root3" type="CollisionShape3D" parent="." unique_id=180746062]
+transform = Transform3D(0.1286696, 0.784925, -0.6060833, 0, 0.6111636, 0.7915043, 0.9916875, -0.1018426, 0.0786382, -0.4406, -0.0318, -0.1538)
+shape = SubResource("CapsuleShape3D_cwv45")
+
+[node name="Root4" type="CollisionShape3D" parent="." unique_id=721494987]
+transform = Transform3D(0.0031656, -0.9016515, 0.4324518, 0, 0.4324539, 0.901656, -0.999995, -0.0028543, 0.001369, 0.4198, 0.0327, -0.3078)
+shape = SubResource("CapsuleShape3D_1io4r")
+
+[node name="Root5" type="CollisionShape3D" parent="." unique_id=441419262]
+transform = Transform3D(-0.349097, -0.7175358, 0.6027219, 0, 0.643187, 0.7657091, -0.9370866, 0.2673067, -0.2245346, 0.5795, -0.0959, -0.3123)
+shape = SubResource("CapsuleShape3D_ypj4u")

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://fwcn2rbkgoej"]
+
+[ext_resource type="Texture2D" uid="uid://qmg0caw6jaic" path="res://assets/pass/mezu_paint.png" id="1_mzp4t"]
+[ext_resource type="Texture2D" uid="uid://up5sior8to8e" path="res://assets/pass/mezu_glow.png" id="2_mzg7w"]
+
+[resource]
+cull_mode = 2
+albedo_color = Color(1.02, 0.99, 0.95, 1)
+albedo_texture = ExtResource("1_mzp4t")
+metallic_specular = 0.2
+roughness = 0.9
+emission_enabled = true
+emission_energy_multiplier = 0.5
+emission_texture = ExtResource("2_mzg7w")

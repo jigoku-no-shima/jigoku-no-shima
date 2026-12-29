@@ -1,11 +1,19 @@
 extends Animal
 
+const Spot := preload("res://systems/audio/spot_sound.gd")
+const DIG_SOUND := preload("res://assets/sfx/life/crab_dig.tres")
+
 enum Mode { REST, WALK, RUN, DIG, BURIED, RISE }
 
 const TOO_CLOSE := 1.8
 const BUMPER := 0.3
 const FEELER := 0.15
 const DODGE_ANGLE := 1.2
+const DIG_CHANCE := 0.22
+const DIG_CALM := 0.75
+const DIG_SCARED := 1.4
+const SHORT_NAP := Vector2(3.0, 7.0)
+const HEAP_TIME := 5.0
 
 @export var walk_speed: float = 0.6
 @export var run_speed: float = 3.8
@@ -14,8 +22,12 @@ const DODGE_ANGLE := 1.2
 var _mode: Mode = Mode.REST
 var _clock: float = 0.0
 var _way: Vector3 = Vector3.ZERO
+var _nap: Vector2 = Vector2.ZERO
+var _heap_size: Tween
 
-@onready var _sand: GPUParticles3D = $Sand
+@onready var _sand: GPUParticles3D = $Digging/Sand
+@onready var _puff: GPUParticles3D = $Digging/Puff
+@onready var _heap: MeshInstance3D = $Digging/Heap
 
 
 func settle(home: Transform3D) -> void:
@@ -57,7 +69,7 @@ func _process(delta: float) -> void:
 			_dig()
 		Mode.DIG:
 			_mode = Mode.BURIED
-			_clock = randf_range(buried_time.x, buried_time.y)
+			_clock = randf_range(_nap.x, _nap.y)
 			hide()
 		Mode.BURIED:
 			_rise()
@@ -72,6 +84,9 @@ func _rest() -> void:
 
 
 func _fidget() -> void:
+	if randf() < DIG_CHANCE:
+		_dig(DIG_CALM, SHORT_NAP)
+		return
 	if randf() < 0.35:
 		anim.play(&"wave", 0.1)
 		anim.queue(&"idle")
@@ -123,11 +138,29 @@ func _stand(yaw: float) -> void:
 	scale = size
 
 
-func _dig() -> void:
+func _dig(pace: float = DIG_SCARED, nap: Vector2 = buried_time) -> void:
 	_mode = Mode.DIG
-	anim.play(&"dig", 0.05, 1.4)
-	_clock = anim.current_animation_length / 1.4
+	_nap = nap
+	anim.play(&"dig", 0.05, pace)
+	_clock = anim.current_animation_length / pace
+	_throw_sand()
+
+
+func _throw_sand() -> void:
+	Spot.play_at(self, DIG_SOUND, global_position, 12.0)
+	_sand.global_position = global_position
+	_puff.global_position = global_position + Vector3.UP * 0.05
 	_sand.restart()
+	_puff.restart()
+	_heap.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, spot.ground_normal(global_position))).scaled(Vector3.ONE * 0.2), global_position)
+	_heap.show()
+	if _heap_size != null:
+		_heap_size.kill()
+	_heap_size = create_tween()
+	_heap_size.tween_property(_heap, ^"scale", Vector3.ONE, 0.5)
+	_heap_size.tween_interval(HEAP_TIME)
+	_heap_size.tween_property(_heap, ^"scale", Vector3(1.3, 0.02, 1.3), 2.5)
+	_heap_size.tween_callback(_heap.hide)
 
 
 func _rise() -> void:
@@ -135,4 +168,4 @@ func _rise() -> void:
 	show()
 	anim.play_backwards(&"dig")
 	_clock = anim.current_animation_length
-	_sand.restart()
+	_throw_sand()

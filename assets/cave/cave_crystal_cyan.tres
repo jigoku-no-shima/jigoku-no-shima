@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c6tn3y8hdv1gp"]
+
+[ext_resource type="Shader" path="res://assets/cave/cave_crystal.gdshader" id="1_lcyan"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="2_lcyan"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lcyan")
+shader_parameter/paint = ExtResource("2_lcyan")
+shader_parameter/deep = Color(0.03, 0.17, 0.26, 1)
+shader_parameter/body = Color(0.07, 0.62, 0.7, 1)
+shader_parameter/bright = Color(0.5, 0.97, 0.95, 1)
+shader_parameter/shine = 1.0

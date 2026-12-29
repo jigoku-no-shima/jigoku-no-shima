@@ -19,6 +19,7 @@ const ESCAPE_LOOK := 25.0
 @export var flock: bool = false
 @export var day_only: bool = false
 @export var return_time: float = 40.0
+@export_range(0.0, 1.0) var chance: float = 1.0
 
 @export_group("Fright")
 @export var walk_fright: float = 3.5
@@ -28,6 +29,7 @@ const ESCAPE_LOOK := 25.0
 var _animals: Array[Animal] = []
 var _away: float = 0.0
 var _fresh: bool = true
+var _absent: bool = false
 
 @onready var _check: Timer = $Check
 @onready var _terrain: Terrain3D = _neighbor(^"Terrain3D") as Terrain3D
@@ -41,6 +43,28 @@ func _ready() -> void:
 
 func animals() -> Array[Animal]:
 	return _animals
+
+
+## Wakes the animals for a scene that plays while the game is paused. Ends with back_to_rest
+func perform() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	_check.stop()
+	if _animals.is_empty():
+		_wake()
+	elif _animals.all(func(each: Animal) -> bool: return each.gone):
+		_settle()
+
+
+func startle(from: Vector3) -> void:
+	for each in _animals:
+		each.scare(from, Vector3.ZERO)
+
+
+func back_to_rest() -> void:
+	_sleep()
+	_fresh = true
+	_check.start()
+	process_mode = PROCESS_MODE_INHERIT
 
 
 func ground_height(at: Vector3) -> float:
@@ -103,13 +127,19 @@ func _look_around() -> void:
 	_away = maxf(_away - _check.wait_time, 0.0)
 	var distance := global_position.distance_to(player.global_position)
 	if _animals.is_empty():
-		if distance < WAKE_DISTANCE and _may_come(distance):
-			_wake()
+		if distance > SLEEP_DISTANCE:
+			_absent = false
+		elif not _absent and distance < WAKE_DISTANCE and _may_come(distance):
+			_absent = randf() >= chance
+			if not _absent:
+				_wake()
 	elif distance > SLEEP_DISTANCE and not _animals.any(func(each: Animal) -> bool: return each.is_busy()):
 		_sleep()
 	elif _animals.all(func(each: Animal) -> bool: return each.gone):
 		if _may_come(distance):
-			_settle()
+			_away = return_time
+			if randf() < chance:
+				_settle()
 	elif day_only and _is_night():
 		for each in _animals:
 			each.leave()
@@ -184,8 +214,8 @@ func _scare_near(player: Node3D) -> void:
 	var near := _animals.filter(func(each: Animal) -> bool: return each.global_position.distance_to(from) < fright)
 	if near.is_empty():
 		return
+	_away = return_time
 	if flock:
-		_away = return_time
 		near = _animals
 	for each: Animal in near:
 		each.scare(from, motion)

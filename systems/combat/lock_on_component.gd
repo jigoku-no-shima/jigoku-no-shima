@@ -8,24 +8,30 @@ const GROUP := &"lock_on_target"
 @export_group("Targeting")
 @export var lock_range: float = 12.0
 @export var break_range: float = 16.0
+@export var boss_lock_range: float = 20.0
+@export var boss_break_range: float = 25.0
 @export var acquire_angle_degrees: float = 60.0
 @export var lose_sight_time: float = 1.5
 @export_flags_3d_physics var sight_mask: int = 1
 @export var auto_retarget_on_kill: bool = true
 
 @export_group("Switching")
-@export var switch_mouse_distance: float = 80.0
-@export var switch_flick_time: float = 0.25
+@export var switch_mouse_distance: float = 160.0
+@export var switch_flick_time: float = 0.5
 @export var switch_stick_threshold: float = 0.6
 @export var switch_cooldown: float = 0.25
 
 @export_group("Camera")
 @export var camera_follow_speed: float = 10.0
 @export var camera_pitch_offset: float = -0.25
+@export var camera_turn_speed: float = 270.0
+@export var camera_tilt_speed: float = 120.0
+@export var camera_hold_distance: float = 1.0
+@export var camera_tilt_distance: float = 2.0
 
 @export_group("Attack Step")
 @export var strike_distance: float = 1.0
-@export var step_max_distance: float = 0.75
+@export var step_max_distance: float = 1.25
 
 @export_group("Reticle")
 @export var reticle_color: Color = Color(1.0, 0.35, 0.3, 0.95)
@@ -60,6 +66,7 @@ func toggle() -> void:
 	if is_locked():
 		release()
 	else:
+		_stick_centred = absf(player._look_stick.x) < switch_stick_threshold * 0.5
 		_set_target(_find_best_target())
 
 func release() -> void:
@@ -104,12 +111,12 @@ func _physics_process(delta: float) -> void:
 		return
 	if not _is_lockable(target):
 		if auto_retarget_on_kill:
-			_set_target(_find_nearest_target())
+			_set_target(_find_nearest_in_front())
 		else:
 			release()
 		return
 	var point := get_aim_point()
-	if player.global_position.distance_to(point) > break_range:
+	if player.global_position.distance_to(point) > (boss_break_range if target is Boss else break_range):
 		release()
 		return
 	if _has_line_of_sight(target, point):
@@ -119,8 +126,12 @@ func _physics_process(delta: float) -> void:
 		if _unseen_time >= lose_sight_time:
 			release()
 			return
-	if not player.is_talking:
-		_steer_camera(point, delta)
+	if not player.smooth_camera:
+		steer(delta)
+
+func steer(delta: float) -> void:
+	if is_instance_valid(target) and not player.is_talking:
+		_steer_camera(get_aim_point(), delta)
 
 func _process(delta: float) -> void:
 	if not player.is_node_ready():
@@ -187,11 +198,15 @@ func _find_best_target() -> Node3D:
 			best = candidate
 	return best
 
-func _find_nearest_target() -> Node3D:
+func _find_nearest_in_front() -> Node3D:
+	var ahead := -player.spring_arm_pivot.global_basis.z
 	var best: Node3D = null
 	var best_distance := INF
 	for candidate in _lockable_in_range():
-		var distance := player.global_position.distance_to(aim_point_of(candidate))
+		var point := aim_point_of(candidate)
+		if ahead.angle_to((point - player.global_position).slide(Vector3.UP)) > deg_to_rad(acquire_angle_degrees):
+			continue
+		var distance := player.global_position.distance_to(point)
 		if distance < best_distance:
 			best_distance = distance
 			best = candidate
@@ -223,7 +238,7 @@ func _lockable_in_range() -> Array[Node3D]:
 		if candidate == null or not _is_lockable(candidate):
 			continue
 		var point := aim_point_of(candidate)
-		if player.global_position.distance_to(point) <= lock_range and _has_line_of_sight(candidate, point):
+		if player.global_position.distance_to(point) <= (boss_lock_range if candidate is Boss else lock_range) and _has_line_of_sight(candidate, point):
 			found.append(candidate)
 	return found
 
@@ -259,13 +274,16 @@ func _steer_camera(point: Vector3, delta: float) -> void:
 	var weight := 1.0 - exp(-camera_follow_speed * delta)
 	# Work in the player's local space, same space the pivot rotates in
 	var local := player.global_transform.affine_inverse() * point
+	if Vector2(local.x, local.z).length() < camera_hold_distance:
+		return
 	var origin := player.global_transform.affine_inverse() * (arm.global_position + arm.global_basis.x * player.camera.h_offset)
 	var to := local - origin
 	var flat := Vector2(to.x, to.z).length()
-	if flat > 0.3:
-		pivot.rotation.y = lerp_angle(pivot.rotation.y, atan2(-to.x, -to.z), weight)
-	var pitch := clampf(atan2(to.y, maxf(flat, 0.01)) + camera_pitch_offset, -Player.PITCH_LIMIT, Player.PITCH_LIMIT)
-	arm.rotation.x = lerp_angle(arm.rotation.x, pitch, weight)
+	var turn := deg_to_rad(camera_turn_speed) * delta
+	pivot.rotation.y += clampf(angle_difference(pivot.rotation.y, atan2(-to.x, -to.z)) * weight, -turn, turn)
+	var pitch := clampf(atan2(to.y, maxf(flat, camera_tilt_distance)) + camera_pitch_offset, -Player.PITCH_LIMIT, Player.PITCH_LIMIT)
+	var tilt := deg_to_rad(camera_tilt_speed) * delta
+	arm.rotation.x += clampf((pitch - arm.rotation.x) * weight, -tilt, tilt)
 
 func _build_reticle() -> void:
 	_reticle_layer = CanvasLayer.new()

@@ -5,8 +5,10 @@ render_mode blend_premul_alpha;
 
 uniform vec2 size = vec2(320.0, 80.0);
 uniform float line = 52.0;
+uniform float clock = -1.0;
 
 void fragment() {
+	float now = clock < 0.0 ? TIME : clock;
 	vec2 p = UV * size - vec2(size.x * 0.5, line);
 	float pixel = fwidth(p.y);
 
@@ -18,20 +20,20 @@ void fragment() {
 	ink *= 1.0 - dry * smoothstep(0.35, 0.6, noise(vec2(p.x * 0.16, p.y * 1.3 + 2.0)));
 	ink *= 0.8;
 
-	float tall = 21.0 + 5.0 * noise(vec2(TIME * 1.4, 1.0));
+	float tall = 21.0 + 5.0 * noise(vec2(now * 1.4, 1.0));
 	float rise = (3.0 - p.y) / tall;
 	float up = clamp(rise, 0.0, 1.0);
-	float sway = (noise(vec2(up * 1.5 - TIME * 1.3, 3.0)) - 0.5) * 9.0 * up;
-	float flicker = noise(vec2(p.x * 0.25, p.y * 0.14 + TIME * 2.6)) * 0.5 + 0.75;
+	float sway = (noise(vec2(up * 1.5 - now * 1.3, 3.0)) - 0.5) * 9.0 * up;
+	float flicker = noise(vec2(p.x * 0.25, p.y * 0.14 + now * 2.6)) * 0.5 + 0.75;
 	float width = 11.0 * smoothstep(-0.1, 0.24, rise) * pow(1.0 - up, 0.72) * flicker;
-	float heat = min((1.0 - abs(p.x - sway) / max(width, 0.001)) * 1.45, 1.05 - up * 0.45);
+	float heat = min((1.0 - abs(p.x - sway) / max(width, 0.001)) * 1.45, 1.05 - up * 0.45) * clamp(width / pixel, 0.0, 1.0);
 	float halo = pow(clamp(1.0 - length((p - vec2(0.0, -6.0)) * vec2(0.55, 1.0)) / 24.0, 0.0, 1.0), 2.0) * 0.34;
 	vec3 glow = spirit_fire(heat) + flame * halo;
 	float cover = max(smoothstep(0.0, 0.7, heat) * 0.8, halo * 0.3);
 
 	for (int i = 0; i < 3; i++) {
-		float life = fract(TIME * 0.22 + float(i) * 0.37);
-		vec2 at = vec2(sin(TIME * 0.9 + float(i) * 2.6) * (3.0 + life * 9.0), -8.0 - life * 34.0);
+		float life = fract(now * 0.22 + float(i) * 0.37);
+		vec2 at = vec2(sin(now * 0.9 + float(i) * 2.6) * (3.0 + life * 9.0), -8.0 - life * 34.0);
 		float spark = clamp((1.5 * (1.0 - life) - length(p - at)) / 1.2 + 0.5, 0.0, 1.0) * smoothstep(0.0, 0.2, life) * (1.0 - life);
 		glow += mix(flame, core, 0.5) * spark;
 	}

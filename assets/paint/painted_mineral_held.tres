@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://on6nsrrjtqdn"]
+
+[ext_resource type="Shader" uid="uid://gr1b61a7om0m" path="res://assets/paint/painted.gdshader" id="1_s2ctr"]
+[ext_resource type="Texture2D" uid="uid://p3bw0wkeme24" path="res://assets/paint/painted_mineral.png" id="2_s2ctr"]
+[ext_resource type="Texture2D" uid="uid://n6q72gi7xsf1" path="res://assets/paint/painted_mineral_normal.png" id="3_s2ctr"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_s2ctr"]
+
+[resource]
+resource_name = "painted_mineral_held"
+render_priority = 0
+shader = ExtResource("1_s2ctr")
+shader_parameter/picture = ExtResource("2_s2ctr")
+shader_parameter/relief = ExtResource("3_s2ctr")
+shader_parameter/blots = ExtResource("4_s2ctr")
+shader_parameter/size = 1.9
+shader_parameter/relief_depth = 0.9
+shader_parameter/dirt_height = 0.01
+shader_parameter/roughness = 0.9
+shader_parameter/held = true

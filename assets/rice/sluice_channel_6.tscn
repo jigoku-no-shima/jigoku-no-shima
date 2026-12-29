@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cdp2dl6g1ds7"]
+
+[ext_resource type="PackedScene" uid="uid://cm0k71xmtxec" path="res://assets/rice/sluice_gate.glb" id="1_xqcve"]
+[ext_resource type="PackedScene" uid="uid://bkgipnlyxi14" path="res://assets/rice/sluice_bed_6.glb" id="2_o71q8"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://cnmewm132ree" path="res://assets/rice/sluice_bed_shape_6.tres" id="3_sdo22"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ggpdj"]
+size = Vector3(1.12, 1.53, 0.17)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_post"]
+size = Vector3(0.18, 0.3, 0.18)
+
+[node name="SluiceChannel" type="StaticBody3D" unique_id=108978069]
+
+[node name="Gate" parent="." unique_id=192570297 instance=ExtResource("1_xqcve")]
+
+[node name="sluice" parent="Gate" index="0"]
+visibility_range_end = 75.0
+
+[node name="Bed" parent="." unique_id=200379096 instance=ExtResource("2_o71q8")]
+
+[node name="sluice_bed_6" parent="Bed" index="0"]
+visibility_range_end = 75.0
+
+[node name="Board" type="CollisionShape3D" parent="." unique_id=36517200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("BoxShape3D_ggpdj")
+
+[node name="Post1" type="CollisionShape3D" parent="." unique_id=71203316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 0.88, 0)
+shape = SubResource("BoxShape3D_post")
+
+[node name="Post2" type="CollisionShape3D" parent="." unique_id=71203326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 0.93, 0)
+shape = SubResource("BoxShape3D_post")
+
+[node name="Stones" type="CollisionShape3D" parent="." unique_id=152780883]
+shape = ExtResource("3_sdo22")
+
+[editable path="Gate"]
+[editable path="Bed"]

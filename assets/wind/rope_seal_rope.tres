@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://rkxxqgog8wxp"]
+
+[ext_resource type="Shader" uid="uid://k0cm32h4ax7u" path="res://assets/wind/cloth.gdshader" id="1_c7oth"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="2_f8yow"]
+
+[resource]
+resource_name = "rope_seal_rope"
+render_priority = 0
+shader = ExtResource("1_c7oth")
+shader_parameter/albedo = Color(0.72, 0.56, 0.31, 1)
+shader_parameter/drop = 0.5
+shader_parameter/flap = 0.0
+shader_parameter/rope_half = 4.35
+shader_parameter/rope_swing = 0.07
+shader_parameter/roughness = 0.95
+shader_parameter/picture = ExtResource("2_f8yow")
+shader_parameter/strokes = 0.9
+shader_parameter/stroke_size = 0.8

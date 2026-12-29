@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dq4hk2vnw7bxe"]
+
+[ext_resource type="Shader" path="res://ui/hud/ink_bar.gdshader" id="1_k4wbn"]
+
+[resource]
+shader = ExtResource("1_k4wbn")

@@ -17,7 +17,6 @@ script = ExtResource("1_data")
 id = &"splinter"
 title = "Splinter"
 description = "Kazuo said Tetsu can clear the Thorn Wall that blocks the passage deeper into the island."
-start_text = "Talk to Tetsu about removing the Thorn Wall."
 steps = Array[ExtResource("2_step")]([SubResource("Resource_tetsu")])
 complete_text = "Tetsu removed the Thorn Wall. The passage deeper into the island is open."
 next_mission = &"find_joen"

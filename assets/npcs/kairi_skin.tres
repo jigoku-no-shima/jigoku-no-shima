@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ev7552h6ucpw"]
+
+[ext_resource type="Texture2D" uid="uid://kl3efcdx7anb" path="res://assets/npcs/kairi_paint.png" id="1_4gmhf"]
+
+[resource]
+resource_name = "skin"
+albedo_texture = ExtResource("1_4gmhf")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false
+metadata/lid_color = Color(0.915, 0.738, 0.599, 1)

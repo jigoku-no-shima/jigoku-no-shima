@@ -15,9 +15,8 @@ const BODY_SLOTS: Array[StringName] = [&"chest", &"legs", &"feet"]
 @export var stats: StatsComponent
 @export var right_hand: Node3D
 @export var left_hand: Node3D
-@export var both_hands: Node3D
-@export var swing_grip: Node3D
-@export var grip_blend_time: float = 0.1
+@export var weapon_grip: Node3D
+@export var left_weapon_grip: Node3D
 @export var head: Node3D
 @export var body: BoneAttachment3D
 @export var left_leg: BoneAttachment3D
@@ -29,13 +28,6 @@ const BODY_SLOTS: Array[StringName] = [&"chest", &"legs", &"feet"]
 
 var _equipped: Dictionary = {}
 var _models: Dictionary[StringName, Array] = {}
-var _carry_grip: Transform3D
-var _grip_tween: Tween
-
-
-func _ready() -> void:
-	if both_hands != null:
-		_carry_grip = both_hands.transform
 
 func get_equipped(slot: StringName) -> EquipmentData:
 	return _equipped.get(slot)
@@ -100,34 +92,25 @@ func set_drawn(on: bool) -> void:
 	var item: EquipmentData = _equipped.get(&"both_hands")
 	if item == null or item.attach_point == &"slot" or not _models.has(&"both_hands"):
 		return
-	var target: Node3D = right_hand if on else _bones_for(item.attach_point)[0]
+	var target: Node3D = _hand_for(item) if on else _bones_for(item)[0]
 	for part: Node3D in _models[&"both_hands"]:
 		if part.get_parent() != target:
 			part.reparent(target, false)
 
-func set_swinging(on: bool) -> void:
-	if both_hands == null or both_hands.get_parent() != right_hand.get_parent():
-		return
-	var grip: Node3D = swing_grip if swing_grip != null else right_hand
-	var target: Transform3D = grip.transform if on else _carry_grip
-	if _grip_tween != null:
-		_grip_tween.kill()
-	_grip_tween = create_tween().set_parallel(true)
-	_grip_tween.tween_property(both_hands, "position", target.origin, grip_blend_time)
-	_grip_tween.tween_property(both_hands, "quaternion", target.basis.get_rotation_quaternion(), grip_blend_time)
-	var item: EquipmentData = _equipped.get(&"both_hands")
-	if item == null or item.attach_point != &"slot" or not _models.has(&"both_hands"):
-		return
-	var offset: Vector3 = item.swing_offset if on else item.grip_offset
-	var degrees: Vector3 = item.swing_rotation if on else item.grip_rotation
-	var spin := Basis.from_euler(Vector3(deg_to_rad(degrees.x), deg_to_rad(degrees.y), deg_to_rad(degrees.z))).get_rotation_quaternion()
-	for part: Node3D in _models[&"both_hands"]:
-		_grip_tween.tween_property(part, "position", offset, grip_blend_time)
-		_grip_tween.tween_property(part, "quaternion", spin, grip_blend_time)
+func set_hands_shown(on: bool) -> void:
+	for grip: Node3D in [right_hand, left_hand, weapon_grip, left_weapon_grip, waist_left]:
+		if grip != null:
+			grip.visible = on
+
+func weapon_model(left: bool = false) -> Node3D:
+	for slot: StringName in [&"both_hands", &"right_hand"]:
+		if _models.has(slot):
+			return _models[slot][1 if left and _models[slot].size() > 1 else 0]
+	return null
 
 func _attach(item: EquipmentData) -> Array[Node3D]:
 	var parts: Array[Node3D] = []
-	var bones := _bones_for(_attach_point_of(item))
+	var bones := _bones_for(item)
 	if item.model == null or bones.is_empty() or bones.has(null):
 		return parts
 	var model := item.model.instantiate() as Node3D
@@ -136,6 +119,10 @@ func _attach(item: EquipmentData) -> Array[Node3D]:
 		model.position = item.grip_offset
 		model.rotation_degrees = item.grip_rotation
 		parts.append(model)
+		if item.pair:
+			var second := item.model.instantiate() as Node3D
+			left_weapon_grip.add_child(second)
+			parts.append(second)
 	else:
 		for side in bones.size():
 			var piece := model.find_child("*_l" if side == 0 else "*_r", true, false) as Node3D
@@ -153,16 +140,14 @@ func _attach(item: EquipmentData) -> Array[Node3D]:
 			part.transform = bone.get_skeleton().get_bone_global_rest(bone.bone_idx).affine_inverse()
 	return parts
 
-func _attach_point_of(item: EquipmentData) -> StringName:
-	return item.slot if item.attach_point == &"slot" else item.attach_point
+func _hand_for(item: EquipmentData) -> Node3D:
+	return weapon_grip if weapon_grip != null and item.category == ItemData.Category.WEAPON else right_hand
 
-func _bones_for(slot: StringName) -> Array[Node3D]:
+func _bones_for(item: EquipmentData) -> Array[Node3D]:
 	var bones: Array[Node3D] = []
-	match slot:
-		&"right_hand":
-			bones.append(right_hand)
-		&"both_hands":
-			bones.append(both_hands if both_hands != null else right_hand)
+	match item.slot if item.attach_point == &"slot" else item.attach_point:
+		&"right_hand", &"both_hands":
+			bones.append(_hand_for(item))
 		&"left_hand":
 			bones.append(left_hand)
 		&"head":

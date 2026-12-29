@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://epl4hhkloatp"]
+
+[ext_resource type="Texture2D" uid="uid://rbwemj7md3d6" path="res://assets/npcs/mitsu_paint.png" id="1_yfayb"]
+
+[resource]
+resource_name = "cloth"
+albedo_texture = ExtResource("1_yfayb")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false

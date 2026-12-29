@@ -16,7 +16,6 @@ script = ExtResource("1_data")
 id = &"field_work"
 title = "Field Work"
 description = "Kazuo said the Farmer is trying to make peace with Cedar. I should go help him."
-start_text = "Kazuo says the Farmer is trying to make peace with Cedar. Seek out the Farmer."
 steps = Array[ExtResource("2_step")]([SubResource("Resource_farmer")])
 complete_text = "You found the Farmer. He has a favor to ask."
 next_mission = &"shore_pests"

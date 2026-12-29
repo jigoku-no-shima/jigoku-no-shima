@@ -56,7 +56,6 @@ id = &"the_boat"
 title = "The Boat"
 optional = true
 description = "The boat I drowned in once belonged to the Fisherman. He wants a piece of it, to make something for the child he never met."
-start_text = "Bring the Fisherman a plank from the wreck on the beach."
 steps = Array[ExtResource("2_rf7si")]([SubResource("Resource_6xkq8"), SubResource("Resource_h8caw"), SubResource("Resource_d1t43"), SubResource("Resource_fb5lp"), SubResource("Resource_6707o"), SubResource("Resource_fc53c")])
 complete_text = "The toy boat is where it can see the ocean. The Fisherman's boat will take you to the islet whenever you like."
 reward_item = &"fishing_hat"

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cupqpaypl828"]
+
+[ext_resource type="Shader" uid="uid://bjw5pb44g3ot" path="res://assets/village/bucket_water.gdshader" id="1_40n0i"]
+[ext_resource type="Texture2D" uid="uid://thf752oym1ce" path="res://levels/map/sea_noise.png" id="2_fq6sv"]
+
+[resource]
+resource_name = "bucket_water"
+render_priority = 0
+shader = ExtResource("1_40n0i")
+shader_parameter/sea_noise = ExtResource("2_fq6sv")

@@ -16,8 +16,8 @@ float wind_gust(vec2 spot, float time) {
 	float side = dot(spot, vec2(-WIND_WAY.y, WIND_WAY.x));
 	float beat = (time - dot(spot, WIND_WAY) / GUST_SPEED + 0.5 * sin(side * 0.13)) / GUST_EVERY + 100.0;
 	float since = fract(beat) * GUST_EVERY;
-	float strength = mix(0.65, 1.0, wind_chance(int(floor(beat))));
-	return strength * smoothstep(0.0, 1.4, since) * (1.0 - smoothstep(3.6, 6.2, since));
+	float push = mix(0.65, 1.0, wind_chance(int(floor(beat))));
+	return push * smoothstep(0.0, 1.4, since) * (1.0 - smoothstep(3.6, 6.2, since));
 }
 
 float wind_pass(vec2 spot) {

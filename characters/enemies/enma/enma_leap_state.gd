@@ -44,6 +44,7 @@ func physics_update(delta: float) -> void:
 	if _landed and not _hit_active and _elapsed < actor.attack_hit_end:
 		_hit_active = true
 		actor.hitbox.activate()
+		actor.play_strike()
 		actor.on_strike(actor.current_attack)
 	elif _hit_active and _elapsed >= actor.attack_hit_end:
 		_hit_active = false
@@ -69,6 +70,10 @@ func _land() -> void:
 	_landed = true
 	actor.global_position = Vector3(_to.x, _from.y, _to.z)
 	_restore_collision()
+	actor.keep_player_out(get_physics_process_delta_time())
+
+func can_break_off() -> bool:
+	return _elapsed < _takeoff or (_landed and not _hit_active)
 
 func _follow_up() -> void:
 	if actor.current_attack.stun_after > 0.0:

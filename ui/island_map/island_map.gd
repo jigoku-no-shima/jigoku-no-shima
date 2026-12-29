@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const Island := preload("res://ui/travel/island_painting.gd")
+const CavePainting := preload("res://ui/travel/cave_painting.gd")
 const TravelMark := preload("res://ui/travel/travel_mark.gd")
 const SHRINES := &"shrine"
 const NAMES := {
@@ -11,6 +12,10 @@ const NAMES := {
 	&"cave": "Cave",
 	&"summit_path": "Summit Path",
 	&"summit": "Summit",
+}
+const PLACES := {
+	"Old Bathhouse": Rect2(86, 336, 50, 56),
+	"Rice Fields": Rect2(322, 354, 40, 36),
 }
 const CLOUDS := {
 	&"forest": Vector4(142, 215, 142, 124),
@@ -28,8 +33,12 @@ const FINISHED_IN := {
 const LOW := 12.0
 const AREA_REACH := 40.0
 const BODY := Vector3(0, 0.9, 0)
+const ROOF := Vector3(0, 8, 0)
 const LOOK_TIME := 0.5
-const BURN_DELAY := 0.35
+const OPEN_TIME := 0.85
+const MARKS_DELAY := 0.3
+const MARKS_TIME := 0.35
+const BURN_DELAY := 0.7
 const BURN_TIME := 1.5
 const BURN_SEEN := 0.5
 const ARROW: Array[Vector2] = [Vector2(12, 0), Vector2(-9, 8.5), Vector2(-5, 0), Vector2(-9, -8.5)]
@@ -38,15 +47,14 @@ const OUTLINE := 2.5
 const INK := Color(0.02, 0.03, 0.04)
 const PULSE_TIME := 1.8
 const APART := 26.0
-const CAVE_ALPHA := 0.6
 const WORDS_GAP := Vector2(-8, 6)
 
 @onready var _screen: Control = $Screen
 @onready var _body: Control = $Screen/Body
 @onready var _island: Island = $Screen/Body/Island
-@onready var _marker: Control = $Screen/Body/Island/Marker
+@onready var _cave_painting: CavePainting = $Screen/Body/Cave
+@onready var _marker: Control = $Screen/Body/Marker
 @onready var _name: Label = $Screen/Body/Words/Name
-@onready var _inside: Label = $Screen/Body/Words/Inside
 @onready var _step: Label = $Screen/Body/Words/Step
 @onready var _hint: Label = $Screen/Body/Hint
 @onready var _waypoint: Node = $"../Waypoint"
@@ -54,9 +62,11 @@ const WORDS_GAP := Vector2(-8, 6)
 @onready var _forest: Area3D = $"../Map/Forest/Mood"
 @onready var _pass: Area3D = $"../Map/Pass/Mood"
 @onready var _cave: Area3D = $"../Map/Cave/Darkness"
+@onready var _roofs: Array[Node] = [$"../Map/Cave/Ceilings", $"../Map/Cave/Arches"]
 @onready var _heights: Area3D = $"../Map/Summit/Mood"
 @onready var _arena: Node3D = $"../Map/Summit/EnmaArena/Shape"
 @onready var _gate: Node3D = $"../Map/Summit/Gate"
+@onready var _paper: Island = _island
 
 var _player: Player
 var _area := &"shore"
@@ -67,6 +77,7 @@ var _time := 0.0
 var _using_pad := false
 var _open_tween: Tween
 var _burn_tween: Tween
+var _mouse_mode_before: Input.MouseMode
 
 
 func _ready() -> void:
@@ -106,14 +117,27 @@ func open() -> void:
 	if not _can_open():
 		return
 	_look_around()
+	_paper = _cave_painting if _area == &"cave" else _island
+	_island.visible = _paper == _island
+	_cave_painting.visible = _paper == _cave_painting
 	_show_words()
 	_show_gates()
-	_show_clouds()
-	_island.paint.set_shader_parameter(&"here", Island.map_point(_player.global_position))
+	if _paper == _cave_painting:
+		_show_cave()
+	else:
+		_show_clouds()
+	_paper.paint.set_shader_parameter(&"here", _paper.spot(_player.global_position) * Island.PAINTED / _paper.size)
+	_mouse_mode_before = Input.get_mouse_mode()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	Dialogue.shade_hud(true)
 	visible = true
 	_open_tween = MenuFocus.play_open(_open_tween, _screen, _body)
+	for marks: Control in [_marker, _paper.marks, _cave_painting.exits]:
+		marks.modulate.a = 0.0
+		_open_tween.tween_property(marks, ^"modulate:a", 1.0, MARKS_TIME).set_delay(MARKS_DELAY)
+	_paper.paint.set_shader_parameter(&"open", 0.0)
+	_open_tween.tween_property(_paper.paint, ^"shader_parameter/open", 1.0, OPEN_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func close() -> void:
@@ -122,6 +146,7 @@ func close() -> void:
 	if _burn_tween:
 		_burn_tween.kill()
 	visible = false
+	Input.set_mouse_mode(_mouse_mode_before)
 	Dialogue.shade_hud(false)
 	get_tree().set_deferred(&"paused", false)
 
@@ -144,8 +169,12 @@ func area_at(point: Vector3) -> StringName:
 	return nearest
 
 
+func veil() -> PackedVector4Array:
+	return PackedVector4Array(CLOUDS.keys().filter(func(id: StringName) -> bool: return id not in _visited).map(func(id: StringName) -> Vector4: return CLOUDS[id]))
+
+
 func save_state() -> Dictionary:
-	return {"visited": _visited.map(func(id: StringName) -> String: return String(id)), "burned": _burned.map(func(id: StringName) -> String: return String(id))}
+	return {"visited": _visited.map(func(id: StringName) -> String: return String(id)), "burned": _burned.map(func(id: StringName) -> String: return String(id)), "cave": _cave_painting.pack()}
 
 
 func load_state(data: Dictionary) -> void:
@@ -155,8 +184,11 @@ func load_state(data: Dictionary) -> void:
 		_visited.append(StringName(id))
 	for id: String in data.get("burned", []):
 		_burned.append(StringName(id))
+	_cave_painting.unpack(data.get("cave", ""))
 	if data.is_empty():
 		_count_old_progress.call_deferred()
+	if not data.has("cave"):
+		_open_cave_if_passed.call_deferred()
 
 
 func _count_old_progress() -> void:
@@ -176,6 +208,11 @@ func _count_old_progress() -> void:
 	_burned.assign(_visited)
 
 
+func _open_cave_if_passed() -> void:
+	if &"summit_path" in _visited or &"summit" in _visited:
+		_cave_painting.explore_all()
+
+
 func _can_open() -> bool:
 	return not visible and not Dialogue.active and not get_tree().paused
 
@@ -183,9 +220,18 @@ func _can_open() -> bool:
 func _look_around() -> void:
 	if not _player.is_on_floor():
 		return
-	_area = area_at(_player.global_position)
+	_area = &"cave" if _is_under_the_ceiling() else area_at(_player.global_position)
 	if CLOUDS.has(_area) and _area not in _visited:
 		_visited.append(_area)
+	if _area == &"cave":
+		_cave_painting.explore(_player.global_position)
+
+
+func _is_under_the_ceiling() -> bool:
+	var body := _player.global_position + BODY
+	var above := PhysicsRayQueryParameters3D.create(body, body + ROOF, 1, [_player.get_rid()])
+	var hit := _player.get_world_3d().direct_space_state.intersect_ray(above)
+	return not hit.is_empty() and _roofs.any(func(roof: Node) -> bool: return roof.is_ancestor_of(hit["collider"]))
 
 
 func _prayed() -> Array[Node]:
@@ -214,11 +260,18 @@ func _flat(way: Vector3) -> float:
 
 func _show_words() -> void:
 	var mission := Missions.tracked()
-	_name.text = NAMES[_area]
-	_inside.visible = _area == &"cave"
+	_name.text = _place_name()
 	_step.visible = mission != &""
 	if mission != &"":
 		_step.text = Missions.step_text(mission, Missions.step_number(mission))
+
+
+func _place_name() -> String:
+	var at := _player.global_position
+	for place: String in PLACES:
+		if at.y < LOW and PLACES[place].has_point(Vector2(at.x, at.z)):
+			return place
+	return NAMES[_area]
 
 
 func _show_hint() -> void:
@@ -226,11 +279,26 @@ func _show_hint() -> void:
 
 
 func _show_gates() -> void:
-	for mark in _island.marks.get_children():
-		_island.marks.remove_child(mark)
+	for mark in _paper.marks.get_children():
+		_paper.marks.remove_child(mark)
 		mark.queue_free()
 	for shrine: Node3D in _prayed():
-		_island.add_mark(shrine, TravelMark.Kind.LIT, shrine.place_name)
+		if _paper == _island or area_at(shrine.global_position) == &"cave":
+			_paper.add_mark(shrine, TravelMark.Kind.LIT, shrine.place_name)
+
+
+func _show_cave() -> void:
+	_cave_painting.show_known()
+	_cave_painting.paint.set_shader_parameter(&"burn", 0.0)
+	if _cave_painting.has_news():
+		_burn_tween = create_tween()
+		_burn_tween.tween_method(_burn_cave, 0.0, 1.0, BURN_TIME).set_delay(BURN_DELAY)
+
+
+func _burn_cave(amount: float) -> void:
+	_cave_painting.paint.set_shader_parameter(&"burn", amount)
+	if amount >= BURN_SEEN:
+		_cave_painting.settle()
 
 
 func _show_clouds() -> void:
@@ -252,17 +320,28 @@ func _burn(amount: float, veiled: Array) -> void:
 
 
 func _draw_marker() -> void:
-	var here := _island.spot(_player.global_position)
-	var target: Node3D = _waypoint.target()
-	var goal := here if target == null else _beside(_island.spot(target.global_position), here)
-	for mark: Control in _island.marks.get_children():
+	var here := _paper.spot(_player.global_position)
+	var target := _target()
+	var goal := here if target == null else _beside(_paper.spot(target.global_position), here)
+	for mark: Control in _paper.marks.get_children():
 		var words := Rect2(mark.position + WORDS_GAP, mark.size - WORDS_GAP * 2.0)
 		mark.self_modulate.a = 0.0 if words.has_point(here) or words.has_point(goal) else 1.0
 	if target != null:
 		_draw_diamond(goal)
-	var ahead := -_player.armature.global_basis.z
-	var turn := Transform2D(Vector2(ahead.x, ahead.z * Island.MAP_FLAT).angle(), here)
-	_draw_solid(turn * PackedVector2Array(ARROW), Color(1, 1, 1, CAVE_ALPHA if _area == &"cave" else 1.0))
+	var ahead := _paper.spot(_player.global_position - _player.armature.global_basis.z) - here
+	_draw_solid(Transform2D(ahead.angle(), here) * PackedVector2Array(ARROW), Color.WHITE)
+
+
+func _target() -> Node3D:
+	var target: Node3D = _waypoint.target()
+	if target is Area3D:
+		for shape: Node3D in target.find_children("*", "CollisionShape3D", false):
+			target = shape
+			break
+	if target == null or _paper == _island:
+		return target
+	var place := target.global_position
+	return target if area_at(place) == &"cave" and _cave_painting.knows(place) else null
 
 
 func _draw_diamond(at: Vector2) -> void:

@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://qcwxudb45jhu"]
+
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_oqepq"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_s8ipx"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_4ylib"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_vfcfh"]
+[ext_resource type="PackedScene" uid="uid://ix4ylibvfcfh" path="res://systems/items/models/tanto.tscn" id="5_74py4"]
+[ext_resource type="Texture2D" uid="uid://er4xaudwsokg" path="res://assets/icons/tanto.png" id="6_5ug8b"]
+[ext_resource type="AudioStream" uid="uid://c83mi3qa65eg1" path="res://assets/sfx/combat/tanto_swing.wav" id="7_nl0eg"]
+[ext_resource type="AudioStream" uid="uid://b5t5v5p3tq8t4" path="res://assets/sfx/combat/tanto_hit.wav" id="8_cclmm"]
+
+[sub_resource type="Resource" id="Resource_ydj2o"]
+script = ExtResource("4_vfcfh")
+value = 6.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[sub_resource type="Resource" id="Resource_hf6ni"]
+script = ExtResource("2_s8ipx")
+anim = &"tanto_1"
+duration = 0.34
+hit_start = 0.07
+hit_end = 0.14
+chain_at = 0.19
+thrust = true
+
+[sub_resource type="Resource" id="Resource_ywpsv"]
+script = ExtResource("2_s8ipx")
+anim = &"tanto_2"
+duration = 0.34
+hit_start = 0.065
+hit_end = 0.14
+chain_at = 0.19
+
+[sub_resource type="Resource" id="Resource_wyyiw"]
+script = ExtResource("2_s8ipx")
+anim = &"tanto_3"
+duration = 0.4556
+hit_start = 0.12
+hit_end = 0.204
+chain_at = 0.3056
+thrust = true
+weight = 1.5
+
+[sub_resource type="Resource" id="Resource_s2x8c"]
+script = ExtResource("3_4ylib")
+glow = 1.5
+reach = 1.35
+width = 0.26
+ring = 1
+core_color = Color(1, 1, 1, 0.95)
+body_color = Color(0.72, 0.92, 0.86, 0.55)
+fill = 0.8
+torn = 0.25
+linger = 0.14
+spark_color = Color(1, 0.95, 0.8, 1)
+sparks = 8
+flash_size = 0.72
+hit_stop = 0.03
+kick = 0.4
+
+[resource]
+script = ExtResource("1_oqepq")
+modifiers = Array[ExtResource("4_vfcfh")]([SubResource("Resource_ydj2o")])
+attack_stamina_cost = 7.0
+swing_sound = ExtResource("7_nl0eg")
+swing_sound_peak = 0.05
+hit_sound = ExtResource("8_cclmm")
+combo = Array[ExtResource("2_s8ipx")]([SubResource("Resource_hf6ni"), SubResource("Resource_ywpsv"), SubResource("Resource_wyyiw")])
+slash = SubResource("Resource_s2x8c")
+id = &"tanto"
+display_name = "Tanto"
+description = "A short knife for quick hands."
+category = 1
+sell_price = 15
+max_stack = 1
+icon = ExtResource("6_5ug8b")
+model = ExtResource("5_74py4")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

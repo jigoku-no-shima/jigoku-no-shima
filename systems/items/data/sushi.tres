@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://l0jkc01yje2m" path="res://systems/items/food_data.gd" id="1_food"]
 [ext_resource type="Texture2D" uid="uid://dggh3snxbprxr" path="res://assets/icons/sushi.png" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://csu5hr0llm36" path="res://systems/items/models/sushi.tscn" id="3_su5hr"]
 
 [resource]
 script = ExtResource("1_food")
@@ -13,4 +14,5 @@ category = 6
 sellable = false
 max_stack = 3
 icon = ExtResource("2_icon")
+model = ExtResource("3_su5hr")
 metadata/_custom_type_script = "uid://l0jkc01yje2m"

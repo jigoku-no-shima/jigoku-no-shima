@@ -1,0 +1,10 @@
+[gd_resource type="QuadMesh" format=3]
+
+[ext_resource type="Shader" path="res://levels/map/water_drop.gdshader" id="1_look"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_drop"]
+shader = ExtResource("1_look")
+
+[resource]
+material = SubResource("ShaderMaterial_drop")
+size = Vector2(0.034, 0.034)

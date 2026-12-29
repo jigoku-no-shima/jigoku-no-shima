@@ -7,6 +7,8 @@ const HOP_AIR := 0.27
 const SHRINK_FROM := 14.0
 const LAST_SECONDS := 2.0
 const ALARM_NEAR := 4.0
+const WINGS: Array[AudioStream] = [preload("res://assets/sfx/ambience/wings_1.ogg"), preload("res://assets/sfx/ambience/wings_2.ogg")]
+const WINGS_DB := -17.0
 
 @export var speed: float = 8.0
 @export var climb: float = 2.6
@@ -88,6 +90,8 @@ func _take_off() -> void:
 		if tween != null:
 			tween.kill()
 	_mode = Mode.FLY
+	if spot.animals()[0] == self:
+		get_tree().call_group(&"ambience", &"play_at", WINGS.pick_random(), global_position, WINGS_DB)
 	_air = 0.0
 	_gliding = false
 	_clock = randf_range(1.8, 2.6)

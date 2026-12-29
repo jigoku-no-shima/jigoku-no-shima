@@ -11,6 +11,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export_multiline var prompt: String = "May I follow you on your journey?"
 @export var options: Array[String] = ["No", "Yes"]
 @export var face_player: bool = true
+## Half width and depth his hands keep clear of, in arm lengths
+@export var belly := Vector2.ZERO
 
 @export var move_speed: float = 2.0
 @export var idle_duration: float = 0.5
@@ -25,6 +27,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var wander_radius: float = 0.0
 @export var wander_pause: Vector2 = Vector2(1.5, 4.0)
 @export var notice_player_range: float = 0.0
+## The talk camera looks into this face from over the hero's shoulder
+@export var talk_from_front: bool = false
 
 @export_group("Item Delivery")
 @export var accepted_item_id: StringName = &"temp_cube"
@@ -72,6 +76,8 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 ## Lines said while a mission is active, by mission id. A mission step's own line or this NPC's offer comes first.
 ## Not said once this NPC's last step in it is done
 @export var active_mission_lines: Dictionary[StringName, String] = {}
+@export_multiline var everyone_step_line: String = ""
+@export var everyone_step_reply: String = ""
 ## Line said once a mission (the key) is done, instead of the usual talk. The latest finished wins.
 ## A merchant says it above their options
 @export var done_mission_lines: Dictionary[StringName, String] = {}
@@ -98,6 +104,19 @@ const SHOP_OPTION := "Shop"
 ## Said when handed an item and neither the mission step nor item_prompt has a line
 const ITEM_THANKS := "Oh! You brought this for me? Thank you!"
 const GROUP := &"npc"
+const HandOver := preload("res://characters/npcs/hand_over.gd")
+const TalkScene := preload("res://systems/talk/talk_scene.gd")
+const TalkView := preload("res://systems/talk/talk_view.gd")
+const VIEW_FROM := 5.0
+const STAYED := 1.0
+const STANDS_STILL := 0.4
+const TURN_FASTEST := deg_to_rad(145.0)
+const WALK_TURN := deg_to_rad(260.0)
+const TURN_PUSH := deg_to_rad(600.0)
+const TURN_WAIT := 0.18
+const FACED := deg_to_rad(2.0)
+const TALK_SLACK := deg_to_rad(8.0)
+const NOTICE_SLACK := deg_to_rad(50.0)
 
 var _player: Player
 var _talking: bool = false
@@ -105,6 +124,7 @@ var following: bool = false
 var has_received_item: bool = false
 var _mode: TalkMode = TalkMode.NORMAL
 var _received_item_id: StringName = &""
+var _lies_before_him := false
 # Line and buttons for the item just handed over
 var _item_line: String = ""
 var _item_replies: Array[String] = []
@@ -118,13 +138,30 @@ var _page: int = 0
 var _heard_conversation: bool = false
 var _mission_talk: bool = false
 var _offering: bool = false
+var _having_a_say: bool = false
+var _hand_over: HandOver
 # Button text for each page, matching _pages. Empty uses "..." or "Goodbye"
 var _buttons: Array[String] = []
+var gestures: NpcGestures
+## Keeps his body from turning until his hands are free of what he works at
+var holds_still := false
+var _turning := false
+var _turn_wait := 0.0
+var _turn_speed := 0.0
+var _watched_at := -10
+var _scene: Node
+var _things: Array[MeshInstance3D] = []
+var _knows_things := false
+var _warmed := 0
+var _stayed := 0.0
+var _notice_yaw := 0.0
 
 func _ready() -> void:
 	home_position = global_position
 	home_yaw = rotation.y
 	add_to_group(GROUP)
+	physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_ON
+	gestures = NpcGestures.attach(self)
 	if accepted_item_id != &"" and not Items.exists(accepted_item_id):
 		push_error("NPC: unknown accepted_item_id %s on %s" % [accepted_item_id, name])
 	if shop_stock != null and not options.has(SHOP_OPTION):
@@ -152,7 +189,23 @@ func horizontal_distance_to(point: Vector3) -> float:
 
 func _process(delta: float) -> void:
 	_approach_cooldown_left = maxf(_approach_cooldown_left - delta, 0.0)
+	_learn_surroundings()
 	_update_barks(delta)
+
+## Learns what stands around before a talk needs it, one mesh a frame
+func _learn_surroundings() -> void:
+	if distance_to_player() > VIEW_FROM:
+		if not _talking:
+			_knows_things = false
+		return
+	if not _knows_things:
+		_knows_things = true
+		_warmed = 0
+		_things = TalkView.things_near(self)
+	elif _warmed < _things.size():
+		if is_instance_valid(_things[_warmed]) and _things[_warmed].mesh != null:
+			_things[_warmed].mesh.generate_triangle_mesh()
+		_warmed += 1
 
 func say(line: String) -> void:
 	if bubble == null or line.is_empty() or _talking:
@@ -208,30 +261,72 @@ func move_toward_point(point: Vector3, speed: float) -> void:
 	var direction := point - global_position
 	direction.y = 0.0
 	direction = direction.normalized()
+	turn_to(yaw_to(point), 0.0, 0.0, WALK_TURN)
+	speed *= clampf(1.5 - absf(angle_difference(rotation.y, yaw_to(point))), 0.0, 1.0)
 	velocity.x = lerp(velocity.x, direction.x * speed, lerp_value)
 	velocity.z = lerp(velocity.z, direction.z * speed, lerp_value)
-	var flat := Vector2(velocity.x, velocity.z)
-	if flat.length_squared() > 0.01:
-		rotation.y = lerp_angle(rotation.y, atan2(flat.x, flat.y), lerp_value)
 
 func stop_moving() -> void:
 	velocity.x = lerp(velocity.x, 0.0, lerp_value)
 	velocity.z = lerp(velocity.z, 0.0, lerp_value)
 
-func face_toward(point: Vector3) -> void:
+func yaw_to(point: Vector3) -> float:
 	var direction := point - global_position
 	direction.y = 0.0
-	if direction.length_squared() < 0.001:
-		return
-	rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z), lerp_value)
+	return atan2(direction.x, direction.z) if direction.length_squared() >= 0.001 else rotation.y
 
-func look_at_player() -> void:
+func turn_to(yaw: float, slack: float, wait: float = TURN_WAIT, fastest: float = TURN_FASTEST) -> void:
+	if holds_still:
+		return
+	var gap := angle_difference(rotation.y, yaw)
+	if not _turning and absf(gap) <= maxf(slack, FACED):
+		_turn_wait = 0.0
+		return
+	var delta := get_physics_process_delta_time()
+	_turn_wait += delta
+	if not _turning and _turn_wait < wait:
+		return
+	_turning = true
+	var most := minf(fastest, sqrt(2.0 * TURN_PUSH * absf(gap)))
+	_turn_speed = move_toward(_turn_speed, most * signf(gap), TURN_PUSH * 2.0 * delta)
+	rotation.y += clampf(_turn_speed * delta, -absf(gap), absf(gap))
+	if absf(gap) <= FACED:
+		_turning = false
+		_turn_wait = 0.0
+		_turn_speed = 0.0
+
+func turn_speed() -> float:
+	return _turn_speed if _turning else 0.0
+
+func is_watching() -> bool:
+	return Engine.get_physics_frames() - _watched_at < 3
+
+func turns_to_player() -> bool:
+	return face_player and get_player() != null
+
+func look_at_player(slack: float = TALK_SLACK) -> void:
 	var player := get_player()
-	if face_player and player != null:
-		face_toward(player.global_position)
-		
+	if turns_to_player():
+		_watched_at = Engine.get_physics_frames()
+		var at := player.global_position
+		if is_instance_valid(_scene) and _talking:
+			at = _scene.open_yaw(global_position, at)
+		turn_to(yaw_to(at), slack)
+
+## His head follows a passer-by, his body only turns to someone who stays
+func notice_player() -> void:
+	var player := get_player() as Player
+	if player == null or not turns_to_player():
+		return
+	_watched_at = Engine.get_physics_frames()
+	_stayed = _stayed + get_physics_process_delta_time() if Vector2(player.velocity.x, player.velocity.z).length() < STANDS_STILL else 0.0
+	if _stayed >= STAYED:
+		_notice_yaw = yaw_to(player.global_position)
+	if _stayed >= STAYED or _turning:
+		turn_to(_notice_yaw, NOTICE_SLACK)
+
 func face_home_direction() -> void:
-	rotation.y = lerp_angle(rotation.y, home_yaw, lerp_value * 0.5)
+	turn_to(home_yaw, FACED)
 
 func is_talking() -> bool:
 	return _talking
@@ -257,11 +352,16 @@ func start_dialogue(player: Player) -> void:
 	if _talking or Dialogue.active or not interactable:
 		return
 
-	_offering = can_offer_mission() and not _offer_locked()
+	_having_a_say = npc_id != &"" and Missions.waits_for(npc_id) != &""
+	_offering = not _having_a_say and can_offer_mission() and not _offer_locked()
 	var mission_line := ""
 	var more_lines: Array[String] = []
 	var last_reply := ""
-	if _offering:
+	if _having_a_say:
+		mission_line = _done_mission_line()
+		more_lines.assign([everyone_step_line])
+		last_reply = everyone_step_reply
+	elif _offering:
 		mission_line = mission_offer
 	elif npc_id != &"":
 		var lines := Missions.talk_lines(npc_id)
@@ -319,6 +419,8 @@ func start_dialogue(player: Player) -> void:
 
 	_talking = true
 	_player = player
+	if player != null:
+		player.is_talking = true
 	state_machine.change_state(&"Interact")
 
 ## Has a shop that hasn't opened yet
@@ -361,19 +463,50 @@ func _add_page(text: String, button: String = "") -> void:
 	_pages.append(text)
 	_buttons.append(button)
 
+func break_off_talk() -> void:
+	if not is_instance_valid(_player) or _player.state_machine.current_state.name == &"Talk":
+		return
+	_talking = false
+	_player.is_talking = false
+
 func begin_talking() -> void:
 	if is_instance_valid(_player):
 		_player.enter_dialogue()
+		_place_camera()
 	dialogue_camera.current = true
 	if bubble != null:
 		bubble.hide_now()
 	# A merchant's song starts as soon as the player walks up and talks
-	if shop_music != null and not is_shop_closed():
+	if shop_music != null and not is_shop_closed() and not _having_a_say:
 		var music := _biome_music()
 		if music != null:
 			music.play_override(shop_music, shop_music_volume_db)
 	_show_current()
+	var given := _received_item_id if _mode == TalkMode.ITEM else _talk_item()
+	if given != &"" and not (_mode == TalkMode.ITEM and _lies_before_him):
+		take_item(given)
 	state_machine.change_state(&"Talking")
+
+func _place_camera() -> void:
+	if is_instance_valid(_scene) and _scene.player == _player and _talking and _hand_over != null:
+		_scene.look_again()
+		return
+	if is_instance_valid(_scene):
+		_scene.drop()
+	_scene = TalkScene.begin(self, _player, dialogue_camera, turns_to_player(), true, _things)
+
+## Reaches out, takes the item and holds it until the talk ends. Returns the seconds until the hand closes
+func take_item(item_id: StringName) -> float:
+	return gestures.take(item_id) if gestures != null else 0.0
+
+func _talk_item() -> StringName:
+	if not _mission_talk or _having_a_say or npc_id == &"":
+		return &""
+	for id in Missions.active():
+		var step := Missions.current_step(id)
+		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.item != &"" and Inventory.count(step.item) > 0:
+			return step.item
+	return &""
 
 func _show_current() -> void:
 	Dialogue.choice_made.connect(_on_choice_made, CONNECT_ONE_SHOT)
@@ -390,10 +523,17 @@ func _show_current() -> void:
 		_:
 			var confession := _done_mission_line()
 			Dialogue.show_dialogue(confession if confession != "" else prompt, options, display_name)
+	if gestures != null:
+		gestures.speak(Dialogue.text_label.text)
+	if _having_a_say and _page == _pages.size() - 1 and HandOver.can(self):
+		_hand_over = HandOver.new()
+		_hand_over.bring(self)
 
 func _on_choice_made(index: int) -> void:
 	if _mode == TalkMode.CONVERSATION and _page < _pages.size() - 1:
 		_page += 1
+		if is_instance_valid(_scene):
+			_scene.pose.nod()
 		_show_current()
 		return
 
@@ -401,6 +541,17 @@ func _on_choice_made(index: int) -> void:
 	_mode = TalkMode.NORMAL
 	if mode == TalkMode.CONVERSATION and not _mission_talk:
 		_heard_conversation = true
+	if _having_a_say:
+		_having_a_say = false
+		Missions.hear(npc_id)
+		if is_instance_valid(_hand_over) and is_instance_valid(_player):
+			if is_instance_valid(_scene):
+				_scene.let_go()
+			_hand_over.give(_player, _after_hand_over)
+		else:
+			_end_dialogue()
+			_release_shop_music()
+		return
 	_end_dialogue()
 	if npc_id != &"":
 		Missions.talked_to(npc_id)
@@ -440,18 +591,24 @@ func accepts_item(item: CarryItem) -> bool:
 	return item.item_id == accepted_item_id
 
 func can_receive_item(item: CarryItem) -> bool:
-	return accepts_item(item) and not _talking and not Dialogue.active
+	var player := get_player() as Player
+	return accepts_item(item) and not _talking and not Dialogue.active and not (player != null and player.is_talking)
 	
+func is_thanking() -> bool:
+	return _talking and _mode == TalkMode.ITEM
+
 func receive_item(player: Player, item: CarryItem) -> bool:
 	if not can_receive_item(item):
 		return false
 	has_received_item = true
 	_received_item_id = item.item_id
 	_choose_item_talk(item.item_id)
-	item.consume(self)
+	_lies_before_him = item.stays
 	_mode = TalkMode.ITEM
+	item.consume(self)
 	_talking = true
 	_player = player
+	player.is_talking = true
 	state_machine.change_state(&"Interact")
 	return true
 
@@ -471,10 +628,19 @@ func _choose_item_talk(item_id: StringName) -> void:
 	if _item_replies.is_empty():
 		_item_replies.assign(["Goodbye"])
 
+func _after_hand_over() -> void:
+	_player = null
+	_end_dialogue()
+	_release_shop_music()
+
 func _end_dialogue() -> void:
 	_talking = false
+	if gestures != null:
+		gestures.stop()
 	if is_instance_valid(_player):
 		_player.exit_dialogue()
+	if is_instance_valid(_scene):
+		_scene.finish()
 	_player = null
 	state_machine.change_state(&"Chase" if following else &"Return")
 
@@ -494,6 +660,8 @@ func _open_shop() -> void:
 	if shop == null:
 		push_error("NPC: no shop in the scene for %s" % name)
 		return
+	if is_instance_valid(_scene):
+		_scene.show_speaker()
 	shop.open(shop_stock, display_name, dialogue_camera)
 	if shop.visible:
 		shop_opened.emit()

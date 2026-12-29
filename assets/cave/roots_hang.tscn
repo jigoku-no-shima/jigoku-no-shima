@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://x44n73dr3umg"]
+
+[ext_resource type="PackedScene" uid="uid://stf0eur5guhh" path="res://assets/cave/roots_hang.glb" id="1_xbstd"]
+
+[node name="RootsHang" type="Node3D" unique_id=1764741634]
+
+[node name="Model" parent="." unique_id=1432472558 instance=ExtResource("1_xbstd")]
+
+[node name="roots_hang" parent="Model" index="0" unique_id=662762656]
+cast_shadow = 0
+
+[editable path="Model"]

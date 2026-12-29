@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GiantAttack" format=3 uid="uid://cqjco6sq2bc6"]
+
+[ext_resource type="Script" uid="uid://cikyuwl0obb0" path="res://characters/enemies/akaname_giant/giant_attack.gd" id="1_sc7mn"]
+[ext_resource type="AudioStream" uid="uid://drm8x21jki00" path="res://assets/sfx/enemies/akaname_giant/whip.tres" id="2_80mwv"]
+
+[resource]
+script = ExtResource("1_sc7mn")
+uses_tongue = true
+anim = &"entrance"
+duration = 5.0
+hit_start = 1.05
+hit_end = 1.21
+damage = 12.0
+width = 1.1
+near_edge = 0.9
+length = 7.6
+hit_height = 0.5
+phase = 1
+strike_sound = ExtResource("2_80mwv")

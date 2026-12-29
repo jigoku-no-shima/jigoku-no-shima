@@ -4,7 +4,20 @@
 [ext_resource type="QuadMesh" uid="uid://qmf8n58jygkv" path="res://assets/vfx/ember.tres" id="2_refue"]
 [ext_resource type="QuadMesh" uid="uid://uk5ofc2golhk" path="res://assets/vfx/smoke_puff.tres" id="3_2dejn"]
 [ext_resource type="Shader" path="res://assets/village/hot_coals.gdshader" id="4_3plmv"]
-[ext_resource type="Shader" path="res://assets/vfx/toon_fire.gdshader" id="5_1keuu"]
+[ext_resource type="PackedScene" path="res://assets/vfx/live_fire/hearth_fire.tscn" id="5_1keuu"]
+[ext_resource type="PackedScene" uid="uid://ctddlfi47ltj" path="res://assets/village/forge_details.glb" id="6_38ujl"]
+[ext_resource type="Material" uid="uid://cq1723dj8750" path="res://assets/village/lantern_wood.tres" id="7_rs1qw"]
+[ext_resource type="Material" uid="uid://b33vc2h36er4" path="res://assets/village/lantern_timber.tres" id="8_2ck08"]
+[ext_resource type="Material" uid="uid://bs2wv3sfvh6n" path="res://assets/village/lantern_paper.tres" id="9_td3k6"]
+[ext_resource type="Material" uid="uid://ctr0ghwtr5m2" path="res://assets/village/trough_water.tres" id="15_trw6t"]
+[ext_resource type="AudioStream" uid="uid://b5nlocl18lcj" path="res://assets/sfx/world/furnace.wav" id="10_lwoen"]
+[ext_resource type="PackedScene" uid="uid://im6wssixcg86" path="res://assets/village/life/paper_lantern.tscn" id="11_k3vwe"]
+[ext_resource type="PackedScene" uid="uid://pdscfhxk3kkc" path="res://assets/village/smith_trough.tscn" id="12_tr5gh"]
+[ext_resource type="AudioStream" uid="uid://b7kq4wn2xc5ty" path="res://assets/sfx/world/forge_crackle.tres" id="13_wcr4k"]
+[ext_resource type="PackedScene" uid="uid://cw8n4rackk3y5" path="res://assets/village/weapon_rack.tscn" id="14_wrk5m"]
+[ext_resource type="PackedScene" uid="uid://c3bldcrt7ey4k" path="res://assets/village/blade_crate.glb" id="15_bcr8t"]
+[ext_resource type="PackedScene" uid="uid://1gex7mpvlrbw" path="res://systems/items/models/sword.tscn" id="16_csw3d"]
+[ext_resource type="PackedScene" uid="uid://ix4ylibvfcfh" path="res://systems/items/models/tanto.tscn" id="17_ctn4t"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ny60u"]
 size = Vector3(0.24, 2.53, 0.24)
@@ -42,6 +55,25 @@ size = Vector3(5.6, 0.15, 2.65)
 [sub_resource type="BoxShape3D" id="BoxShape3D_uo4cd"]
 size = Vector3(5.6, 0.15, 2.65)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rip2n"]
+size = Vector3(2.6, 1.905, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bkk2a"]
+size = Vector3(1.17, 0.61, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3uikv"]
+size = Vector3(0.94, 0.39, 0.44)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ity5j"]
+height = 0.28
+radius = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bc4rt"]
+size = Vector3(1.1, 0.41, 0.38)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wr6bk"]
+size = Vector3(0.28, 1.02, 0.78)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7nix3"]
 render_priority = 0
 shader = ExtResource("4_3plmv")
@@ -58,20 +90,6 @@ shader_parameter/height = 0.6
 shader_parameter/grain = 7.0
 shader_parameter/heat = 0.62
 shader_parameter/brightness = 0.5
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_idhlw"]
-render_priority = 0
-shader = ExtResource("5_1keuu")
-shader_parameter/speed = 0.9
-
-[sub_resource type="QuadMesh" id="QuadMesh_6mame"]
-material = SubResource("ShaderMaterial_idhlw")
-
-[sub_resource type="MultiMesh" id="MultiMesh_a56sh"]
-transform_format = 1
-instance_count = 3
-mesh = SubResource("QuadMesh_6mame")
-buffer = PackedFloat32Array(0.62, 0, 0, -0.02, 0, 0.52, 0, 0.6, 0, 0, 0.62, -0.04, 0.42, 0, 0, -0.19, 0, 0.36, 0, 0.55, 0, 0, 0.42, 0.05, 0.44, 0, 0, 0.18, 0, 0.4, 0, 0.56, 0, 0, 0.44, 0.04)
 
 [sub_resource type="Gradient" id="Gradient_kkq14"]
 offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
@@ -172,13 +190,37 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, true]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Crackle:playing")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(2.05, 6.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p1vbx"]
 _data = {
 &"burn": SubResource("Animation_v3xac")
 }
 
-[node name="Forge" type="StaticBody3D" unique_id=1265946591]
+[sub_resource type="BoxShape3D" id="BoxShape3D_v6erk"]
+size = Vector3(5, 0.3, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h74uk"]
+size = Vector3(0.36, 0.1, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_76lf2"]
+size = Vector3(0.46, 0.36, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr01"]
+size = Vector3(0.17, 0.1, 4)
+
+[node name="Forge" type="StaticBody3D" unique_id=1265946591 groups=["smithy"]]
 
 [node name="Model" parent="." unique_id=997052642 instance=ExtResource("1_8wo4d")]
 
@@ -187,6 +229,18 @@ surface_material_override/7 = SubResource("ShaderMaterial_jqrfm")
 
 [node name="forge_coals" parent="Model" index="1" unique_id=627322071]
 surface_material_override/0 = SubResource("ShaderMaterial_7nix3")
+
+[node name="Details" parent="." unique_id=1947521355 instance=ExtResource("6_38ujl")]
+
+[node name="forge_details" parent="Details" index="0"]
+surface_material_override/5 = ExtResource("15_trw6t")
+
+[node name="lantern" parent="Details" index="1"]
+instance_shader_parameters/hang = -0.3
+cast_shadow = 0
+surface_material_override/0 = ExtResource("7_rs1qw")
+surface_material_override/1 = ExtResource("8_2ck08")
+surface_material_override/2 = ExtResource("9_td3k6")
 
 [node name="PostFrontLeft" type="CollisionShape3D" parent="." unique_id=1896984151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.365, 1.65)
@@ -236,11 +290,36 @@ shape = SubResource("BoxShape3D_4icib")
 transform = Transform3D(1, 0, 0, 0, 0.8480481, 0.52991927, 0, -0.52991927, 0.8480481, 0, 3.15, -1.09)
 shape = SubResource("BoxShape3D_uo4cd")
 
-[node name="Flames" type="MultiMeshInstance3D" parent="." unique_id=1896674931]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.03, -1.02)
-cast_shadow = 0
-custom_aabb = AABB(-1, -1, -1, 2, 2, 2)
-multimesh = SubResource("MultiMesh_a56sh")
+[node name="BackWall" type="CollisionShape3D" parent="." unique_id=1540536926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.048, -1.62)
+shape = SubResource("BoxShape3D_rip2n")
+
+[node name="Bellows" type="CollisionShape3D" parent="." unique_id=1681572818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085, 0.4, -1.21)
+shape = SubResource("BoxShape3D_bkk2a")
+
+[node name="Trough" type="CollisionShape3D" parent="." unique_id=2098162378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.29, 1.3)
+shape = SubResource("BoxShape3D_3uikv")
+
+[node name="CoalBasket" type="CollisionShape3D" parent="." unique_id=338391201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 0.235, -0.42)
+shape = SubResource("CylinderShape3D_ity5j")
+
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=1531998517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.052, 0)
+shape = SubResource("BoxShape3D_v6erk")
+
+[node name="FloorEdge" type="CollisionShape3D" parent="." unique_id=960241584 groups=["stairs"]]
+transform = Transform3D(0.9612617, 0.2756374, 0, -0.2756374, 0.9612617, 0, 0, 0, 1, 2.6446, 0.0031, 0)
+shape = SubResource("BoxShape3D_h74uk")
+
+[node name="BellowsHandle" type="CollisionShape3D" parent="." unique_id=1168720739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.26, -1.21)
+shape = SubResource("BoxShape3D_76lf2")
+
+[node name="Flame" parent="." instance=ExtResource("5_1keuu")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.175, 0.53, -1.04)
 
 [node name="Embers" type="GPUParticles3D" parent="." unique_id=1154077186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.62, -0.98)
@@ -251,6 +330,14 @@ process_material = SubResource("ParticleProcessMaterial_ecswq")
 draw_pass_1 = ExtResource("2_refue")
 lifetime = 1.6
 visibility_aabb = AABB(-3, -2, -3, 6, 6, 6)
+
+[node name="Furnace" type="AudioStreamPlayer3D" parent="." unique_id=1284406917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1, -1)
+stream = ExtResource("10_lwoen")
+unit_size = 4.0
+max_distance = 18.0
+autoplay = true
+bus = &"SFX"
 
 [node name="Sparks" type="GPUParticles3D" parent="." unique_id=1088990078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.62, -0.88)
@@ -264,6 +351,13 @@ lifetime = 1.0
 one_shot = true
 explosiveness = 0.85
 visibility_aabb = AABB(-3, -2, -3, 6, 6, 6)
+
+[node name="Crackle" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.62, -0.88)
+stream = ExtResource("13_wcr4k")
+unit_size = 3.0
+max_distance = 14.0
+bus = &"SFX"
 
 [node name="Smoke" type="GPUParticles3D" parent="." unique_id=267736332]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 4.2, -1.185)
@@ -285,8 +379,56 @@ distance_fade_length = 10.0
 omni_range = 5.5
 omni_attenuation = 1.3
 
+[node name="Lantern" parent="." unique_id=640281957 instance=ExtResource("11_k3vwe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 2.52, 1.65)
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=1173529064 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.95, 1.5)
+visible = false
+light_color = Color(0.85, 0.527, 0.255, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_length = 10.0
+omni_range = 3.2
+omni_attenuation = 1.0
+
+[node name="SmithTrough" parent="." unique_id=1462093577 instance=ExtResource("12_tr5gh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0, 1.3)
+
+[node name="WeaponRack" parent="." instance=ExtResource("14_wrk5m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.09, 0.1, 0.39)
+
+[node name="Rack" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0.61, 0.68)
+shape = SubResource("BoxShape3D_wr6bk")
+
+[node name="BladeCrate" parent="." instance=ExtResource("15_bcr8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.098, -0.74)
+
+[node name="Crate" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.303, -0.74)
+shape = SubResource("BoxShape3D_bc4rt")
+
+[node name="CrateSword" parent="." instance=ExtResource("16_csw3d")]
+transform = Transform3D(0.0486357, -0.960675, 0.273384, 0.0138228, -0.273034, -0.961905, 0.998721, 0.0505618, -1.73472e-18, 0.24, 0.468, -0.835)
+
+[node name="CrateTanto" parent="." instance=ExtResource("17_ctn4t")]
+transform = Transform3D(-0.0455627, 0.905037, 0.422885, 0.0212626, -0.422351, 0.906183, 0.998735, 0.0502798, -3.46945e-18, -0.4, 0.475, -0.83)
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=548329174]
 libraries/ = SubResource("AnimationLibrary_p1vbx")
 autoplay = &"burn"
 
 [editable path="Model"]
+
+[editable path="Details"]
+
+[node name="Treads" type="StaticBody3D" parent="." unique_id=7730046]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Tread1" type="CollisionShape3D" parent="Treads" unique_id=7730047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.411, 0.05, 0)
+shape = SubResource("BoxShape3D_tr01")

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://rcc08m23mt6h"]
+
+[ext_resource type="PackedScene" uid="uid://w2yg7270xkpb" path="res://assets/cave/cave_drip.glb" id="1_vwmgo"]
+[ext_resource type="Script" path="res://assets/cave/cave_drip.gd" id="2_3lgpq"]
+
+[node name="CaveDrip" type="Node3D" unique_id=688364842]
+script = ExtResource("2_3lgpq")
+
+[node name="Model" parent="." unique_id=1101341445 instance=ExtResource("1_vwmgo")]
+
+[node name="cave_drip" parent="Model" index="0" unique_id=1787976098]
+cast_shadow = 0
+custom_aabb = AABB(-1, -0.2, -1, 2, 8.6, 2)
+
+[editable path="Model"]

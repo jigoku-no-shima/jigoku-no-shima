@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cpvnd8oyfewff"]
+
+[ext_resource type="PackedScene" uid="uid://dv4vukcm1cwdn" path="res://assets/pass/pinwheel_red.glb" id="1_8ts7y"]
+
+[node name="PinwheelRed" type="Node3D" unique_id=186731879]
+
+[node name="Model" parent="." unique_id=1521898519 instance=ExtResource("1_8ts7y")]

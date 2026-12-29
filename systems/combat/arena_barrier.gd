@@ -10,6 +10,7 @@ const LOOP_FADE := 0.8
 const TURN_SECONDS := 1.0
 const STEP_ANGLE := 0.2
 const STEP_SPEED := 0.6
+const BREATH_SECONDS := 0.9
 
 @export var boss: Node3D
 @export var radius: float = 12.0
@@ -23,6 +24,10 @@ var _wall: StaticBody3D
 var _up := false
 var _intro_shown := false
 var _intro_waiting := false
+var _intro_playing := false
+var _held_state: State
+var _held_clip: StringName
+var _held_speed := 1.0
 var _tweens: Array[Tween] = []
 var _shake_tween: Tween
 var _audio: AudioStreamPlayer
@@ -31,6 +36,8 @@ var _loop_audio: AudioStreamPlayer
 func _ready() -> void:
 	set_physics_process(false)
 	set_process(false)
+	if is_instance_valid(boss) and boss is Boss:
+		(boss as Boss).barrier = self
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	if not is_inside_tree():
@@ -65,6 +72,13 @@ func _physics_process(_delta: float) -> void:
 func is_up() -> bool:
 	return _up
 
+## False from the start until its boss's intro has been shown
+func is_intro_over() -> bool:
+	return not _intro_playing and (_intro_shown or not _has_intro())
+
+func _has_intro() -> bool:
+	return has_node(^"Shot") and _cutscene() != null
+
 func wall_face() -> float:
 	return radius - inner_reach()
 
@@ -75,13 +89,11 @@ func _cutscene() -> Cutscene:
 	return get_tree().get_first_node_in_group(Cutscene.GROUP) as Cutscene
 
 func _queue_intro() -> bool:
-	var shot := get_node_or_null(^"Shot") as Marker3D
-	var cutscene := _cutscene()
-	if _intro_shown or shot == null or cutscene == null:
+	if _intro_shown or not _has_intro():
 		return false
 	_intro_waiting = true
 	_hold_boss(true)
-	cutscene.play(shot.global_transform, _intro)
+	_cutscene().play((get_node(^"Shot") as Marker3D).global_transform, _intro, true)
 	return true
 
 func _cancel_intro() -> bool:
@@ -93,15 +105,30 @@ func _cancel_intro() -> bool:
 	return true
 
 func _hold_boss(held: bool) -> void:
-	if is_instance_valid(boss):
-		boss.get(&"state_machine").process_mode = Node.PROCESS_MODE_DISABLED if held else Node.PROCESS_MODE_INHERIT
+	if not is_instance_valid(boss):
+		return
+	boss.get(&"state_machine").process_mode = Node.PROCESS_MODE_DISABLED if held else Node.PROCESS_MODE_INHERIT
+	var enemy := boss as Enemy
+	if enemy == null or enemy.anim_player == null or enemy.has_method(&"play_entrance"):
+		return
+	if held:
+		_held_state = enemy.state_machine.current_state
+		_held_clip = enemy.anim_player.current_animation
+		_held_speed = enemy.anim_player.get_playing_speed()
+		enemy.play_anim(&"idle", 0.2)
+	elif enemy.state_machine.current_state == _held_state:
+		enemy.play_anim(_held_clip, 0.15, _held_speed)
 
 func _intro() -> float:
 	_intro_waiting = false
 	_intro_shown = true
+	_intro_playing = true
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_cutscene().finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
-	_raise()
+	if not boss.has_method(&"raises_wall"):
+		_raise()
+	if boss.has_method(&"play_entrance"):
+		return boss.call(&"play_entrance")
 	_face_player()
 	return INTRO_SECONDS
 
@@ -128,7 +155,8 @@ func _face_player() -> void:
 
 func _on_intro_finished() -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
-	_hold_boss(false)
+	_intro_playing = false
+	create_tween().tween_callback(_hold_boss.bind(false)).set_delay(BREATH_SECONDS)
 
 func _build() -> void:
 	pass

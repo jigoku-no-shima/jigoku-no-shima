@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://xpgvem6h2w2r"]
+
+[ext_resource type="PackedScene" uid="uid://lqs2l3cu2gsv" path="res://assets/cave/cave_pool_large.glb" id="1_x80gv"]
+
+[node name="CavePoolLarge" type="Node3D" unique_id=1130480655]
+
+[node name="Model" parent="." unique_id=1272810955 instance=ExtResource("1_x80gv")]
+
+[node name="cave_pool_large_water" parent="Model" index="0" unique_id=1569272578]
+cast_shadow = 0
+
+[node name="cave_pool_large" parent="Model" index="1" unique_id=226931936]
+cast_shadow = 0
+
+[editable path="Model"]

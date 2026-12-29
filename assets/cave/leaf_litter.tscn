@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://k7f6bom705hb"]
+
+[ext_resource type="PackedScene" uid="uid://w4h0q48mrgpy" path="res://assets/cave/leaf_litter.glb" id="1_mrydw"]
+
+[node name="LeafLitter" type="Node3D" unique_id=2067801857]
+
+[node name="Model" parent="." unique_id=546184570 instance=ExtResource("1_mrydw")]
+
+[node name="leaf_litter" parent="Model" index="0" unique_id=633745981]
+cast_shadow = 0
+
+[editable path="Model"]

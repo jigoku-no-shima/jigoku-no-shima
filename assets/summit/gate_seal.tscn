@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://c4sealg3n7wdk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b7rnz"]
+albedo_color = Color(0.42, 0.29, 0.12, 1)
+metallic = 0.75
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3dge"]
+albedo_color = Color(0.62, 0.45, 0.19, 1)
+metallic = 0.8
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5sgn"]
+albedo_color = Color(0.5, 0.05, 0.03, 1)
+metallic = 0.1
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 0.22, 0.08, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_d1skq"]
+material = SubResource("StandardMaterial3D_b7rnz")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.07
+radial_segments = 32
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_r1mqd"]
+material = SubResource("StandardMaterial3D_g3dge")
+inner_radius = 0.163
+outer_radius = 0.203
+rings = 32
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_f4rme"]
+material = SubResource("StandardMaterial3D_r5sgn")
+size = Vector3(0.17, 0.018, 0.014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s8trk"]
+material = SubResource("StandardMaterial3D_r5sgn")
+size = Vector3(0.105, 0.018, 0.014)
+
+[node name="GateSeal" type="Node3D"]
+
+[node name="Disc" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("CylinderMesh_d1skq")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.035)
+mesh = SubResource("TorusMesh_r1mqd")
+
+[node name="SignTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.076, 0.038)
+mesh = SubResource("BoxMesh_f4rme")
+
+[node name="SignBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.076, 0.038)
+mesh = SubResource("BoxMesh_f4rme")
+
+[node name="SignLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.076, 0, 0.038)
+mesh = SubResource("BoxMesh_f4rme")
+
+[node name="SignRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.076, 0, 0.038)
+mesh = SubResource("BoxMesh_f4rme")
+
+[node name="StrokeHigh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.026, 0.038)
+mesh = SubResource("BoxMesh_s8trk")
+
+[node name="StrokeLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.026, 0.038)
+mesh = SubResource("BoxMesh_s8trk")
+
+[node name="StrokeDown" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0.039)
+mesh = SubResource("BoxMesh_s8trk")

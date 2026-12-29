@@ -21,6 +21,7 @@ func physics_update(delta: float) -> void:
 	if arrived or _time_left <= 0.0:
 		if not arrived:
 			actor.global_position = actor.home_position
+			actor.reset_physics_interpolation()
 			actor.velocity = Vector3.ZERO
 		if actor.heal_on_return:
 			actor.stats.heal(actor.stats.get_stat(StatNames.MAX_HEALTH))

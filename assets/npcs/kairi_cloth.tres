@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://snmcet623wbi"]
+
+[ext_resource type="Texture2D" uid="uid://kl3efcdx7anb" path="res://assets/npcs/kairi_paint.png" id="1_2a8ad"]
+
+[resource]
+resource_name = "cloth"
+albedo_texture = ExtResource("1_2a8ad")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false

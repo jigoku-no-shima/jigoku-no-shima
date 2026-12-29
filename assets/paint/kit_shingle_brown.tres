@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://psquwp7vcrvk"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_63ree"]
+[ext_resource type="Texture2D" uid="uid://os6ffk4x3rjf" path="res://assets/paint/kit_shingle.png" id="2_63ree"]
+[ext_resource type="Texture2D" uid="uid://lvk7g5xfdkiy" path="res://assets/paint/kit_shingle_normal.png" id="3_63ree"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_63ree"]
+
+[resource]
+resource_name = "kit_shingle_brown"
+render_priority = 0
+shader = ExtResource("1_63ree")
+shader_parameter/picture = ExtResource("2_63ree")
+shader_parameter/relief = ExtResource("3_63ree")
+shader_parameter/blots = ExtResource("4_63ree")
+shader_parameter/tint = Color(0.4039, 0.2902, 0.2118, 1)
+shader_parameter/size = 1.7
+shader_parameter/relief_depth = 1.0
+shader_parameter/worn_light = 1.5
+shader_parameter/foot = 0.0
+shader_parameter/roughness = 0.92
+shader_parameter/roof = true
+shader_parameter/vary = 0.1
+shader_parameter/wear = 0.4
+shader_parameter/edge_width = 0.02

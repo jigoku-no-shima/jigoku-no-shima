@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://l7frcudjhnxx"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_x83vt"]
+[ext_resource type="Texture2D" uid="uid://sk852aoquct2" path="res://assets/paint/kit_tile.png" id="2_x83vt"]
+[ext_resource type="Texture2D" uid="uid://br34b347c2m8" path="res://assets/paint/kit_tile_normal.png" id="3_x83vt"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_x83vt"]
+
+[resource]
+resource_name = "kit_tile_blue"
+render_priority = 0
+shader = ExtResource("1_x83vt")
+shader_parameter/picture = ExtResource("2_x83vt")
+shader_parameter/relief = ExtResource("3_x83vt")
+shader_parameter/blots = ExtResource("4_x83vt")
+shader_parameter/tint = Color(0.2706, 0.3373, 0.4275, 1)
+shader_parameter/size = 1.6
+shader_parameter/relief_depth = 1.0
+shader_parameter/worn_light = 1.4
+shader_parameter/foot = 0.0
+shader_parameter/roughness = 0.8
+shader_parameter/roof = true
+shader_parameter/vary = 0.08
+shader_parameter/wear = 0.3
+shader_parameter/edge_width = 0.02

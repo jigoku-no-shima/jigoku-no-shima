@@ -1,11 +1,13 @@
 extends State
 
+func handle_input(event: InputEvent) -> void:
+	actor.remember(event)
+
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	var direction : Vector3 = actor.get_move_direction()
 	var air_speed : float = actor.run_speed() if actor.wants_run() and actor.stats.current_stamina > 0.0 else actor.walk_speed()
 	actor.apply_movement(direction, air_speed)
-	actor.update_run_blend()
 	actor.move_and_slide()
 	
 	if actor.is_on_floor():

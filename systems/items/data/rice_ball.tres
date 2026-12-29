@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_f4d0a")
 heal = 30.0
+stamina = 30.0
 id = &"rice_ball"
 display_name = "Rice Ball"
 description = "Salted rice wrapped in seaweed."

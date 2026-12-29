@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://g7jwdol6yt76"]
+
+[ext_resource type="Script" path="res://assets/cave/bats.gd" id="1_dtpbc"]
+[ext_resource type="PackedScene" uid="uid://mmifqijnqbj3" path="res://assets/cave/bat.glb" id="2_8hlqi"]
+
+[node name="Bats" type="Path3D" unique_id=137955926]
+script = ExtResource("1_dtpbc")
+model = ExtResource("2_8hlqi")
+
+[node name="Bats" type="MultiMeshInstance3D" parent="." unique_id=1046930338]
+cast_shadow = 0
+custom_aabb = AABB(-40, -8, -40, 80, 16, 80)

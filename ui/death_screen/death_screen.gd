@@ -3,7 +3,11 @@ extends CanvasLayer
 const SHRINE_TEXT := "You return to the last shrine you prayed at"
 const SHORE_TEXT := "You return to the shore"
 
-@export var beat_seconds: float = 0.6
+const WORDS_FROM := 0.6
+## Seconds the brush ring takes to go round
+const RING_TIME := 0.9
+
+@export var beat_seconds: float = 1.5
 @export var fade_in_seconds: float = 0.7
 @export var button_delay: float = 0.6
 @export var button_fade_seconds: float = 0.3
@@ -12,6 +16,8 @@ const SHORE_TEXT := "You return to the shore"
 var covered := false
 
 @onready var _screen: Control = $Screen
+@onready var _dark: ColorRect = $Screen/Dark
+@onready var _column: Control = $Screen/Column
 @onready var _coins: Label = $Screen/Column/Coins
 @onready var _place: Label = $Screen/Column/Place
 @onready var _wake: Button = $Screen/Column/WakeUp
@@ -26,9 +32,17 @@ var _mouse_mode_before: Input.MouseMode
 
 func _ready() -> void:
 	_screen.hide()
+	_dark.resized.connect(_fit_ink)
+	_fit_ink()
 	_wake.focus_mode = Control.FOCUS_NONE
 	_wake.pressed.connect(_on_wake_pressed)
 	_hook.call_deferred()
+
+func _fit_ink() -> void:
+	_set_ink(&"size", _dark.size)
+
+func _set_ink(part: StringName, value: Variant) -> void:
+	(_dark.material as ShaderMaterial).set_shader_parameter(part, value)
 
 func _hook() -> void:
 	_player = get_tree().get_first_node_in_group(&"player") as Player
@@ -47,9 +61,14 @@ func _on_died() -> void:
 	_coins.text = "Lost %d coin%s" % [lost, "" if lost == 1 else "s"]
 	_coins.visible = lost > 0
 	_place.text = SHRINE_TEXT if _player.has_checkpoint() else SHORE_TEXT
-	_screen.modulate.a = 0.0
+	_show_ink(0.0)
 	_wake.modulate.a = 0.0
 	_screen.show()
+
+## Ink runs in from the edges until nothing shows, with the words on it
+func _show_ink(alpha: float) -> void:
+	_set_ink(&"cover", alpha)
+	_column.modulate.a = smoothstep(WORDS_FROM, 1.0, alpha)
 
 func _on_respawned() -> void:
 	if not _showing:
@@ -76,7 +95,8 @@ func _process(delta: float) -> void:
 	if _time >= _out_at:
 		alpha = clampf(1.0 - (_time - _out_at) / fade_out_seconds, 0.0, 1.0)
 	covered = alpha >= 1.0
-	_screen.modulate.a = alpha
+	_show_ink(alpha)
+	_set_ink(&"ring", smoothstep(0.0, 1.0, (_time - beat_seconds - fade_in_seconds * WORDS_FROM) / RING_TIME))
 	_wake.modulate.a = clampf((_time - _button_at) / button_fade_seconds, 0.0, 1.0)
 	if _time >= _button_at and not _waiting and is_inf(_out_at):
 		_wait()

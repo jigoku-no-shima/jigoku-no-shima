@@ -1,15 +1,20 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://k8efcw4kckww"]
 
-[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+[ext_resource type="Shader" uid="uid://m3h43j0n6pdi" path="res://assets/wind/leaves.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://ydbe755j2s52" path="res://assets/wind/leaves_grass.png" id="2_flook"]
 
 [resource]
 resource_name = "dry_grass"
 render_priority = 0
-shader = ExtResource("1_k3wqd")
-shader_parameter/albedo = Color(0.6588236, 0.509804, 0.2470588, 1)
+shader = ExtResource("1_flook")
 shader_parameter/bend = 0.36
+shader_parameter/dark = Color(0.2902, 0.2275, 0.1137, 1)
 shader_parameter/flutter = 0.02
 shader_parameter/full_height = 0.34
+shader_parameter/leaves = ExtResource("2_flook")
+shader_parameter/light = Color(0.7529, 0.6392, 0.3608, 1)
+shader_parameter/mid = Color(0.5529, 0.4471, 0.2235, 1)
+shader_parameter/mixed = 0.3
+shader_parameter/other = Color(0.5412, 0.4157, 0.2039, 1)
 shader_parameter/pace = 2.7
-shader_parameter/roughness = 1.0
 shader_parameter/still_height = 0.0

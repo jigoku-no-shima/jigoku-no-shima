@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://d7sjhqiuvk6v"]
+
+[ext_resource type="PackedScene" uid="uid://cpsnklo3otyu" path="res://assets/bathhouse/bay_broken_b.glb" id="1_go2vm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_peski"]
+size = Vector3(2.47, 4.2, 0.57)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4mc8v"]
+size = Vector3(2.3, 2.5, 0.57)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hr7ij"]
+size = Vector3(0.45, 1.2, 0.57)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b48jw"]
+size = Vector3(1, 0.75, 0.6)
+
+[node name="BayBrokenB" type="StaticBody3D" unique_id=1001670559 groups=["camera_ignore"]]
+collision_layer = 513
+
+[node name="Model" parent="." unique_id=1458835031 instance=ExtResource("1_go2vm")]
+
+[node name="Wall1" type="CollisionShape3D" parent="." unique_id=495791769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.235, 1.8, -0.215)
+shape = SubResource("BoxShape3D_peski")
+
+[node name="Wall2" type="CollisionShape3D" parent="." unique_id=1105214421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.95, -0.215)
+shape = SubResource("BoxShape3D_4mc8v")
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=303157091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.525, 0.3, -0.215)
+shape = SubResource("BoxShape3D_hr7ij")
+
+[node name="Stone" type="CollisionShape3D" parent="." unique_id=1260069867]
+transform = Transform3D(0.9135455, 0, 0.4067366, 0, 1, 0, -0.4067366, 0, 0.9135455, 2.5, 0.1, 0.35)
+shape = SubResource("BoxShape3D_b48jw")

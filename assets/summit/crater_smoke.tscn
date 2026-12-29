@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://sg56x3bqjv3t"]
+
+[ext_resource type="Shader" uid="uid://vvlwv3ivtt2h" path="res://assets/summit/crater_smoke.gdshader" id="1_c4smk"]
+
+[sub_resource type="Curve" id="Curve_k3wxa"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_m2pde"]
+curve = SubResource("Curve_k3wxa")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r7tfu"]
+emission_shape = 1
+emission_sphere_radius = 5.0
+angle_max = 360.0
+direction = Vector3(0, 1, 0)
+spread = 7.0
+initial_velocity_min = 4.4
+initial_velocity_max = 5.4
+gravity = Vector3(0.16, -0.03, 0.03)
+scale_min = 40.0
+scale_max = 58.0
+scale_curve = SubResource("CurveTexture_m2pde")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v5hjy"]
+render_priority = 2
+shader = ExtResource("1_c4smk")
+shader_parameter/dark = Color(0.2, 0.18, 0.19, 1)
+shader_parameter/pale = Color(0.46, 0.43, 0.44, 1)
+shader_parameter/ember = Color(0.6, 0.13, 0.04, 1)
+shader_parameter/thickness = 0.88
+
+[sub_resource type="QuadMesh" id="QuadMesh_x8qln"]
+material = SubResource("ShaderMaterial_v5hjy")
+
+[node name="CraterSmoke" type="GPUParticles3D" unique_id=914472031]
+cast_shadow = 0
+amount = 30
+process_material = SubResource("ParticleProcessMaterial_r7tfu")
+draw_pass_1 = SubResource("QuadMesh_x8qln")
+lifetime = 30.0
+preprocess = 30.0
+randomness = 0.4
+visibility_aabb = AABB(-50, -30, -50, 200, 240, 130)

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bt83titbk4ami"]
+
+[ext_resource type="Shader" uid="uid://b01f5gr48eb2" path="res://assets/wind/bark.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://ian8oauqyr2w" path="res://assets/wind/bark.png" id="2_flook"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="3_flook"]
+
+[resource]
+resource_name = "stump_bark"
+render_priority = 0
+shader = ExtResource("1_flook")
+shader_parameter/bend = 0.0
+shader_parameter/blots = ExtResource("3_flook")
+shader_parameter/dark = Color(0.15, 0.1, 0.075, 1)
+shader_parameter/flutter = 0.0
+shader_parameter/full_height = 11.0
+shader_parameter/grain_size = Vector2(1.5, 2.2)
+shader_parameter/light = Color(0.47, 0.34, 0.26, 1)
+shader_parameter/moss_height = 1.1
+shader_parameter/pace = 1.1
+shader_parameter/still_height = 3.0
+shader_parameter/strokes = ExtResource("2_flook")

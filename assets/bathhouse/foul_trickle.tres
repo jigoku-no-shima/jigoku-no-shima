@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dtdu3mnthb3s"]
+
+[ext_resource type="Shader" uid="uid://ddhm25lul8sb" path="res://assets/rice/stream_water.gdshader" id="1_hkut3"]
+[ext_resource type="Texture2D" uid="uid://thf752oym1ce" path="res://levels/map/sea_noise.png" id="2_ty8jb"]
+
+[resource]
+resource_name = "foul_trickle"
+render_priority = -1
+shader = ExtResource("1_hkut3")
+shader_parameter/sea_noise = ExtResource("2_ty8jb")
+shader_parameter/deep = Color(0.16, 0.17, 0.06, 1)
+shader_parameter/shallow = Color(0.25, 0.25, 0.1, 1)
+shader_parameter/foam = Color(0.5, 0.5, 0.25, 1)
+shader_parameter/murk = 0.85
+shader_parameter/mirror = 0.35
+shader_parameter/speed = 0.18
+shader_parameter/streaks = 0.22
+shader_parameter/scum = 0.45
+shader_parameter/scum_look = Color(0.38, 0.39, 0.14, 1)

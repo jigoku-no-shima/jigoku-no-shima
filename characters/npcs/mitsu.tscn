@@ -12,9 +12,12 @@ height = 0.97
 
 [node name="Mitsu" unique_id=1181592241 instance=ExtResource("1_villager")]
 display_name = "Mitsu"
+talk_from_front = true
 prompt = "You made it past the thorns! Take a look at what I carry."
 options = Array[String](["Shop", "Goodbye"])
 npc_id = &"mitsu"
+everyone_step_line = "One light, for both sides."
+everyone_step_reply = "I'll carry it"
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "I sold swords to both sides of a war, and I prayed it would never end."
 })

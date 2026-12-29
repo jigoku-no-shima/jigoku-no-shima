@@ -19,15 +19,27 @@ const PAGE_FADE := 0.14
 const NOTICE_HALF_WIDTH := 220.0
 const NOTICE_ALPHA := 0.85
 const TALK_ALPHA := 0.62
+## The name brushes in on its stroke, then the stroke catches fire
+const NAME_SWEEP := 0.24
+const NAME_FIRE := 0.35
+const NAME_ROOM := 92.0
+const NAME_TALL := 40.0
+const NAME_PAD := 64.0
+const BOX_TOP := 26.0
+const SPARED := 0.2
 const ITEM_TIME := 0.45
+const ICON_ROOM := 138.0
+const ICON_SIZE := Vector2(104, 104)
+const PICTURE_ROOM := 262.0
+const PICTURE_SIZE := Vector2(330, 248)
 
 @onready var panel: PanelContainer = $Panel
 @onready var text_label: Label = $Panel/VBox/Text
 @onready var option_box: VBoxContainer = $Panel/VBox/Options
 @onready var prompt_panel: PanelContainer = $PromptPanel
-@onready var prompt_label: Label = $PromptPanel/Prompt
+@onready var prompt_label: KeyWords = $PromptPanel/Prompt
 @onready var speaker_label: Label = $Panel/VBox/Speaker
-@onready var _rule: Control = $Panel/VBox/Rule
+@onready var _name_ink: ColorRect = $Panel/VBox/Speaker/Ink
 @onready var _heading: Label = $Panel/VBox/Heading
 @onready var _heading_gap: Control = $Panel/VBox/HeadingGap
 @onready var _item: Control = $Panel/VBox/Item
@@ -64,6 +76,9 @@ var _closed_frame := -10
 var _is_notice := false
 var _clicks_from_msec := 0
 var _mouse_mode_before := Input.MOUSE_MODE_VISIBLE
+var _still_foes: Array[Array] = []
+var _listener: Player
+var _shown_at := 0
 
 func _ready() -> void:
 	# Keep reading choice keys while the game is paused
@@ -79,6 +94,8 @@ func _ready() -> void:
 	_top_offset_right = panel.offset_right
 
 func _process(_delta: float) -> void:
+	if _listener != null and not active and Engine.get_process_frames() - _closed_frame > 1:
+		_free_foes()
 	if _mouse_mode_before == Input.MOUSE_MODE_VISIBLE or active or get_tree().paused or Engine.get_process_frames() - _closed_frame <= 1:
 		return
 	if get_tree().get_first_node_in_group(&"player") != null:
@@ -88,7 +105,7 @@ func _process(_delta: float) -> void:
 func show_prompt(text: String) -> void:
 	if active:
 		return
-	prompt_label.text = text
+	prompt_label.show_words(text)
 	prompt_panel.visible = true
 
 func hide_prompt() -> void:
@@ -107,13 +124,13 @@ func show_dialogue(prompt: String, options: Array[String], speaker: String = "",
 	_place_panel(centered)
 	speaker_label.text = speaker
 	speaker_label.visible = speaker != ""
-	_rule.visible = speaker != ""
 	_heading.text = heading
 	_heading.visible = heading != ""
 	_heading_gap.visible = heading != "" and prompt != ""
 	text_label.text = prompt
 	text_label.visible = prompt != "" and item.is_empty()
 	_show_item(item)
+	_fit_name()
 	_note_label.text = note
 	_note_icon.texture = note_icon
 	_note_icon.visible = note_icon != null
@@ -149,10 +166,49 @@ func show_dialogue(prompt: String, options: Array[String], speaker: String = "",
 	if Input.get_mouse_mode() != Input.MOUSE_MODE_VISIBLE:
 		_mouse_mode_before = Input.get_mouse_mode()
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	# Freeze the world while talking, so enemies cannot attack
-	if not get_tree().paused:
-		get_tree().paused = true
-		_paused_game = true
+	if get_tree().paused:
+		return
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if speaker != "" and not centered and player != null and player.is_talking:
+		_hold_foes(player)
+		return
+	get_tree().paused = true
+	_paused_game = true
+
+## Keeps the box back while the picture settles on a boss
+func wait_for_view(seconds: float) -> void:
+	panel.visible = false
+	var turn := Engine.get_process_frames()
+	_shown_at = turn
+	await get_tree().create_timer(seconds).timeout
+	if active and _shown_at == turn and not panel.visible:
+		panel.visible = true
+		_clicks_from_msec = Time.get_ticks_msec() + CLICK_DELAY_MSEC
+		_play_enter(false)
+
+func _physics_process(_delta: float) -> void:
+	if is_instance_valid(_listener) and active:
+		_listener.hurtbox.spare(SPARED)
+
+## True while a talk keeps the enemies still and the rest of the world going
+func holds_foes() -> bool:
+	return _listener != null
+
+func _hold_foes(player: Player) -> void:
+	_listener = player
+	player.hurtbox.spare(SPARED)
+	for foe in get_tree().get_nodes_in_group(LockOnComponent.GROUP):
+		if _still_foes.any(func(still: Array) -> bool: return is_same(still[0], foe)) or (foe.has_method(&"is_awake") and not foe.call(&"is_awake")):
+			continue
+		_still_foes.append([foe, foe.process_mode])
+		foe.process_mode = Node.PROCESS_MODE_DISABLED
+
+func _free_foes() -> void:
+	_listener = null
+	for still in _still_foes:
+		if is_instance_valid(still[0]):
+			still[0].process_mode = still[1]
+	_still_foes.clear()
 
 ## Hide box then unpause, before any choice handler opens another screen
 func hide_dialogue() -> void:
@@ -190,6 +246,21 @@ func _place_panel(centered: bool) -> void:
 		panel.offset_left = _top_offset_left
 		panel.offset_right = _top_offset_right
 
+## Size the stroke to the name. It hangs over the box's top edge, so the box needs no room above it
+func _fit_name() -> void:
+	var named := speaker_label.visible
+	panel.get_theme_stylebox(&"panel").content_margin_top = 0.0 if named else BOX_TOP
+	if not named:
+		return
+	var words := speaker_label.get_theme_font(&"font").get_string_size(speaker_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, speaker_label.get_theme_font_size(&"font_size")).x
+	var box := Vector2(words + NAME_ROOM, NAME_TALL)
+	_name_ink.offset_left = -box.x / 2.0 - NAME_PAD
+	_name_ink.offset_right = box.x / 2.0 + NAME_PAD
+	_set_name_ink(box, &"box")
+
+func _set_name_ink(value: Variant, part: StringName) -> void:
+	(_name_ink.material as ShaderMaterial).set_shader_parameter(part, value)
+
 func _show_item(item: Dictionary) -> void:
 	_item.visible = not item.is_empty()
 	if item.is_empty():
@@ -197,7 +268,10 @@ func _show_item(item: Dictionary) -> void:
 	speaker_label.text = "Obtained"
 	speaker_label.show()
 	_item_picture.visible = item["icon"] != null
-	_item_icon.texture = item["icon"]
+	var picture: Texture2D = item.get("picture")
+	_item_icon.texture = picture if picture != null else item["icon"]
+	_item_picture.custom_minimum_size.y = PICTURE_ROOM if picture != null else ICON_ROOM
+	_size_icon(PICTURE_SIZE if picture != null else ICON_SIZE)
 	_item_icon.self_modulate = item["color"]
 	_item_name.text = item["name"]
 	_item_amount.text = "\u00d7%d" % item["amount"]
@@ -217,6 +291,13 @@ func _show_item(item: Dictionary) -> void:
 		words.modulate.a = 0.0
 		_item_tween.tween_property(words, ^"modulate:a", 1.0, ITEM_TIME * 0.6).set_delay(ITEM_TIME * 0.35)
 
+func _size_icon(wanted: Vector2) -> void:
+	_item_icon.offset_left = -wanted.x / 2.0
+	_item_icon.offset_top = -wanted.y / 2.0
+	_item_icon.offset_right = wanted.x / 2.0
+	_item_icon.offset_bottom = wanted.y / 2.0
+	_item_icon.pivot_offset = wanted / 2.0
+
 func _refresh() -> void:
 	for i in option_box.get_child_count():
 		var button: Button = option_box.get_child(i)
@@ -235,10 +316,14 @@ func _play_enter(follow_on: bool) -> void:
 	if follow_on:
 		panel.modulate.a = 1.0
 		panel.offset_transform_position = Vector2.ZERO
+		_set_name_ink(1.0, &"sweep")
+		_set_name_ink(1.0, &"fire")
 		_box.modulate.a = 0.0
 		_tween.tween_property(_box, ^"modulate:a", 1.0, PAGE_FADE)
 		return
 	_box.modulate.a = 1.0
+	_tween.tween_method(_set_name_ink.bind(&"sweep"), 0.0, 1.0, NAME_SWEEP)
+	_tween.tween_method(_set_name_ink.bind(&"fire"), 0.0, 1.0, NAME_FIRE).set_delay(NAME_SWEEP * 0.6)
 	panel.modulate.a = 0.0
 	panel.offset_transform_position = Vector2(0, -ENTER_DROP)
 	_tween.tween_property(panel, ^"modulate:a", 1.0, ENTER_TIME * 0.7)
@@ -262,15 +347,20 @@ func _choose(index: int) -> void:
 	hide_dialogue()
 	choice_made.emit(index)
 
+func _is_first(event: InputEvent, action: StringName) -> bool:
+	return not event is InputEventJoypadMotion or Input.is_action_just_pressed_by_event(action, event)
+
 func _input(event: InputEvent) -> void:
-	if not active:
+	if not active or not panel.visible:
 		return
 
 	if event.is_action_pressed("ui_up"):
-		_step(-1)
+		if _is_first(event, &"ui_up"):
+			_step(-1)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_down"):
-		_step(1)
+		if _is_first(event, &"ui_down"):
+			_step(1)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("ui_accept"):
 		sounds.confirm()

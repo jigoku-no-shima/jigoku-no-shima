@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bc7ctb6d5yec"]
+
+[ext_resource type="Shader" uid="uid://yuu8opj3vjj5" path="res://assets/rice/spring_water.gdshader" id="1_wq4nr"]
+[ext_resource type="Texture2D" uid="uid://thf752oym1ce" path="res://levels/map/sea_noise.png" id="2_ty8jb"]
+
+[resource]
+resource_name = "spring_clean"
+render_priority = 0
+shader = ExtResource("1_wq4nr")
+shader_parameter/sea_noise = ExtResource("2_ty8jb")
+shader_parameter/deep = Color(0.13, 0.24, 0.22, 1)
+shader_parameter/shallow = Color(0.3, 0.36, 0.27, 1)
+shader_parameter/foam = Color(0.66, 0.72, 0.69, 1)
+shader_parameter/murk = 0.2
+shader_parameter/mirror = 0.65
+shader_parameter/scum = 0.0
+shader_parameter/bubbles = 0.25
+shader_parameter/scum_look = Color(0.45, 0.55, 0.5, 1)

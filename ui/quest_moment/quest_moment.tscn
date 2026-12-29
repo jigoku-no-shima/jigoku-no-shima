@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://cq5m0mentx3wb"]
+
+[ext_resource type="Script" path="res://ui/quest_moment/quest_moment.gd" id="1_qm4sc"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_th3me"]
+[ext_resource type="Shader" path="res://ui/quest_moment/quest_stroke.gdshader" id="3_str0k"]
+[ext_resource type="Texture2D" uid="uid://cyool7w86yiy" path="res://ui/hud/coin_big.png" id="4_c0iny"]
+[ext_resource type="AudioStream" uid="uid://b5m2coqb3j1p" path="res://assets/sfx/ui/obtained.wav" id="5_0btnd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b4nds"]
+shader = ExtResource("3_str0k")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p4nel"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 11.0
+bg_color = Color(0.047, 0.047, 0.059, 0.8)
+
+[sub_resource type="Gradient" id="Gradient_emb3r"]
+colors = PackedColorArray(0.86, 1, 1, 1, 0.2, 0.68, 0.95, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_emb3r"]
+gradient = SubResource("Gradient_emb3r")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_f4des"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.55, 0.85, 1, 0.9, 0.15, 0.35, 0.9, 0)
+
+[node name="QuestMoment" type="CanvasLayer"]
+process_mode = 3
+layer = 6
+script = ExtResource("1_qm4sc")
+
+[node name="Column" type="VBoxContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 42.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("2_th3me")
+theme_override_constants/separation = -5
+
+[node name="Stroke" type="Control" parent="Column"]
+z_index = 1
+custom_minimum_size = Vector2(540, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Ink" type="ColorRect" parent="Column/Stroke"]
+material = SubResource("ShaderMaterial_b4nds")
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Embers" type="CPUParticles2D" parent="Column/Stroke"]
+process_mode = 1
+emitting = false
+amount = 46
+texture = SubResource("GradientTexture2D_emb3r")
+lifetime = 1.7
+one_shot = true
+explosiveness = 0.85
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(280, 4)
+direction = Vector2(0, -1)
+spread = 50.0
+gravity = Vector2(0, -26)
+initial_velocity_min = 30.0
+initial_velocity_max = 150.0
+damping_min = 40.0
+damping_max = 80.0
+scale_amount_min = 0.2
+scale_amount_max = 0.6
+color_ramp = SubResource("Gradient_f4des")
+
+[node name="Clip" type="Control" parent="Column/Stroke"]
+clip_contents = true
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Column/Stroke/Clip"]
+layout_mode = 0
+theme_type_variation = &"MenuTitle"
+text = "Mission Complete"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="PanelContainer" parent="Column"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p4nel")
+offset_transform_enabled = true
+
+[node name="Row" type="HBoxContainer" parent="Column/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Items" type="HBoxContainer" parent="Column/Panel/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Lines" type="VBoxContainer" parent="Column/Panel/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Heading" type="Label" parent="Column/Panel/Row/Lines"]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Text" type="Label" parent="Column/Panel/Row/Lines"]
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Note" type="HBoxContainer" parent="Column/Panel/Row/Lines"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Label" type="Label" parent="Column/Panel/Row/Lines/Note"]
+layout_mode = 2
+theme_type_variation = &"MenuSection"
+uppercase = true
+
+[node name="Coin" type="TextureRect" parent="Column/Panel/Row/Lines/Note"]
+texture_filter = 4
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_c0iny")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="News" type="Label" parent="Column/Panel/Row/Lines"]
+layout_mode = 2
+theme_type_variation = &"MenuSection"
+uppercase = true
+horizontal_alignment = 1
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+volume_db = -4.0
+bus = &"SFX"
+
+[node name="ItemSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_0btnd")
+volume_db = -4.0
+bus = &"SFX"

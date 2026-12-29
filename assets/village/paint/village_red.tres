@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://oec05b3esp8x"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_rs502"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_rs502"]
+[ext_resource type="Texture2D" uid="uid://e2h8feyypaoj" path="res://assets/paint/painted_wood_normal.png" id="3_rs502"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_rs502"]
+
+[resource]
+resource_name = "village_red"
+render_priority = 0
+shader = ExtResource("1_rs502")
+shader_parameter/picture = ExtResource("2_rs502")
+shader_parameter/relief = ExtResource("3_rs502")
+shader_parameter/blots = ExtResource("4_rs502")
+shader_parameter/tint = Color(0.62, 0.2, 0.15, 1)
+shader_parameter/size = 1.3
+shader_parameter/relief_depth = 0.5
+shader_parameter/worn_light = 1.5
+shader_parameter/foot = 0.3
+shader_parameter/roughness = 0.62
+shader_parameter/cut_light = 0.62
+shader_parameter/strength = 0.4
+shader_parameter/wear = 0.25

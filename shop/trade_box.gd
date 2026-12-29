@@ -5,14 +5,14 @@ signal answered(amount: int)
 
 const SHOP_THEME := preload("res://shop/shop_theme.tres")
 const MENU_THEME := preload("res://menu/menu_theme.tres")
-const COIN := preload("res://shop/coin.svg")
-const COIN_COLOR := Color(0.898, 0.376, 0.29)
+const COIN := preload("res://ui/hud/coin_big.png")
 const WIDTH := 360
 const ICON_SIZE := 96
 const BUTTON_HEIGHT := 40
 const HOLD_DELAY := 0.4
 const HOLD_STEP := 0.06
 const AT_LIMIT_ALPHA := 0.35
+const LAST_WEAPON := "This is your last weapon. Sell it anyway?"
 
 var _over: Control
 var _area := CenterContainer.new()
@@ -22,6 +22,8 @@ var _tag := Label.new()
 var _count := Label.new()
 var _have := Label.new()
 var _total := Label.new()
+var _warning := Label.new()
+var _amount_row: BoxContainer
 var _less: Button
 var _more: Button
 var _max: Button
@@ -30,6 +32,7 @@ var _yes: Button
 var _price := 0
 var _most := 1
 var _amount := 1
+var _warn_at := 0
 var _hold_step := 0
 var _hold_time := 0.0
 
@@ -62,12 +65,18 @@ func _ready() -> void:
 	_tag.uppercase = true
 	_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.add_child(_tag)
-	_name.theme_type_variation = &"MenuHeading"
+	_name.theme_type_variation = &"MenuItemName"
+	_name.add_theme_font_size_override(&"font_size", 24)
 	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	head.add_child(_name)
 	column.add_child(head)
+	_warning.text = LAST_WEAPON
+	_warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_warning)
 	var amount := _row(HBoxContainer.new(), 4)
+	_amount_row = amount
 	_less = _step_button("−", -1)
 	amount.add_child(_less)
 	_count.theme_type_variation = &"ShopBalance"
@@ -86,8 +95,8 @@ func _ready() -> void:
 	info.add_child(_have)
 	var coin := TextureRect.new()
 	coin.texture = COIN
-	coin.modulate = COIN_COLOR
-	coin.custom_minimum_size = Vector2(20, 20)
+	coin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	coin.custom_minimum_size = Vector2(26, 26)
 	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	coin.size_flags_vertical = SIZE_SHRINK_CENTER
@@ -102,7 +111,7 @@ func _ready() -> void:
 	answer.add_child(_no)
 	_yes = _word_button("Yes")
 	_yes.size_flags_horizontal = SIZE_EXPAND_FILL
-	_yes.pressed.connect(func() -> void: _answer(_amount))
+	_yes.pressed.connect(_on_yes)
 	answer.add_child(_yes)
 	column.add_child(answer)
 	_link_focus()
@@ -113,7 +122,10 @@ func follow(target: Control) -> void:
 	_over.item_rect_changed.connect(_fit)
 	_fit()
 
-func ask(item: ItemData, buying: bool, price: int, have: int, most: int) -> void:
+## warn_at is the amount from which Yes asks once more. 0 never does
+func ask(item: ItemData, buying: bool, price: int, have: int, most: int, warn_at := 0) -> void:
+	_warn_at = warn_at
+	_show_warning(false)
 	_price = price
 	_most = maxi(most, 1)
 	_icon.texture = item.icon
@@ -153,6 +165,19 @@ func _process(delta: float) -> void:
 	while _hold_time >= HOLD_DELAY:
 		_hold_time -= HOLD_STEP
 		_set_amount(_amount + _hold_step)
+
+func _on_yes() -> void:
+	if _warn_at > 0 and _amount >= _warn_at and not _warning.visible:
+		_show_warning(true)
+		_no.grab_focus()
+		return
+	_answer(_amount)
+
+func _show_warning(on: bool) -> void:
+	_warning.visible = on
+	_amount_row.visible = not on
+	_yes.focus_next = _yes.get_path_to(_no if on else _less)
+	_no.focus_previous = _no.get_path_to(_yes if on else _max)
 
 func _answer(amount: int) -> void:
 	close()

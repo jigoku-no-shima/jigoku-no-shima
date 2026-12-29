@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="GiantAttack" format=3 uid="uid://tdog1sdgl0vk"]
+
+[ext_resource type="Script" uid="uid://cikyuwl0obb0" path="res://characters/enemies/akaname_giant/giant_attack.gd" id="1_tdog1"]
+[ext_resource type="AudioStream" uid="uid://bp41wmddggrx" path="res://assets/sfx/enemies/akaname_giant/sweep.tres" id="2_dlo6c"]
+
+[resource]
+script = ExtResource("1_tdog1")
+uses_tongue = true
+anim = &"tongue_sweep"
+duration = 2.8
+hit_start = 1.13
+hit_end = 1.5
+damage = 20.0
+turn_until = 0.85
+turn_rate = 150.0
+max_distance = 5.6
+from_chase = true
+area = 2
+radius = 5.9
+hit_height = 0.4
+cooldown = 8.0
+speed = 1.1
+strike_sound = ExtResource("2_dlo6c")

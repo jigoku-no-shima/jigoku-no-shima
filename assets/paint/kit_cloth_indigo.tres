@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://xf6er3jrf571"]
+
+[ext_resource type="Shader" uid="uid://pxspbc5tbedu" path="res://assets/paint/kit_two_sided.gdshader" id="1_2mgjs"]
+[ext_resource type="Texture2D" uid="uid://ket1rcsanqbc" path="res://assets/paint/kit_weave.png" id="2_2mgjs"]
+[ext_resource type="Texture2D" uid="uid://x81iqdifjnc8" path="res://assets/paint/kit_weave_normal.png" id="3_2mgjs"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_2mgjs"]
+
+[resource]
+resource_name = "kit_cloth_indigo"
+render_priority = 0
+shader = ExtResource("1_2mgjs")
+shader_parameter/picture = ExtResource("2_2mgjs")
+shader_parameter/relief = ExtResource("3_2mgjs")
+shader_parameter/blots = ExtResource("4_2mgjs")
+shader_parameter/tint = Color(0.2078, 0.2549, 0.3686, 1)
+shader_parameter/size = 0.6
+shader_parameter/relief_depth = 0.6
+shader_parameter/worn_light = 1.35
+shader_parameter/foot = 0.0
+shader_parameter/roughness = 0.96
+shader_parameter/vary = 0.08
+shader_parameter/wear = 0.45
+shader_parameter/edge_width = 0.01

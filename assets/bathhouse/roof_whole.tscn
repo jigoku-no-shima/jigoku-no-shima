@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bf1syi5prgm3"]
+
+[ext_resource type="PackedScene" uid="uid://bgwumdowq057" path="res://assets/bathhouse/roof_whole.glb" id="1_85hdk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4i0ry"]
+size = Vector3(7.4, 0.34, 3.8642855)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4muu4"]
+size = Vector3(5.6, 0.34, 3.8098589)
+
+[node name="RoofWhole" type="StaticBody3D" unique_id=956171253]
+
+[node name="Model" parent="." unique_id=1588124352 instance=ExtResource("1_85hdk")]
+
+[node name="RoofOuter" type="CollisionShape3D" parent="." unique_id=371258745]
+transform = Transform3D(1, 0, 0, 0, 0.9186692, 0.3950278, 0, -0.3950278, 0.9186692, 0, 6.68175, -0.075)
+shape = SubResource("BoxShape3D_4i0ry")
+
+[node name="RoofInner" type="CollisionShape3D" parent="." unique_id=1481008021]
+transform = Transform3D(1, 0, 0, 0, 0.9186692, 0.3950278, 0, -0.3950278, 0.9186692, 0, 8.1975, 3.45)
+shape = SubResource("BoxShape3D_4muu4")

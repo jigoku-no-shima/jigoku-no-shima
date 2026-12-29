@@ -1,32 +1,65 @@
 shader_type spatial;
-render_mode unshaded, blend_add, depth_draw_never, shadows_disabled, fog_disabled;
+render_mode unshaded, blend_premul_alpha, cull_front, depth_draw_never, depth_test_disabled, shadows_disabled, fog_disabled, skip_vertex_transform;
 
-#include "res://ui/travel/spirit_fire.gdshaderinc"
-
+uniform sampler3D recorded : filter_linear, repeat_disable;
+uniform sampler2D depth_texture : hint_depth_texture, repeat_disable, filter_nearest;
+uniform vec3 grid = vec3(40.0, 72.0, 40.0);
+uniform vec3 cell = vec3(20.0, 36.0, 20.0);
+uniform float rise = 0.0752;
 instance uniform float strength = 1.0;
 instance uniform float clock = 0.0;
 
-varying float rise;
-varying float seed;
+varying vec3 eye;
+varying vec3 spot;
+varying flat vec3 low_end;
+varying flat vec3 high_end;
+varying flat float stride;
+varying flat vec3 beat;
 
 void vertex() {
-	seed = float(INSTANCE_ID) * 3.7 + NODE_POSITION_WORLD.x;
-	rise = clamp(VERTEX.y + 0.5, 0.0, 1.0);
-	vec2 way = length(VERTEX.xz) > 0.001 ? normalize(VERTEX.xz) : vec2(0.0);
-	float girth = sqrt(rise) * pow(1.0 - rise, 0.8) * 1.75;
-	float lick = noise(vec2(way.x * 2.0 + way.y * 1.3 + seed, rise * 3.0 - clock * 2.6)) - 0.45;
-	VERTEX.xz = way * 0.5 * girth * (1.0 + lick * 1.5 * rise);
-	VERTEX.x += (noise(vec2(rise * 2.2 - clock * 1.7, seed)) - 0.5) * rise * 0.9;
-	VERTEX.z += (noise(vec2(rise * 2.2 - clock * 1.5, seed + 9.0)) - 0.5) * rise * 0.9;
-	VERTEX.y = rise * (0.75 + 0.35 * noise(vec2(clock * 2.2, seed))) * min(strength, 1.6);
-	VERTEX.xz *= min(strength, 1.3);
+	vec3 origin = MODEL_MATRIX[3].xyz;
+	float size = length(MODEL_MATRIX[1].xyz) * 1.7 * clamp(strength, 0.05, 1.6);
+	vec3 dims = grid / grid.y;
+	low_end = vec3(-0.5 * dims.x, 0.0, -0.5 * dims.z);
+	high_end = vec3(0.5 * dims.x, 1.0, 0.5 * dims.z);
+	float at = clock * 24.0 + fract(float(INSTANCE_ID) * 0.381966 + NODE_POSITION_WORLD.x * 0.137) * 64.0;
+	beat = vec3(mod(floor(at), 64.0), mod(floor(at) + 1.0, 64.0), fract(at));
+	spot = VERTEX * dims + vec3(0.0, 0.5, 0.0);
+	eye = (CAMERA_POSITION_WORLD - origin) / size;
+	VERTEX = (VIEW_MATRIX * vec4(origin + spot * size, 1.0)).xyz;
+	stride = clamp(distance(eye, clamp(eye, low_end, high_end)) * 0.0035, 1.1 / grid.y, 0.05);
 }
 
-void fragment() {
-	vec3 n = normalize(cross(dFdx(VERTEX), dFdy(VERTEX)));
-	float facing = clamp(abs(dot(n, VIEW)), 0.0, 1.0);
-	float heat = pow(facing, 1.6) * (1.15 - rise * 0.95);
-	float stepped = floor(heat * 5.0 + 0.5) / 5.0;
-	heat = mix(heat, stepped, 0.7);
-	ALBEDO = spirit_fire(heat) * (0.75 + 0.35 * strength) * smoothstep(0.0, 0.1, rise);
+vec3 cell_at(vec3 p, out vec2 bend) {
+	bend = vec2(1.0, 0.0);
+	return p * vec3(grid.y / grid.x, 1.0, grid.y / grid.z) + vec3(0.5, 0.0, 0.5);
 }
+
+vec2 look(vec3 at, float frame) {
+	at = clamp(at * cell, vec3(0.5), cell - 0.5);
+	at.xz += vec2(mod(frame, 4.0), floor(frame / 4.0 + 0.001)) * cell.xz;
+	return textureLod(recorded, at / (cell * vec3(4.0, 1.0, 16.0)), 0.0).rg;
+}
+
+vec2 film(vec3 at) {
+	float go = rise * smoothstep(0.02, 0.3, at.y);
+	return mix(look(at - vec3(0.0, go * beat.z, 0.0), beat.x), look(at + vec3(0.0, go * (1.0 - beat.z), 0.0), beat.y), beat.z);
+}
+
+vec2 fire_at(vec3 at) {
+	return vec2(film(at).r, 0.0);
+}
+
+float glow_at(vec3 at) {
+	return film(at).g;
+}
+
+float above(float y) {
+	return y;
+}
+
+float grows_in(float y) {
+	return 1.0;
+}
+
+#include "res://assets/vfx/live_fire/live_fire_paint.gdshaderinc"

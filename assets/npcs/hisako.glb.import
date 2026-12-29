@@ -35,11 +35,49 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"broom_bristles": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/npcs/broom_bristles.tres",
+"use_external/path": "uid://c5vtr2kq8wbnh"
+},
+"cloth": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/npcs/hisako_cloth.tres",
+"use_external/path": "uid://rn2mbpfujwih"
+},
+"eyes": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/npcs/hisako_eyes.tres",
+"use_external/path": "uid://b4sys3i1ihbm"
+},
+"painted_fibre_held": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/painted_fibre_held.tres",
+"use_external/path": "uid://jnkbx70krqjm"
+},
+"painted_mineral_held": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/painted_mineral_held.tres",
+"use_external/path": "uid://on6nsrrjtqdn"
+},
+"painted_wood_held": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/painted_wood_held.tres",
+"use_external/path": "uid://xmulb4du4ahb"
+},
+"skin": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/npcs/hisako_skin.tres",
+"use_external/path": "uid://xsd7l77yfrsl"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

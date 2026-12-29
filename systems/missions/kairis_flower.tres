@@ -34,7 +34,6 @@ id = &"kairis_flower"
 title = "Kairi's Flower"
 optional = true
 description = "Kairi misses the cliff in the forest where she used to watch the ocean. Hisako won't let her go back, so she asked me to bring home one of the white flowers that grow there."
-start_text = "Bring Kairi a white flower from the forest cliff, past the place where you found her."
 steps = Array[ExtResource("2_1r5vg")]([SubResource("Resource_glfdg"), SubResource("Resource_r0klx"), SubResource("Resource_uplv8")])
 complete_text = "Kairi has a piece of her cliff at home now."
 reward_item = &"stew"

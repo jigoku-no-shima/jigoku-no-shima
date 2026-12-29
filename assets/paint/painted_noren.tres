@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://oh13ecyb5iuq"]
+
+[ext_resource type="Shader" uid="uid://y0drjm5ojr65" path="res://assets/paint/painted_cloth.gdshader" id="1_mmcbh"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="2_mmcbh"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="3_mmcbh"]
+
+[resource]
+resource_name = "painted_noren"
+render_priority = 0
+shader = ExtResource("1_mmcbh")
+shader_parameter/picture = ExtResource("2_mmcbh")
+shader_parameter/blots = ExtResource("3_mmcbh")
+shader_parameter/color = Color(0.17, 0.21, 0.33, 1)
+shader_parameter/drop = 0.57
+shader_parameter/sway = 0.05

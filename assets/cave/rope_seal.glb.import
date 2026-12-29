@@ -35,11 +35,39 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"rope_seal_ink_black": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/rope_seal_ink_black.tres",
+"use_external/path": "uid://ymegrtjbji8y"
+},
+"rope_seal_ink_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/rope_seal_ink_red.tres",
+"use_external/path": "uid://m138ft8e0fl3"
+},
+"rope_seal_paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/rope_seal_paper.tres",
+"use_external/path": "uid://btwiubddlmhe"
+},
+"rope_seal_rope": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/rope_seal_rope.tres",
+"use_external/path": "uid://rkxxqgog8wxp"
+},
+"rope_seal_rope_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/rope_seal_rope_dark.tres",
+"use_external/path": "uid://rhprfkrthp0t"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

@@ -45,11 +45,6 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/wind/grass_small_blade.tres",
 "use_external/path": "uid://dhv7lebnjibr"
-},
-"grass_tip": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/grass_small_tip.tres",
-"use_external/path": "uid://kn2aebd0wtex"
 }
 }
 }

@@ -41,15 +41,10 @@ materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"farm_cape": {
+"pass_paint": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/farm_cape.tres",
-"use_external/path": "uid://ostrf8qm40yq"
-},
-"farm_cloth": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/farm_cloth.tres",
-"use_external/path": "uid://v16pd6x2ggp4"
+"use_external/fallback_path": "res://assets/wind/pass_paint.tres",
+"use_external/path": "uid://bq44s64c70s28"
 }
 }
 }

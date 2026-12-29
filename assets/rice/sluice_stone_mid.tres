@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cfrd7y4ne1o4"]
+
+[ext_resource type="Shader" path="res://assets/terrain/painted_rock.gdshader" id="1_yfufn"]
+[ext_resource type="Texture2D" uid="uid://di1ykugdabt3l" path="res://assets/terrain/cliff.png" id="2_lprsw"]
+[ext_resource type="Texture2D" uid="uid://bet28hoionmnr" path="res://assets/terrain/stone.png" id="3_lprsw"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_lprsw"]
+
+[resource]
+resource_name = "sluice_stone_mid"
+render_priority = 0
+shader = ExtResource("1_yfufn")
+shader_parameter/side_paint = ExtResource("2_lprsw")
+shader_parameter/top_paint = ExtResource("3_lprsw")
+shader_parameter/blots = ExtResource("4_lprsw")
+shader_parameter/tint = Color(0.8095, 0.8267, 0.8756, 1)
+shader_parameter/size = 1.6
+shader_parameter/moss_level = -0.5
+shader_parameter/moss_climb = 0.3
+shader_parameter/wet_line = 2.9

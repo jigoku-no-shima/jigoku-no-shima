@@ -22,12 +22,7 @@ var _parts: Array[MultiMeshInstance3D] = []
 
 func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
-	var bead := SphereMesh.new()
-	bead.radial_segments = 5
-	bead.rings = 2
-	bead.radius = 0.5
-	bead.height = 1.0
-	_add(bead, drops, DROPS)
+	_add(QuadMesh.new(), drops, DROPS)
 	var card := QuadMesh.new()
 	card.size = Vector2.ONE * 2.0
 	_add(card, puffs, MIST)

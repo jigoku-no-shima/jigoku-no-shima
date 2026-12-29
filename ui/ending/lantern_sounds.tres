@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3 uid="uid://c7mxq2hdr5ktw"]
+
+[ext_resource type="Script" path="res://ui/ending/lantern_sounds.gd" id="1_h4kqe"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/knee.tres" id="2_m7rwd"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/knee_4.wav" id="3_kd2ph"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/set_down.tres" id="4_t6bxn"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/ripple.tres" id="5_wq1gc"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/sit.tres" id="6_y8rmf"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/fold.tres" id="7_ju3se"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/bring.tres" id="8_pa5vk"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/take.tres" id="9_cx7dt"]
+[ext_resource type="AudioStream" path="res://assets/sfx/lantern_night/far_lights.ogg" id="10_eh4lb"]
+
+[resource]
+script = ExtResource("1_h4kqe")
+sand = ExtResource("2_m7rwd")
+sand_soft = ExtResource("3_kd2ph")
+touch = ExtResource("4_t6bxn")
+let_go = ExtResource("5_wq1gc")
+sit = ExtResource("6_y8rmf")
+cloth = ExtResource("7_ju3se")
+bring = ExtResource("8_pa5vk")
+take = ExtResource("9_cx7dt")
+far_lights = ExtResource("10_eh4lb")

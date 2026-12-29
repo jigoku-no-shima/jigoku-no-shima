@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://bw6xqn2ekr4sy"]
+
+[ext_resource type="Script" path="res://ui/boss_bar/enma_bar.gd" id="1_e5bar"]
+[ext_resource type="FontFile" uid="uid://c6smksnugaqc6" path="res://menu/fonts/ReggaeOne-Regular.ttf" id="2_f7rgo"]
+[ext_resource type="Shader" path="res://ui/boss_bar/brush_letters.gdshader" id="4_l3tsh"]
+[ext_resource type="Shader" path="res://ui/boss_bar/enma_scroll.gdshader" id="5_s4crl"]
+[ext_resource type="Shader" path="res://ui/boss_bar/enma_seal.gdshader" id="6_s3als"]
+[ext_resource type="AudioStream" uid="uid://cxjgdgwofn3p" path="res://assets/sfx/ui/scroll_stamp.wav" id="7_4tdsw"]
+[ext_resource type="AudioStream" uid="uid://cgecyp8f7cwv" path="res://assets/sfx/ui/scroll_open.wav" id="8_84otr"]
+[ext_resource type="AudioStream" uid="uid://cvhd2fnl176f" path="res://assets/sfx/ui/scroll_fire.wav" id="9_cbcjs"]
+[ext_resource type="AudioStream" uid="uid://d3o7uc5514m5" path="res://assets/sfx/ui/scroll_burn.wav" id="10_2jqn3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r5dgp"]
+content_margin_bottom = 8.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4mev"]
+shader = ExtResource("4_l3tsh")
+shader_parameter/high = Color(1, 0.88, 0.56, 1)
+shader_parameter/deep = Color(0.85, 0.52, 0.17, 1)
+shader_parameter/tall = 58.0
+shader_parameter/core = Color(1, 0.9, 0.55, 1)
+shader_parameter/flame = Color(1, 0.4, 0.07, 1)
+shader_parameter/fringe = Color(0.5, 0.05, 0.01, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s4crl"]
+shader = ExtResource("5_s4crl")
+shader_parameter/core = Color(1, 0.9, 0.55, 1)
+shader_parameter/flame = Color(1, 0.4, 0.07, 1)
+shader_parameter/fringe = Color(0.5, 0.05, 0.01, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3als"]
+shader = ExtResource("6_s3als")
+shader_parameter/core = Color(1, 0.9, 0.55, 1)
+shader_parameter/flame = Color(1, 0.4, 0.07, 1)
+shader_parameter/fringe = Color(0.5, 0.05, 0.01, 1)
+
+[node name="EnmaBar" type="Control"]
+process_mode = 1
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -252.0
+offset_right = 320.0
+offset_bottom = -176.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("1_e5bar")
+stamp_sound = ExtResource("7_4tdsw")
+arrive_sound = ExtResource("8_84otr")
+rage_sound = ExtResource("9_cbcjs")
+fall_sound = ExtResource("10_2jqn3")
+
+[node name="Strip" type="Control" parent="."]
+material = SubResource("ShaderMaterial_s4crl")
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Words" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 46.0
+offset_top = -10.0
+offset_bottom = 46.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Name" type="Label" parent="Words"]
+material = SubResource("ShaderMaterial_n4mev")
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("2_f7rgo")
+theme_override_font_sizes/font_size = 40
+
+[node name="Title" type="Label" parent="Words"]
+material = SubResource("ShaderMaterial_n4mev")
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_f7rgo")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxEmpty_r5dgp")
+
+[node name="Seal" type="Control" parent="."]
+material = SubResource("ShaderMaterial_s3als")
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -58.0
+offset_right = 30.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_filter = 2

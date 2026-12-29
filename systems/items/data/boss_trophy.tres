@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_l0t2e")
 id = &"boss_trophy"
-display_name = "Boss Trophy"
-description = "A horn won from one of the island's strongest creatures."
+display_name = "Cedar's Heartwood"
+description = "The old core of Cedar's heart, still glowing. A new one beats inside the tree."
 category = 5
 buyable = false
 icon = ExtResource("2_nbkoy")

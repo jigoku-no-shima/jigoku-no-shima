@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://btwiubddlmhe"]
+
+[ext_resource type="Shader" uid="uid://k0cm32h4ax7u" path="res://assets/wind/cloth.gdshader" id="1_c7oth"]
+
+[resource]
+resource_name = "rope_seal_paper"
+render_priority = 0
+shader = ExtResource("1_c7oth")
+shader_parameter/albedo = Color(0.972549, 0.972549, 0.972549, 1)
+shader_parameter/drop = 0.8
+shader_parameter/flap = 0.11
+shader_parameter/roughness = 0.95
+shader_parameter/top = Vector3(0, 0, 0)

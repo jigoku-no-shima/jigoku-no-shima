@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cm3shck8emy5"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_l0t2e"]
+[ext_resource type="Texture2D" uid="uid://dm4shck1emy7" path="res://assets/icons/mezu_shackle.png" id="2_shckl"]
+
+[resource]
+script = ExtResource("1_l0t2e")
+id = &"mezu_shackle"
+display_name = "Mezu's Shackle"
+description = "The heavy iron cuff from Mezu's wrist. Its chain is broken."
+category = 5
+buyable = false
+icon = ExtResource("2_shckl")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

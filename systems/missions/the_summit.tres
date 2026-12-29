@@ -21,7 +21,6 @@ script = ExtResource("1_data")
 id = &"the_summit"
 title = "The Summit"
 description = "Past the cave, a path climbs to the summit, where the King of Jigoku waits on his throne."
-start_text = "Climb to the summit, open the great gate with the Gate Seal, and face Enma."
 steps = Array[ExtResource("2_step")]([SubResource("Resource_gate"), SubResource("Resource_talk")])
 complete_text = "The King of Jigoku rises from his throne."
 next_mission = &"jigoku_no_shima"

@@ -1,0 +1,21 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://bgpo2x413frnp"]
+
+[sub_resource type="Curve" id="Curve_c7hsp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_x2qme"]
+curve = SubResource("Curve_c7hsp")
+
+[resource]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 38.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.9
+gravity = Vector3(0, -7.5, 0)
+scale_min = 0.3
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_x2qme")

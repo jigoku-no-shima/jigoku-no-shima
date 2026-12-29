@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://c4lnm8gthw2ks"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_lnd4a"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_lns7b"]
+
+[sub_resource type="Resource" id="Resource_ln1ev"]
+script = ExtResource("2_lns7b")
+everyone = Array[StringName]([&"kazuo", &"hisako", &"kairi", &"fisherman", &"farmer", &"tetsu", &"joen", &"yohei", &"mitsu", &"genzo"])
+each_gives = &"paper_lantern"
+text = "Hear everyone out and take their lanterns"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_ln2sp"]
+script = ExtResource("2_lns7b")
+target = &"last_spirit"
+amount = 4
+text = "Free the last spirits from the hanging cages"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_ln3sh"]
+script = ExtResource("2_lns7b")
+target = &"lantern_shore"
+amount = 10
+item = &"paper_lantern"
+text = "Bring the lanterns to the beach"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_lnd4a")
+id = &"lantern_night"
+title = "Lantern Night"
+big = true
+description = "Everyone made a paper lantern for the people they hurt. I'll hear them out and carry the lanterns to the beach. Four spirits still hang in their cages in the cave. They shouldn't be left there tonight."
+steps = Array[ExtResource("2_lns7b")]([SubResource("Resource_ln1ev"), SubResource("Resource_ln2sp"), SubResource("Resource_ln3sh")])
+complete_text = "The lanterns are out on the water."
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

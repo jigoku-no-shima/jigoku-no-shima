@@ -12,7 +12,6 @@ damage = 60.0
 turn_until = 0.6
 unblockable = true
 lunge = 3.0
-lies_ahead = 3.0
 stun_after = 1.5
 min_distance = 0.0
 max_distance = 7.5

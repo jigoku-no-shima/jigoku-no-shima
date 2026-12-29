@@ -1,15 +1,21 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://xeu816gwersb"]
 
-[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+[ext_resource type="Shader" uid="uid://b01f5gr48eb2" path="res://assets/wind/bark.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://ian8oauqyr2w" path="res://assets/wind/bark.png" id="2_flook"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="3_flook"]
 
 [resource]
 resource_name = "dead_tree_bark"
 render_priority = 0
-shader = ExtResource("1_k3wqd")
-shader_parameter/albedo = Color(0.5490196, 0.5019608, 0.4509804, 1)
-shader_parameter/bend = 0.28
-shader_parameter/flutter = 0.02
+shader = ExtResource("1_flook")
+shader_parameter/bend = 0.42
+shader_parameter/blots = ExtResource("3_flook")
+shader_parameter/dark = Color(0.3020, 0.2745, 0.2471, 1)
+shader_parameter/flutter = 0.026
 shader_parameter/full_height = 4.5
+shader_parameter/grain_size = Vector2(2.0, 3.4)
+shader_parameter/light = Color(0.6627, 0.6235, 0.5647, 1)
+shader_parameter/moss_height = 0.0
 shader_parameter/pace = 2.1
-shader_parameter/roughness = 0.92
 shader_parameter/still_height = 1.2
+shader_parameter/strokes = ExtResource("2_flook")

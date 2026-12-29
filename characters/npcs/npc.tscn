@@ -9,6 +9,9 @@
 [ext_resource type="Script" uid="uid://bfcfusqrn70y7" path="res://characters/npcs/states/npc_talking_state.gd" id="7_of1af"]
 [ext_resource type="Script" uid="uid://cgnogk05i00ua" path="res://characters/npcs/states/npc_return_state.gd" id="8_5q8ph"]
 [ext_resource type="Script" uid="uid://dcxmlj7ykghpy" path="res://characters/npcs/speech_bubble.gd" id="9_catk3"]
+[ext_resource type="Script" path="res://characters/npcs/states/welcome_state.gd" id="10_welc"]
+[ext_resource type="Script" path="res://characters/npcs/life.gd" id="11_life"]
+[ext_resource type="Script" path="res://characters/npcs/wading.gd" id="12_wade"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
 radius = 0.46435547
@@ -45,6 +48,9 @@ script = ExtResource("7_of1af")
 [node name="Return" type="Node" parent="StateMachine" unique_id=1506250456]
 script = ExtResource("8_5q8ph")
 
+[node name="Welcome" type="Node" parent="StateMachine" unique_id=1506250457]
+script = ExtResource("10_welc")
+
 [node name="SpeechBubble" type="Label3D" parent="." unique_id=2104027197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 0)
 pixel_size = 0.008
@@ -55,3 +61,9 @@ outline_size = 14
 autowrap_mode = 3
 width = 520.0
 script = ExtResource("9_catk3")
+
+[node name="Life" type="Node" parent="." unique_id=1506250458]
+script = ExtResource("11_life")
+
+[node name="Wading" type="Node" parent="." unique_id=1506250459]
+script = ExtResource("12_wade")

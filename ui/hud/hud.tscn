@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cgq4b1d86v40s"]
 
 [ext_resource type="Script" uid="uid://bel6nsujxlk5w" path="res://ui/hud/hud.gd" id="1_xmswo"]
-[ext_resource type="Texture2D" uid="uid://c8f2t8coyg358" path="res://shop/coin.svg" id="2_4d6w6"]
+[ext_resource type="Texture2D" uid="uid://cytvq1p8gd8c" path="res://ui/hud/coin_turn.png" id="2_4d6w6"]
 [ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="3_theme"]
 [ext_resource type="Script" path="res://ui/hud/mission_tracker.gd" id="4_tracker"]
 [ext_resource type="Script" path="res://ui/hud/tracker_mark.gd" id="5_mark"]
@@ -9,6 +9,10 @@
 [ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="7_semi"]
 [ext_resource type="Script" path="res://ui/hud/stat_bar.gd" id="8_stat"]
 [ext_resource type="Script" path="res://ui/hud/coin_counter.gd" id="9_coins"]
+[ext_resource type="AudioStream" uid="uid://bqtdu2sd8a6a" path="res://assets/sfx/ui/item_pickup.wav" id="10_xsg3n"]
+[ext_resource type="FontFile" uid="uid://c6smksnugaqc6" path="res://menu/fonts/ReggaeOne-Regular.ttf" id="11_r4gon"]
+[ext_resource type="Script" path="res://ui/hud/ink_back.gd" id="12_b7ack"]
+[ext_resource type="AudioStream" uid="uid://blmnrytc420v" path="res://assets/sfx/ui/heartbeat.wav" id="13_3g1nx"]
 
 [sub_resource type="FontVariation" id="FontVariation_caps"]
 base_font = ExtResource("7_semi")
@@ -16,6 +20,8 @@ spacing_glyph = 3
 
 [node name="Hud" type="CanvasLayer" unique_id=50100262]
 script = ExtResource("1_xmswo")
+item_sound = ExtResource("10_xsg3n")
+low_sound = ExtResource("13_3g1nx")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1811379402]
 anchors_preset = 7
@@ -38,11 +44,12 @@ theme_override_constants/margin_bottom = 16
 [node name="Bars" type="VBoxContainer" parent="Margin" unique_id=553034643]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 7
 
 [node name="HealthBar" type="Control" parent="Margin/Bars" unique_id=1476781207]
-custom_minimum_size = Vector2(240, 20)
+custom_minimum_size = Vector2(220, 17)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("8_stat")
 
@@ -55,19 +62,20 @@ offset_left = 8.0
 offset_right = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.92)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("6_bold")
 theme_override_font_sizes/font_size = 12
 vertical_alignment = 1
 
 [node name="StaminaBar" type="Control" parent="Margin/Bars" unique_id=1979982054]
-custom_minimum_size = Vector2(240, 20)
+custom_minimum_size = Vector2(220, 10)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 script = ExtResource("8_stat")
-fill_color = Color(0.36, 0.72, 0.45, 1)
+fill_color = Color(0.26, 0.64, 0.48, 1)
 chip = false
 
 [node name="Value" type="Label" parent="Margin/Bars/StaminaBar" unique_id=524093459]
@@ -79,11 +87,11 @@ offset_left = 8.0
 offset_right = -8.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.92)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
 theme_override_constants/outline_size = 4
 theme_override_fonts/font = ExtResource("6_bold")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 vertical_alignment = 1
 
 [node name="MissionTracker" type="Control" parent="." unique_id=1740680758]
@@ -138,10 +146,19 @@ uppercase = true
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_fonts/font = ExtResource("6_bold")
+theme_override_fonts/font = ExtResource("11_r4gon")
 theme_override_font_sizes/font_size = 21
 horizontal_alignment = 2
 text_overrun_behavior = 3
+
+[node name="Ink" type="Control" parent="MissionTracker/Lines/Title" node_paths=PackedStringArray("words")]
+modulate = Color(1, 1, 1, 0.62)
+show_behind_parent = true
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("12_b7ack")
+words = NodePath("..")
+left = 16.0
 
 [node name="Objective" type="HBoxContainer" parent="MissionTracker/Lines" unique_id=83078185]
 layout_mode = 2
@@ -196,19 +213,28 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Icon" type="TextureRect" parent="Coins/Lines/Balance" unique_id=1124208849]
-modulate = Color(0.898, 0.376, 0.29, 1)
-custom_minimum_size = Vector2(20, 20)
+texture_filter = 4
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 size_flags_vertical = 4
 texture = ExtResource("2_4d6w6")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Ink" type="Control" parent="Coins/Lines/Balance/Icon" node_paths=PackedStringArray("words")]
+modulate = Color(1, 1, 1, 0.62)
+show_behind_parent = true
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("12_b7ack")
+words = NodePath("../../Value")
+left = 34.0
+
 [node name="Value" type="Label" parent="Coins/Lines/Balance" unique_id=1214572063]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-theme_override_fonts/font = ExtResource("6_bold")
+theme_override_fonts/font = ExtResource("11_r4gon")
 theme_override_font_sizes/font_size = 21
 
 [node name="Gain" type="HBoxContainer" parent="Coins/Lines" unique_id=1402956613]
@@ -227,8 +253,8 @@ theme_override_font_sizes/font_size = 17
 text = "+0"
 
 [node name="Coin" type="TextureRect" parent="Coins/Lines/Gain" unique_id=1171760432]
-modulate = Color(0.898, 0.376, 0.29, 1)
-custom_minimum_size = Vector2(14, 14)
+texture_filter = 4
+custom_minimum_size = Vector2(18, 18)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2

@@ -8,6 +8,7 @@ uniform vec3 hot : source_color = vec3(0.7, 0.9, 1.0);
 uniform vec3 source = vec3(0.0);
 uniform float power = 0.0;
 uniform float reach = 0.0;
+uniform float glowing = 1.0;
 
 varying vec3 spot;
 
@@ -21,8 +22,8 @@ void fragment() {
 	float beat = 0.5 + 0.5 * sin(away * 5.0 - TIME * 16.0);
 	float lit = smoothstep(0.0, 0.35, reach - away - n * 0.3);
 	float fire = power * (lit * (0.12 + 0.5 * beat * beat * beat) + (n - 0.5) * 1.3);
-	vec3 col = color * smoothstep(0.12, 0.18, fire) * 0.55;
-	col += mix(color, hot, 0.5) * smoothstep(0.42, 0.48, fire) * 0.45;
-	col += hot * smoothstep(0.7, 0.75, fire) * 0.7;
-	ALBEDO = col * lit;
+	vec3 col = color * smoothstep(0.06, 0.26, fire) * 0.55;
+	col += mix(color, hot, 0.5) * smoothstep(0.34, 0.58, fire) * 0.45;
+	col += hot * smoothstep(0.62, 0.86, fire) * 0.7;
+	ALBEDO = col * lit * glowing;
 }

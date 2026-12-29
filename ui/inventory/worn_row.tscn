@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/inventory/worn_row.gd" id="1_wrow"]
+[ext_resource type="PackedScene" uid="uid://btmdkdfu2bmpq" path="res://ui/inventory/inventory_slot.tscn" id="2_slot"]
+[ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="3_them"]
+
+[node name="WornRow" type="Control"]
+custom_minimum_size = Vector2(216, 56)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_wrow")
+
+[node name="Stroke" type="Control" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 6.0
+offset_right = 212.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+[node name="Slot" parent="." instance=ExtResource("2_slot")]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 0
+offset_right = 56.0
+offset_bottom = 56.0
+theme = ExtResource("3_them")
+
+[node name="Part" type="Label" parent="."]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 7.0
+offset_right = 212.0
+offset_bottom = 26.0
+theme_type_variation = &"MenuNote"
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 24.0
+offset_right = 212.0
+offset_bottom = 48.0
+theme_type_variation = &"MenuLabel"
+theme_override_font_sizes/font_size = 15
+vertical_alignment = 1
+clip_text = true

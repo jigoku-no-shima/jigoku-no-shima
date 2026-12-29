@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://sq5nomefm3eg"]
+
+[ext_resource type="PackedScene" uid="uid://x37kimekv1vy" path="res://assets/3dMesh/samurai_armor_item.glb" id="1_arm5k"]
+[ext_resource type="Script" uid="uid://jumpmhs5pj7a" path="res://systems/items/models/armor_skirt.gd" id="2_skr3t"]
+[ext_resource type="Shader" uid="uid://jb6lm7ylvuhf" path="res://systems/items/models/armor_skirt.gdshader" id="3_shd8r"]
+[ext_resource type="Texture2D" uid="uid://n5u864fc0rrb" path="res://assets/3dMesh/samurai_armor_paint.png" id="4_pnt5r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ar7mq"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_shd8r")
+shader_parameter/picture = ExtResource("4_pnt5r")
+shader_parameter/lining = Color(0.3, 0.11, 0.12, 1)
+shader_parameter/lift = 0.0
+
+[node name="SamuraiArmor" type="Node3D"]
+script = ExtResource("2_skr3t")
+
+[node name="samurai_armor_item" parent="." instance=ExtResource("1_arm5k")]
+
+[node name="samurai_armor" parent="samurai_armor_item" index="0"]
+material_override = SubResource("ShaderMaterial_ar7mq")
+
+[editable path="samurai_armor_item"]

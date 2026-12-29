@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bw4clps2kq7d"]
+
+[ext_resource type="PackedScene" uid="uid://sm2ovnn2l767" path="res://assets/beach/torn_sail.glb" id="1_s4knb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h66y2"]
+size = Vector3(1.63, 0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ly7kx"]
+size = Vector3(1.1, 0.3, 0.95)
+
+[node name="TornSail" type="StaticBody3D" unique_id=707252537]
+
+[node name="Model" parent="." unique_id=854432855 instance=ExtResource("1_s4knb")]
+
+[node name="Pole" type="CollisionShape3D" parent="." unique_id=257352646]
+transform = Transform3D(0.96071856, -0.0031639, -0.27750645, 0.27752448, 0.0112186, 0.96065306, 7.382e-05, -0.99993206, 0.01165598, 0.02298557, 0.26079971, 5.257e-05)
+shape = SubResource("BoxShape3D_h66y2")
+
+[node name="Cloth" type="CollisionShape3D" parent="." unique_id=936860013]
+transform = Transform3D(0.96071856, -0.0031639, -0.27750645, 0.27752448, 0.0112186, 0.96065306, 7.382e-05, -0.99993206, 0.01165598, 0.02298557, 0.13079971, 5.257e-05)
+shape = SubResource("BoxShape3D_ly7kx")

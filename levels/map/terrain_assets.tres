@@ -19,6 +19,14 @@
 [ext_resource type="Texture2D" uid="uid://t6wedc6igytw" path="res://assets/terrain/sand.png" id="17_087kw"]
 [ext_resource type="Material" path="res://assets/wind/dry_grass.tres" id="18_w4dgr"]
 [ext_resource type="Material" path="res://assets/wind/dry_scrub.tres" id="19_c6sbn"]
+[ext_resource type="PackedScene" uid="uid://b5skfph3sul04" path="res://assets/pass/spider_lily_a.glb" id="20_mte4v"]
+[ext_resource type="PackedScene" uid="uid://b1x2q3dfpwim3" path="res://assets/pass/spider_lily_b.glb" id="21_5u3d8"]
+[ext_resource type="PackedScene" uid="uid://dvlfq1x14y6m5" path="res://assets/pass/pampas_a.glb" id="22_8tlio"]
+[ext_resource type="PackedScene" uid="uid://dno63gw6uwfxs" path="res://assets/pass/pampas_b.glb" id="23_f7wnx"]
+[ext_resource type="PackedScene" uid="uid://dlnfjbvekh1ww" path="res://assets/pass/dry_tuft.glb" id="24_g6050"]
+[ext_resource type="PackedScene" uid="uid://cgsmkfeubmc40" path="res://assets/pass/edge_stone.glb" id="25_dvpvf"]
+[ext_resource type="Material" uid="uid://dyvg12q2sm0k0" path="res://assets/pass/edge_stone.tres" id="26_s1byy"]
+[ext_resource type="Material" uid="uid://x0y1lkjeoujm" path="res://assets/rice/stream_stone.tres" id="27_wst4k"]
 
 [sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_7nodo"]
 name = "beach_grass_tall"
@@ -111,32 +119,106 @@ last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
 
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_v25qn"]
+name = "spider_lily_a"
+id = 10
+scene_file = ExtResource("20_mte4v")
+density = 0.6
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_hi1l8"]
+name = "spider_lily_b"
+id = 11
+scene_file = ExtResource("21_5u3d8")
+density = 0.6
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_3bpkt"]
+name = "pampas_a"
+id = 12
+scene_file = ExtResource("22_8tlio")
+cast_shadows = 0
+density = 0.4
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_sqbdn"]
+name = "pampas_b"
+id = 13
+scene_file = ExtResource("23_f7wnx")
+cast_shadows = 0
+density = 0.4
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_sj6f5"]
+name = "dry_tuft"
+id = 14
+scene_file = ExtResource("24_g6050")
+cast_shadows = 0
+density = 1.0
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 80.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_nvvi4"]
+name = "edge_stone"
+id = 15
+scene_file = ExtResource("25_dvpvf")
+cast_shadows = 0
+density = 0.5
+material_override = ExtResource("26_s1byy")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 160.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_wst4k"]
+name = "stream_stone"
+id = 16
+scene_file = ExtResource("25_dvpvf")
+cast_shadows = 0
+density = 0.5
+material_override = ExtResource("27_wst4k")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 70.0
+
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_g1ck5"]
 name = "grass"
 albedo_texture = ExtResource("9_uaop8")
 normal_texture = ExtResource("10_q1wrg")
-uv_scale = 0.3
+uv_scale = 0.22
+detiling_rotation = 0.5
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_huavg"]
 name = "stone"
 id = 1
 albedo_texture = ExtResource("11_hqn62")
 normal_texture = ExtResource("10_q1wrg")
-uv_scale = 0.2
+uv_scale = 0.16
+detiling_rotation = 0.5
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_mcc2m"]
 name = "dirt"
 id = 2
 albedo_texture = ExtResource("12_81iyv")
 normal_texture = ExtResource("10_q1wrg")
-uv_scale = 0.25
+uv_scale = 0.2
+detiling_rotation = 0.5
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_vng4p"]
 name = "forest_floor"
 id = 3
 albedo_texture = ExtResource("13_awsgy")
 normal_texture = ExtResource("10_q1wrg")
-uv_scale = 0.25
+uv_scale = 0.2
+detiling_rotation = 0.5
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_5c7vl"]
 name = "cave_stone"
@@ -150,22 +232,26 @@ name = "dry_grass"
 id = 5
 albedo_texture = ExtResource("15_a7vni")
 normal_texture = ExtResource("10_q1wrg")
-uv_scale = 0.25
+uv_scale = 0.2
+detiling_rotation = 0.5
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_1hpwd"]
 name = "cliff"
 id = 6
 albedo_texture = ExtResource("16_731fi")
 normal_texture = ExtResource("10_q1wrg")
-uv_scale = 0.2
+uv_scale = 0.14
+detiling_shift = 1.0
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_i2vuy"]
 name = "sand"
 id = 7
 albedo_texture = ExtResource("17_087kw")
 normal_texture = ExtResource("10_q1wrg")
-uv_scale = 0.25
+uv_scale = 0.18
+detiling_rotation = 0.04
+detiling_shift = 0.6
 
 [resource]
-mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_7nodo"), SubResource("Terrain3DMeshAsset_mn824"), SubResource("Terrain3DMeshAsset_bgf2e"), SubResource("Terrain3DMeshAsset_vftb5"), SubResource("Terrain3DMeshAsset_43n31"), SubResource("Terrain3DMeshAsset_651jr"), SubResource("Terrain3DMeshAsset_s208s"), SubResource("Terrain3DMeshAsset_811lm"), SubResource("Terrain3DMeshAsset_veysn"), SubResource("Terrain3DMeshAsset_y0xto")])
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_7nodo"), SubResource("Terrain3DMeshAsset_mn824"), SubResource("Terrain3DMeshAsset_bgf2e"), SubResource("Terrain3DMeshAsset_vftb5"), SubResource("Terrain3DMeshAsset_43n31"), SubResource("Terrain3DMeshAsset_651jr"), SubResource("Terrain3DMeshAsset_s208s"), SubResource("Terrain3DMeshAsset_811lm"), SubResource("Terrain3DMeshAsset_veysn"), SubResource("Terrain3DMeshAsset_y0xto"), SubResource("Terrain3DMeshAsset_v25qn"), SubResource("Terrain3DMeshAsset_hi1l8"), SubResource("Terrain3DMeshAsset_3bpkt"), SubResource("Terrain3DMeshAsset_sqbdn"), SubResource("Terrain3DMeshAsset_sj6f5"), SubResource("Terrain3DMeshAsset_nvvi4"), SubResource("Terrain3DMeshAsset_wst4k")])
 texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_g1ck5"), SubResource("Terrain3DTextureAsset_huavg"), SubResource("Terrain3DTextureAsset_mcc2m"), SubResource("Terrain3DTextureAsset_vng4p"), SubResource("Terrain3DTextureAsset_5c7vl"), SubResource("Terrain3DTextureAsset_v3jdv"), SubResource("Terrain3DTextureAsset_1hpwd"), SubResource("Terrain3DTextureAsset_i2vuy")])

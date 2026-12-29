@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://ulssnkffdf6c" path="res://characters/npcs/himeko.tscn" id="1_himeko"]
 [ext_resource type="PackedScene" uid="uid://cgvq1cs2b4cry" path="res://assets/npcs/joen.glb" id="2_model"]
+[ext_resource type="AnimationLibrary" path="res://assets/npcs/joen_moves.res" id="7_moves"]
+[ext_resource type="Script" path="res://characters/npcs/skirt.gd" id="20_skirt"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
@@ -12,11 +14,20 @@ radius = 0.24
 height = 1.0
 
 [node name="Joen" unique_id=1117012812 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_himeko")]
-faint_text = "Joen took too many hits and fled back to the camp. Find him and try again."
-player_down_text = "You went down, and Joen ran back to the camp to hide. Find him and try again."
+faint_text = "Joen took too many hits.
+He fled back to the camp in the pass."
+player_down_text = "You fell, and Joen was left alone.
+He ran back to the camp in the pass to hide."
+again_text = "Find him at the camp again, then bring him home to Tetsu."
 escort_barks = Array[String](["I'm in so much trouble...", "Cedar is actually gone?", "Thank you for helping me."])
 hurt_barks = Array[String](["Ow!", "Watch it!", "Help!"])
 anim_player = NodePath("Model/AnimationPlayer")
+moves = ExtResource("7_moves")
+catch_up_speed = 5.2
+warp_distance = 24.0
+call_distance = 11.0
+call_lines = Array[String](["Hey, slow down!", "Hold on, I'm coming!"])
+catch_up_at = Array[float]([11.0, 14.0, 9.0, 7.0])
 idle_anim = &"idle"
 walk_anim = &"walk"
 run_anim = &"walk"
@@ -27,6 +38,10 @@ bark_lines = Array[String]([])
 conversation = Array[String](["I'm fine here... for now. I just don't know the way back."])
 repeat_line = "I just don't know the way back."
 npc_id = &"joen"
+home_run = Vector2(-1.2, -0.46)
+home_eye = Vector2(-0.06, 2.66)
+everyone_step_line = "I made this one myself. I didn't steal it, I swear."
+everyone_step_reply = "I'll carry it"
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "My brother and I were conmen. We stole from everyone we came across. I guess it all caught up with us."
 })
@@ -53,3 +68,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("CapsuleShape3D_hurt")
 
 [node name="Model" parent="." unique_id=1771377645 instance=ExtResource("2_model")]
+
+[node name="Skirt" type="Node" parent="." unique_id=1284417111]
+script = ExtResource("20_skirt")
+waist = Vector3(0.106, 0.46, 0.076)
+length_down = 0.285
+leg = 0.046
+foot = 0.075
+hang = 0.65
+cloth_area = Vector4(0, 0, 0.638, 0.505)
+over_area = Vector4(0.642, 0, 0.703, 0.5)

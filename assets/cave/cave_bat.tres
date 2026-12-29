@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://f1vsxs6sm0dn"]
+
+[ext_resource type="Shader" path="res://assets/cave/cave_bat.gdshader" id="1_qiey6"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qiey6")

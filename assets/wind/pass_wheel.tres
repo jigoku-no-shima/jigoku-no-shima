@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bl7yxrs0phgtm"]
+
+[ext_resource type="Shader" uid="uid://dfy5fvoyson87" path="res://assets/wind/pinwheel.gdshader" id="1_0hfx2"]
+
+[resource]
+resource_name = "pass_wheel"
+render_priority = 0
+shader = ExtResource("1_0hfx2")

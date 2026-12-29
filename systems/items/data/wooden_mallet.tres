@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://ei1dnacp5w04"]
+
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_dpd60"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_ddq13"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_tdcml"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_70mof"]
+[ext_resource type="PackedScene" uid="uid://c6pdmsxge1uy" path="res://systems/items/models/wooden_mallet.tscn" id="5_ugfke"]
+[ext_resource type="Texture2D" uid="uid://0xrrum6yh4wk" path="res://assets/icons/wooden_mallet.png" id="6_nb3w6"]
+[ext_resource type="AudioStream" uid="uid://1tlokrrpd3ma" path="res://assets/sfx/combat/wooden_mallet_swing.wav" id="7_pf2pr"]
+[ext_resource type="AudioStream" uid="uid://5ptdxclhndur" path="res://assets/sfx/combat/wooden_mallet_hit.wav" id="8_d6pdm"]
+[ext_resource type="AudioStream" uid="uid://c8wnexdbf5e7" path="res://assets/sfx/player/block_wood.tres" id="r2_wood"]
+
+[sub_resource type="Resource" id="Resource_2y8ia"]
+script = ExtResource("4_70mof")
+value = 28.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[sub_resource type="Resource" id="Resource_t3ohi"]
+script = ExtResource("2_ddq13")
+anim = &"mallet_1"
+duration = 0.7066
+hit_start = 0.34
+hit_end = 0.443
+chain_at = 0.5566
+contact = 0.8
+slam = true
+
+[sub_resource type="Resource" id="Resource_t5fq0"]
+script = ExtResource("2_ddq13")
+anim = &"mallet_2"
+duration = 0.75
+hit_start = 0.4
+hit_end = 0.505
+chain_at = 0.6
+contact = 0.8
+slam = true
+weight = 1.35
+
+[sub_resource type="Resource" id="Resource_uiif5"]
+script = ExtResource("3_tdcml")
+glow = 1.5
+reach = 1.2
+width = 0.6
+core_color = Color(1, 0.98, 0.9, 0.95)
+body_color = Color(0.8, 0.56, 0.3, 0.7)
+fill = 1
+torn = 0.45
+linger = 0.24
+spark_color = Color(1, 0.85, 0.55, 1)
+sparks = 6
+dust = 9
+flash_size = 1.59
+hit_stop = 0.08
+kick = 2.2
+
+[resource]
+script = ExtResource("1_dpd60")
+slot = &"both_hands"
+modifiers = Array[ExtResource("4_70mof")]([SubResource("Resource_2y8ia")])
+attack_stamina_cost = 19.5
+hold_anim = &"attacks/hold_mallet"
+block_sound = ExtResource("r2_wood")
+block_anim = &"attacks/block_mallet"
+swing_sound = ExtResource("7_pf2pr")
+swing_sound_peak = 0.143
+hit_sound = ExtResource("8_d6pdm")
+combo = Array[ExtResource("2_ddq13")]([SubResource("Resource_t3ohi"), SubResource("Resource_t5fq0")])
+slash = SubResource("Resource_uiif5")
+id = &"wooden_mallet"
+display_name = "Wooden Mallet"
+description = "Made for pounding rice. It works on other things too."
+category = 1
+sell_price = 35
+max_stack = 1
+icon = ExtResource("6_nb3w6")
+model = ExtResource("5_ugfke")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

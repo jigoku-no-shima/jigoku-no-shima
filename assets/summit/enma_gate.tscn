@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://cf7dlljt55sie" path="res://assets/summit/enma_gate.glb" id="2_0ltio"]
 [ext_resource type="Script" uid="uid://dchtru3kgdwia" path="res://levels/map/enma_gate.gd" id="3_gkw4t"]
+[ext_resource type="AudioStream" uid="uid://bqr4s8hqyryr" path="res://assets/sfx/world/enma_gate.wav" id="3_xsmg0"]
+[ext_resource type="PackedScene" uid="uid://bq6sl8tg4te8m" path="res://assets/summit/seal_slot.tscn" id="4_n8vqd"]
+[ext_resource type="AudioStream" uid="uid://cl16pfwgrck8" path="res://assets/sfx/spirit/lock.wav" id="5_w3mbe"]
+[ext_resource type="AudioStream" uid="uid://c25cqosf3p3j" path="res://assets/sfx/world/seal_press.wav" id="6_xy0ui"]
+[ext_resource type="AudioStream" uid="uid://b4nw1sqgdbtf" path="res://assets/sfx/player/equip.wav" id="7_tk3qp"]
+[ext_resource type="AudioStream" uid="uid://bk8ssdtut8bu" path="res://assets/sfx/secrets/chest_settle.wav" id="8_ch5wd"]
+[ext_resource type="AudioStream" uid="uid://bgrtdx4wbcww" path="res://assets/sfx/secrets/rock_tug_2.wav" id="9_rt2mk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n7b3e"]
 size = Vector3(7.02, 11.94, 0.76)
@@ -36,6 +43,15 @@ size = Vector3(2.6, 11.5, 0.8)
 [sub_resource type="BoxShape3D" id="BoxShape3D_0qytf"]
 size = Vector3(2.6, 11.5, 0.8)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b4dkw"]
+albedo_color = Color(0.09, 0.05, 0.035, 1)
+metallic_specular = 0.1
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_b4ttn"]
+material = SubResource("StandardMaterial3D_b4dkw")
+size = Vector3(0.44, 11.8, 0.08)
+
 [node name="EnmaGate" type="Node3D" unique_id=1189554563]
 
 [node name="Model" parent="." unique_id=805145418 instance=ExtResource("2_0ltio")]
@@ -51,6 +67,13 @@ shape = SubResource("BoxShape3D_n7b3e")
 
 [node name="Drive" type="RemoteTransform3D" parent="LeftHinge" unique_id=1140466985]
 remote_path = NodePath("../../Model/enma_gate_door_l")
+
+[node name="Slot" parent="LeftHinge" instance=ExtResource("4_n8vqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.93, 0.98)
+
+[node name="Batten" type="MeshInstance3D" parent="LeftHinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.97, 6.03, -0.11)
+mesh = SubResource("BoxMesh_b4ttn")
 
 [node name="RightHinge" type="Node3D" parent="." unique_id=1555291898]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7, 0, 0)
@@ -102,6 +125,12 @@ shape = SubResource("BoxShape3D_0qytf")
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("3_gkw4t")
+open_sound = ExtResource("3_xsmg0")
+lock_sound = ExtResource("5_w3mbe")
+press_sound = ExtResource("6_xy0ui")
+take_sound = ExtResource("7_tk3qp")
+touch_sound = ExtResource("8_ch5wd")
+turn_sound = ExtResource("9_rt2mk")
 
 [node name="Shape" type="CollisionShape3D" parent="Lock" unique_id=2027254267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.35)
@@ -109,3 +138,6 @@ shape = SubResource("BoxShape3D_lk3vd")
 
 [node name="Shot" type="Marker3D" parent="." unique_id=1495045067]
 transform = Transform3D(0.99414446, -0.018409728, -0.10647943, -0, 0.98538067, -0.17036708, 0.10805918, 0.16936949, 0.97961073, -2.5, 3.2, 23)
+
+[node name="SealShot" type="Marker3D" parent="."]
+transform = Transform3D(0.683157, -0.176921, 0.708516, 0.000000, 0.970210, 0.242267, -0.730271, -0.165506, 0.662806, 1.217, 1.253, 2.385)

@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ltvuxjbuf1il"]
+
+[ext_resource type="Texture2D" uid="uid://rbwemj7md3d6" path="res://assets/npcs/mitsu_paint.png" id="1_8do1c"]
+
+[resource]
+resource_name = "skin"
+albedo_texture = ExtResource("1_8do1c")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false
+metadata/lid_color = Color(0.800, 0.587, 0.433, 1)

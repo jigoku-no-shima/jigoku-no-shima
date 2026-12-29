@@ -7,20 +7,30 @@ extends ArenaBarrier
 @export var prop_scale: float = 0.5
 @export var prop_spacing: float = 7.0
 @export var glow_scale: float = 1.0
-@export var smoke: Color = Color(0.07, 0.05, 0.04)
 
+@export_group("Light")
+@export var light_energy: float = 1.6
+@export var light_range: float = 8.0
+@export var light_height: float = 1.5
+@export_range(0.0, 1.0) var light_hot: float = 0.0
+@export_range(0.0, 1.0) var scorch: float = 0.9
+
+const RingFire := preload("res://systems/combat/ring_fire.gd")
 const HEIGHT := 6.0
-const TALL := 8.4
+const THICK := 2.5
+const SET_BACK := 0.3
+const HEART := 0.5
+const PLACES := 48
+const STEEP := 0.8
 const SHIMMER_H := 7.0
-var _mat: ShaderMaterial
-var _inner: ShaderMaterial
+var _fire: RingFire
 var _sparks: GPUParticles3D
 var _lights: Array[OmniLight3D] = []
 var _props: Node3D
 var _char: Decal
 var _embers: Array[Decal] = []
-var _smoke: GPUParticles3D
 var _shimmer: ShaderMaterial
+var _haze: MeshInstance3D
 var _flare_sparks: Array[GPUParticles3D] = []
 var _flare_a := Vector4.ZERO
 var _flare_s := Vector4.ZERO
@@ -28,47 +38,19 @@ var _flare_slot := 0
 var _flare_wait := 1.0
 var _heat := 0.0
 var _clock := 0.0
+var _raised := false
 
 func _build() -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius
-	mesh.height = TALL
-	mesh.radial_segments = 96
-	mesh.rings = 6
-	mesh.cap_top = false
-	mesh.cap_bottom = false
-	_mat = ShaderMaterial.new()
-	_mat.shader = preload("res://systems/combat/fire_barrier.gdshader")
-	_mat.set_shader_parameter(&"color", color)
-	_mat.set_shader_parameter(&"hot", hot)
-	_mat.set_shader_parameter(&"height", HEIGHT)
-	_mat.set_shader_parameter(&"period", float(roundi(TAU * radius * 0.225) * 2))
-	_mat.set_shader_parameter(&"rise", 0.0)
-	_mat.set_shader_parameter(&"mesh_h", TALL)
-	_mat.set_shader_parameter(&"flare_w", 1.8 / (TAU * radius))
-	var wall := MeshInstance3D.new()
-	wall.mesh = mesh
-	wall.material_override = _mat
-	wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	wall.position.y = TALL * 0.5 - 1.2
-	add_child(wall)
-	var inner_mesh := mesh.duplicate() as CylinderMesh
-	inner_mesh.top_radius = radius - 0.35
-	inner_mesh.bottom_radius = radius - 0.35
-	_inner = _mat.duplicate() as ShaderMaterial
-	_inner.set_shader_parameter(&"seed", 37.0)
-	_inner.set_shader_parameter(&"speed", 1.3)
-	_inner.set_shader_parameter(&"layer", 0.6)
-	_inner.set_shader_parameter(&"height", HEIGHT * 0.75)
-	_inner.set_shader_parameter(&"mesh_h", TALL - HEIGHT * 0.25)
-	_inner.set_shader_parameter(&"flare_s", Vector4.ZERO)
-	var inner := MeshInstance3D.new()
-	inner.mesh = inner_mesh
-	inner.material_override = _inner
-	inner.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	inner.position.y = TALL * 0.5 - 1.2
-	add_child(inner)
+	_fire = RingFire.new()
+	_fire.radius = radius + SET_BACK
+	_fire.tall = HEIGHT
+	_fire.thick = THICK
+	_fire.color = color
+	_fire.hot = hot
+	_fire.heart = HEART
+	_fire.ground = _ground()
+	_fire.rise = 0.0
+	add_child(_fire)
 	_sparks = GPUParticles3D.new()
 	var pm := ParticleProcessMaterial.new()
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
@@ -113,9 +95,9 @@ func _build() -> void:
 	for i in 8:
 		var light := OmniLight3D.new()
 		var ang := TAU * i / 8.0
-		light.position = Vector3(sin(ang), 0, cos(ang)) * (radius - 1.0) + Vector3.UP * 1.5
-		light.light_color = color
-		light.omni_range = 8.0
+		light.position = Vector3(sin(ang), 0, cos(ang)) * (radius - 1.0) + Vector3.UP * light_height
+		light.light_color = color.lerp(hot, light_hot)
+		light.omni_range = light_range
 		light.light_energy = 0.0
 		add_child(light)
 		_lights.append(light)
@@ -136,10 +118,11 @@ func _build() -> void:
 func _raise() -> void:
 	super()
 	_sparks.emitting = true
-	_smoke.emitting = true
+	_fire.fed = true
+	_raised = true
 	_flare_wait = 0.9
 	var tw := _tween().set_parallel()
-	tw.tween_method(_set_rise, 0.0, 1.15, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tw.tween_method(_set_rise, _fire.rise, 1.15, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tw.chain().tween_method(_set_rise, 1.15, 1.0, 0.4)
 	var st := _tween()
 	st.tween_method(_set_strength, 3.0, 1.0, 1.2)
@@ -151,15 +134,16 @@ func _raise() -> void:
 	ct.tween_property(_char, ^"emission_energy", 0.9 * glow_scale, 1.0)
 	for light in _lights:
 		var lt := _tween()
-		lt.tween_property(light, ^"light_energy", 5.0 * glow_scale, 0.15)
-		lt.tween_property(light, ^"light_energy", 1.6 * glow_scale, 1.0)
+		lt.tween_property(light, ^"light_energy", light_energy * 3.125 * glow_scale, 0.15)
+		lt.tween_property(light, ^"light_energy", light_energy * glow_scale, 1.0)
 	_tween().tween_property(_props, ^"position:y", 0.0, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _lower() -> void:
 	super()
 	_sparks.emitting = false
-	_smoke.emitting = false
-	_tween().tween_method(_set_rise, float(_mat.get_shader_parameter(&"rise")), 0.0, 1.0).set_ease(Tween.EASE_IN)
+	_fire.fed = false
+	_raised = false
+	_tween().tween_method(_set_rise, _fire.rise, 0.0, 1.0).set_ease(Tween.EASE_IN)
 	for light in _lights:
 		_tween().tween_property(light, ^"light_energy", 0.0, 1.0)
 	_tween().tween_property(_props, ^"position:y", -3.0, 1.0).set_ease(Tween.EASE_IN)
@@ -172,12 +156,20 @@ func _lower() -> void:
 
 
 func _set_rise(v: float) -> void:
-	_mat.set_shader_parameter(&"rise", v)
-	_inner.set_shader_parameter(&"rise", v * 0.9)
+	_fire.rise = v
 
 func _set_strength(v: float) -> void:
-	_mat.set_shader_parameter(&"strength", v * glow_scale)
-	_inner.set_shader_parameter(&"strength", v * glow_scale)
+	_fire.heat(v)
+
+func _ground() -> PackedFloat32Array:
+	var found := PackedFloat32Array()
+	var space := get_world_3d().direct_space_state
+	for k in PLACES:
+		var ang := TAU * (k + 0.5) / PLACES
+		var spot := global_position + Vector3(sin(ang), 0, cos(ang)) * (radius - 0.1)
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(spot + Vector3.UP * STEEP, spot + Vector3.DOWN * 2.0, 1))
+		found.append(hit.position.y - global_position.y if not hit.is_empty() else 0.0)
+	return found
 
 var _flare_lights: Array[OmniLight3D] = []
 
@@ -195,12 +187,13 @@ func _build_extras() -> void:
 	var albedo := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
 	var lit := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
 	for y in size:
+		Save.keep_drawing()
 		for x in size:
 			var w := Vector2(x + 0.5 - size * 0.5, y + 0.5 - size * 0.5) / px
 			var d := w.length() - radius
 			var n := noise.get_noise_2dv(w) * 0.5 + 0.5
 			var burn := (1.0 - smoothstep(0.6 + n * 1.2, 1.4 + n * 1.6, absf(d))) * (0.65 + 0.35 * n)
-			albedo.set_pixel(x, y, Color(0.04, 0.03, 0.025, clampf(burn * 0.9, 0.0, 1.0)))
+			albedo.set_pixel(x, y, Color(0.04, 0.03, 0.025, clampf(burn * scorch, 0.0, 1.0)))
 			var g := (1.0 - smoothstep(0.0, 0.7 + n * 0.5, absf(d + 0.1))) * (0.5 + 0.5 * n)
 			lit.set_pixel(x, y, Color(color.r * g, color.g * g, color.b * g, g))
 	_char.texture_albedo = ImageTexture.create_from_image(albedo)
@@ -220,10 +213,16 @@ func _build_extras() -> void:
 		for i in int(TAU * radius * 14.0):
 			var a := rng.randf() * TAU
 			var r := radius - 0.15 + rng.randfn(0.0, 0.45)
-			var c := Vector2i(int(512 + sin(a) * r * epx), int(512 + cos(a) * r * epx))
+			var middle := Vector2(512.0 + sin(a) * r * epx, 512.0 + cos(a) * r * epx)
+			var c := Vector2i(middle)
 			var e := hot.lerp(color, rng.randf()) * rng.randf_range(0.5, 1.0)
-			var s := rng.randi_range(0, 1)
-			img.fill_rect(Rect2i(c.x - s, c.y - s, s * 2 + 1, s * 2 + 1), Color(e.r, e.g, e.b, 1.0))
+			var s := rng.randf_range(1.1, 2.0)
+			for dy in range(-3, 4):
+				for dx in range(-3, 4):
+					var away := (Vector2(c) + Vector2(dx, dy) + Vector2.ONE * 0.5 - middle).length()
+					var glow := exp(-away * away / (s * s)) * smoothstep(3.0, 1.5, away)
+					if glow > img.get_pixel(c.x + dx, c.y + dy).a:
+						img.set_pixel(c.x + dx, c.y + dy, Color(e.r * glow, e.g * glow, e.b * glow, glow))
 		var ember := Decal.new()
 		ember.size = _char.size
 		var tex := ImageTexture.create_from_image(img)
@@ -237,7 +236,6 @@ func _build_extras() -> void:
 		ember.modulate = Color(1, 1, 1, 0)
 		add_child(ember)
 		_embers.append(ember)
-	_build_smoke(big)
 	for i in 4:
 		var fs := GPUParticles3D.new()
 		var pm := ParticleProcessMaterial.new()
@@ -286,65 +284,9 @@ func _build_extras() -> void:
 	sh.material_override = _shimmer
 	sh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sh.position.y = SHIMMER_H * 0.5 + 0.3
+	sh.visible = false
+	_haze = sh
 	add_child(sh)
-
-func _build_smoke(big: AABB) -> void:
-	var pm := ParticleProcessMaterial.new()
-	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
-	pm.emission_ring_axis = Vector3.UP
-	pm.emission_ring_radius = radius + 0.2
-	pm.emission_ring_inner_radius = radius - 0.4
-	pm.emission_ring_height = 0.8
-	pm.direction = Vector3.UP
-	pm.spread = 8.0
-	pm.initial_velocity_min = 0.9
-	pm.initial_velocity_max = 1.5
-	pm.gravity = Vector3(0, 0.2, 0)
-	pm.radial_accel_min = 0.05
-	pm.radial_accel_max = 0.2
-	pm.damping_min = 0.05
-	pm.damping_max = 0.15
-	pm.turbulence_enabled = true
-	pm.turbulence_noise_strength = 0.25
-	pm.turbulence_noise_scale = 3.0
-	pm.angle_min = -180.0
-	pm.angle_max = 180.0
-	pm.angular_velocity_min = -20.0
-	pm.angular_velocity_max = 20.0
-	var grow := Curve.new()
-	grow.add_point(Vector2(0, 0.5))
-	grow.add_point(Vector2(1, 2.0))
-	var gt := CurveTexture.new()
-	gt.curve = grow
-	pm.scale_curve = gt
-	var fade := Gradient.new()
-	fade.offsets = PackedFloat32Array([0.0, 0.2, 0.6, 1.0])
-	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0.5), Color(1, 1, 1, 0)])
-	var ft := GradientTexture1D.new()
-	ft.gradient = fade
-	pm.color_ramp = ft
-	var quad := QuadMesh.new()
-	quad.size = Vector2(1.8, 1.8)
-	var qm := StandardMaterial3D.new()
-	qm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	qm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	qm.vertex_color_use_as_albedo = true
-	qm.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	qm.albedo_color = smoke
-	qm.albedo_texture = _puff_tex()
-	qm.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
-	qm.distance_fade_min_distance = 2.0
-	qm.distance_fade_max_distance = 6.0
-	quad.material = qm
-	_smoke = GPUParticles3D.new()
-	_smoke.process_material = pm
-	_smoke.draw_pass_1 = quad
-	_smoke.amount = 70
-	_smoke.lifetime = 3.5
-	_smoke.emitting = false
-	_smoke.visibility_aabb = big
-	add_child(_smoke)
-	_smoke.position.y = 3.4
 
 func _flare() -> void:
 	var i := _flare_slot
@@ -372,6 +314,7 @@ func _spark_tex() -> Texture2D:
 	var size := 32
 	var img := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
 	for y in size:
+		Save.keep_drawing()
 		for x in size:
 			var d := Vector2(x + 0.5 - size * 0.5, y + 0.5 - size * 0.5).length() / (size * 0.5)
 			var a := clampf(1.0 - d, 0.0, 1.0)
@@ -379,30 +322,14 @@ func _spark_tex() -> Texture2D:
 			img.set_pixel(x, y, Color(a, a, a, a))
 	return ImageTexture.create_from_image(img)
 
-func _puff_tex() -> Texture2D:
-	var size := 128
-	var noise := FastNoiseLite.new()
-	noise.seed = 3
-	noise.frequency = 0.045
-	noise.fractal_octaves = 4
-	var img := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
-	for y in size:
-		for x in size:
-			var d := Vector2(x + 0.5 - size * 0.5, y + 0.5 - size * 0.5).length() / (size * 0.5)
-			var n := noise.get_noise_2d(x, y) * 0.5 + 0.5
-			var a := clampf((1.0 - d) * 1.6 - 0.2, 0.0, 1.0) * smoothstep(0.35, 0.75, n)
-			img.set_pixel(x, y, Color(1, 1, 1, a))
-	return ImageTexture.create_from_image(img)
-
 func _process(delta: float) -> void:
 	_clock += delta
-	if _up:
+	if _raised:
 		_flare_wait -= delta
 		if _flare_wait <= 0.0:
 			_flare()
 			_flare_wait = randf_range(0.6, 1.6)
-	_mat.set_shader_parameter(&"flare_a", _flare_a)
-	_mat.set_shader_parameter(&"flare_s", _flare_s)
+	_fire.surge(_flare_a, _flare_s, 1.8 / (TAU * radius))
 	for i in 4:
 		_flare_lights[i].light_energy = _flare_s[i] * 4.0 * glow_scale
 	var e1 := 0.75 + 0.25 * sin(_clock * 6.1) * sin(_clock * 2.3 + 1.0)
@@ -412,3 +339,4 @@ func _process(delta: float) -> void:
 	_embers[0].modulate.a = _heat
 	_embers[1].modulate.a = _heat
 	_shimmer.set_shader_parameter(&"strength", _heat)
+	_haze.visible = _heat > 0.0

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvd3dsweu2nji"]
 
 [ext_resource type="PackedScene" uid="uid://dlgjr16htc6dg" path="res://assets/cave/onibi.glb" id="1_3ac44"]
-[ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="2_3fd1q"]
+[ext_resource type="Script" uid="uid://d2pmkbyhsciwt" path="res://assets/cave/spirit_drift.gd" id="2_3fd1q"]
 [ext_resource type="Script" uid="uid://di35a5q155rh2" path="res://assets/cave/talking_onibi.gd" id="3_talk"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_uli6t"]
@@ -29,4 +29,3 @@ omni_range = 3.0
 script = ExtResource("2_3fd1q")
 flame = NodePath("../Model")
 light = NodePath("../Light")
-sway_degrees = 6.0

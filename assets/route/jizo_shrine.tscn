@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://3o484v7hik4h"]
 
 [ext_resource type="PackedScene" uid="uid://d2l616ntskvn1" path="res://assets/route/jizo_shrine.glb" id="1_ocykt"]
+[ext_resource type="Script" path="res://assets/village/lantern_flicker.gd" id="2_c5jyt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ocykt"]
 size = Vector3(0.66, 0.29, 0.64)
@@ -56,3 +57,16 @@ shape = SubResource("BoxShape3D_dgcmf")
 [node name="LanternRoof" type="CollisionShape3D" parent="." unique_id=835521649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.82, 0.45)
 shape = SubResource("BoxShape3D_3g1jp")
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=902217436 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.9, 0.45)
+visible = false
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 16.0
+distance_fade_length = 8.0
+omni_range = 4.0
+omni_attenuation = 1.3
+script = ExtResource("2_c5jyt")

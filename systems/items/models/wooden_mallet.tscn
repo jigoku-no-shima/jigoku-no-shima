@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c6pdmsxge1uy"]
+
+[ext_resource type="PackedScene" uid="uid://6181msry30v6" path="res://assets/3dMesh/wooden_mallet_item.glb" id="1_8wgep"]
+
+[node name="WoodenMallet" type="Node3D" unique_id=1824845176]
+
+[node name="wooden_mallet_item" parent="." unique_id=1154758512 instance=ExtResource("1_8wgep")]
+
+[node name="Base" type="Marker3D" parent="." unique_id=297453944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+
+[node name="Tip" type="Marker3D" parent="." unique_id=1112033892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)

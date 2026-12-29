@@ -35,6 +35,11 @@ extends CharacterBody3D
 @export var death_sounds: Array[AudioStream] = []
 @export var death_pop_delay: float = 0.1
 
+@export_group("Sound")
+@export var notice_sound: AudioStream
+@export var hurt_sound: AudioStream
+@export var stun_sound: AudioStream
+
 @export_group("Reward")
 ## Id missions use for this enemy in DEFEAT steps
 @export var enemy_id: StringName = &""
@@ -51,6 +56,7 @@ extends CharacterBody3D
 ## Heal to full after walking back home
 @export var heal_on_return: bool = true
 
+const SpotSound := preload("res://systems/audio/spot_sound.gd")
 const LERP_VAL := 0.15
 const PERCH_REACH := 1.0
 const SafeZone := preload("res://characters/enemies/safe_zone.gd")
@@ -77,8 +83,10 @@ var _repath_frame: int = 0
 
 func _ready() -> void:
 	add_to_group(LockOnComponent.GROUP)
+	physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_ON
 	stats.died.connect(_on_died)
 	hurtbox.hit_received.connect(_on_hit_received)
+	hurtbox.hit_received.connect(_play_hurt_sound.unbind(1))
 	hitbox.hit_parried.connect(_on_hit_parried)
 	home_position = global_position
 	if drop_item_id != &"" and not Items.exists(drop_item_id):
@@ -282,7 +290,7 @@ func walk_toward(point: Vector3, speed: float) -> void:
 	direction.y = 0.0
 	var near := direction.length() < PATH_REACH
 	direction = direction.normalized()
-	if step == point and (near or _is_blocked(direction) or not can_step_toward(direction)):
+	if (leads_into_safe_zone(direction) and not SafeZone.covers(get_tree(), global_position)) or step == point and (near or _is_blocked(direction) or not can_step_toward(direction)):
 		velocity.x = 0.0
 		velocity.z = 0.0
 		face_toward(point)
@@ -400,8 +408,27 @@ func _pay_reward() -> void:
 	var dropped := drop_item_id != &"" and (Missions.is_collecting(drop_item_id) or randf() < drop_chance)
 	var kept := dropped and Inventory.add(drop_item_id, 1)
 	var hud := get_tree().get_first_node_in_group(&"hud")
+	if dropped and not kept and _keeps_drop():
+		if hud != null:
+			hud.say_later("Inventory full. %s waits until you have room" % Items.get_item(drop_item_id).display_name, false)
+		return
 	if hud != null:
-		hud.show_reward(coin_reward, drop_item_id if dropped else &"", kept)
+		_show_reward(hud, drop_item_id if dropped else &"", kept)
+
+func _show_reward(hud: CanvasLayer, item_id: StringName, kept: bool) -> void:
+	hud.show_reward(coin_reward, item_id, kept)
+
+## True if what did not fit in the bag is kept for the player until there is room
+func _keeps_drop() -> bool:
+	return false
+
+func play_sound(sound: AudioStream) -> void:
+	if sound != null:
+		SpotSound.play_at(get_parent(), sound, global_position + Vector3.UP)
+
+func _play_hurt_sound() -> void:
+	if is_alive():
+		play_sound(hurt_sound)
 
 func play_death_sounds() -> void:
 	for sound in death_sounds:

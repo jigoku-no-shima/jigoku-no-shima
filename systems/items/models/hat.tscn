@@ -5,4 +5,4 @@
 [node name="Hat" type="Node3D" unique_id=2113241696]
 
 [node name="hat" parent="." unique_id=1539148669 instance=ExtResource("1_wbyfc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.377, 0)
+transform = Transform3D(1, 0, 0, 0, 0.99837136, 0.057045124, 0, -0.057045124, 0.99837136, 0, 0, 0)

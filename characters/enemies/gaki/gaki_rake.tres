@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://c0m2qsf8uumrx"]
+
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="1_58070"]
+[ext_resource type="AudioStream" uid="uid://cnwfyvedbdmx" path="res://assets/sfx/enemies/gaki/rake_warn.tres" id="2_es5lg"]
+[ext_resource type="AudioStream" uid="uid://c08ho6f5m6ws" path="res://assets/sfx/enemies/gaki/rake.tres" id="3_2g2bm"]
+
+[resource]
+script = ExtResource("1_58070")
+anim = &"rake"
+duration = 1.12
+hit_start = 0.5
+hit_end = 0.68
+damage = 16.0
+turn_until = 0.4
+turn_rate = 260.0
+max_distance = 1.7
+weight = 0.8
+area = 0
+width = 1.3
+near_edge = 0.1
+length = 1.2
+hit_height = 1.3
+warn_sound = ExtResource("2_es5lg")
+strike_sound = ExtResource("3_2g2bm")

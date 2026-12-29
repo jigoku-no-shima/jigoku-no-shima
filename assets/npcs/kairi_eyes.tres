@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://r23nyh74aoks"]
+
+[ext_resource type="Texture2D" uid="uid://kl3efcdx7anb" path="res://assets/npcs/kairi_paint.png" id="1_cww1e"]
+
+[resource]
+resource_name = "eyes"
+albedo_texture = ExtResource("1_cww1e")
+metallic_specular = 0.5
+roughness = 0.9
+texture_repeat = false

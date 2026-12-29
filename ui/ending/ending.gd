@@ -1,7 +1,10 @@
 extends CanvasLayer
 
-const FINAL_MISSION := &"the_truth"
+const TRUTH := &"the_truth"
+const GROUP := &"ending"
+const SHORE := &"lantern_shore"
 const STAGE := preload("res://ui/ending/ending_stage.gd")
+const LANTERNS := preload("res://ui/ending/lantern_stage.gd")
 const OPENING := preload("res://ui/opening/opening.gd")
 const KAZUO := &"kazuo"
 const KAZUO_RANGE := 12.0
@@ -9,13 +12,12 @@ const BAR_HEIGHT := 64.0
 const BAR_SECONDS := 0.6
 const SKIP_SHOWN := 2.5
 const BLACK_SECONDS := 0.4
+const OPEN_SECONDS := 1.6
 const TITLE_SECONDS := 2.2
 const TITLE_HOLD := 3.0
 const CREDITS_FADE := 0.6
 const LIVE_LOOK := {&"blur": -4.0, &"brightness": 0.9, &"saturation": 1.0}
 
-@export var calm_seconds: float = 0.6
-@export var fade_seconds: float = 1.2
 @export var hold_seconds: float = 1.0
 
 @onready var _top: Control = $Top
@@ -29,10 +31,9 @@ const LIVE_LOOK := {&"blur": -4.0, &"brightness": 0.9, &"saturation": 1.0}
 @onready var _credits: Credits = $Screen/Credits
 
 var _armed := false
-var _waiting := false
-var _calm := 0.0
-var _mouse_mode_before: Input.MouseMode
-var _stage: STAGE
+var _stage: Node3D
+var _ends_at := 0.0
+var _final := false
 var _clock := 0.0
 var _playing := false
 var _leaving := false
@@ -44,8 +45,10 @@ var _using_pad := false
 var _hidden: Array[CanvasLayer] = []
 var _rest_look: Dictionary = {}
 var _title_tween: Tween
+var _opening: Tween
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_screen.hide()
 	_set_bars(0.0)
 	_credits.closed.connect(_close)
@@ -53,25 +56,16 @@ func _ready() -> void:
 	_arm.call_deferred()
 
 func _arm() -> void:
-	_armed = not Missions.is_done(FINAL_MISSION)
+	_armed = not Missions.is_done(TRUTH)
 
 func _check() -> void:
-	if _armed and Missions.is_done(FINAL_MISSION):
+	if _armed and Missions.is_done(TRUTH):
 		_armed = false
-		_waiting = not _start_stage()
+		_start_halo()
 
 func _process(delta: float) -> void:
 	if _stage != null:
 		_run_stage(minf(delta, 0.1))
-	if not _waiting:
-		return
-	if get_tree().paused or Dialogue.active:
-		_calm = 0.0
-		return
-	_calm += delta
-	if _calm >= calm_seconds:
-		_waiting = false
-		_open()
 
 func _input(event: InputEvent) -> void:
 	if _playing or _leaving:
@@ -85,11 +79,6 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pause"):
 		_show_credits()
 		get_viewport().set_input_as_handled()
-
-func _open() -> void:
-	_mouse_mode_before = Input.get_mouse_mode()
-	get_tree().paused = true
-	_show_title(fade_seconds)
 
 func _show_title(seconds: float) -> void:
 	_screen.modulate.a = 0.0
@@ -108,49 +97,77 @@ func _show_credits() -> void:
 	tween.tween_property(_column, ^"modulate:a", 0.0, CREDITS_FADE)
 	tween.parallel().tween_property(_screen, ^"modulate:a", 1.0, CREDITS_FADE)
 	tween.tween_property(_credits, ^"modulate:a", 1.0, CREDITS_FADE)
-	if _stage != null:
-		_tween_look(_rest_look, 0.6)
+	_tween_look(_rest_look, 0.6)
 
 func _close() -> void:
 	if not _screen.visible or _leaving:
 		return
-	if _stage != null:
-		_leave_stage()
-		return
-	_screen.hide()
-	Input.set_mouse_mode(_mouse_mode_before)
-	get_tree().paused = false
+	_leave_stage()
 
-func _start_stage() -> bool:
+func _start_halo() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null or not player.is_alive() or get_tree().paused:
-		return false
+		return
 	var kazuo: NPC = null
 	for node in get_tree().get_nodes_in_group(NPC.GROUP):
 		var npc := node as NPC
 		if npc != null and npc.npc_id == KAZUO and npc.global_position.distance_to(player.global_position) < KAZUO_RANGE:
 			kazuo = npc
 	if kazuo == null:
-		return false
+		return
+	_take_over()
+	_final = false
+	_ends_at = STAGE.CRANE_AT
+	_stage = STAGE.new()
+	add_child(_stage)
+	_stage.begin(player, kazuo)
+	_run_from_start()
+
+func start_lanterns(player: Player) -> void:
+	if _playing or _leaving or get_tree().paused or not player.is_alive():
+		return
+	if player.is_holding():
+		player.drop_held_item()
+	player.lock_on.release()
+	_take_over()
+	_leaving = true
+	await _fade_black(1.0)
+	_leaving = false
+	_final = true
+	_ends_at = LANTERNS.ENDS_AT
+	_stage = LANTERNS.new()
+	add_child(_stage)
+	_stage.begin(player)
+	_run_from_start()
+	_opening = create_tween()
+	_opening.tween_property(_black, ^"modulate:a", 0.0, OPEN_SECONDS)
+
+func _take_over() -> void:
 	get_tree().paused = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	_save()
 	_hide_layers()
+
+func _run_from_start() -> void:
+	_clock = 0.0
+	_skipping = false
+	_skip_armed = false
 	_playing = true
-	_stage = STAGE.new()
-	add_child(_stage)
-	_stage.begin(player, kazuo)
 	_stage.show_at(0.0)
-	return true
 
 func _run_stage(delta: float) -> void:
 	_clock += delta
 	_stage.show_at(_clock)
-	_set_bars(smoothstep(0.0, BAR_SECONDS, _clock) * (1.0 - smoothstep(STAGE.TITLE_AT, STAGE.TITLE_AT + TITLE_SECONDS, _clock)))
+	_set_bars(smoothstep(0.0, BAR_SECONDS, _clock) * (1.0 - smoothstep(_ends_at, _ends_at + (TITLE_SECONDS if _final else BLACK_SECONDS), _clock)))
 	_run_skip(delta)
-	if _playing and _clock >= STAGE.TITLE_AT:
+	if _playing and _clock >= _ends_at:
 		_playing = false
-		_open_title()
+		if _final:
+			Missions.talked_to(SHORE)
+			_save()
+			_open_title()
+		else:
+			_leave_stage()
 
 func _run_skip(delta: float) -> void:
 	var holding := OPENING.SKIP_ACTIONS.any(func(action: StringName) -> bool: return Input.is_action_pressed(action))
@@ -162,9 +179,12 @@ func _run_skip(delta: float) -> void:
 	_fill.scale.x = clampf(_held / hold_seconds, 0.0, 1.0)
 	if _held >= hold_seconds and not _skipping:
 		_skipping = true
+		if _opening != null:
+			_opening.kill()
 		await _fade_black(1.0)
-		_clock = maxf(_clock, STAGE.TITLE_AT)
-		_fade_black(0.0)
+		_clock = maxf(_clock, _ends_at)
+		if _final:
+			_fade_black(0.0)
 
 func _open_title() -> void:
 	for property: StringName in LIVE_LOOK:
@@ -184,10 +204,8 @@ func _leave_stage() -> void:
 	_stage.finish()
 	_stage.queue_free()
 	_stage = null
-	for layer in _hidden:
-		if is_instance_valid(layer):
-			layer.show()
-	_hidden.clear()
+	_set_bars(0.0)
+	_show_layers()
 	_save()
 	await _fade_black(0.0)
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -211,6 +229,15 @@ func _hide_layers() -> void:
 		if layer != self and layer.visible:
 			layer.hide()
 			_hidden.append(layer)
+
+func _show_layers() -> void:
+	for layer in _hidden:
+		if is_instance_valid(layer):
+			layer.show()
+	_hidden.clear()
+
+func _exit_tree() -> void:
+	_show_layers()
 
 func _set_bars(amount: float) -> void:
 	_top.offset_bottom = BAR_HEIGHT * amount

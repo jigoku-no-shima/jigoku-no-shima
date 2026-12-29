@@ -1,6 +1,7 @@
 shader_type canvas_item;
 
 #include "res://ui/travel/spirit_fire.gdshaderinc"
+#include "res://ui/travel/burn_open.gdshaderinc"
 
 uniform vec2 size = vec2(580.0, 410.0);
 uniform vec2 here;
@@ -32,7 +33,7 @@ float hidden(vec2 p, out float heat) {
 	for (int i = 0; i < cloud_count; i++) {
 		float far = length((p - clouds[i].xy) / clouds[i].zw);
 		float cloud = smoothstep(0.0, 0.75, 1.0 - far);
-		if (burns[i] > 0.0) {
+		if (burns[i] > 0.0 && cloud > 0.0) {
 			float burnt = burns[i] * 1.2 - far * 0.7 - wisps(p * vec2(2.6, 1.4), 0.0) * 0.45;
 			heat = max(heat, smoothstep(0.02, 0.4, cloud) * (1.0 - smoothstep(0.0, 0.09, abs(burnt))));
 			cloud *= 1.0 - smoothstep(-0.04, 0.02, burnt);
@@ -62,6 +63,10 @@ void fragment() {
 		float thick = smoothstep(0.18, 0.62, cover * 1.15 + (wisp - 0.5) * 1.5 * min(cover * 3.0, 1.0));
 		color = mix(color, mix(cloud_color, cloud_light, clamp(lit, 0.0, 1.0)), thick * 0.97);
 	}
-	color += spirit_fire(heat * (0.55 + 0.45 * wisps(p * 3.0 + vec2(0.0, TIME * 22.0), 0.0)));
-	COLOR = vec4(color, paint.a * COLOR.a);
+	if (heat > 0.0) {
+		color += spirit_fire(heat * (0.55 + 0.45 * wisps(p * 3.0 + vec2(0.0, TIME * 22.0), 0.0)));
+	}
+	float edge;
+	float shown = opened(p, size * 0.5, size, edge);
+	COLOR = vec4(color + spirit_fire(edge), max(paint.a * shown, smoothstep(0.0, 0.5, edge)) * COLOR.a);
 }

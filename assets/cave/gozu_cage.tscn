@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://o2g1ppg0rbxm"]
+
+[ext_resource type="Script" path="res://characters/enemies/gozu/gozu_cage.gd" id="1_gzcag"]
+[ext_resource type="PackedScene" uid="uid://y1jvn05cob2r" path="res://assets/cave/gozu_cage.glb" id="2_gzcag"]
+[ext_resource type="Script" path="res://characters/enemies/gozu/gozu_chain.gd" id="3_gzcag"]
+
+[node name="GozuCage" type="Node3D" unique_id=1530442101]
+script = ExtResource("1_gzcag")
+
+[node name="Model" parent="." unique_id=1530442102 instance=ExtResource("2_gzcag")]
+
+[node name="Chain" type="MultiMeshInstance3D" parent="." unique_id=1530442103]
+script = ExtResource("3_gzcag")
+hang = 2.95

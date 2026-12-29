@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://gp8cgjxfdg6a"]
+
+[ext_resource type="PackedScene" uid="uid://pobb5eo8pf2y" path="res://assets/village/square/tea_seat.glb" id="1_ditg3"]
+[ext_resource type="PackedScene" uid="uid://im6wssixcg86" path="res://assets/village/life/paper_lantern.tscn" id="2_jpudx"]
+[ext_resource type="Script" uid="uid://d2u1ljwa0afnr" path="res://assets/village/lantern_flicker.gd" id="3_gdwgj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4pi1v"]
+size = Vector3(1.75, 0.42, 0.9)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ygyp4"]
+height = 2.3
+radius = 0.05
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qokr8"]
+height = 0.2
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4uw3y"]
+height = 0.16
+radius = 1.36
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h07db"]
+height = 0.26
+radius = 0.7
+
+[node name="TeaSeat" type="StaticBody3D" unique_id=213208378]
+
+[node name="Model" parent="." unique_id=60838814 instance=ExtResource("1_ditg3")]
+
+[node name="tea_seat" parent="Model" index="0"]
+visibility_range_end = 140.0
+
+[node name="Seat" type="CollisionShape3D" parent="." unique_id=222947558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+shape = SubResource("BoxShape3D_4pi1v")
+
+[node name="Pole" type="CollisionShape3D" parent="." unique_id=88806390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 1.15, -0.45)
+shape = SubResource("CylinderShape3D_ygyp4")
+
+[node name="Foot" type="CollisionShape3D" parent="." unique_id=139150833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.1, -0.66)
+shape = SubResource("CylinderShape3D_qokr8")
+
+[node name="Lantern" parent="." unique_id=88068420 instance=ExtResource("2_jpudx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 2.28, 0.05)
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=222775016 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.6, 0.45)
+visible = false
+light_color = Color(1.4, 0.868, 0.42, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_length = 10.0
+omni_range = 6.5
+omni_attenuation = 1.0
+script = ExtResource("3_gdwgj")
+
+[node name="Shade" type="CollisionShape3D" parent="." unique_id=221928578]
+transform = Transform3D(0.9985866, -0.0519979, 0.0110014, 0.0531489, 0.9769599, -0.206699, 0, 0.2069915, 0.9783427, 0.1253, 2.0591, -0.1212)
+shape = SubResource("CylinderShape3D_4uw3y")
+
+[node name="ShadeTop" type="CollisionShape3D" parent="." unique_id=122627604]
+transform = Transform3D(0.9985866, -0.0519979, 0.0110014, 0.0531489, 0.9769599, -0.206699, 0, 0.2069915, 0.9783427, 0.1155, 2.2447, -0.0819)
+shape = SubResource("CylinderShape3D_h07db")
+
+[editable path="Model"]

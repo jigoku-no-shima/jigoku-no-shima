@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://satx2haq6cpf"]
+
+[ext_resource type="PackedScene" uid="uid://ynsmif7xvw22" path="res://assets/village/life/daikon_rack.glb" id="1_lnr5l"]
+[ext_resource type="AudioStream" uid="uid://k5vwetefu6as" path="res://assets/sfx/village/radish_rustle.ogg" id="2_wrxvy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n04q5"]
+size = Vector3(0.1, 1.75, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1qjnc"]
+size = Vector3(0.1, 1.75, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vh2y6"]
+size = Vector3(2, 1.4, 0.26)
+
+[node name="DaikonRack" type="StaticBody3D" unique_id=104537772]
+
+[node name="Model" parent="." unique_id=179551010 instance=ExtResource("1_lnr5l")]
+
+[node name="daikon_rack" parent="Model" index="0"]
+visibility_range_end = 100.0
+
+[node name="LegsLeft" type="CollisionShape3D" parent="." unique_id=59118798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03, 0.875, 0)
+shape = SubResource("BoxShape3D_n04q5")
+
+[node name="LegsRight" type="CollisionShape3D" parent="." unique_id=148479820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.03, 0.875, 0)
+shape = SubResource("BoxShape3D_1qjnc")
+
+[node name="Radishes" type="CollisionShape3D" parent="." unique_id=1420567596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("BoxShape3D_vh2y6")
+
+[node name="Rustle" type="AudioStreamPlayer3D" parent="." unique_id=43079674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+stream = ExtResource("2_wrxvy")
+volume_db = -14.0
+autoplay = true
+max_distance = 10.0
+bus = &"SFX"
+
+[editable path="Model"]

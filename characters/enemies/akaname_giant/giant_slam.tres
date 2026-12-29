@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="GiantAttack" format=3 uid="uid://6cvoe1plrbn8"]
+
+[ext_resource type="Script" uid="uid://cikyuwl0obb0" path="res://characters/enemies/akaname_giant/giant_attack.gd" id="1_6cvoe"]
+[ext_resource type="AudioStream" uid="uid://crql1pyf4eih" path="res://assets/sfx/enemies/akaname_giant/slam.tres" id="2_leunr"]
+
+[resource]
+script = ExtResource("1_6cvoe")
+anim = &"tub_slam"
+duration = 2.8
+hit_start = 1.23
+hit_end = 1.37
+damage = 28.0
+turn_until = 0.5
+unblockable = true
+max_distance = 2.9
+flank_bonus = 4.0
+area = 1
+radius = 3.1
+hit_height = 1.4
+cooldown = 5.0
+strike_sound = ExtResource("2_leunr")

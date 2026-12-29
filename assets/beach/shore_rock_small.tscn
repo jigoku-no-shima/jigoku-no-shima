@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bw4clpsr5kq3"]
+
+[ext_resource type="PackedScene" uid="uid://biqnvb27fso6y" path="res://assets/beach/shore_rock_small.glb" id="1_t6rkc"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://bw4clpsr5kq2" path="res://assets/beach/shore_rock_small_shape.tres" id="2_ue3pm"]
+
+[node name="ShoreRockSmall" type="StaticBody3D" unique_id=1084325688]
+
+[node name="Model" parent="." unique_id=1306640959 instance=ExtResource("1_t6rkc")]
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1384164553]
+shape = ExtResource("2_ue3pm")

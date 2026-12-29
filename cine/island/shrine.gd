@@ -4,17 +4,13 @@ signal changed
 
 const WISPS := 14
 const FLAMES: Array[Vector4] = [
-	Vector4(0.0, 0.1, 5.0, 9.6),
-	Vector4(-4.5, 8.5, 2.5, 5.2),
-	Vector4(-2.3, 8.5, 2.6, 6.4),
-	Vector4(0.0, 8.5, 3.4, 9.0),
-	Vector4(2.3, 8.5, 2.6, 6.4),
-	Vector4(4.5, 8.5, 2.5, 5.2),
-	Vector4(-6.6, 9.0, 2.2, 5.0),
-	Vector4(6.6, 9.0, 2.2, 5.0),
-	Vector4(-4.6, 0.2, 2.6, 4.2),
-	Vector4(4.6, 0.2, 2.6, 4.2),
+	Vector4(0.0, 0.0, 4.6, 11.0),
+	Vector4(-2.4, 0.0, 3.2, 7.4),
+	Vector4(2.3, 0.0, 3.4, 8.2),
+	Vector4(-4.4, 0.0, 2.4, 4.6),
+	Vector4(4.2, 0.0, 2.3, 5.0),
 ]
+const LIGHT := 5.0
 
 @export_range(0.0, 1.0) var lit := 0.0:
 	set(value):
@@ -29,6 +25,7 @@ var _time := 0.0
 @onready var _flames: MultiMeshInstance3D = $Flames
 @onready var _wisps: MultiMeshInstance3D = $Wisps
 @onready var _lights: Array[GeometryInstance3D] = [$Flames, $Wisps, $Beam, $Halo]
+@onready var _light: OmniLight3D = $Light
 
 
 func _ready() -> void:
@@ -63,3 +60,5 @@ func _apply() -> void:
 		light.set_instance_shader_parameter(&"strength", now)
 	for light in _lights.slice(0, 3):
 		light.set_instance_shader_parameter(&"clock", _time)
+	_light.visible = lit > 0.0
+	_light.light_energy = LIGHT * now

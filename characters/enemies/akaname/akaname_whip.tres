@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://cvnqnit6qk8b"]
+
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="1_sc7mn"]
+[ext_resource type="AudioStream" uid="uid://bn80mwvigr6o" path="res://assets/sfx/enemies/akaname/whip_warn.tres" id="2_0ulhr"]
+[ext_resource type="AudioStream" uid="uid://c4ixe1qp61j0" path="res://assets/sfx/enemies/akaname/whip.tres" id="3_7fr6k"]
+
+[resource]
+script = ExtResource("1_sc7mn")
+anim = &"tongue_whip"
+duration = 2.0
+hit_start = 0.8
+hit_end = 1.0
+damage = 12.0
+turn_until = 0.5
+turn_rate = 220.0
+min_distance = 1.9
+max_distance = 3.9
+weight = 1.2
+landed_duration = 1.5
+uses_tongue = true
+warn_sound = ExtResource("2_0ulhr")
+strike_sound = ExtResource("3_7fr6k")

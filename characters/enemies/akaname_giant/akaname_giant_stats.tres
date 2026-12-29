@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://fds2orlmqmvu"]
+
+[ext_resource type="Script" uid="uid://dq7ot2q2osxfw" path="res://systems/stats/character_stats.gd" id="1_fds2o"]
+
+[resource]
+script = ExtResource("1_fds2o")
+display_name = "Giant Akaname"
+max_health = 200.0
+attack_power = 24.0
+move_speed = 3.6

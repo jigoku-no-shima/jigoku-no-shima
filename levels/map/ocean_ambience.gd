@@ -1,6 +1,6 @@
 ## Loops an ocean sound while the player is near the shore.
 ## Checks the terrain around the player for ground below sea level (or no terrain, which is open sea).
-## The closer the water, the louder it gets. Plays on the SFX bus, so it mixes with the biome music.
+## The closer the water, the louder it gets. Plays on the Ambience bus, so it mixes with the biome music.
 extends Node
 
 const SILENT_DB := -40.0
@@ -28,7 +28,7 @@ var _target_db: float = SILENT_DB
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_audio = AudioStreamPlayer.new()
-	_audio.bus = &"SFX"
+	_audio.bus = &"Ambience"
 	_audio.volume_db = SILENT_DB
 	_audio.stream = _looping(sound)
 	_audio.finished.connect(_on_finished)

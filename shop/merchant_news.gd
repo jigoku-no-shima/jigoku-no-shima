@@ -1,13 +1,12 @@
 extends Node
 
 const MARKER_HEIGHT := 1.3
-const MARKER_SCALE := 8.0
-const MARKER_PIXEL_SIZE := 0.00045
+const MARKER_PIXEL_SIZE := 0.00013
+const MARKER_FRONT := 1.05
 const BOB_HEIGHT := 0.08
 const BOB_TIME := 0.8
 
 var _coin: Texture2D
-var _color: Color
 var _merchants: Dictionary[StringName, NPC] = {}
 var _markers: Dictionary[StringName, Sprite3D] = {}
 var _known: Dictionary[StringName, Array] = {}
@@ -15,10 +14,9 @@ var _unseen: Array[StringName] = []
 var _check_queued := false
 var _quiet := false
 
-func _init(coin: DPITexture, color: Color) -> void:
+func _init(coin: Texture2D) -> void:
 	name = &"MerchantNews"
-	_coin = DPITexture.create_from_string(coin.get_source(), MARKER_SCALE)
-	_color = color
+	_coin = coin
 
 func _ready() -> void:
 	for node in get_tree().get_nodes_in_group(NPC.GROUP):
@@ -61,16 +59,25 @@ func _queue_check() -> void:
 
 func _check() -> void:
 	_check_queued = false
+	var opened: Array[String] = []
+	var stocked: Array[String] = []
 	for id in _merchants:
 		var npc := _merchants[id]
 		var known: Array = _known.get(id, [])
 		var now := _unlocked(npc)
 		if not _quiet and now.any(func(key: String) -> bool: return key not in known):
-			Missions.notice(("%s's shop is open" if known.is_empty() else "New wares at %s's") % npc.display_name)
+			if known.is_empty():
+				opened.append("%s's shop is open" % npc.display_name)
+			else:
+				stocked.append("%s's" % npc.display_name)
 			if not id in _unseen:
 				_unseen.append(id)
 		_known[id] = now
 	_quiet = false
+	if not stocked.is_empty():
+		opened.append("New wares at %s" % " and ".join(stocked))
+	if not opened.is_empty():
+		Missions.news("   \u00b7   ".join(opened))
 
 func _unlocked(npc: NPC) -> Array[String]:
 	var keys: Array[String] = []
@@ -86,11 +93,11 @@ func _add_marker(npc: NPC) -> Sprite3D:
 	var marker := Sprite3D.new()
 	marker.name = &"ShopMarker"
 	marker.texture = _coin
-	marker.modulate = _color
+	marker.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	marker.fixed_size = true
 	marker.pixel_size = MARKER_PIXEL_SIZE
-	marker.position.y = MARKER_HEIGHT
+	marker.position = Vector3(0.0, MARKER_HEIGHT, MARKER_FRONT)
 	marker.visible = false
 	npc.add_child(marker)
 	var bob := marker.create_tween().set_loops().set_trans(Tween.TRANS_SINE)

@@ -14,7 +14,6 @@ script = ExtResource("1_data")
 id = &"seek_the_elder"
 title = "Seek the Elder"
 description = "The Fisherman said Kazuo, the village elder, can explain everything. I should find him."
-start_text = "The Fisherman told you to speak to Kazuo, the village elder. He can explain what is happening on this island."
 steps = Array[ExtResource("2_step")]([SubResource("Resource_kazuo")])
 complete_text = "You found Kazuo, the village elder."
 metadata/_custom_type_script = "uid://bjses15ylb1ik"
