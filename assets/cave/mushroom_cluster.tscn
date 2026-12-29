@@ -13,4 +13,7 @@ glow_energy = 2.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 light_color = Color(0.408, 0.816, 0.847, 1)
 light_energy = 0.6
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+distance_fade_length = 10.0
 omni_range = 2.5

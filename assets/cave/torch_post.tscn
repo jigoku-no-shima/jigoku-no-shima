@@ -27,6 +27,9 @@ shape = SubResource("CylinderShape3D_brq0r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 light_color = Color(1, 0.6, 0.3, 1)
 light_energy = 1.5
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
 omni_range = 6.0
 omni_attenuation = 1.5
 
