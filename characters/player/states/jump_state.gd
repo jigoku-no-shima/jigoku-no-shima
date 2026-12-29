@@ -2,6 +2,7 @@ extends State
 	
 func enter(_previous_state: State) -> void:
 	actor.velocity.y = actor.jump_velocity()
+	actor.play_jump_sound()
 	
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)

@@ -5,12 +5,12 @@
 
 [resource]
 script = ExtResource("1_food")
-heal = 100.0
+heal = 70.0
 id = &"sushi"
 display_name = "Sushi"
 description = "Fresh fish and rice rolled in seaweed."
 category = 6
 sellable = false
-max_stack = 10
+max_stack = 3
 icon = ExtResource("2_icon")
 metadata/_custom_type_script = "uid://l0jkc01yje2m"

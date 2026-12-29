@@ -5,17 +5,6 @@ extends Area3D
 @export var give_prompt: String = "Press {key} to give %s"
 @export var drop_prompt: String = "Press {key} to drop %s"
 
-const PAD_BUTTON_NAMES := {
-	JOY_BUTTON_A: "A",
-	JOY_BUTTON_B: "B",
-	JOY_BUTTON_X: "X",
-	JOY_BUTTON_Y: "Y",
-	JOY_BUTTON_BACK: "Back",
-	JOY_BUTTON_START: "Start",
-	JOY_BUTTON_LEFT_SHOULDER: "LB",
-	JOY_BUTTON_RIGHT_SHOULDER: "RB",
-}
-
 @onready var player: Player = get_parent()
 
 var _nearby: Array[Node3D] = []
@@ -27,6 +16,7 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 	Dialogue.choice_made.connect(_on_dialogue_closed)
 	player.held_item_changed.connect(_on_held_item_changed)
+	Settings.bindings_changed.connect(_update_prompt)
 
 func _on_dialogue_closed(_index: int) -> void:
 	await get_tree().process_frame
@@ -57,9 +47,7 @@ func _on_body_exited(body: Node3D) -> void:
 		_update_prompt()
 
 func _input(event: InputEvent) -> void:
-	var pad := event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.5)
-	if not pad and not (event is InputEventKey or event is InputEventMouseButton):
-		return
+	var pad := ControlsMenu.pad_used(event, _using_pad)
 	if pad != _using_pad:
 		_using_pad = pad
 		_update_prompt()
@@ -83,6 +71,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	elif event.is_action_pressed("drop"):
 		if not player.is_holding():
+			var shrine := _closest_interactable()
+			if _can_travel_from(shrine):
+				get_viewport().set_input_as_handled()
+				hide_prompt_now()
+				shrine.start_travel(player)
 			return
 		get_viewport().set_input_as_handled()
 		# Dropping it near an NPC that wants it hands it over
@@ -102,8 +95,8 @@ func _update_prompt() -> void:
 		Dialogue.hide_prompt()
 		return
 
-	var talk_key := {"key": _key_label(&"interact")}
-	var drop_key := {"key": _key_label(&"drop")}
+	var talk_key := {"key": ControlsMenu.button_name(&"interact", _using_pad)}
+	var drop_key := {"key": ControlsMenu.button_name(&"drop", _using_pad)}
 	var lines: PackedStringArray = []
 	var target := _closest_interactable()
 	if target is CarryItem:
@@ -118,24 +111,16 @@ func _update_prompt() -> void:
 			lines.append(give_prompt.format(drop_key) % item_name)
 		else:
 			lines.append(drop_prompt.format(drop_key) % item_name)
+	elif _can_travel_from(target):
+		lines.append(target.travel_prompt.format(drop_key))
 
 	if lines.is_empty():
 		Dialogue.hide_prompt()
 	else:
 		Dialogue.show_prompt("\n".join(lines))
 
-func _key_label(action: StringName) -> String:
-	for event in InputMap.action_get_events(action):
-		if _using_pad and event is InputEventJoypadButton:
-			return PAD_BUTTON_NAMES.get(event.button_index, str(event.button_index))
-		if not _using_pad and event is InputEventKey:
-			var key: InputEventKey = event
-			if key.physical_keycode == KEY_NONE:
-				return OS.get_keycode_string(key.keycode)
-			if DisplayServer.get_name() == "headless":
-				return OS.get_keycode_string(key.physical_keycode)
-			return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(key.physical_keycode))
-	return String(action)
+func _can_travel_from(target: Node3D) -> bool:
+	return target != null and target.has_method(&"can_travel") and target.can_travel(player)
 
 func _prune() -> void:
 	for i in range(_nearby.size() - 1, -1, -1):

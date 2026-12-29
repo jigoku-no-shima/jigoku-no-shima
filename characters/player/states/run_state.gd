@@ -3,6 +3,10 @@ extends State
 func handle_input(event: InputEvent) -> void:
 	if event.is_action_pressed("jump"):
 		state_machine.change_state(&"Jump")
+	elif event.is_action_pressed("attack") and actor.holds_food():
+		actor.eat_held()
+	elif event.is_action_pressed("attack") and not actor.is_holding() and actor.stats.try_spend_stamina(actor.swing_stamina_cost()):
+		state_machine.change_state(&"Attack")
 
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
@@ -15,10 +19,6 @@ func physics_update(delta: float) -> void:
 		state_machine.change_state(&"Fall")
 	elif Input.is_action_pressed("block") and actor.can_block():
 		state_machine.change_state(&"Block")
-	elif Input.is_action_just_pressed("attack") and actor.holds_food():
-		actor.eat_held()
-	elif Input.is_action_just_pressed("attack") and not actor.is_holding() and actor.stats.try_spend_stamina(actor.swing_stamina_cost()):
-		state_machine.change_state(&"Attack")
 	elif direction == Vector3.ZERO:
 		state_machine.change_state(&"Idle")
 	elif not actor.wants_run():

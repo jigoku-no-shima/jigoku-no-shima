@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://ihdrpnbjn72y"]
 
-[ext_resource type="PackedScene" path="res://systems/items/models/frog_hat.tscn" id="1_model"]
+[ext_resource type="PackedScene" uid="uid://cy2h2utkq01gy" path="res://systems/items/models/frog_hat.tscn" id="1_model"]
 [ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_mod"]
 [ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_equip"]
 [ext_resource type="Texture2D" uid="uid://6gqfpkbaogca" path="res://assets/icons/frog_hat.png" id="4_icon"]

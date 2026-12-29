@@ -21,7 +21,10 @@ extends Node3D
 
 var _tween: Tween
 var _marker_audio: AudioStreamPlayer
+var _hit_audio: AudioStreamPlayer3D
 var roll: float = 0.0
+var weapon_swing_sound: AudioStream
+var weapon_hit_sound: AudioStream
 
 func _ready() -> void:
 	sprite.visible = false
@@ -29,6 +32,8 @@ func _ready() -> void:
 	_marker_audio.bus = &"SFX"
 	_marker_audio.max_polyphony = 4
 	add_child(_marker_audio)
+	_hit_audio = audio.duplicate()
+	add_child(_hit_audio)
 
 func play() -> void:
 	if _tween != null:
@@ -44,17 +49,17 @@ func play() -> void:
 		.set_ease(Tween.EASE_IN)
 	_tween.chain().tween_callback(sprite.hide)
 
-	_play_sound(swing_sound)
+	_play_sound(audio, weapon_swing_sound if weapon_swing_sound != null else swing_sound)
 
 func play_hit(killed: bool) -> void:
 	if killed:
 		audio.stop()
 	else:
-		_play_sound(hit_sound)
+		_play_sound(_hit_audio, weapon_hit_sound if weapon_hit_sound != null else hit_sound)
 	_play_hit_marker(killed)
 
 func play_punch_hit(killed: bool) -> void:
-	_play_sound(punch_hit_sound)
+	_play_sound(_hit_audio, punch_hit_sound)
 	_play_hit_marker(killed)
 	
 func _play_hit_marker(killed: bool) -> void:
@@ -68,11 +73,11 @@ func _play_hit_marker(killed: bool) -> void:
 		_marker_audio.pitch_scale = 1.0 + randf_range(-hit_marker_pitch_jitter, hit_marker_pitch_jitter)
 	_marker_audio.play()
 
-func _play_sound(sound: AudioStream) -> void:
+func _play_sound(player: AudioStreamPlayer3D, sound: AudioStream) -> void:
 	if sound == null:
 		return
-	audio.stream = sound
-	audio.play()
+	player.stream = sound
+	player.play()
 
 func _set_sweep(angle: float) -> void:
 		basis = Basis(Vector3.BACK, deg_to_rad(roll)) * Basis(Vector3.RIGHT, deg_to_rad(angle))

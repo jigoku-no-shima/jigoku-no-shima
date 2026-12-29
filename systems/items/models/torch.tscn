@@ -1,15 +1,96 @@
 [gd_scene format=3 uid="uid://r6aljm0l4wji"]
 
-[ext_resource type="PackedScene" uid="uid://c4dl0yw80hgx0" path="res://assets/3dMesh/torch_item.glb" id="1_xtrcq"]
+[ext_resource type="PackedScene" uid="uid://c4dl0yw80hgx0" path="res://assets/3dMesh/torch_item.glb" id="1_854gf"]
+[ext_resource type="QuadMesh" uid="uid://qmf8n58jygkv" path="res://assets/vfx/ember.tres" id="2_c7b6a"]
+[ext_resource type="Shader" path="res://assets/vfx/toon_fire.gdshader" id="3_340je"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y3yfm"]
+render_priority = 0
+shader = ExtResource("3_340je")
+shader_parameter/speed = 1.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_a2fly"]
+material = SubResource("ShaderMaterial_y3yfm")
+
+[sub_resource type="MultiMesh" id="MultiMesh_nauir"]
+transform_format = 1
+instance_count = 1
+mesh = SubResource("QuadMesh_a2fly")
+buffer = PackedFloat32Array(0.22, 0, 0, 0, 0, 0.22, 0, 0.054, 0, 0, 0.22, 0)
+
+[sub_resource type="Gradient" id="Gradient_n7lio"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 0.85, 0.45, 0, 1, 0.8, 0.4, 1, 1, 0.42, 0.1, 0.9, 0.7, 0.12, 0.03, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n0vfp"]
+gradient = SubResource("Gradient_n7lio")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vr54x"]
+emission_shape = 1
+emission_sphere_radius = 0.022
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.4
+gravity = Vector3(0, 0.35, 0)
+scale_min = 0.4
+color_ramp = SubResource("GradientTexture1D_n0vfp")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="Animation" id="Animation_r7qe2"]
+resource_name = "burn"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OmniLight3D:light_energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.6, 0.95, 1.3, 1.7, 1.95, 2.4, 2.8, 3.1, 3.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.2, 2.32, 2.12, 2.3, 2.1, 2.26, 2.06, 2.3, 2.16, 2.34, 2.12]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3u1pw"]
+_data = {
+&"burn": SubResource("Animation_r7qe2")
+}
 
 [node name="Torch" type="Node3D" unique_id=1329570172]
 
-[node name="torch_item" parent="." unique_id=1245671156 instance=ExtResource("1_xtrcq")]
-transform = Transform3D(-0.6678325, -0.7443116, 0, 0.7443116, -0.6678325, 0, 0, 0, 1, 0.388, 0.355, 0)
+[node name="torch_item" parent="." unique_id=1245671156 instance=ExtResource("1_854gf")]
+transform = Transform3D(-0.8168284, -0.1435264, -0.558741, 0.5570612, -0.4479413, -0.6993078, -0.1499141, -0.8824674, 0.4458442, 0.028638, 0.1036862, -0.0603494)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=160111389]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10864258, -0.08758545, -0.0031738281)
-light_color = Color(0.99607843, 0.87058824, 0.09019608, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5405941, -0.4668134, -0.8788266)
+light_color = Color(1, 0.82, 0.5, 1)
 light_energy = 2.2
 omni_range = 10.0
 omni_attenuation = 0.9
+
+[node name="Flame" type="MultiMeshInstance3D" parent="." unique_id=1487299524]
+transform = Transform3D(-0.6660439, -0.6278661, -0.4027029, 0.7458996, -0.5574456, -0.3645382, 0.0043962, -0.5431744, 0.8396084, 0.0002198, 0.0149938, -0.2350779)
+cast_shadow = 0
+custom_aabb = AABB(-1, -1, -1, 2, 2, 2)
+multimesh = SubResource("MultiMesh_nauir")
+
+[node name="Embers" type="GPUParticles3D" parent="." unique_id=624285959]
+transform = Transform3D(-0.6660439, -0.6278661, -0.4027029, 0.7458996, -0.5574456, -0.3645382, 0.0043962, -0.5431744, 0.8396084, -0.0311735, -0.0128785, -0.2622366)
+cast_shadow = 0
+visibility_range_end = 25.0
+amount = 8
+process_material = SubResource("ParticleProcessMaterial_vr54x")
+draw_pass_1 = ExtResource("2_c7b6a")
+lifetime = 0.75
+visibility_aabb = AABB(-3, -2, -3, 6, 6, 6)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=371556029]
+libraries/ = SubResource("AnimationLibrary_3u1pw")
+autoplay = &"burn"

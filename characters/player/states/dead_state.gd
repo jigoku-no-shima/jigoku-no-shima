@@ -9,7 +9,6 @@ func enter(_previous_state: State) -> void:
 	_pop_left = actor.death_pop_delay
 	_popped = false
 	actor.velocity = Vector3.ZERO
-	print("%s died" % actor.name)
 	
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
@@ -22,7 +21,7 @@ func physics_update(delta: float) -> void:
 			_pop()
 	_time_left -= delta
 	
-	if _time_left <= 0.0:
+	if _can_respawn():
 		actor.respawn()
 		state_machine.change_state(&"Idle")
 
@@ -37,3 +36,9 @@ func _pop() -> void:
 	_popped = true
 	actor.armature.visible = false
 	DeathBurst.spawn(actor.get_parent(), actor.global_position + Vector3.UP * 0.5)
+
+func _can_respawn() -> bool:
+	var screen := get_tree().get_first_node_in_group(&"death_screen")
+	if screen == null:
+		return _time_left <= 0.0
+	return screen.covered
