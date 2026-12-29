@@ -5,16 +5,12 @@ signal closed
 
 const COIN := preload("res://shop/coin.svg")
 const COIN_COLOR := Color(0.898, 0.376, 0.29)
-## Hand slots that get IN HAND tag. Head is worn, not held
+## Hand slots that get In hand tag. Head is worn, not held
 const HANDS: Array[StringName] = [&"right_hand", &"left_hand", &"both_hands"]
-const ROW_HEIGHT := 48
-const ROW_PADDING := 14
+const ROW_HEIGHT := 58
+const ROW_PADDING := 12
 const COIN_SIZE := 14
-const ICON_SIZE := 30
-## Widest name before it trims to "…"
-const NAME_MAX_WIDTH := 170
-## Rows shown at once at 648 px base height. Longer lists scroll
-const VISIBLE_ROWS := 9
+const ICON_SIZE := 46
 ## Seconds money change or message stays before fading
 const NOTE_TIME := 1.6
 const FADE_TIME := 0.5
@@ -25,19 +21,25 @@ const NONE_HELD_ALPHA := 0.55
 ## Price opacity when player can't afford it
 const SHORT_ALPHA := 0.4
 const MOST_PER_TRADE := 99
+const Details := preload("res://shop/item_details.gd")
+const MerchantNews := preload("res://shop/merchant_news.gd")
 
 ## Played when the player can't afford an item
 @export var deny_sound: AudioStream = preload("res://assets/sfx/ui/deny3.wav")
 @export var deny_volume_db: float = 0.0
 
-@onready var _switch: Control = $Screen/Panel/VBox/Header/Bar/Switch
-@onready var _buy_tab: Button = $Screen/Panel/VBox/Header/Bar/Switch/Tabs/Buy
-@onready var _sell_tab: Button = $Screen/Panel/VBox/Header/Bar/Switch/Tabs/Sell
-@onready var _balance: Label = $Screen/Panel/VBox/Header/Bar/Chip/Balance/Money/Amount
-@onready var _change: Label = $Screen/Panel/VBox/Header/Bar/Chip/Balance/Change
-@onready var _scroll: ScrollContainer = $Screen/Panel/VBox/Body/Scroll
-@onready var _list: VBoxContainer = $Screen/Panel/VBox/Body/Scroll/List
-@onready var _message: Label = $Screen/Panel/VBox/Note/Message
+@onready var _switch: Control = $Screen/Panel/Header/Switch
+@onready var _buy_tab: Button = $Screen/Panel/Header/Switch/Buy
+@onready var _sell_tab: Button = $Screen/Panel/Header/Switch/Sell
+@onready var _balance: Label = $Screen/Panel/Header/Amount
+@onready var _change: Label = $Screen/Panel/Header/Change
+@onready var _scroll: ScrollContainer = $Screen/Panel/Body/Scroll
+@onready var _list: VBoxContainer = $Screen/Panel/Body/Scroll/List
+@onready var _divider: Control = $Screen/Panel/Body/Divider
+@onready var _details: Details = $Screen/Panel/Body/Details
+@onready var _empty: Label = $Screen/Panel/Body/Empty
+@onready var _message: Label = $Screen/Panel/Message
+@onready var _hint: Label = $Screen/Panel/Hint
 @onready var _title: Label = $Screen/NameCard/Name
 @onready var _panel: Control = $Screen/Panel
 
@@ -56,6 +58,7 @@ var _sold: Dictionary = {}
 var _bought: Dictionary = {}
 var _mouse_mode_before: Input.MouseMode
 var _camera_before: Camera3D
+var _camera: Camera3D
 var _balance_shown := 0
 # Money change shown beside balance, summed until it fades
 var _change_total := 0
@@ -64,31 +67,38 @@ var _message_tween: Tween
 # Copies just bought from each row, summed until its +N fades
 var _gains: Array[int] = []
 var _gain_tweens: Array[Tween] = []
-var _info := ItemInfo.new()
+var _chosen := -1
 var _hovered_row: Button
 var _trade_box := TradeBox.new()
 var _asked_row := -1
 var _asked_with_focus := false
 var _deny_audio: AudioStreamPlayer
+var _open_tween: Tween
+var _using_pad := false
 
 func _ready() -> void:
 	_deny_audio = AudioStreamPlayer.new()
 	_deny_audio.bus = &"SFX"
 	add_child(_deny_audio)
-	$Screen.add_child(_info)
 	$Screen.add_child(_trade_box)
 	_trade_box.follow(_panel)
 	_trade_box.answered.connect(_on_answered)
-	_scroll.get_v_scroll_bar().value_changed.connect(_show_info.unbind(1))
-	_buy_tab.pressed.connect(_on_tab_pressed.bind(true))
-	_sell_tab.pressed.connect(_on_tab_pressed.bind(false))
+	for tab: Button in [_buy_tab, _sell_tab]:
+		tab.pressed.connect(_on_tab_pressed.bind(tab == _buy_tab))
+		tab.focus_entered.connect(_on_tab_pressed.bind(tab == _buy_tab))
 	Inventory.changed.connect(_refresh)
 	Money.balance_changed.connect(_on_balance_changed)
 	Save.register("shop", self)
+	add_child(MerchantNews.new(COIN, COIN_COLOR))
+	_show_hint()
 	visible = false
 
 ## Close on Escape or B. Drop highlight on mouse move
 func _input(event: InputEvent) -> void:
+	var pad := ControlsMenu.pad_used(event, _using_pad)
+	if pad != _using_pad:
+		_using_pad = pad
+		_show_hint()
 	if not visible or _trade_box.visible:
 		return
 	if event.is_action_pressed("ui_cancel"):
@@ -97,12 +107,17 @@ func _input(event: InputEvent) -> void:
 	else:
 		MenuFocus.on_input(event, get_viewport())
 
-## Highlight first open row on first key or button press
+func _show_hint() -> void:
+	var pick := "%s to %s" % [ControlsMenu.pad_name(&"ui_accept"), "buy" if _buying else "sell"] if _using_pad else "Click an item to %s it" % ("buy" if _buying else "sell")
+	var leave := "%s to close" % ControlsMenu.button_name(&"ui_cancel", _using_pad)
+	_hint.text = leave if _empty.visible else "%s   ·   %s" % [pick, leave]
+
+## Highlight chosen row on first key or button press
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible or _trade_box.visible or get_viewport().gui_get_focus_owner() != null:
 		return
 	if MenuFocus.NAV_ACTIONS.any(event.is_action_pressed):
-		_focus_near(0)
+		_focus_near(_chosen)
 		get_viewport().set_input_as_handled()
 
 ## Show stock, freeze game, use camera if given. Nothing if paused or talking
@@ -135,6 +150,9 @@ func open(stock: ShopStock, title: String, camera: Camera3D = null) -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	visible = true
+	Dialogue.shade_hud(true)
+	_open_tween = MenuFocus.play_open(_open_tween, $Screen, _panel)
+	_aim(camera)
 	_show_side(not for_sale.is_empty())
 
 ## Hide shop, give camera and mouse back, then unfreeze game
@@ -143,16 +161,29 @@ func close() -> void:
 		return
 	get_viewport().gui_release_focus()
 	_hovered_row = null
-	_info.hide()
 	_trade_box.close()
 	visible = false
+	Dialogue.shade_hud(false)
+	if is_instance_valid(_camera):
+		_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	_camera = null
 	if is_instance_valid(_camera_before):
 		_camera_before.current = true
 	_camera_before = null
 	Input.set_mouse_mode(_mouse_mode_before)
-	# Unpause after this frame's input. Escape is also player's quit key
+	# Unpause after this frame's input
 	get_tree().set_deferred(&"paused", false)
 	closed.emit()
+
+func _aim(camera: Camera3D) -> void:
+	_camera = camera
+	if camera == null:
+		return
+	var view := camera.get_viewport().get_visible_rect().size
+	var height := 2.0 * camera.near * tan(deg_to_rad(camera.fov) / 2.0)
+	var shift := view.x / 2.0 - ($Screen/NameCard as Control).get_global_rect().get_center().x
+	camera.set_frustum(height, Vector2.ZERO, camera.near, camera.far)
+	_open_tween.tween_property(camera, ^"frustum_offset", Vector2(shift / view.y * height, 0), MenuFocus.OPEN_TIME)
 
 func save_state() -> Dictionary:
 	return {"sold": _counts_to_save(_sold), "bought": _counts_to_save(_bought)}
@@ -168,8 +199,8 @@ func _on_tab_pressed(buying: bool) -> void:
 	if buying != _buying:
 		_show_side(buying)
 
-## Rebuild list for side, then draw it
-func _show_side(buying: bool) -> void:
+## Rebuild list for side, draw it, then choose open row nearest near
+func _show_side(buying: bool, near := 0) -> void:
 	_buying = buying
 	_buy_tab.set_pressed_no_signal(buying)
 	_sell_tab.set_pressed_no_signal(not buying)
@@ -187,15 +218,17 @@ func _show_side(buying: bool) -> void:
 		_rows.append(_add_row(i))
 		_gains.append(0)
 		_gain_tweens.append(null)
-	_fit_scroll()
-	_refresh()
-
-## Grow list with its rows up to VISIBLE_ROWS, then scroll. Back to top
-func _fit_scroll() -> void:
-	var shown := mini(_rows.size(), VISIBLE_ROWS)
-	var gaps := maxi(shown - 1, 0) * _list.get_theme_constant(&"separation")
-	_scroll.custom_minimum_size.y = maxf(_list.custom_minimum_size.y, shown * ROW_HEIGHT + gaps)
+	var empty := _rows.is_empty()
+	_empty.visible = empty
+	_show_hint()
+	for part: Control in [_scroll, _divider, _details]:
+		part.visible = not empty
 	_scroll.scroll_vertical = 0
+	_chosen = -1
+	_refresh()
+	if not empty:
+		var open_row := _nearest_open(near)
+		_choose(open_row if open_row != -1 else mini(near, _rows.size() - 1))
 
 ## Rows the Sell tab shows: all of them, or only items held if the stock asks for that
 func _sellable_now() -> Array[Dictionary]:
@@ -222,30 +255,34 @@ func _add_row(i: int) -> Button:
 	row.pressed.connect(_ask_trade.bind(i))
 	row.mouse_entered.connect(_on_row_hovered.bind(row, true))
 	row.mouse_exited.connect(_on_row_hovered.bind(row, false))
-	row.focus_entered.connect(_show_info)
-	row.focus_exited.connect(_show_info)
-	var line := _box(12)
+	row.focus_entered.connect(_update_choice)
+	row.focus_exited.connect(_update_choice)
+	var line := _box(14)
 	line.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	line.offset_left = ROW_PADDING
-	line.offset_right = -ROW_PADDING
+	line.offset_right = -ROW_PADDING - 2
 	row.add_child(line)
-	var who := _box(10)
-	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	line.add_child(who)
 	var icon := _picture("Icon", null, ICON_SIZE)
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	who.add_child(icon)
+	line.add_child(icon)
+	var words := VBoxContainer.new()
+	words.add_theme_constant_override(&"separation", -1)
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	line.add_child(words)
 	var name_label := _new_label("Name", &"")
 	name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	who.add_child(name_label)
-	who.add_child(_new_label("Meta", &"ShopMeta"))
-	var gain := _new_label("Gain", &"ShopChange")
+	words.add_child(name_label)
+	var notes := _box(10)
+	notes.name = "Notes"
+	words.add_child(notes)
+	for part in ["Kind", "Meta", "Tag"]:
+		notes.add_child(_new_label(part, &"MenuNote"))
+	(notes.get_node(^"Tag") as Label).text = "In hand"
+	var gain := _new_label("Gain", &"ShopPrice")
 	gain.modulate.a = 0.0
-	who.add_child(gain)
-	var tag := _new_label("Tag", &"ShopTag")
-	tag.text = "IN HAND"
-	tag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	who.add_child(tag)
+	line.add_child(gain)
 	var price := _box(6)
 	line.add_child(price)
 	price.add_child(_picture("Coin", COIN, COIN_SIZE))
@@ -288,7 +325,7 @@ func _refresh() -> void:
 	if _items_of(sellable) != _items_of(_wanted):
 		_wanted = sellable
 		if not _buying:
-			_show_side(false)
+			_show_side(false, _chosen)
 			return
 	var hands := _in_hand()
 	var entries := _entries()
@@ -297,28 +334,56 @@ func _refresh() -> void:
 			_draw_buy_row(_rows[i], entries[i])
 		else:
 			_draw_sell_row(_rows[i], entries[i], hands)
-	_show_info()
+	_link_focus()
+	_show_details()
 
 func _on_row_hovered(row: Button, inside: bool) -> void:
 	if inside:
 		_hovered_row = row
 	elif _hovered_row == row:
 		_hovered_row = null
-	_show_info()
+	_update_choice()
 
-func _show_info() -> void:
+func _update_choice() -> void:
 	var row := get_viewport().gui_get_focus_owner() as Button
 	if row not in _rows:
 		row = _hovered_row
-	var i := _rows.find(row)
-	if not visible or i == -1 or not row.is_inside_tree():
-		_info.hide()
-		return
-	var panel := _panel.get_global_rect()
-	var at := row.get_global_rect()
-	_info.show_item(_entries()[i]["item"], Rect2(panel.position.x, at.position.y, panel.size.x, at.size.y))
+	if row in _rows:
+		_choose(_rows.find(row))
 
-## Draw buy row: copies left, dim price if short. SOLD OUT once gone, OWNED for gear the player has
+func _choose(i: int) -> void:
+	if _chosen >= 0 and _chosen < _rows.size():
+		_rows[_chosen].theme_type_variation = &"ShopRow"
+	_chosen = i
+	_rows[i].theme_type_variation = &"ShopRowChosen"
+	_show_details()
+
+func _show_details() -> void:
+	if _chosen == -1:
+		return
+	var entry := _entries()[_chosen]
+	var closed_text := ""
+	if _left(_sold if _buying else _bought, entry) == 0:
+		closed_text = _closed_text(entry)
+	var need := maxi(entry["price"] - Money.balance, 0) if _buying and closed_text == "" else 0
+	_details.show_item(entry["item"], entry["price"], need, closed_text)
+
+func _closed_text(entry: Dictionary) -> String:
+	if not _buying:
+		return "Not buying"
+	return "Owned" if _is_one_time(entry["item"]) else "Sold out"
+
+func _link_focus() -> void:
+	var first := _nearest_open(0)
+	for i in _rows.size():
+		var row := _rows[i]
+		row.focus_neighbor_left = row.get_path_to(_buy_tab if _switch.visible else row)
+		row.focus_neighbor_right = row.get_path_to(_sell_tab if _switch.visible else row)
+		row.focus_neighbor_top = row.get_path_to((_buy_tab if _buying else _sell_tab) if _switch.visible else row) if i == first else ^""
+	for tab: Button in [_buy_tab, _sell_tab]:
+		tab.focus_neighbor_bottom = tab.get_path_to(_rows[first] if first != -1 else tab)
+
+## Draw buy row: copies left, dim price if short. Sold out once gone, Owned for gear the player has
 func _draw_buy_row(row: Button, entry: Dictionary) -> void:
 	var left := _left(_sold, entry)
 	var one_time := _is_one_time(entry["item"])
@@ -326,12 +391,12 @@ func _draw_buy_row(row: Button, entry: Dictionary) -> void:
 	meta.text = "%d left" % left
 	meta.visible = left > 0 and not one_time
 	_label_of(row, "Tag").visible = false
-	_draw_name_and_price(row, entry, left == 0, "OWNED" if one_time else "SOLD OUT")
+	_draw_name_and_price(row, entry, left == 0)
 	if left != 0 and not Money.can_afford(entry["price"]):
 		_label_of(row, "Amount").modulate.a = SHORT_ALPHA
 		_coin_of(row).modulate = Color(1, 1, 1, SHORT_ALPHA)
 
-## Draw sell row: count and IN HAND, dim if none. NOT BUYING at limit
+## Draw sell row: count and In hand, dim if none. Not buying at limit
 func _draw_sell_row(row: Button, entry: Dictionary, hands: Dictionary) -> void:
 	var item: ItemData = entry["item"]
 	var out := _left(_bought, entry) == 0
@@ -340,14 +405,14 @@ func _draw_sell_row(row: Button, entry: Dictionary, hands: Dictionary) -> void:
 	meta.text = "×%d" % held
 	meta.visible = not out
 	_label_of(row, "Tag").visible = not out and held > 0 and hands.has(item.id)
-	_draw_name_and_price(row, entry, out, "NOT BUYING")
+	_draw_name_and_price(row, entry, out)
 	if not out and held == 0:
 		_label_of(row, "Name").modulate.a = NONE_HELD_ALPHA
 		_label_of(row, "Amount").modulate.a = NONE_HELD_ALPHA
 		_icon_of(row).modulate.a = NONE_HELD_ALPHA
 
 ## Draw icon, name and price, or grey out closed row and skip it on keys
-func _draw_name_and_price(row: Button, entry: Dictionary, out: bool, closed_text: String) -> void:
+func _draw_name_and_price(row: Button, entry: Dictionary, out: bool) -> void:
 	var item: ItemData = entry["item"]
 	var name_label := _label_of(row, "Name")
 	var amount := _label_of(row, "Amount")
@@ -356,12 +421,12 @@ func _draw_name_and_price(row: Button, entry: Dictionary, out: bool, closed_text
 	icon.visible = item.icon != null
 	icon.modulate.a = CLOSED_ALPHA if out else 1.0
 	name_label.text = item.display_name
-	# Trimming drops label's natural width, so set it by hand
-	var font := name_label.get_theme_font(&"font")
-	var width := font.get_string_size(item.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, name_label.get_theme_font_size(&"font_size")).x
-	name_label.custom_minimum_size.x = minf(ceilf(width), NAME_MAX_WIDTH)
-	amount.text = closed_text if out else str(entry["price"])
-	amount.theme_type_variation = &"ShopClosedPrice" if out else &"ShopPrice"
+	var kind := _label_of(row, "Kind")
+	kind.text = ItemInfo.kind(item)
+	kind.visible = kind.text != ""
+	(row.find_child("Notes", true, false) as Control).modulate.a = CLOSED_ALPHA if out else 1.0
+	amount.text = _closed_text(entry) if out else str(entry["price"])
+	amount.theme_type_variation = &"MenuNote" if out else &"ShopPrice"
 	name_label.modulate.a = CLOSED_ALPHA if out else 1.0
 	amount.modulate.a = CLOSED_ALPHA if out else 1.0
 	var coin := _coin_of(row)
@@ -388,15 +453,15 @@ func _ask_trade(i: int) -> void:
 	_asked_with_focus = _rows[i].has_focus()
 	var item: ItemData = entry["item"]
 	var most := _most_to_buy(entry) if _buying else _most_to_sell(entry)
-	_info.hide()
 	_trade_box.ask(item, _buying, entry["price"], Inventory.count(item.id), most)
 
 func _on_answered(amount: int) -> void:
 	if amount > 0:
 		_trade(_asked_row, amount)
+	else:
+		Dialogue.sounds.back()
 	if _asked_with_focus:
 		_focus_near(_asked_row)
-	_show_info()
 
 func _most_to_buy(entry: Dictionary) -> int:
 	var item: ItemData = entry["item"]
@@ -439,6 +504,9 @@ func _buy(entry: Dictionary, amount: int) -> bool:
 		return false
 	if entry["limit"] > 0 and not _is_one_time(item):
 		_count(_sold, item.id, amount)
+	var hud := get_tree().get_first_node_in_group(&"hud")
+	if hud != null:
+		hud.play_item_sound()
 	return true
 
 func _can_buy(entry: Dictionary, amount := 1) -> bool:
@@ -495,7 +563,7 @@ func _left(counts: Dictionary, entry: Dictionary) -> int:
 	var traded: int = counts.get(_stock.id, {}).get(item.id, 0)
 	return maxi(0, limit - traded)
 
-## Weapons and armor: the row greys out as OWNED while the player has one
+## Weapons and armor: the row greys out as Owned while the player has one
 func _is_one_time(item: ItemData) -> bool:
 	return item is EquipmentData and item.category != ItemData.Category.CONSUMABLE
 
@@ -515,14 +583,20 @@ func _in_hand() -> Dictionary:
 			ids[item.id] = true
 	return ids
 
-## Highlight nearest open row to i, looking down first. Else shown tab
+## Highlight nearest open row to i. Else shown tab
 func _focus_near(i: int) -> void:
-	for j in range(i, _rows.size()) + range(i - 1, -1, -1):
-		if _rows[j].focus_mode != Control.FOCUS_NONE:
-			_rows[j].grab_focus()
-			return
-	if _switch.visible:
+	var open_row := _nearest_open(i)
+	if open_row != -1:
+		_rows[open_row].grab_focus()
+	elif _switch.visible:
 		(_buy_tab if _buying else _sell_tab).grab_focus()
+
+func _nearest_open(i: int) -> int:
+	i = maxi(i, 0)
+	for j in range(i, _rows.size()) + range(i - 1, -1, -1):
+		if j < _rows.size() and _rows[j].focus_mode != Control.FOCUS_NONE:
+			return j
+	return -1
 
 ## Show new balance, add change to its note, then redraw prices
 func _on_balance_changed(new_balance: int) -> void:
@@ -547,6 +621,7 @@ func _play_deny() -> void:
 
 ## Show text on message line, then fade it
 func _say(text: String) -> void:
+	Dialogue.sounds.hush()
 	_message.text = text
 	_message_tween = _flash(_message, _message_tween)
 

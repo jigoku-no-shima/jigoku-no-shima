@@ -20,9 +20,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -210.0
-offset_top = 150.0
+offset_top = 44.0
 offset_right = 210.0
-offset_bottom = 500.0
+offset_bottom = 604.0
 grow_horizontal = 2
 theme_override_constants/separation = 0
 
@@ -36,22 +36,30 @@ uppercase = true
 [node name="Rule" parent="Column" unique_id=2087721399 instance=ExtResource("2_nmwxq")]
 layout_mode = 2
 
-[node name="Rows" type="VBoxContainer" parent="Column" unique_id=98238454]
+[node name="Scroll" type="ScrollContainer" parent="Column" unique_id=1474767918]
+custom_minimum_size = Vector2(0, 404)
 layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Rows" type="VBoxContainer" parent="Column/Scroll" unique_id=98238454]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="Master" type="HBoxContainer" parent="Column/Rows" unique_id=838301275]
+[node name="Master" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=838301275]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="Column/Rows/Master" unique_id=966064534]
-custom_minimum_size = Vector2(92, 44)
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Master" unique_id=966064534]
+custom_minimum_size = Vector2(104, 44)
 layout_mode = 2
 theme_type_variation = &"MenuLabel"
 text = "Master"
 vertical_alignment = 1
 
-[node name="Slider" type="HSlider" parent="Column/Rows/Master" unique_id=1333935732]
+[node name="Slider" type="HSlider" parent="Column/Scroll/Rows/Master" unique_id=1333935732]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -59,8 +67,9 @@ accessibility_name = "Master volume"
 max_value = 1.0
 step = 0.05
 value = 1.0
+scrollable = false
 
-[node name="Value" type="Label" parent="Column/Rows/Master" unique_id=238045250]
+[node name="Value" type="Label" parent="Column/Scroll/Rows/Master" unique_id=238045250]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 theme_type_variation = &"MenuNote"
@@ -69,18 +78,18 @@ text = "100%"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Music" type="HBoxContainer" parent="Column/Rows" unique_id=1908395566]
+[node name="Music" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1908395566]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="Column/Rows/Music" unique_id=1699699097]
-custom_minimum_size = Vector2(92, 44)
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Music" unique_id=1699699097]
+custom_minimum_size = Vector2(104, 44)
 layout_mode = 2
 theme_type_variation = &"MenuLabel"
 text = "Music"
 vertical_alignment = 1
 
-[node name="Slider" type="HSlider" parent="Column/Rows/Music" unique_id=914030155]
+[node name="Slider" type="HSlider" parent="Column/Scroll/Rows/Music" unique_id=914030155]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -88,8 +97,9 @@ accessibility_name = "Music volume"
 max_value = 1.0
 step = 0.05
 value = 1.0
+scrollable = false
 
-[node name="Value" type="Label" parent="Column/Rows/Music" unique_id=1752447155]
+[node name="Value" type="Label" parent="Column/Scroll/Rows/Music" unique_id=1752447155]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 theme_type_variation = &"MenuNote"
@@ -98,18 +108,18 @@ text = "100%"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="SFX" type="HBoxContainer" parent="Column/Rows" unique_id=852571849]
+[node name="SFX" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=852571849]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="Column/Rows/SFX" unique_id=1810894498]
-custom_minimum_size = Vector2(92, 44)
+[node name="Label" type="Label" parent="Column/Scroll/Rows/SFX" unique_id=1810894498]
+custom_minimum_size = Vector2(104, 44)
 layout_mode = 2
 theme_type_variation = &"MenuLabel"
 text = "SFX"
 vertical_alignment = 1
 
-[node name="Slider" type="HSlider" parent="Column/Rows/SFX" unique_id=1938534320]
+[node name="Slider" type="HSlider" parent="Column/Scroll/Rows/SFX" unique_id=1938534320]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -117,8 +127,9 @@ accessibility_name = "Sound effects volume"
 max_value = 1.0
 step = 0.05
 value = 1.0
+scrollable = false
 
-[node name="Value" type="Label" parent="Column/Rows/SFX" unique_id=139150879]
+[node name="Value" type="Label" parent="Column/Scroll/Rows/SFX" unique_id=139150879]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 theme_type_variation = &"MenuNote"
@@ -127,65 +138,252 @@ text = "100%"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Display" type="HBoxContainer" parent="Column/Rows" unique_id=1723602535]
+[node name="Display" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1723602535]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="Column/Rows/Display" unique_id=1958013748]
-custom_minimum_size = Vector2(92, 44)
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Display" unique_id=1958013748]
+custom_minimum_size = Vector2(104, 44)
 layout_mode = 2
 theme_type_variation = &"MenuLabel"
 text = "Display"
 vertical_alignment = 1
 
-[node name="Picker" parent="Column/Rows/Display" unique_id=1261848038 instance=ExtResource("3_ctk4e")]
+[node name="Picker" parent="Column/Scroll/Rows/Display" unique_id=1261848038 instance=ExtResource("3_ctk4e")]
 layout_mode = 2
 size_flags_horizontal = 3
 accessibility_name = "Display mode"
 
-[node name="Gap" type="Control" parent="Column/Rows/Display" unique_id=1426877273]
+[node name="Gap" type="Control" parent="Column/Scroll/Rows/Display" unique_id=1426877273]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Resolution" type="HBoxContainer" parent="Column/Rows" unique_id=1024243320]
+[node name="Resolution" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1024243320]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="Column/Rows/Resolution" unique_id=1134290591]
-custom_minimum_size = Vector2(92, 44)
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Resolution" unique_id=1134290591]
+custom_minimum_size = Vector2(104, 44)
 layout_mode = 2
 theme_type_variation = &"MenuLabel"
 text = "Resolution"
 vertical_alignment = 1
 
-[node name="Picker" parent="Column/Rows/Resolution" unique_id=746414532 instance=ExtResource("3_ctk4e")]
+[node name="Picker" parent="Column/Scroll/Rows/Resolution" unique_id=746414532 instance=ExtResource("3_ctk4e")]
 layout_mode = 2
 size_flags_horizontal = 3
 accessibility_name = "Render resolution"
 
-[node name="Gap" type="Control" parent="Column/Rows/Resolution" unique_id=1311260627]
+[node name="Gap" type="Control" parent="Column/Scroll/Rows/Resolution" unique_id=1311260627]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VSync" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1552333836]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/VSync" unique_id=1362514760]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "VSync"
+vertical_alignment = 1
+
+[node name="Picker" parent="Column/Scroll/Rows/VSync" unique_id=1716574471 instance=ExtResource("3_ctk4e")]
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Vertical sync"
+
+[node name="Gap" type="Control" parent="Column/Scroll/Rows/VSync" unique_id=1825365519]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FrameCap" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1498585794]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/FrameCap" unique_id=822501892]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Frame cap"
+vertical_alignment = 1
+
+[node name="Picker" parent="Column/Scroll/Rows/FrameCap" unique_id=597525260 instance=ExtResource("3_ctk4e")]
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Frame rate cap"
+
+[node name="Gap" type="Control" parent="Column/Scroll/Rows/FrameCap" unique_id=1868252699]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Brightness" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1086156220]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Brightness" unique_id=2231949]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Brightness"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Column/Scroll/Rows/Brightness" unique_id=766948164]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Brightness"
+min_value = 0.5
+max_value = 1.5
+step = 0.05
+value = 1.0
+scrollable = false
+
+[node name="Value" type="Label" parent="Column/Scroll/Rows/Brightness" unique_id=643140404]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+theme_type_variation = &"MenuNote"
+theme_override_font_sizes/font_size = 14
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FOV" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1715101353]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/FOV" unique_id=150558864]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "FOV"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Column/Scroll/Rows/FOV" unique_id=346627825]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Field of view"
+min_value = 60.0
+value = 75.0
+scrollable = false
+
+[node name="Value" type="Label" parent="Column/Scroll/Rows/FOV" unique_id=1022345006]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+theme_type_variation = &"MenuNote"
+theme_override_font_sizes/font_size = 14
+text = "75°"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="InvertY" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1243551838]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/InvertY" unique_id=1502183294]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Invert Y"
+vertical_alignment = 1
+
+[node name="Picker" parent="Column/Scroll/Rows/InvertY" unique_id=1332902474 instance=ExtResource("3_ctk4e")]
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Invert look up and down"
+
+[node name="Gap" type="Control" parent="Column/Scroll/Rows/InvertY" unique_id=1861622569]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Run" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=792925886]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Run" unique_id=1888466372]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Run"
+vertical_alignment = 1
+
+[node name="Picker" parent="Column/Scroll/Rows/Run" unique_id=886899913 instance=ExtResource("3_ctk4e")]
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Run mode"
+
+[node name="Gap" type="Control" parent="Column/Scroll/Rows/Run" unique_id=1036955480]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Waypoint" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1877060806]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Waypoint" unique_id=1386470550]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Waypoint"
+vertical_alignment = 1
+
+[node name="Picker" parent="Column/Scroll/Rows/Waypoint" unique_id=2056278974 instance=ExtResource("3_ctk4e")]
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Waypoint"
+
+[node name="Gap" type="Control" parent="Column/Scroll/Rows/Waypoint" unique_id=2115828686]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Hints" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1684600916]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Hints" unique_id=1426623893]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Tutorial hints"
+vertical_alignment = 1
+
+[node name="Picker" parent="Column/Scroll/Rows/Hints" unique_id=1444744808 instance=ExtResource("3_ctk4e")]
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Tutorial hints"
+
+[node name="Gap" type="Control" parent="Column/Scroll/Rows/Hints" unique_id=1367973751]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 mouse_filter = 2
 
 [node name="Gap" type="Control" parent="Column" unique_id=109221114]
-custom_minimum_size = Vector2(0, 28)
+custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Buttons" type="VBoxContainer" parent="Column" unique_id=228720612]
+[node name="Buttons" type="HBoxContainer" parent="Column" unique_id=228720612]
 layout_mode = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 16
+alignment = 1
 
 [node name="Controls" type="Button" parent="Column/Buttons" unique_id=1908980571]
-custom_minimum_size = Vector2(320, 46)
+custom_minimum_size = Vector2(202, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Controls"
 
 [node name="Back" type="Button" parent="Column/Buttons" unique_id=1186224429]
-custom_minimum_size = Vector2(320, 46)
+custom_minimum_size = Vector2(202, 46)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Back"
