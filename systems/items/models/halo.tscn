@@ -1,13 +1,143 @@
-[gd_scene format=3 uid="uid://kgusa7wvznwl"]
+[gd_scene format=3 uid="uid://kgusa7wv0nwl"]
 
-[ext_resource type="PackedScene" uid="uid://dt3xb5xxgdvno" path="res://assets/3dMesh/halo_hat.glb" id="1_model"]
-[ext_resource type="Script" path="res://systems/items/models/floating.gd" id="2_float"]
+[ext_resource type="PackedScene" uid="uid://dt3xb5xxgdvno" path="res://assets/3dMesh/halo_hat.glb" id="1_4hbqe"]
+[ext_resource type="Script" uid="uid://dkxc6qyatle2f" path="res://systems/items/models/floating.gd" id="2_m8xkt"]
+[ext_resource type="Shader" uid="uid://b2x18brs3q6ok" path="res://systems/items/models/halo_rays.gdshader" id="3_t2vdn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r6wbu"]
+render_priority = 0
+shader = ExtResource("3_t2vdn")
+shader_parameter/color = Color(1, 0.74, 0.3, 1)
+shader_parameter/hot = Color(1, 0.92, 0.66, 1)
+shader_parameter/strength = 1.0
+shader_parameter/cover = 0.35
+shader_parameter/size = 0.5
+shader_parameter/ring = 0.15
+
+[sub_resource type="QuadMesh" id="QuadMesh_k3fya"]
+material = SubResource("ShaderMaterial_r6wbu")
+orientation = 1
+
+[sub_resource type="Gradient" id="Gradient_u7qce"]
+offsets = PackedFloat32Array(0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0.36, 1, 1, 1, 0.16, 1, 1, 1, 0.06, 1, 1, 1, 0.018, 1, 1, 1, 0.003, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_b4nhs"]
+gradient = SubResource("Gradient_u7qce")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1jpd"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.74, 0.34, 0.24)
+albedo_texture = SubResource("GradientTexture2D_b4nhs")
+disable_fog = true
+billboard_mode = 1
+distance_fade_mode = 1
+distance_fade_min_distance = 0.6
+distance_fade_max_distance = 1.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_e5vto"]
+material = SubResource("StandardMaterial3D_w1jpd")
+
+[sub_resource type="Gradient" id="Gradient_g8lxm"]
+offsets = PackedFloat32Array(0, 0.2, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 0.85, 0.6, 0.9, 1, 0.6, 0.3, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y2skf"]
+gradient = SubResource("Gradient_g8lxm")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c6doa"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.24
+emission_ring_inner_radius = 0.12
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 0.03
+initial_velocity_max = 0.09
+gravity = Vector3(0, 0.03, 0)
+scale_min = 0.5
+color_ramp = SubResource("GradientTexture1D_y2skf")
+turbulence_enabled = true
+turbulence_noise_strength = 0.15
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n7ueh"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.6, 1.15, 0.55, 1)
+albedo_texture = SubResource("GradientTexture2D_b4nhs")
+disable_fog = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+distance_fade_mode = 1
+distance_fade_min_distance = 0.8
+distance_fade_max_distance = 2.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_a3gxi"]
+material = SubResource("StandardMaterial3D_n7ueh")
+size = Vector2(0.03, 0.03)
 
 [node name="Halo" type="Node3D" node_paths=PackedStringArray("model")]
-script = ExtResource("2_float")
-model = NodePath("halo_hat")
+script = ExtResource("2_m8xkt")
+model = NodePath("Crown")
 lift = 0.06
 bob_height = 0.012
 spin_speed = 0.0
 
-[node name="halo_hat" parent="." instance=ExtResource("1_model")]
+[node name="Crown" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.7431448, 0.6691306, 0, -0.6691306, 0.7431448, 0, 0.31, -0.06)
+
+[node name="halo_hat" parent="Crown" instance=ExtResource("1_4hbqe")]
+
+[node name="LightRays" type="MeshInstance3D" parent="Crown"]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_k3fya")
+
+[node name="Glow" type="MeshInstance3D" parent="Crown"]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_e5vto")
+
+[node name="Sparks" type="GPUParticles3D" parent="Crown"]
+cast_shadow = 0
+amount = 14
+process_material = SubResource("ParticleProcessMaterial_c6doa")
+draw_pass_1 = SubResource("QuadMesh_a3gxi")
+lifetime = 2.4
+preprocess = 2.4
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+
+[node name="Light" type="OmniLight3D" parent="Crown"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+light_color = Color(1, 0.88, 0.66, 1)
+light_energy = 0.3
+light_specular = 0.0
+omni_range = 1.8
+
+[node name="TurnRays" type="Node3D" parent="Crown" node_paths=PackedStringArray("model")]
+script = ExtResource("2_m8xkt")
+model = NodePath("../halo_hat/halo_rays")
+lift = 0.0
+bob_height = 0.0
+spin_speed = 0.035
+
+[node name="TurnHoop" type="Node3D" parent="Crown" node_paths=PackedStringArray("model")]
+script = ExtResource("2_m8xkt")
+model = NodePath("../halo_hat/halo_hoop")
+lift = 0.0
+bob_height = 0.006
+bob_time = 3.7
+spin_speed = -0.06

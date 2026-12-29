@@ -4,9 +4,7 @@
 [ext_resource type="Theme" uid="uid://cg0hamf086agy" path="res://ui/theme.tres" id="2_m8vvc"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_gnmoy"]
 [ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="4_blur"]
-[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="5_bold"]
-[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="6_semi"]
-[ext_resource type="FontFile" uid="uid://c7m16v36wao7h" path="res://menu/fonts/OpenSans-Regular.ttf" id="7_regular"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="5_n6wqt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
 shader = ExtResource("4_blur")
@@ -15,14 +13,6 @@ shader_parameter/brightness = 0.3
 shader_parameter/saturation = 0.75
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
-
-[sub_resource type="FontVariation" id="FontVariation_title"]
-base_font = ExtResource("5_bold")
-spacing_glyph = 16
-
-[sub_resource type="FontVariation" id="FontVariation_caps"]
-base_font = ExtResource("6_semi")
-spacing_glyph = 3
 
 [node name="InventoryScreen" type="CanvasLayer" unique_id=195472003]
 process_mode = 3
@@ -59,9 +49,9 @@ theme_override_constants/separation = 0
 
 [node name="Title" type="Label" parent="Dim/Center/Panel/VBox" unique_id=1301817765]
 layout_mode = 2
-theme_override_fonts/font = SubResource("FontVariation_title")
-theme_override_font_sizes/font_size = 40
-text = "Inventory"
+theme = ExtResource("5_n6wqt")
+theme_type_variation = &"MenuTitle"
+text = "Bag"
 horizontal_alignment = 1
 uppercase = true
 
@@ -85,10 +75,8 @@ theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="Dim/Center/Panel/VBox/Body/Slots/BagHeader" unique_id=1283114756]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.5)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 11
-text = "Bag"
+theme_type_variation = &"SubheaderLabel"
+text = "Items"
 uppercase = true
 vertical_alignment = 1
 
@@ -124,9 +112,7 @@ theme_override_constants/separation = 12
 [node name="Label" type="Label" parent="Dim/Center/Panel/VBox/Body/Slots/Bar/BarHeader" unique_id=1559613224]
 layout_mode = 2
 size_flags_vertical = 8
-theme_override_colors/font_color = Color(1, 1, 1, 0.5)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 11
+theme_type_variation = &"SubheaderLabel"
 text = "Hotbar"
 uppercase = true
 
@@ -159,9 +145,7 @@ theme_override_constants/separation = 12
 
 [node name="Label" type="Label" parent="Dim/Center/Panel/VBox/Body/Missions/Header" unique_id=1795064319]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.5)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 11
+theme_type_variation = &"SubheaderLabel"
 text = "Mission items"
 uppercase = true
 vertical_alignment = 1
@@ -187,9 +171,8 @@ theme_override_constants/separation = 10
 [node name="Hint" type="Label" parent="Dim/Center/Panel/VBox" unique_id=1370768113]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.62)
-theme_override_fonts/font = ExtResource("7_regular")
-theme_override_font_sizes/font_size = 13
+theme = ExtResource("5_n6wqt")
+theme_type_variation = &"MenuNote"
 text = "Tab or Esc to close"
 horizontal_alignment = 1
 vertical_alignment = 2

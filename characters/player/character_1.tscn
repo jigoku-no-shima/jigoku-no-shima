@@ -161,7 +161,6 @@ parameters/Consume/request = 0
 
 [node name="StateMachine" type="Node" parent="." index="5" unique_id=1479599102]
 script = ExtResource("4_tfkyx")
-print_state_changes = true
 
 [node name="Idle" type="Node" parent="StateMachine" index="0" unique_id=1798516793]
 script = ExtResource("5_w2t02")

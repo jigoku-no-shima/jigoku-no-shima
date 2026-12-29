@@ -217,6 +217,7 @@ func load_state(data: Dictionary) -> void:
 		saved = []
 	if saved.size() > CAPACITY:
 		push_error("Inventory.load_state: %d saved slots, keeping the first %d" % [saved.size(), CAPACITY])
+	var over: Array[Array] = []
 	for i in mini(saved.size(), CAPACITY):
 		var entry = saved[i]
 		if not (entry is Dictionary) or entry.is_empty():
@@ -228,7 +229,13 @@ func load_state(data: Dictionary) -> void:
 		if _is_mission(item):
 			_mission[item.id] = _mission.get(item.id, 0) + amount
 		else:
-			_slots[i] = {"id": item.id, "count": amount}
+			_slots[i] = {"id": item.id, "count": mini(amount, item.max_stack)}
+			if amount > item.max_stack:
+				over.append([item, amount - item.max_stack])
+	for pair in over:
+		var lost: int = pair[1] - _fill(pair[0], pair[1])
+		if lost > 0:
+			push_error("Inventory.load_state: no room for %d %s over its stack limit, dropped" % [lost, pair[0].id])
 	var pocket = data.get("mission", {})
 	if not (pocket is Dictionary):
 		push_error("Inventory.load_state: mission is not a map")

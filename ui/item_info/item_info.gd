@@ -15,7 +15,7 @@ const BETTER := Color(0.56, 0.84, 0.5)
 const WORSE := Color(0.94, 0.47, 0.42)
 const SOFT_ALPHA := 0.62
 const DESCRIPTION_ALPHA := 0.6
-const KINDS := {&"right_hand": "Main hand", &"left_hand": "Off hand", &"both_hands": "Two hands", &"head": "Head", &"chest": "Chest", &"legs": "Legs", &"feet": "Feet", &"waist_right": "Waist"}
+const KINDS := {&"right_hand": "Main hand", &"left_hand": "Off hand", &"both_hands": "Two hands · Weak block", &"head": "Head", &"chest": "Chest", &"legs": "Legs", &"feet": "Feet", &"waist_right": "Waist"}
 const STATS := {&"attack_power": "Attack", &"max_health": "Max Health", &"max_stamina": "Max Stamina", &"move_speed": "Move Speed", &"jump_velocity": "Jump"}
 const PARRY := "Parry window"
 const HANDS: Array[StringName] = [&"right_hand", &"left_hand"]
@@ -29,7 +29,6 @@ func _init() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	var style := THEME.get_stylebox(&"panel", &"PanelContainer").duplicate() as StyleBoxFlat
 	style.set_content_margin_all(MARGIN)
-	style.border_color = Color(1, 1, 1, 0.18)
 	style.shadow_color = Color(0, 0, 0, 0.5)
 	style.shadow_size = 12
 	add_theme_stylebox_override(&"panel", style)
@@ -85,20 +84,20 @@ func _fill(item: ItemData) -> void:
 		_box.remove_child(child)
 		child.queue_free()
 	_add_label(item.display_name, NAME_SIZE, BOLD, Color.WHITE)
-	var kind := _kind(item)
-	if kind != "":
-		_add_subheader(kind)
-	var bonuses := _bonuses(item)
-	var change := _change(item)
-	if not bonuses.is_empty() or not change.is_empty():
+	var kind_text := kind(item)
+	if kind_text != "":
+		_add_subheader(kind_text)
+	var bonus_rows := bonuses(item)
+	var changes := change(item, get_tree().get_first_node_in_group(&"player") as Player)
+	if not bonus_rows.is_empty() or not changes.is_empty():
 		_add_rule()
-	for bonus: Array in bonuses:
+	for bonus: Array in bonus_rows:
 		_add_pair(bonus[0], bonus[1], Color.WHITE, bonus.size() < 3)
-	if not change.is_empty():
-		if not bonuses.is_empty():
+	if not changes.is_empty():
+		if not bonus_rows.is_empty():
 			_add_space()
-		_add_subheader(change["title"])
-		for row: Array in change["rows"]:
+		_add_subheader(changes["title"])
+		for row: Array in changes["rows"]:
 			_add_pair(row[0], row[1], row[2])
 	if item.description != "":
 		_add_rule()
@@ -110,7 +109,7 @@ func _fill(item: ItemData) -> void:
 		text.update_minimum_size()
 
 
-func _kind(item: ItemData) -> String:
+static func kind(item: ItemData) -> String:
 	if item is FoodData:
 		return "Food"
 	if item is EquipmentData:
@@ -120,7 +119,7 @@ func _kind(item: ItemData) -> String:
 	return ""
 
 
-func _bonuses(item: ItemData) -> Array:
+static func bonuses(item: ItemData) -> Array:
 	var rows := []
 	if item is FoodData:
 		rows.append([number((item as FoodData).heal), "Heals", true])
@@ -140,11 +139,10 @@ func _bonuses(item: ItemData) -> Array:
 	return rows
 
 
-func _change(item: ItemData) -> Dictionary:
+static func change(item: ItemData, player: Player) -> Dictionary:
 	var gear := item as EquipmentData
 	if gear == null or item is FoodData:
 		return {}
-	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null:
 		return {}
 	if player.equipment.is_equipped(gear):
@@ -176,7 +174,7 @@ func _change(item: ItemData) -> Dictionary:
 	return {"title": "vs " + " and ".join(names), "rows": rows}
 
 
-func _totals(items: Array[EquipmentData], sign_of: float) -> Dictionary:
+static func _totals(items: Array[EquipmentData], sign_of: float) -> Dictionary:
 	var totals := {}
 	for gear in items:
 		for mod in gear.modifiers:
@@ -185,11 +183,11 @@ func _totals(items: Array[EquipmentData], sign_of: float) -> Dictionary:
 	return totals
 
 
-func _key(stat: StringName, type: int) -> String:
+static func _key(stat: StringName, type: int) -> String:
 	return "%s/%d" % [stat, type]
 
 
-func _signed(value: float, type: int) -> String:
+static func _signed(value: float, type: int) -> String:
 	var shown := number(absf(value * 100.0 if type == StatModifier.ModifierType.PERCENT else value))
 	var suffix := "%" if type == StatModifier.ModifierType.PERCENT else ""
 	return ("+" if value > 0.0 else "-") + shown + suffix

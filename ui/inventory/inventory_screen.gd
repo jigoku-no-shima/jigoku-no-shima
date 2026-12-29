@@ -8,18 +8,20 @@ const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept", "t
 const STICK_SCROLL_SPEED := 600.0
 ## Carried copy shift off highlighted slot, in slot sizes
 const CARRY_OFFSET := Vector2(0.3, -0.3)
-const OPEN_TIME := 0.3
-const OPEN_RISE := 14.0
 const COUNT_COLOR := Color(1, 1, 1, 0.45)
+
+@export var open_sound: AudioStream
 
 @onready var _dim: ColorRect = $Dim
 @onready var _center: Control = $Dim/Center
+@onready var _body: Control = $Dim/Center/Panel/VBox/Body
 @onready var _grid: GridContainer = $Dim/Center/Panel/VBox/Body/Slots/Grid
 @onready var _hotbar_row: HBoxContainer = $Dim/Center/Panel/VBox/Body/Slots/Bar/HotbarRow
 @onready var _mission_rule: VSeparator = $Dim/Center/Panel/VBox/Body/Rule
 @onready var _missions: VBoxContainer = $Dim/Center/Panel/VBox/Body/Missions
 @onready var _mission_scroll: ScrollContainer = $Dim/Center/Panel/VBox/Body/Missions/Scroll
 @onready var _mission_list: VBoxContainer = $Dim/Center/Panel/VBox/Body/Missions/Scroll/MissionList
+@onready var _hint: Label = $Dim/Center/Panel/VBox/Hint
 
 var _player: Player
 var _slots: Array[InventorySlot] = []
@@ -40,6 +42,8 @@ var _info := ItemInfo.new()
 var _info_slot: int = -1
 var _hold_on_release: bool = false
 var _open_tween: Tween
+var _using_pad: bool = false
+var _open_audio := AudioStreamPlayer.new()
 
 ## Build every slot, fill and number bar row, then listen to bag. Starts hidden
 func _ready() -> void:
@@ -60,11 +64,20 @@ func _ready() -> void:
 			_grid.add_child(slot)
 		_slots.append(slot)
 	_dim.add_child(_info)
+	_open_audio.bus = &"SFX"
+	_open_audio.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_open_audio)
 	Inventory.changed.connect(_redraw)
+	Settings.bindings_changed.connect(_show_hint)
+	_show_hint()
 	visible = false
 
 ## Toggle opens or closes, cancel puts carried stack back or closes. Note last input device
 func _input(event: InputEvent) -> void:
+	var pad := ControlsMenu.pad_used(event, _using_pad)
+	if pad != _using_pad:
+		_using_pad = pad
+		_show_hint()
 	if event.is_action_pressed("inventory"):
 		if visible:
 			close()
@@ -78,6 +91,7 @@ func _input(event: InputEvent) -> void:
 		if _carry_from != -1:
 			_drop_carry()
 			_redraw()
+			Dialogue.sounds.back()
 		else:
 			close()
 		get_viewport().set_input_as_handled()
@@ -124,6 +138,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 
+func _show_hint() -> void:
+	_hint.text = "%s or %s to close" % [ControlsMenu.button_name(&"inventory", _using_pad), ControlsMenu.button_name(&"ui_cancel", _using_pad)]
+
 ## Scroll mission list by stick tilt
 func _process(delta: float) -> void:
 	if visible and _scroll_tilt != 0.0:
@@ -142,17 +159,10 @@ func open() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	visible = true
-	_play_open()
-
-## Fade in while the bag rises a little into place, like the other menus
-func _play_open() -> void:
-	if _open_tween:
-		_open_tween.kill()
-	_dim.modulate.a = 0.0
-	_center.offset_transform_position = Vector2(0, OPEN_RISE)
-	_open_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_open_tween.tween_property(_dim, ^"modulate:a", 1.0, OPEN_TIME * 0.6)
-	_open_tween.tween_property(_center, ^"offset_transform_position", Vector2.ZERO, OPEN_TIME)
+	_open_tween = MenuFocus.play_open(_open_tween, _dim, _center)
+	if open_sound != null:
+		_open_audio.stream = open_sound
+		_open_audio.play()
 
 ## Drop any carried stack, hide the bag, give the mouse back, then unfreeze the game
 func close() -> void:
@@ -195,7 +205,10 @@ func _show_info(force := false) -> void:
 	if i == -1 or Inventory.slot(i).is_empty():
 		_info.hide()
 		return
-	_info.show_item(Items.get_item(Inventory.slot(i)["id"]), _slots[i].get_global_rect())
+	var at := _slots[i].get_global_rect()
+	at.position.x = _body.global_position.x
+	at.end.x = get_viewport().get_visible_rect().end.x
+	_info.show_item(Items.get_item(Inventory.slot(i)["id"]), at)
 
 ## Add row to mission list: the item's name, then how many in a dimmer weight
 func _add_mission_row(item_name: String, count: int) -> void:
@@ -328,6 +341,7 @@ func _press(index: int, half: bool) -> void:
 
 ## Lift amount copies out of a slot onto the cursor
 func _pick(index: int, amount: int) -> void:
+	Dialogue.sounds.confirm()
 	_carry_from = index
 	_carry_amount = amount
 	_carry_preview = _slots[index].picked_copy(amount)
@@ -349,6 +363,7 @@ func _move_preview() -> void:
 
 ## Put the carried stack into a slot. Own slot, no slot, or refused? Back where it was
 func _place(index: int) -> void:
+	Dialogue.sounds.confirm()
 	var from := _carry_from
 	var amount := _carry_amount
 	_drop_carry()
@@ -359,6 +374,7 @@ func _place(index: int) -> void:
 func _place_one(index: int) -> void:
 	if index != _carry_from and not Inventory.move(_carry_from, index, 1):
 		return
+	Dialogue.sounds.confirm()
 	_carry_amount -= 1
 	if _carry_amount == 0:
 		_drop_carry()
@@ -382,7 +398,8 @@ func _send_to_bar(bar: int) -> void:
 	# Two empties would still swap and send changed
 	if Inventory.slot(from).is_empty() and Inventory.slot(bar).is_empty():
 		return
-	Inventory.move(from, bar)
+	if Inventory.move(from, bar):
+		Dialogue.sounds.confirm()
 
 ## Highlighted slot. -1 if none
 func _focused_slot() -> int:

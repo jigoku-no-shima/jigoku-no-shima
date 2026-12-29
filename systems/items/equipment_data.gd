@@ -9,7 +9,7 @@ extends ItemData
 @export var block_damage_multiplier: float = -1.0
 ## Plays when a hit lands on the guard (or is parried) while this shield is held
 @export var block_sound: AudioStream
-## Worn, enemies leave the player alone, even when the player hits them
+## Worn, enemies leave the player alone and the player can't hurt them
 @export var calms_enemies: bool = false
 
 @export_group("Weapon")
@@ -23,6 +23,8 @@ extends ItemData
 @export var hold_anim: StringName = &""
 @export var draw_time: float = 0.0
 @export var slash_roll: float = 0.0
+@export var swing_sound: AudioStream
+@export var hit_sound: AudioStream
 
 @export_group("Grip")
 @export var grip_offset: Vector3 = Vector3.ZERO
