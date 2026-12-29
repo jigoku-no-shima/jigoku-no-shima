@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://c4ixe1qp61j0"]
+
+[ext_resource type="AudioStream" uid="uid://bmf2cl8v52fl" path="res://assets/sfx/enemies/akaname/whip_1.wav" id="1_mn80m"]
+[ext_resource type="AudioStream" uid="uid://dro6n1xja18q" path="res://assets/sfx/enemies/akaname/whip_2.wav" id="2_wvigr"]
+[ext_resource type="AudioStream" uid="uid://bu56vuqruibs" path="res://assets/sfx/enemies/akaname/whip_3.wav" id="3_6opnf"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_mn80m")
+stream_1/stream = ExtResource("2_wvigr")
+stream_2/stream = ExtResource("3_6opnf")

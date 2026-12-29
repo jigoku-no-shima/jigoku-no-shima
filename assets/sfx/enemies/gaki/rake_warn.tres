@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cnwfyvedbdmx"]
+
+[ext_resource type="AudioStream" uid="uid://bjlxe8713qx7" path="res://assets/sfx/enemies/gaki/rake_warn_1.wav" id="1_iw77m"]
+[ext_resource type="AudioStream" uid="uid://cx6gssd50dbq" path="res://assets/sfx/enemies/gaki/rake_warn_2.wav" id="2_162km"]
+[ext_resource type="AudioStream" uid="uid://c8ec273f86yt" path="res://assets/sfx/enemies/gaki/rake_warn_3.wav" id="3_cdelc"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_iw77m")
+stream_1/stream = ExtResource("2_162km")
+stream_2/stream = ExtResource("3_cdelc")

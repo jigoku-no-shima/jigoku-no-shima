@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dsqvm3hhvwp4"]
+
+[ext_resource type="AudioStream" uid="uid://b2vc0jew5xxs" path="res://assets/sfx/life/crab_dig_1.wav" id="1_jggtq"]
+[ext_resource type="AudioStream" uid="uid://d7cecyr5uvmy" path="res://assets/sfx/life/crab_dig_2.wav" id="2_407ph"]
+[ext_resource type="AudioStream" uid="uid://bvyru0hcju8p" path="res://assets/sfx/life/crab_dig_3.wav" id="3_3x5s2"]
+
+[resource]
+random_pitch = 1.08
+streams_count = 3
+stream_0/stream = ExtResource("1_jggtq")
+stream_1/stream = ExtResource("2_407ph")
+stream_2/stream = ExtResource("3_3x5s2")

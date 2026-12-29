@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://crl85luiyk6t"]
+
+[ext_resource type="AudioStream" uid="uid://boas6eyythu1" path="res://assets/sfx/enemies/akaname_giant/climb_1.wav" id="1_rr27v"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("1_rr27v")

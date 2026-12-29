@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bvx0kvvc37fr"]
+
+[ext_resource type="AudioStream" uid="uid://d7h2sjxj8uhh" path="res://assets/sfx/enemies/gaki/hurt_1.wav" id="1_wuo5q"]
+[ext_resource type="AudioStream" uid="uid://bhk3twhesn5b" path="res://assets/sfx/enemies/gaki/hurt_2.wav" id="2_s1hjc"]
+[ext_resource type="AudioStream" uid="uid://bkvpeefhgxog" path="res://assets/sfx/enemies/gaki/hurt_3.wav" id="3_i8cju"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_wuo5q")
+stream_1/stream = ExtResource("2_s1hjc")
+stream_2/stream = ExtResource("3_i8cju")

@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://di7ii43el1us"]
+
+[ext_resource type="AudioStream" uid="uid://d14bfevtqlsy" path="res://assets/sfx/player/land_dirt_1.wav" id="1_icd5h"]
+[ext_resource type="AudioStream" uid="uid://bhih213hrylu" path="res://assets/sfx/player/land_dirt_2.wav" id="2_7w6pr"]
+[ext_resource type="AudioStream" uid="uid://bpmtfq43jo5p" path="res://assets/sfx/player/land_dirt_3.wav" id="3_yk2ki"]
+
+[resource]
+random_pitch = 1.06
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_icd5h")
+stream_1/stream = ExtResource("2_7w6pr")
+stream_2/stream = ExtResource("3_yk2ki")

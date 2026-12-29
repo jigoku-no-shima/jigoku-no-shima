@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://c8gkw1bkauidl"]
+
+[ext_resource type="AudioStream" uid="uid://bov6jl3wi01j0" path="res://assets/sfx/lantern_night/take_1.wav" id="1_ryjlw"]
+[ext_resource type="AudioStream" uid="uid://clshmaaupv0t" path="res://assets/sfx/lantern_night/take_2.wav" id="2_ki06f"]
+[ext_resource type="AudioStream" uid="uid://c81ydv6nh3mx2" path="res://assets/sfx/lantern_night/take_3.wav" id="3_yew03"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_ryjlw")
+stream_1/stream = ExtResource("2_ki06f")
+stream_2/stream = ExtResource("3_yew03")

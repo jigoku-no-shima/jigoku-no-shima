@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://br8r1y80cf7q"]
+
+[ext_resource type="AudioStream" uid="uid://cg1ert8hju28" path="res://assets/sfx/player/block_iron_1.wav" id="1_j5ivt"]
+[ext_resource type="AudioStream" uid="uid://bxfun52h3gdu" path="res://assets/sfx/player/block_iron_2.wav" id="2_k5grh"]
+[ext_resource type="AudioStream" uid="uid://dfqyr6rcquvd" path="res://assets/sfx/player/block_iron_3.wav" id="3_eufxb"]
+
+[resource]
+random_pitch = 1.05
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_j5ivt")
+stream_1/stream = ExtResource("2_k5grh")
+stream_2/stream = ExtResource("3_eufxb")

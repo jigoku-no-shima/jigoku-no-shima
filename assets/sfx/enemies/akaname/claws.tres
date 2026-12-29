@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d30n1houww3n"]
+
+[ext_resource type="AudioStream" uid="uid://bidntilg76au" path="res://assets/sfx/enemies/akaname/claws_1.wav" id="1_h62ts"]
+[ext_resource type="AudioStream" uid="uid://cacjt57d6hbd" path="res://assets/sfx/enemies/akaname/claws_2.wav" id="2_t5nc7"]
+[ext_resource type="AudioStream" uid="uid://cpy7ymplp5dh" path="res://assets/sfx/enemies/akaname/claws_3.wav" id="3_fdckb"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_h62ts")
+stream_1/stream = ExtResource("2_t5nc7")
+stream_2/stream = ExtResource("3_fdckb")

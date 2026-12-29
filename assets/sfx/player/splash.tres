@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://wi8up12e4xuv"]
+
+[ext_resource type="AudioStream" uid="uid://c7icewq080nq" path="res://assets/sfx/player/splash_1.wav" id="1_spxkb"]
+[ext_resource type="AudioStream" uid="uid://umq6ei05oxpo" path="res://assets/sfx/player/splash_2.wav" id="2_spxkc"]
+[ext_resource type="AudioStream" uid="uid://wo1s2iw5vo6k" path="res://assets/sfx/player/splash_3.wav" id="3_spxkd"]
+
+[resource]
+random_pitch = 1.06
+streams_count = 3
+stream_0/stream = ExtResource("1_spxkb")
+stream_1/stream = ExtResource("2_spxkc")
+stream_2/stream = ExtResource("3_spxkd")

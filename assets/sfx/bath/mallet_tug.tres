@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://deq1d17cpqh0"]
+
+[ext_resource type="AudioStream" uid="uid://biwjr6expnii" path="res://assets/sfx/bath/mallet_tug_1.wav" id="1_2w511"]
+[ext_resource type="AudioStream" uid="uid://bqsjb71esqs3" path="res://assets/sfx/bath/mallet_tug_2.wav" id="2_rf2dw"]
+
+[resource]
+random_pitch = 1.03
+streams_count = 2
+stream_0/stream = ExtResource("1_2w511")
+stream_1/stream = ExtResource("2_rf2dw")

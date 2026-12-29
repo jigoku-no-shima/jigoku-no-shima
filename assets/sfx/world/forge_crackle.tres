@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://b7kq4wn2xc5ty"]
+
+[ext_resource type="AudioStream" uid="uid://cptg05jfeb0s" path="res://assets/sfx/world/forge_crackle_1.wav" id="1_fcr1a"]
+[ext_resource type="AudioStream" uid="uid://cdo8xrlgqnbq" path="res://assets/sfx/world/forge_crackle_2.wav" id="2_gwb2n"]
+[ext_resource type="AudioStream" uid="uid://crmktsxfvy7p" path="res://assets/sfx/world/forge_crackle_3.wav" id="3_hmd3k"]
+
+[resource]
+random_pitch_semitones = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_fcr1a")
+stream_1/stream = ExtResource("2_gwb2n")
+stream_2/stream = ExtResource("3_hmd3k")

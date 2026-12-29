@@ -1,0 +1,16 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://b7ff013tdxjc"]
+
+[ext_resource type="AudioStream" uid="uid://bhbitbf5nmpr" path="res://assets/sfx/player/step_ash_1.wav" id="1_vm74f"]
+[ext_resource type="AudioStream" uid="uid://bg7fnrrpli1k" path="res://assets/sfx/player/step_ash_2.wav" id="2_4kt8r"]
+[ext_resource type="AudioStream" uid="uid://bl31dmoplwlx" path="res://assets/sfx/player/step_ash_3.wav" id="3_40p0s"]
+[ext_resource type="AudioStream" uid="uid://bkdx07qia86o" path="res://assets/sfx/player/step_ash_4.wav" id="4_mme7p"]
+[ext_resource type="AudioStream" uid="uid://bnteygvbeh1q" path="res://assets/sfx/player/step_ash_5.wav" id="5_b7kwn"]
+
+[resource]
+random_volume_offset_db = 1.5
+streams_count = 5
+stream_0/stream = ExtResource("1_vm74f")
+stream_1/stream = ExtResource("2_4kt8r")
+stream_2/stream = ExtResource("3_40p0s")
+stream_3/stream = ExtResource("4_mme7p")
+stream_4/stream = ExtResource("5_b7kwn")

@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bqc3go3p7quw"]
+
+[ext_resource type="AudioStream" uid="uid://ba0y0jtln1qw" path="res://assets/sfx/enemies/samishi/swipes_1.wav" id="1_bid0j"]
+[ext_resource type="AudioStream" uid="uid://bw16g64gblv4" path="res://assets/sfx/enemies/samishi/swipes_2.wav" id="2_drrmg"]
+[ext_resource type="AudioStream" uid="uid://dy50x3xhciva" path="res://assets/sfx/enemies/samishi/swipes_3.wav" id="3_fd08f"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_bid0j")
+stream_1/stream = ExtResource("2_drrmg")
+stream_2/stream = ExtResource("3_fd08f")

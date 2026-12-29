@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d5qs1hjci8cj"]
+
+[ext_resource type="AudioStream" uid="uid://dxbs8hk86wf8" path="res://assets/sfx/enemies/samishi/notice_1.wav" id="1_r4tu7"]
+[ext_resource type="AudioStream" uid="uid://cue2q34hh7ug" path="res://assets/sfx/enemies/samishi/notice_2.wav" id="2_qh6fs"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("1_r4tu7")
+stream_1/stream = ExtResource("2_qh6fs")

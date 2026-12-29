@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://chdklmj7oglx"]
+
+[ext_resource type="AudioStream" uid="uid://c46eeumj2sxb" path="res://assets/sfx/enemies/gaki/lunge_1.wav" id="1_cdcqc"]
+[ext_resource type="AudioStream" uid="uid://bb2y58g70kul" path="res://assets/sfx/enemies/gaki/lunge_2.wav" id="2_3go3p"]
+[ext_resource type="AudioStream" uid="uid://bpjm7mt6fwkg" path="res://assets/sfx/enemies/gaki/lunge_3.wav" id="3_7quwq"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_cdcqc")
+stream_1/stream = ExtResource("2_3go3p")
+stream_2/stream = ExtResource("3_7quwq")

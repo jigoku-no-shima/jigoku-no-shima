@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cgc7x2be6kcb"]
+
+[ext_resource type="AudioStream" uid="uid://dexmmsuhel5a" path="res://assets/sfx/enemies/akaname/lunge_warn_1.wav" id="1_gn4fh"]
+[ext_resource type="AudioStream" uid="uid://be5qe0iwcq5w" path="res://assets/sfx/enemies/akaname/lunge_warn_2.wav" id="2_owgh5"]
+[ext_resource type="AudioStream" uid="uid://d82q0uynh4s5" path="res://assets/sfx/enemies/akaname/lunge_warn_3.wav" id="3_ghs4i"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_gn4fh")
+stream_1/stream = ExtResource("2_owgh5")
+stream_2/stream = ExtResource("3_ghs4i")
