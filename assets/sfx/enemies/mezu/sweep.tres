@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://c3s61fgkkger"]
+
+[ext_resource type="AudioStream" uid="uid://boj4io2bcnvn" path="res://assets/sfx/enemies/mezu/sweep_1.wav" id="1_oglxn"]
+[ext_resource type="AudioStream" uid="uid://b4vkacgu6r1j" path="res://assets/sfx/enemies/mezu/sweep_2.wav" id="2_mvue3"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("1_oglxn")
+stream_1/stream = ExtResource("2_mvue3")

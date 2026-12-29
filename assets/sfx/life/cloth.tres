@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d5twpftiqdd8"]
+
+[ext_resource type="AudioStream" uid="uid://bgwo4spidnvm" path="res://assets/sfx/life/cloth_1.wav" id="1_msf54"]
+[ext_resource type="AudioStream" uid="uid://cwgxj2ts5x2t" path="res://assets/sfx/life/cloth_2.wav" id="2_0xx8y"]
+[ext_resource type="AudioStream" uid="uid://c2d2knb683pd" path="res://assets/sfx/life/cloth_3.wav" id="3_oghor"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_msf54")
+stream_1/stream = ExtResource("2_0xx8y")
+stream_2/stream = ExtResource("3_oghor")

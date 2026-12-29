@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dlvhostif66g"]
+
+[ext_resource type="AudioStream" uid="uid://bjy6fb6rpn66" path="res://assets/sfx/life/broom_1.wav" id="1_41ind"]
+[ext_resource type="AudioStream" uid="uid://ckpk0bflducs" path="res://assets/sfx/life/broom_2.wav" id="2_xkwe1"]
+[ext_resource type="AudioStream" uid="uid://c0314jyhdj7o" path="res://assets/sfx/life/broom_3.wav" id="3_htof8"]
+[ext_resource type="AudioStream" uid="uid://c3u280x2pwcs" path="res://assets/sfx/life/broom_4.wav" id="4_ysxmp"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 4
+stream_0/stream = ExtResource("1_41ind")
+stream_1/stream = ExtResource("2_xkwe1")
+stream_2/stream = ExtResource("3_htof8")
+stream_3/stream = ExtResource("4_ysxmp")

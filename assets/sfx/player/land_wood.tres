@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cf4e18noy2n0"]
+
+[ext_resource type="AudioStream" uid="uid://d4b5udpcqpi6" path="res://assets/sfx/player/land_wood_1.wav" id="1_bx0pe"]
+[ext_resource type="AudioStream" uid="uid://d126tofbx0nn" path="res://assets/sfx/player/land_wood_2.wav" id="2_y47o3"]
+[ext_resource type="AudioStream" uid="uid://ds0okloirkjk" path="res://assets/sfx/player/land_wood_3.wav" id="3_k0d5v"]
+
+[resource]
+random_pitch = 1.06
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_bx0pe")
+stream_1/stream = ExtResource("2_y47o3")
+stream_2/stream = ExtResource("3_k0d5v")

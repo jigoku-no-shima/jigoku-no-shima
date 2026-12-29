@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d1cnodo13ihk"]
+
+[ext_resource type="AudioStream" uid="uid://bd5borqot6ul" path="res://assets/sfx/enemies/samishi/hurt_1.wav" id="1_tmbt2"]
+[ext_resource type="AudioStream" uid="uid://c2oa884gktjh" path="res://assets/sfx/enemies/samishi/hurt_2.wav" id="2_331h4"]
+[ext_resource type="AudioStream" uid="uid://bf0ka1e7lbvc" path="res://assets/sfx/enemies/samishi/hurt_3.wav" id="3_x670l"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_tmbt2")
+stream_1/stream = ExtResource("2_331h4")
+stream_2/stream = ExtResource("3_x670l")

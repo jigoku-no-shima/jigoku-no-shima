@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d6ibkfsystd5"]
+
+[ext_resource type="AudioStream" uid="uid://cn28u24sk5id" path="res://assets/sfx/enemies/akaname_giant/rise_1.wav" id="1_8w1c2"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("1_8w1c2")

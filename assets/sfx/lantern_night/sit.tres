@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://4aui6nk4sc7u"]
+
+[ext_resource type="AudioStream" uid="uid://cccixte81ocln" path="res://assets/sfx/lantern_night/sit_1.wav" id="1_es5xs"]
+[ext_resource type="AudioStream" uid="uid://d2tanrh01xg28" path="res://assets/sfx/lantern_night/sit_2.wav" id="2_hjbku"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.5
+streams_count = 2
+stream_0/stream = ExtResource("1_es5xs")
+stream_1/stream = ExtResource("2_hjbku")

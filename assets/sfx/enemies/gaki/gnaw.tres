@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://djcwp530wlyk"]
+
+[ext_resource type="AudioStream" uid="uid://bud8p0scwcou" path="res://assets/sfx/enemies/gaki/gnaw_1.wav" id="1_s4p2r"]
+[ext_resource type="AudioStream" uid="uid://bhj7vkicpmmw" path="res://assets/sfx/enemies/gaki/gnaw_2.wav" id="2_wmb6m"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("1_s4p2r")
+stream_1/stream = ExtResource("2_wmb6m")

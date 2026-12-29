@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://brftast7m12s"]
+
+[ext_resource type="AudioStream" uid="uid://bgspffrop0tm" path="res://assets/sfx/player/step_stone_1.wav" id="1_23kot"]
+[ext_resource type="AudioStream" uid="uid://dhpxnrtcf3bb" path="res://assets/sfx/player/step_stone_2.wav" id="2_qcfc4"]
+[ext_resource type="AudioStream" uid="uid://dvqc2n3dm1ev" path="res://assets/sfx/player/step_stone_3.wav" id="3_r85vj"]
+[ext_resource type="AudioStream" uid="uid://cvheiqetbkha" path="res://assets/sfx/player/step_stone_4.wav" id="4_me1m3"]
+[ext_resource type="AudioStream" uid="uid://dsol2feqfg2t" path="res://assets/sfx/player/step_stone_5.wav" id="5_rlw2u"]
+
+[resource]
+streams_count = 5
+stream_0/stream = ExtResource("1_23kot")
+stream_1/stream = ExtResource("2_qcfc4")
+stream_2/stream = ExtResource("3_r85vj")
+stream_3/stream = ExtResource("4_me1m3")
+stream_4/stream = ExtResource("5_rlw2u")

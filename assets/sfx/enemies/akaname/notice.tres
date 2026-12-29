@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://c4tu7qh6fstm"]
+
+[ext_resource type="AudioStream" uid="uid://c4nwonn0r18h" path="res://assets/sfx/enemies/akaname/notice_1.wav" id="1_gh8og"]
+[ext_resource type="AudioStream" uid="uid://c4un5jh7to01" path="res://assets/sfx/enemies/akaname/notice_2.wav" id="2_3lh0t"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("1_gh8og")
+stream_1/stream = ExtResource("2_3lh0t")

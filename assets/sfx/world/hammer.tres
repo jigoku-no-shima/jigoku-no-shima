@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bawsmkq1o1w0"]
+
+[ext_resource type="AudioStream" uid="uid://d0cma4x2glg3" path="res://assets/sfx/world/hammer_1.wav" id="1_ah7ma"]
+[ext_resource type="AudioStream" uid="uid://b7pa86mbmrwg" path="res://assets/sfx/world/hammer_2.wav" id="2_8tk73"]
+[ext_resource type="AudioStream" uid="uid://duy4bk6nlf3r" path="res://assets/sfx/world/hammer_3.wav" id="3_nq148"]
+
+[resource]
+streams_count = 3
+stream_0/stream = ExtResource("1_ah7ma")
+stream_1/stream = ExtResource("2_8tk73")
+stream_2/stream = ExtResource("3_nq148")

@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://be7twxgrjmw3"]
+
+[ext_resource type="AudioStream" uid="uid://dg6mv0bi7da3" path="res://assets/sfx/enemies/akaname/stun_1.wav" id="1_81r0u"]
+[ext_resource type="AudioStream" uid="uid://ddvo47rbyamd" path="res://assets/sfx/enemies/akaname/stun_2.wav" id="2_gshkj"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("1_81r0u")
+stream_1/stream = ExtResource("2_gshkj")

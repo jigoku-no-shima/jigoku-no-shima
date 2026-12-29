@@ -1,0 +1,10 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://ch43o3vfct3v"]
+
+[ext_resource type="AudioStream" uid="uid://ddy01hmmg6lc" path="res://assets/sfx/enemies/samishi/dash_1.wav" id="1_cf0wy"]
+[ext_resource type="AudioStream" uid="uid://dl2rlgq8bccd" path="res://assets/sfx/enemies/samishi/dash_2.wav" id="2_sixxk"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 2
+stream_0/stream = ExtResource("1_cf0wy")
+stream_1/stream = ExtResource("2_sixxk")

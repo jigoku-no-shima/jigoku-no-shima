@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://b6cleunr054d"]
+
+[ext_resource type="AudioStream" uid="uid://ct0063jqlsk4" path="res://assets/sfx/enemies/onibi/pop_1.wav" id="1_dipue"]
+[ext_resource type="AudioStream" uid="uid://cdhuffohq5d4" path="res://assets/sfx/enemies/onibi/pop_2.wav" id="2_huth4"]
+[ext_resource type="AudioStream" uid="uid://dwe2ck4a8vms" path="res://assets/sfx/enemies/onibi/pop_3.wav" id="3_3o3vf"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 3
+stream_0/stream = ExtResource("1_dipue")
+stream_1/stream = ExtResource("2_huth4")
+stream_2/stream = ExtResource("3_3o3vf")

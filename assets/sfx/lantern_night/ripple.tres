@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bk26t27u0yhd2"]
+
+[ext_resource type="AudioStream" uid="uid://dcygf5ilpkvih" path="res://assets/sfx/lantern_night/ripple_1.wav" id="1_qm8od"]
+[ext_resource type="AudioStream" uid="uid://cx27i87o5nfmw" path="res://assets/sfx/lantern_night/ripple_2.wav" id="2_ji205"]
+[ext_resource type="AudioStream" uid="uid://df4us0qi3p6e1" path="res://assets/sfx/lantern_night/ripple_3.wav" id="3_wsp2p"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_qm8od")
+stream_1/stream = ExtResource("2_ji205")
+stream_2/stream = ExtResource("3_wsp2p")

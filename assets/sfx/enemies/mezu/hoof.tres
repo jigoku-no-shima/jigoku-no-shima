@@ -1,0 +1,14 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cpd1v4sop3qe"]
+
+[ext_resource type="AudioStream" uid="uid://dbb31u26peac" path="res://assets/sfx/enemies/mezu/hoof_1.wav" id="1_d0yym"]
+[ext_resource type="AudioStream" uid="uid://c6bysrpcfmnf" path="res://assets/sfx/enemies/mezu/hoof_2.wav" id="2_hpdy3"]
+[ext_resource type="AudioStream" uid="uid://ctwchpnytvch" path="res://assets/sfx/enemies/mezu/hoof_3.wav" id="3_nwfyv"]
+[ext_resource type="AudioStream" uid="uid://blbvl5cj4u0t" path="res://assets/sfx/enemies/mezu/hoof_4.wav" id="4_edbdm"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 4
+stream_0/stream = ExtResource("1_d0yym")
+stream_1/stream = ExtResource("2_hpdy3")
+stream_2/stream = ExtResource("3_nwfyv")
+stream_3/stream = ExtResource("4_edbdm")

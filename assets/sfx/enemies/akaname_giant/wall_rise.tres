@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d8707th5h84h"]
+
+[ext_resource type="AudioStream" uid="uid://cdl4c13b372x" path="res://assets/sfx/enemies/akaname_giant/wall_rise_1.wav" id="1_kduhb"]
+
+[resource]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("1_kduhb")
