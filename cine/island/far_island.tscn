@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://qbx8ig2gxo40"]
+
+[ext_resource type="Script" path="res://cine/island/far_island.gd" id="1_v5kse"]
+[ext_resource type="PackedScene" path="res://cine/island/far_island.glb" id="2_r8dnh"]
+[ext_resource type="PackedScene" path="res://cine/island/shrine_gate.tscn" id="3_j2wcy"]
+[ext_resource type="Script" path="res://cine/island/summit.gd" id="4_p6fbm"]
+[ext_resource type="Shader" path="res://cine/island/smoke.gdshader" id="5_x3tqa"]
+[ext_resource type="Shader" path="res://cine/island/lava.gdshader" id="6_k7gvu"]
+[ext_resource type="Shader" path="res://cine/island/halo.gdshader" id="7_n4yes"]
+[ext_resource type="Shader" path="res://cine/island/wisps.gdshader" id="8_u1hrd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sm0ke"]
+shader = ExtResource("5_x3tqa")
+
+[sub_resource type="SphereMesh" id="SphereMesh_puffs"]
+radial_segments = 9
+rings = 6
+
+[sub_resource type="MultiMesh" id="MultiMesh_sm4ny"]
+transform_format = 1
+mesh = SubResource("SphereMesh_puffs")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l4vaa"]
+shader = ExtResource("6_k7gvu")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_m04ts"]
+size = Vector2(50, 42)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_f1ssu"]
+size = Vector2(50, 15)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h4lor"]
+shader = ExtResource("7_n4yes")
+shader_parameter/inner = Color(1, 0.38, 0.13, 1)
+shader_parameter/outer = Color(0.75, 0.07, 0.02, 1)
+shader_parameter/size = 150.0
+shader_parameter/grow_from = 900.0
+shader_parameter/soft = 60.0
+shader_parameter/power = 1.4
+shader_parameter/squash = 0.8
+
+[sub_resource type="QuadMesh" id="QuadMesh_s5umt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_emb3r"]
+shader = ExtResource("8_u1hrd")
+shader_parameter/count = 40.0
+shader_parameter/radius = 20.0
+shader_parameter/rise = 95.0
+shader_parameter/speed = 0.11
+shader_parameter/size = 0.8
+shader_parameter/lean = 40.0
+shader_parameter/tint = Color(1, 0.32, 0.08, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_emb3e"]
+radial_segments = 4
+rings = 1
+
+[sub_resource type="MultiMesh" id="MultiMesh_em8er"]
+transform_format = 1
+mesh = SubResource("SphereMesh_emb3e")
+
+[node name="FarIsland" type="Node3D"]
+script = ExtResource("1_v5kse")
+
+[node name="Model" parent="." instance=ExtResource("2_r8dnh")]
+
+[node name="Shrine1" parent="." instance=ExtResource("3_j2wcy")]
+transform = Transform3D(0.978147601, 0, -0.207911691, 0, 1, 0, 0.207911691, 0, 0.978147601, 217.5, 4.7, 357.3)
+
+[node name="Shrine2" parent="." instance=ExtResource("3_j2wcy")]
+transform = Transform3D(0.970295726, 0, 0.241921896, 0, 1, 0, -0.241921896, 0, 0.970295726, 136.6, 13.1, 310.6)
+
+[node name="Shrine3" parent="." instance=ExtResource("3_j2wcy")]
+transform = Transform3D(0.984807753, 0, -0.173648178, 0, 1, 0, 0.173648178, 0, 0.984807753, 311, 22.1, 324.5)
+
+[node name="Shrine4" parent="." instance=ExtResource("3_j2wcy")]
+transform = Transform3D(0.985585601, 0, 0.169177489, 0, 1, 0, -0.169177489, 0, 0.985585601, 389, 39.9, 258.5)
+beam_height = 40.0
+
+[node name="Shrine5" parent="." instance=ExtResource("3_j2wcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 231.46, 59, 133.77)
+beam_height = 78.0
+
+[node name="Summit" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 313, 62, 73)
+script = ExtResource("4_p6fbm")
+
+[node name="Moat" type="MeshInstance3D" parent="Summit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, -3)
+material_override = SubResource("ShaderMaterial_l4vaa")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_m04ts")
+
+[node name="Fissure" type="MeshInstance3D" parent="Summit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, -5.05, 38.5)
+material_override = SubResource("ShaderMaterial_l4vaa")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_f1ssu")
+
+[node name="Smoke" type="MultiMeshInstance3D" parent="Summit"]
+material_override = SubResource("ShaderMaterial_sm0ke")
+custom_aabb = AABB(-90, -20, -90, 290, 290, 210)
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_sm4ny")
+
+[node name="Halo" type="MeshInstance3D" parent="Summit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 42, 0)
+material_override = SubResource("ShaderMaterial_h4lor")
+custom_aabb = AABB(-160, -160, -160, 320, 320, 320)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_s5umt")
+
+[node name="Embers" type="MultiMeshInstance3D" parent="Summit"]
+material_override = SubResource("ShaderMaterial_emb3r")
+custom_aabb = AABB(-60, -10, -60, 160, 160, 160)
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_em8er")

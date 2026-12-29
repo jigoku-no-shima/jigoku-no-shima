@@ -4,6 +4,10 @@ extends CanvasLayer
 const REWARD_HOLD := 2.0
 const REWARD_FADE := 0.5
 const MAX_REWARD_LINES := 4
+const BANNER_FADE := 0.4
+const BANNER_HOLD := 3.0
+
+@export var item_sound: AudioStream
 
 @onready var health_bar: StatBar = $Margin/Bars/HealthBar
 @onready var stamina_bar: StatBar = $Margin/Bars/StaminaBar
@@ -11,12 +15,18 @@ const MAX_REWARD_LINES := 4
 @onready var stamina_value: Label = $Margin/Bars/StaminaBar/Value
 @onready var _coin_gain: Control = $Coins/Lines/Gain
 @onready var _reward_template: Label = $Coins/Lines/Reward
+@onready var _banner: Label = $Banner
 
 var _stats: StatsComponent
 var _reward_lines: Array[Label] = []
+var _banner_tween: Tween
+var _item_audio := AudioStreamPlayer.new()
 
 func _ready() -> void:
 	add_to_group(&"hud")
+	_item_audio.bus = &"SFX"
+	_item_audio.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_item_audio)
 	_reward_template.hide()
 	var player := get_tree().get_first_node_in_group("player") as Player
 	if player == null:
@@ -47,7 +57,15 @@ func show_reward(_coins: int, item_id: StringName, kept: bool) -> void:
 		parts.append("+1 %s" % item_name if kept else "Bag full, lost %s" % item_name)
 	if parts.is_empty():
 		return
+	if kept:
+		play_item_sound()
 	say("   ".join(parts))
+
+func play_item_sound() -> void:
+	if item_sound == null:
+		return
+	_item_audio.stream = item_sound
+	_item_audio.play()
 
 func say(text: String) -> void:
 	var line := _reward_template.duplicate() as Label
@@ -64,6 +82,18 @@ func say(text: String) -> void:
 	tween.tween_interval(REWARD_HOLD)
 	tween.tween_property(line, "modulate:a", 0.0, REWARD_FADE)
 	tween.tween_callback(_drop_reward_line.bind(line))
+
+func announce(text: String) -> void:
+	if _banner_tween != null:
+		_banner_tween.kill()
+	_banner.text = text
+	_banner.modulate.a = 0.0
+	_banner.show()
+	_banner_tween = _banner.create_tween()
+	_banner_tween.tween_property(_banner, ^"modulate:a", 1.0, BANNER_FADE)
+	_banner_tween.tween_interval(BANNER_HOLD)
+	_banner_tween.tween_property(_banner, ^"modulate:a", 0.0, BANNER_FADE)
+	_banner_tween.tween_callback(_banner.hide)
 
 func reward_texts() -> PackedStringArray:
 	var texts := PackedStringArray()

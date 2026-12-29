@@ -97,6 +97,23 @@ theme_override_constants/margin_top = 24
 [node name="Status" parent="Screen/Main/SaveStatus" unique_id=1731794405 instance=ExtResource("5_cdtl2")]
 layout_mode = 2
 
+[node name="Version" type="Label" parent="Screen" unique_id=550483054]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.0
+offset_top = -38.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"MenuNote"
+horizontal_alignment = 2
+vertical_alignment = 2
+
 [node name="SettingsMenu" parent="Screen" unique_id=2071817546 instance=ExtResource("2_s0gvb")]
 visible = false
 layout_mode = 1

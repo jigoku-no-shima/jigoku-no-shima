@@ -56,17 +56,33 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denks"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-bg_color = Color(0.094, 0.094, 0.11, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hudslot"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.047, 0.047, 0.059, 0.3)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(1, 1, 1, 0.1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_denks"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.047, 0.047, 0.059, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.14)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -126,22 +142,6 @@ bg_color = Color(1, 1, 1, 0)
 border_width_left = 1
 border_color = Color(1, 1, 1, 0.12)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hudslot"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.047, 0.047, 0.059, 0.3)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 0.1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
 [resource]
 default_font = ExtResource("1_8h6v1")
 BarSlot/base_type = &"SlotButton"
@@ -149,17 +149,17 @@ BarSlot/styles/hover = SubResource("StyleBoxFlat_thoav")
 BarSlot/styles/hover_pressed = SubResource("StyleBoxFlat_thoav")
 BarSlot/styles/normal = SubResource("StyleBoxFlat_886vh")
 BarSlot/styles/pressed = SubResource("StyleBoxFlat_thoav")
-HudSlot/base_type = &"SlotButton"
-HudSlot/styles/hover = SubResource("StyleBoxFlat_hudslot")
-HudSlot/styles/hover_pressed = SubResource("StyleBoxFlat_hudslot")
-HudSlot/styles/normal = SubResource("StyleBoxFlat_hudslot")
-HudSlot/styles/pressed = SubResource("StyleBoxFlat_hudslot")
 HSeparator/styles/separator = SubResource("StyleBoxFlat_n332b")
 HeaderLabel/base_type = &"Label"
 HeaderLabel/font_sizes/font_size = 26
 HeaderLabel/fonts/font = SubResource("FontVariation_2ho5n")
 HotbarTray/base_type = &"PanelContainer"
 HotbarTray/styles/panel = SubResource("StyleBoxFlat_yfabd")
+HudSlot/base_type = &"SlotButton"
+HudSlot/styles/hover = SubResource("StyleBoxFlat_hudslot")
+HudSlot/styles/hover_pressed = SubResource("StyleBoxFlat_hudslot")
+HudSlot/styles/normal = SubResource("StyleBoxFlat_hudslot")
+HudSlot/styles/pressed = SubResource("StyleBoxFlat_hudslot")
 Label/font_sizes/font_size = 15
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_denks")
 SlotButton/base_type = &"Button"

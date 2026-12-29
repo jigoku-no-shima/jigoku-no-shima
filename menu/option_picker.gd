@@ -32,6 +32,7 @@ func step(by: int) -> void:
 		return
 	select(posmod(index + by, options.size()))
 	changed.emit(index)
+	Dialogue.sounds.confirm()
 
 ## Left and right step, accept steps forward. Held key or stick steps once
 func _gui_input(event: InputEvent) -> void:

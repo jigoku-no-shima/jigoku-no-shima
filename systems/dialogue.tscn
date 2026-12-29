@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://bofd7enncx2ww" path="res://systems/dialogue.gd" id="1_dialogue"]
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_menu"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_rule"]
-[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="4_semi"]
-[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="5_bold"]
+[ext_resource type="Script" path="res://menu/menu_sounds.gd" id="6_k3hwd"]
+[ext_resource type="Script" path="res://menu/menu_ink.gd" id="7_t4mxa"]
+[ext_resource type="Shader" path="res://menu/gold_glow.gdshader" id="8_e6wgd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q2vyn"]
+shader = ExtResource("8_e6wgd")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
 content_margin_left = 40.0
@@ -19,28 +23,16 @@ corner_radius_bottom_left = 4
 shadow_color = Color(0, 0, 0, 0.18)
 shadow_size = 12
 
-[sub_resource type="FontVariation" id="FontVariation_caps"]
-base_font = ExtResource("4_semi")
-spacing_glyph = 3
-
-[sub_resource type="FontVariation" id="FontVariation_heading"]
-base_font = ExtResource("5_bold")
-spacing_glyph = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
-content_margin_left = 22.0
-content_margin_top = 10.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
-bg_color = Color(0.047, 0.047, 0.059, 0.55)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [node name="Dialogue" type="CanvasLayer" unique_id=243675251]
 layer = 10
 script = ExtResource("1_dialogue")
+
+[node name="MenuInk" type="Node" parent="." unique_id=1093845716]
+script = ExtResource("7_t4mxa")
+
+[node name="MenuSounds" type="AudioStreamPlayer" parent="." unique_id=1482906357]
+bus = &"SFX"
+script = ExtResource("6_k3hwd")
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=1893923047]
 anchors_preset = 5
@@ -61,22 +53,19 @@ theme_override_constants/separation = 0
 
 [node name="Speaker" type="Label" parent="Panel/VBox" unique_id=1333958332]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.6)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"MenuSection"
 horizontal_alignment = 1
 uppercase = true
 
 [node name="Rule" parent="Panel/VBox" unique_id=618914200 instance=ExtResource("3_rule")]
 layout_mode = 2
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 12
 
 [node name="Heading" type="Label" parent="Panel/VBox" unique_id=1406639261]
 visible = false
 layout_mode = 2
-theme_override_fonts/font = SubResource("FontVariation_heading")
-theme_override_font_sizes/font_size = 26
+theme_type_variation = &"MenuHeading"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -85,6 +74,64 @@ visible = false
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 mouse_filter = 2
+
+[node name="Item" type="VBoxContainer" parent="Panel/VBox" unique_id=1540278361]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Picture" type="Control" parent="Panel/VBox/Item" unique_id=884120953]
+custom_minimum_size = Vector2(0, 138)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Glow" type="ColorRect" parent="Panel/VBox/Item/Picture" unique_id=1377290468]
+material = SubResource("ShaderMaterial_q2vyn")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -125.0
+offset_right = 125.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(125, 125)
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Panel/VBox/Item/Picture" unique_id=652917340]
+texture_filter = 4
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(52, 52)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Panel/VBox/Item" unique_id=2018453677]
+layout_mode = 2
+theme_type_variation = &"MenuItemName"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Amount" type="Label" parent="Panel/VBox/Item" unique_id=309166824]
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+horizontal_alignment = 1
 
 [node name="Text" type="Label" parent="Panel/VBox" unique_id=187625980]
 layout_mode = 2
@@ -109,9 +156,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="Panel/VBox/Note/Row" unique_id=1597410272]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.55)
-theme_override_fonts/font = SubResource("FontVariation_caps")
-theme_override_font_sizes/font_size = 11
+theme_type_variation = &"MenuSection"
 horizontal_alignment = 1
 uppercase = true
 
@@ -145,7 +190,7 @@ offset_bottom = -196.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("2_menu")
-theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+theme_type_variation = &"MenuPrompt"
 
 [node name="Prompt" type="Label" parent="PromptPanel" unique_id=235593377]
 layout_mode = 2

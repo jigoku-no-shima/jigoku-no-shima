@@ -1,43 +1,31 @@
 [gd_scene format=3 uid="uid://crgt648h14c4r"]
 
+[ext_resource type="Shader" path="res://menu/ink_rule.gdshader" id="1_v3kqe"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h7mwb"]
+shader = ExtResource("1_v3kqe")
+shader_parameter/size = Vector2(320, 80)
+shader_parameter/line = 52.0
+
 [node name="MenuRule" type="MarginContainer" unique_id=618914199]
 mouse_filter = 2
 theme_override_constants/margin_top = 18
 theme_override_constants/margin_bottom = 28
 
-[node name="Line" type="HBoxContainer" parent="." unique_id=1221783567]
+[node name="Line" type="Control" parent="." unique_id=1221783567]
+custom_minimum_size = Vector2(156, 8)
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 10
-alignment = 1
 
-[node name="Left" type="ColorRect" parent="Line" unique_id=1211744238]
-custom_minimum_size = Vector2(64, 1)
-layout_mode = 2
-size_flags_vertical = 4
+[node name="Ink" type="ColorRect" parent="Line" unique_id=1697760072]
+material = SubResource("ShaderMaterial_h7mwb")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = -48.0
+offset_right = 160.0
+offset_bottom = 32.0
+grow_horizontal = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 0.4)
-
-[node name="Diamond" type="Control" parent="Line" unique_id=1697760072]
-custom_minimum_size = Vector2(8, 8)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-
-[node name="Square" type="ColorRect" parent="Line/Diamond" unique_id=2142093741]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 7.0
-offset_bottom = 7.0
-rotation = 0.7853982
-pivot_offset = Vector2(3, 3)
-mouse_filter = 2
-color = Color(1, 1, 1, 0.7)
-
-[node name="Right" type="ColorRect" parent="Line" unique_id=684404819]
-custom_minimum_size = Vector2(64, 1)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(1, 1, 1, 0.4)
