@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://lvkrr5wt1tb7"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_88boi"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_rf7si"]
+
+[sub_resource type="Resource" id="Resource_6xkq8"]
+script = ExtResource("2_rf7si")
+target = &"boat_wreck"
+text = "Take a plank from the wreck on the beach"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_h8caw"]
+script = ExtResource("2_rf7si")
+target = &"fisherman"
+item = &"wreck_plank"
+line = "This will do. My father carved me a toy boat when I was little. I always thought I'd carve one for mine."
+more_lines = Array[String](["...There. It's small, but it floats. I know a place where you can see the open ocean. Will you come with me?"])
+reply = "Let's go"
+text = "Bring the plank to the Fisherman"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_d1t43"]
+script = ExtResource("2_rf7si")
+target = &"village_boat"
+text = "Get in the Fisherman's boat on the beach"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_fb5lp"]
+script = ExtResource("2_rf7si")
+target = &"fisherman"
+line = "Did you see the two rocks with the rope between them? People call them husband and wife. In all these years, that rope has never broken."
+more_lines = Array[String](["I always turned back at the shore. ...My hands are shaking. Would you put it down for me, by the stone?"])
+reply = "Of course"
+text = "Talk to the Fisherman on the islet"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_6707o"]
+script = ExtResource("2_rf7si")
+target = &"gift_stone"
+item = &"toy_boat"
+text = "Leave the toy boat by the stone"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_fc53c"]
+script = ExtResource("2_rf7si")
+target = &"fisherman"
+line = "I don't know if I have a son or a daughter. I don't even know if they'd want it. I can't sail home and ask them. I've tried every direction, and the sea always brings me back."
+more_lines = Array[String](["But if they ever stand by the ocean, I'd like to think we're looking at the same one.", "Thank you for coming with me. I wove you a hat. It isn't pretty, but it will keep the sun off. The boat will take you back when you're ready."])
+reply = "Take care"
+text = "Talk to the Fisherman"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_88boi")
+id = &"the_boat"
+title = "The Boat"
+optional = true
+description = "The boat I drowned in once belonged to the Fisherman. He wants a piece of it, to make something for the child he never met."
+start_text = "Bring the Fisherman a plank from the wreck on the beach."
+steps = Array[ExtResource("2_rf7si")]([SubResource("Resource_6xkq8"), SubResource("Resource_h8caw"), SubResource("Resource_d1t43"), SubResource("Resource_fb5lp"), SubResource("Resource_6707o"), SubResource("Resource_fc53c")])
+complete_text = "The toy boat is where it can see the ocean. The Fisherman's boat will take you to the islet whenever you like."
+reward_item = &"fishing_hat"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

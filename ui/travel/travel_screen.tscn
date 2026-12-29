@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://ejflc275imd7"]
+
+[ext_resource type="Script" path="res://ui/travel/travel_screen.gd" id="1_tw5hc"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_g8nqe"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_r4dyx"]
+[ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="4_u7kbo"]
+[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="5_m2wfs"]
+[ext_resource type="FontFile" uid="uid://bv6by4teygdpv" path="res://menu/fonts/OpenSans-Bold.ttf" id="6_c6hvt"]
+[ext_resource type="PackedScene" path="res://ui/travel/island_painting.tscn" id="7_s3e4l"]
+[ext_resource type="Shader" path="res://ui/travel/spirit_path.gdshader" id="9_l1bgi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n6srk"]
+shader = ExtResource("4_u7kbo")
+shader_parameter/blur = 3.0
+shader_parameter/brightness = 0.3
+shader_parameter/saturation = 0.75
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8dmo"]
+resource_local_to_scene = true
+shader = ExtResource("9_l1bgi")
+shader_parameter/flare = 0.0
+
+[sub_resource type="FontVariation" id="FontVariation_h3qfl"]
+base_font = ExtResource("5_m2wfs")
+spacing_glyph = 3
+
+[sub_resource type="FontVariation" id="FontVariation_b7vxj"]
+base_font = ExtResource("6_c6hvt")
+spacing_glyph = 1
+
+[node name="TravelScreen" type="CanvasLayer" unique_id=1283650917]
+process_mode = 3
+layer = 20
+script = ExtResource("1_tw5hc")
+
+[node name="Screen" type="Control" parent="." unique_id=906173528]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_g8nqe")
+
+[node name="Blur" type="ColorRect" parent="Screen" unique_id=1719402836]
+material = SubResource("ShaderMaterial_n6srk")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="Screen" unique_id=458290163]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -456.0
+offset_top = -272.0
+offset_right = 456.0
+offset_bottom = 272.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Screen/Column" unique_id=1147036285]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+text = "Travel"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Rule" parent="Screen/Column" unique_id=2075918364 instance=ExtResource("3_r4dyx")]
+layout_mode = 2
+theme_override_constants/margin_bottom = 24
+
+[node name="Body" type="HBoxContainer" parent="Screen/Column" unique_id=630482719]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Map" type="Control" parent="Screen/Column/Body" unique_id=1590327846]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="Canvas" parent="Screen/Column/Body/Map" unique_id=284719053 instance=ExtResource("7_s3e4l")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -290.0
+offset_top = -205.0
+offset_right = 290.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fire" type="ColorRect" parent="Screen/Column/Body/Map/Canvas" index="1" unique_id=749130582]
+material = SubResource("ShaderMaterial_w8dmo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Divider" type="MarginContainer" parent="Screen/Column/Body" unique_id=1025837496]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="Line" type="ColorRect" parent="Screen/Column/Body/Divider" unique_id=358172904]
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.12)
+
+[node name="Detail" type="VBoxContainer" parent="Screen/Column/Body" unique_id=1904628375]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Status" type="Label" parent="Screen/Column/Body/Detail" unique_id=531906274]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_fonts/font = SubResource("FontVariation_h3qfl")
+theme_override_font_sizes/font_size = 11
+uppercase = true
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="Screen/Column/Body/Detail" unique_id=1678240593]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_b7vxj")
+theme_override_font_sizes/font_size = 26
+autowrap_mode = 3
+
+[node name="Description" type="Label" parent="Screen/Column/Body/Detail" unique_id=812470369]
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+theme_override_constants/line_spacing = 4
+autowrap_mode = 3
+
+[node name="RouteHeader" type="MarginContainer" parent="Screen/Column/Body/Detail" unique_id=1437671202]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_bottom = 16
+
+[node name="Row" type="HBoxContainer" parent="Screen/Column/Body/Detail/RouteHeader" unique_id=648563996]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Screen/Column/Body/Detail/RouteHeader/Row" unique_id=1692975436]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_fonts/font = SubResource("FontVariation_h3qfl")
+theme_override_font_sizes/font_size = 11
+text = "The way up"
+uppercase = true
+
+[node name="Line" type="ColorRect" parent="Screen/Column/Body/Detail/RouteHeader/Row" unique_id=869949150]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(1, 1, 1, 0.12)
+
+[node name="Route" type="VBoxContainer" parent="Screen/Column/Body/Detail" unique_id=1807665179]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Hint" type="Label" parent="Screen/Column" unique_id=1350729486]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"MenuNote"
+horizontal_alignment = 1
+vertical_alignment = 2

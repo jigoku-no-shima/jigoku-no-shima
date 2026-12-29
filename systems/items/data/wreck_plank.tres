@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://gfndlcm41w0t"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_litl7"]
+[ext_resource type="Texture2D" uid="uid://hcqsf7p8eyji" path="res://assets/icons/wreck_plank.png" id="2_5rbxb"]
+
+[resource]
+script = ExtResource("1_litl7")
+id = &"wreck_plank"
+display_name = "Boat Plank"
+description = "A loose plank from the boat you drowned in."
+category = 3
+buyable = false
+sellable = false
+max_stack = 1
+unique = true
+icon = ExtResource("2_5rbxb")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

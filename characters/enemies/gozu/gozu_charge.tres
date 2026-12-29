@@ -5,15 +5,16 @@
 [resource]
 script = ExtResource("1_attack")
 anim = &"attackRun"
-duration = 2.15
+duration = 1.83
 hit_start = 0.55
-hit_end = 2.15
+hit_end = 1.83
 damage = 50.0
+turn_rate = 300.0
 unblockable = false
 area = 0
-width = 1.1
-near_edge = 0.2
-length = 0.6
-hit_bottom = 0.5
-hit_height = 1.0
+width = 1.7
+near_edge = 0.4
+length = 0.95
+hit_bottom = 0.4
+hit_height = 1.5
 metadata/_custom_type_script = "uid://doqcmsnmkax4c"

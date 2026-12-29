@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dl1lwhvqami2m"]
+
+[ext_resource type="Script" uid="uid://ffv4wueew0fx" path="res://systems/combat/fire_barrier.gd" id="1_56tq0"]
+
+[node name="FireBarrier" type="Node3D" unique_id=910084573]
+script = ExtResource("1_56tq0")

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://voklvjolsk7g"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_wumh4"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_4b1sr"]
+
+[sub_resource type="Resource" id="Resource_sf23k"]
+script = ExtResource("2_4b1sr")
+target = &"caged_spirit"
+amount = 5
+text = "Free the caged spirits"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_wumh4")
+id = &"caged_spirits"
+title = "Free the Spirits"
+description = "The Gate Seal went cold when Gozu fell, and it won't open the great gate like this. Gozu kept spirits caged in this cave. Free five of them, and their fire may warm it."
+start_text = "The Gate Seal went cold when Gozu fell, and it won't open the great gate like this. Gozu kept spirits caged in this cave. Free five of them, and their fire may warm it."
+steps = Array[ExtResource("2_4b1sr")]([SubResource("Resource_sf23k")])
+complete_text = "The spirits' fire fills the Gate Seal. It is warm again."
+reward_money = 100
+next_mission = &"the_summit"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

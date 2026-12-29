@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://wdt1bf1co55c"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "maple_b_leaves_late"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.6823529, 0.572549, 0.227451, 1)
+shader_parameter/bend = 0.6
+shader_parameter/flutter = 0.05
+shader_parameter/full_height = 5.5
+shader_parameter/pace = 1.3
+shader_parameter/roughness = 0.85
+shader_parameter/still_height = 1.8

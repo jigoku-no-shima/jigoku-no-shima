@@ -39,7 +39,35 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"bamboo_a_culm": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/bamboo_a_culm.tres",
+"use_external/path": "uid://o15ljeqgh1iu"
+},
+"bamboo_a_culm_young": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/bamboo_a_culm_young.tres",
+"use_external/path": "uid://d3ivv26esg44"
+},
+"bamboo_a_leaves": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/bamboo_a_leaves.tres",
+"use_external/path": "uid://iv52nmsduw1l"
+},
+"bamboo_a_leaves_top": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/bamboo_a_leaves_top.tres",
+"use_external/path": "uid://q0elc14q7bfv"
+},
+"bamboo_a_node": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/bamboo_a_node.tres",
+"use_external/path": "uid://xvaj8gwtw07b"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

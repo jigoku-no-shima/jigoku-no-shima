@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmow6yi0btqup"]
+
+[ext_resource type="Script" uid="uid://1mxrevcwvh5n" path="res://systems/combat/prop_barrier.gd" id="1_ek5b3"]
+
+[node name="PropBarrier" type="Node3D" unique_id=1850229959]
+script = ExtResource("1_ek5b3")

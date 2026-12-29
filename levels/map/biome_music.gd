@@ -72,6 +72,8 @@ func _update() -> void:
 	_current = music
 	if _tween != null:
 		_tween.kill()
+	if music == null and not _audio.playing:
+		return
 	_tween = create_tween()
 	# Same track still fading out, like a quick step out of a zone and back: just fade it back up
 	if music != null and _audio.playing and _audio.stream == music:

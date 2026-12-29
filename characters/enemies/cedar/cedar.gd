@@ -2,7 +2,8 @@
 ## Unlocks harder attacks as its health drops and cycles through every attack it has unlocked:
 ## scratch always, stomp at stomp_unlock_health or lower, upper punch at upper_unlock_health or lower.
 ## When the player hides behind a shield it switches to the stomp or upper punch, which break guards.
-## Only fights while the player is inside arena (Boss.arena), and slowly heals if the player stops hurting it.
+## Only fights while the player is inside arena (Boss.arena), resets once they stay out of it for leave_grace,
+## and slowly heals if the player stops hurting it.
 class_name CedarBoss
 extends Boss
 
@@ -15,8 +16,6 @@ const STOMP_MARK_LINGER := 0.2
 @onready var hitbox_shape: CollisionShape3D = $HitboxComponent/CollisionShape3D
 
 const BEATEN_BY := &"sticky_situation"
-## Id missions use for this boss. It only fights while a mission says to defeat it
-@export var enemy_id: StringName = &"cedar"
 
 @export_group("Dialogue")
 @export var speaker_name: String = "Cedar"
@@ -24,16 +23,17 @@ const BEATEN_BY := &"sticky_situation"
 ## After the last one he keeps repeating it
 @export var dormant_lines: Array[String] = [
 	"Uhh? I don't know you. My problem is with the villagers. I suggest you leave now.",
+	"Everyone else was sent here for something. Me? I never did anything.",
 	"LEAVE NOW!",
 	"LEAVE ME ALONE, DRIFTWOOD!",
 	"You're really starting to get under my roots.",
 	"Can't you see I'm busy!",
 	"Okay, now you're just starting to get annoying.",
-	"Bro...",
+	"You again...",
 	"Seriously?",
-	"Come on, man, just leave me alone.",
+	"Please. Just leave me alone.",
 	"Look, you don't understand. The villagers are keeping a secret from you. If you knew, you would feel the same way I do. I wasn't always like this. I used to be happy until I discovered the truth behind this island. It just isn't fair...",
-	"Sup",
+	"Go. Leave me with my trees.",
 ]
 ## Said when a mission step is to talk to him, then the player replies and he wakes up angry
 @export_multiline var offering_line: String = "Oooooo, Tree Sap for me!? Thank you!"
@@ -99,8 +99,6 @@ func _physics_process(delta: float) -> void:
 		hurtbox.monitorable = awake
 	if awake:
 		_update_regen(delta)
-	if awake and player_in_arena() and state_machine.current_state.name == &"Return":
-		state_machine.change_state(&"Chase")
 
 ## Fighting only while a mission step says to defeat him
 func is_awake() -> bool:
@@ -170,10 +168,6 @@ func save_state() -> Dictionary:
 func load_state(data: Dictionary) -> void:
 	_dormant_talks = int(data.get("dormant_talks", 0))
 
-func _on_died() -> void:
-	super._on_died()
-	Missions.defeated(enemy_id)
-
 ## Attacks unlocked at the current health, in the order they take turns
 func available_attacks() -> Array[StringName]:
 	var health := stats.current_health
@@ -235,22 +229,24 @@ func burst_roots() -> void:
 ## Danger marker for the attack just chosen: the stomp's ring, or the hitbox box
 func show_attack_marker() -> void:
 	if is_stomping():
-		marker.show_circle(0.0, stomp_radius, stomp_time(), stomp_time() + STOMP_MARK_LINGER)
+		marker.show_circle(0.0, stomp_radius, stomp_time(), stomp_time() + STOMP_MARK_LINGER, true, true)
 	else:
-		marker.show_box_shape(hitbox_shape, attack_hit_start, attack_hit_end)
+		marker.show_box_shape(hitbox_shape, attack_hit_start, attack_hit_end, false, hitbox.unblockable)
 
 func can_notice_target() -> bool:
 	return is_awake() and player_in_arena() and super.can_notice_target()
-
-func can_leash() -> bool:
-	return true
 
 func can_target_escorts() -> bool:
 	return false
 
 ## Keeps attacking through hits, like the world boss. Only a parry staggers it
-func _on_hit_received(damage: float) -> void:
-	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
+func _on_hit_received(_damage: float) -> void:
+	_since_damaged = 0.0
+	_regen_wait = 0.0
+
+func reset_fight() -> void:
+	super.reset_fight()
+	_attack_index = 0
 	_since_damaged = 0.0
 	_regen_wait = 0.0
 

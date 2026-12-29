@@ -1,4 +1,5 @@
-## Chases the player around the arena, and walks home once they leave it
+## Chases the player around the arena, and resets to its spawn once they have been out of it
+## for the boss's leave_grace
 extends State
 
 func enter(_previous_state: State) -> void:
@@ -7,7 +8,7 @@ func enter(_previous_state: State) -> void:
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	var player: Node3D = actor.get_player()
-	if player == null or not actor.player_in_arena():
+	if player == null or actor.player_gone():
 		actor.give_up_chase()
 		return
 	actor.move_toward_point(player.global_position, actor.stats.get_stat(StatNames.MOVE_SPEED))

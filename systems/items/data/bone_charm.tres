@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://krxghqdrw4qs"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_78usq"]
+[ext_resource type="Texture2D" uid="uid://b2d3rrwdpbug" path="res://assets/icons/bone_charm.png" id="2_25mxf"]
+
+[resource]
+script = ExtResource("1_78usq")
+id = &"bone_charm"
+display_name = "Bone Charm"
+description = "Tetsu's charm of Samishi bone. Mezu won't ignore whoever carries it."
+category = 3
+buyable = false
+sellable = false
+max_stack = 1
+unique = true
+icon = ExtResource("2_25mxf")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

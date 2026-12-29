@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://fq7igw5bxs27"]
 
 [ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" uid="uid://sy2vnwrio4b1" path="res://assets/icons/tree_sap.png" id="2_nje6s"]
 
 [resource]
 script = ExtResource("1_item")
@@ -11,4 +12,5 @@ category = 3
 buyable = false
 sellable = false
 max_stack = 1
+icon = ExtResource("2_nje6s")
 metadata/_custom_type_script = "uid://bdbsu88owstdd"

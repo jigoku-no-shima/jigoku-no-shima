@@ -3,12 +3,28 @@
 [ext_resource type="PackedScene" uid="uid://dpyant5lwbd8r" path="res://assets/village/farm_gate.glb" id="1_3imke"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7ukpa"]
-size = Vector3(1.34, 0.8, 0.14)
+size = Vector3(0.14, 0.8, 0.14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d4kwn"]
+size = Vector3(1.02, 0.7, 0.06)
 
 [node name="FarmGate" type="StaticBody3D" unique_id=1994674652]
 
 [node name="Model" parent="." unique_id=344436078 instance=ExtResource("1_3imke")]
 
-[node name="Box" type="CollisionShape3D" parent="." unique_id=1091086236]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+[node name="farm_gate_door" parent="Model" index="1" unique_id=1144044057]
+transform = Transform3D(-0.17364818, 0, -0.98480775, 0, 1, 0, 0.98480775, 0, -0.17364818, -0.51, 0, 0.045)
+
+[node name="Post1" type="CollisionShape3D" parent="." unique_id=1805102294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.4, 0)
 shape = SubResource("BoxShape3D_7ukpa")
+
+[node name="Post2" type="CollisionShape3D" parent="." unique_id=575986756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.4, 0)
+shape = SubResource("BoxShape3D_7ukpa")
+
+[node name="Door" type="CollisionShape3D" parent="." unique_id=608714774]
+transform = Transform3D(-0.17364818, 0, -0.98480775, 0, 1, 0, 0.98480775, 0, -0.17364818, -0.564092, 0.41, 0.55333)
+shape = SubResource("BoxShape3D_d4kwn")
+
+[editable path="Model"]

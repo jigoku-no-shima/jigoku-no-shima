@@ -1,49 +1,11 @@
 [gd_scene format=3 uid="uid://cigpmpokdmp1"]
 
 [ext_resource type="PackedScene" uid="uid://djpmthh6pyx0h" path="res://assets/pass/cliff_rock_wide.glb" id="1_cry4x"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_cry4x"]
-size = Vector3(7.2, 2.94, 2.59)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lr7ou"]
-size = Vector3(6, 2.94, 2.72)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_l13v5"]
-size = Vector3(5.81, 2.94, 1.83)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3dd26"]
-size = Vector3(4.12, 2.94, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hfikg"]
-size = Vector3(9.81, 2.04, 3.22)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_j76qd"]
-size = Vector3(8.53, 2.33, 2.49)
+[ext_resource type="ConcavePolygonShape3D" path="res://assets/pass/cliff_rock_wide_shape.tres" id="2_hi305"]
 
 [node name="CliffRockWide" type="StaticBody3D" unique_id=1283077748]
 
 [node name="Model" parent="." unique_id=1839697168 instance=ExtResource("1_cry4x")]
 
-[node name="Base1" type="CollisionShape3D" parent="." unique_id=751442812]
-transform = Transform3D(0.9781475, 0.010881308, 0.20762722, 0, 0.9986295, -0.052336078, -0.20791216, 0.051192403, 0.97680694, -1.97, 0.9, -0.34)
-shape = SubResource("BoxShape3D_cry4x")
-
-[node name="Base2" type="CollisionShape3D" parent="." unique_id=1865654095]
-transform = Transform3D(0.9781475, 0.010881308, 0.20762722, 0, 0.9986295, -0.052336078, -0.20791216, 0.051192403, 0.97680694, 2.71, 0.82, 0.27)
-shape = SubResource("BoxShape3D_lr7ou")
-
-[node name="Base3" type="CollisionShape3D" parent="." unique_id=2004194434]
-transform = Transform3D(0.98118085, 0.010881682, -0.19278435, -0.020533716, 0.9986295, -0.04813939, 0.1919963, 0.051192023, 0.9800596, -2.54, 0.83, 1.11)
-shape = SubResource("BoxShape3D_l13v5")
-
-[node name="Base4" type="CollisionShape3D" parent="." unique_id=805532353]
-transform = Transform3D(0.98661053, 0.010880707, -0.1627308, -0.019053167, 0.9986295, -0.04874468, 0.1619774, 0.051192548, 0.98546565, 3.22, 0.9, -1.51)
-shape = SubResource("BoxShape3D_3dd26")
-
-[node name="Middle" type="CollisionShape3D" parent="." unique_id=1448009823]
-transform = Transform3D(0.9848077, 0, 0.17364825, 0, 1, 0, -0.17364825, 0, 0.9848077, -0.1, 3.34, -0.52)
-shape = SubResource("BoxShape3D_hfikg")
-
-[node name="Top" type="CollisionShape3D" parent="." unique_id=1276544764]
-transform = Transform3D(0.9697047, 0.03386323, 0.2419218, -0.03489991, 0.99939084, 0, -0.24177442, -0.008443049, 0.9702957, 0.05, 5.29, 0.09)
-shape = SubResource("BoxShape3D_j76qd")
+[node name="Body" type="CollisionShape3D" parent="." unique_id=751442812]
+shape = ExtResource("2_hi305")

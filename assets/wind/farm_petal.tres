@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://jb4b8numk2gj"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant_two_sided.gdshader" id="1_m7tuv"]
+
+[resource]
+resource_name = "farm_petal"
+render_priority = 0
+shader = ExtResource("1_m7tuv")
+shader_parameter/albedo = Color(0.9647059, 0.7843137, 0.1019608, 1)
+shader_parameter/bend = 0.22
+shader_parameter/flutter = 0.012
+shader_parameter/full_height = 1.6
+shader_parameter/pace = 1.9
+shader_parameter/roughness = 0.8
+shader_parameter/still_height = 0.15

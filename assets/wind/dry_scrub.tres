@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://mg84gxl06ymg"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "dry_scrub"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.4196079, 0.2901961, 0.1686275, 1)
+shader_parameter/bend = 0.05
+shader_parameter/flutter = 0.012
+shader_parameter/full_height = 0.8
+shader_parameter/pace = 2.0
+shader_parameter/roughness = 1.0
+shader_parameter/still_height = 0.1

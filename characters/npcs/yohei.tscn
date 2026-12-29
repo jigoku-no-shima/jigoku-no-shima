@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cckv8wv4bioqh" path="res://assets/npcs/yohei.glb" id="2_model"]
 [ext_resource type="Resource" path="res://shop/stocks/island_merchants.tres" id="3_stock"]
 [ext_resource type="AudioStream" uid="uid://bus2m8rh7uwoh" path="res://assets/music/lightIntheRoom.mp3" id="4_music"]
+[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="5_r6tje"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
@@ -14,6 +15,9 @@ display_name = "Yohei"
 prompt = "Welcome, traveler. Have a look at my wares."
 options = Array[String](["Shop", "Goodbye"])
 npc_id = &"yohei"
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "I sold medicine to the sick. It was only colored water."
+})
 shop_stock = ExtResource("3_stock")
 shop_music = ExtResource("4_music")
 shop_requires_mission = &"lost_kairi"
@@ -33,5 +37,9 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=1294090012]
 autoplay = &"idle"
+
+[node name="Work" type="Node" parent="." unique_id=1274093865 node_paths=PackedStringArray("animations")]
+script = ExtResource("5_r6tje")
+animations = NodePath("../Model/AnimationPlayer")
 
 [editable path="Model"]

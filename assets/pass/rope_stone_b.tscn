@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://cpj8ffuhcuhh6"]
 
 [ext_resource type="PackedScene" uid="uid://ch63b5cxojc3b" path="res://assets/pass/rope_stone_b.glb" id="1_ptr83"]
+[ext_resource type="Material" path="res://assets/wind/rope_stone_rope.tres" id="2_w7rpe"]
+[ext_resource type="Material" path="res://assets/wind/rope_stone_rope_dark.tres" id="3_d5rkq"]
+[ext_resource type="Material" path="res://assets/wind/rope_stone_paper.tres" id="4_p2wfu"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ptr83"]
 height = 0.75
@@ -23,6 +26,11 @@ radius = 0.5
 
 [node name="Model" parent="." unique_id=671464511 instance=ExtResource("1_ptr83")]
 
+[node name="rope_stone_b" parent="Model" index="0"]
+surface_material_override/3 = ExtResource("2_w7rpe")
+surface_material_override/4 = ExtResource("3_d5rkq")
+surface_material_override/5 = ExtResource("4_p2wfu")
+
 [node name="StoneLow" type="CollisionShape3D" parent="." unique_id=887752450]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 0.275, -0.02)
 shape = SubResource("CylinderShape3D_ptr83")
@@ -42,3 +50,5 @@ shape = SubResource("SphereShape3D_nwfno")
 [node name="DomeTall" type="CollisionShape3D" parent="." unique_id=977520187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.18, 0.75, 0.04)
 shape = SubResource("SphereShape3D_dwtfy")
+
+[editable path="Model"]

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://i0uj3oofbaol"]
+
+[ext_resource type="Shader" path="res://assets/wind/pass_dust.gdshader" id="1_q8dst"]
+
+[resource]
+resource_name = "pass_grit"
+shader = ExtResource("1_q8dst")
+shader_parameter/calm_alpha = 0.4
+shader_parameter/calm_speed = 0.5
+shader_parameter/gust_alpha = 1.7
+shader_parameter/gust_speed = 10.0
+shader_parameter/room = Vector3(12, 2, 12)
+shader_parameter/size = Vector2(0.6, 2.0)

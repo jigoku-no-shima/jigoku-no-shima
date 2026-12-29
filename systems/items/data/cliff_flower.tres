@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://kjboftb6ub2y"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_ges3n"]
+[ext_resource type="Texture2D" uid="uid://df6ayppjvxvu" path="res://assets/icons/cliff_flower.png" id="2_3s41y"]
+
+[resource]
+script = ExtResource("1_ges3n")
+id = &"cliff_flower"
+display_name = "White Flower"
+description = "A white flower from Kairi's cliff. It smells like the ocean."
+category = 3
+buyable = false
+sellable = false
+max_stack = 1
+icon = ExtResource("2_3s41y")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

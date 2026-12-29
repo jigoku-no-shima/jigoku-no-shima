@@ -3,11 +3,13 @@ extends Area3D
 
 signal hit_received(damage: float)
 signal parried(source_position: Vector3)
+signal hit_ignored
 
 @export var stats: StatsComponent
 @export var damage_multiplier: float = 1.0
 
 var parry_active: bool = false
+var ignores_hits: bool = false
 var last_hit_from: Vector3
 ## True when the last hit taken ignored blocking, so a guard can't hold it
 var last_hit_unblockable: bool = false

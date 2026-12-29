@@ -2,6 +2,7 @@ class_name NPC
 extends CharacterBody3D
 
 signal item_received(item_id: StringName, choice_index: int)
+signal shop_opened
 
 enum TalkMode { NORMAL, ITEM, CONVERSATION }
 
@@ -58,9 +59,9 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var mission_offer_reply: String = ""
 ## What the NPC says after the player accepts. Empty ends the talk right away
 @export_multiline var mission_offer_thanks: String = ""
-## Mission the player must finish before this NPC offers theirs
+## Mission the player must finish before this NPC offers theirs. Finishing it in this same talk counts
 @export var offer_requires_mission: StringName = &""
-## What the NPC says instead of offering, until offer_requires_mission is done
+## What the NPC says instead of offering, until offer_requires_mission is done. A mission step's own line comes first
 @export_multiline var offer_locked_line: String = ""
 ## What the NPC says while hint_mission (or their own mission) is still going
 @export_multiline var mission_hint: String = ""
@@ -68,12 +69,12 @@ enum TalkMode { NORMAL, ITEM, CONVERSATION }
 @export var hint_mission: StringName = &""
 ## What the NPC says before that mission has started
 @export_multiline var mission_waiting_line: String = ""
-## Lines said while a mission is active, by mission id. A mission step's own line or this NPC's offer comes first
+## Lines said while a mission is active, by mission id. A mission step's own line or this NPC's offer comes first.
+## Not said once this NPC's last step in it is done
 @export var active_mission_lines: Dictionary[StringName, String] = {}
-## Line said once a mission (the key) is done, instead of the usual talk. The latest finished wins
+## Line said once a mission (the key) is done, instead of the usual talk. The latest finished wins.
+## A merchant says it above their options
 @export var done_mission_lines: Dictionary[StringName, String] = {}
-## Shows a soft white outline while a mission step is to talk to this NPC. Off for NPCs the player must search for
-@export var mission_glow: bool = true
 
 @export_group("Shop")
 ## Sold and bought when the player picks the Shop option
@@ -96,6 +97,7 @@ const lerp_value := 0.15
 const SHOP_OPTION := "Shop"
 ## Said when handed an item and neither the mission step nor item_prompt has a line
 const ITEM_THANKS := "Oh! You brought this for me? Thank you!"
+const GROUP := &"npc"
 
 var _player: Player
 var _talking: bool = false
@@ -118,11 +120,11 @@ var _mission_talk: bool = false
 var _offering: bool = false
 # Button text for each page, matching _pages. Empty uses "..." or "Goodbye"
 var _buttons: Array[String] = []
-var _glow: TalkGlow
 
 func _ready() -> void:
 	home_position = global_position
 	home_yaw = rotation.y
+	add_to_group(GROUP)
 	if accepted_item_id != &"" and not Items.exists(accepted_item_id):
 		push_error("NPC: unknown accepted_item_id %s on %s" % [accepted_item_id, name])
 	if shop_stock != null and not options.has(SHOP_OPTION):
@@ -131,11 +133,6 @@ func _ready() -> void:
 		push_error("NPC: %s has a Shop option but no shop stock" % name)
 	if shop_stock != null and not conversation.is_empty():
 		push_error("NPC: %s has conversation lines, so its Shop option never shows" % name)
-	if mission_glow and npc_id != &"":
-		_glow = TalkGlow.new()
-		_glow.name = &"TalkGlow"
-		_glow.npc_id = npc_id
-		add_child(_glow)
 
 func get_player() -> Node3D:
 	if _player == null or not is_instance_valid(_player):
@@ -236,6 +233,9 @@ func look_at_player() -> void:
 func face_home_direction() -> void:
 	rotation.y = lerp_angle(rotation.y, home_yaw, lerp_value * 0.5)
 
+func is_talking() -> bool:
+	return _talking
+
 func is_interactable() -> bool:
 	return interactable and not _talking
 
@@ -246,7 +246,12 @@ func can_offer_mission() -> bool:
 	return not Missions.is_done(gives_mission) and not gives_mission in Missions.active()
 
 func _offer_locked() -> bool:
-	return offer_requires_mission != &"" and not Missions.is_done(offer_requires_mission)
+	return offer_requires_mission != &"" and not Missions.is_done(offer_requires_mission) and not _ends_here(offer_requires_mission)
+
+func _ends_here(mission: StringName) -> bool:
+	var step := Missions.current_step(mission)
+	return npc_id != &"" and step != null and step == Missions.get_mission(mission).steps[-1] \
+		and step.kind == MissionStep.Kind.TALK and step.target == npc_id
 
 func start_dialogue(player: Player) -> void:
 	if _talking or Dialogue.active or not interactable:
@@ -258,17 +263,17 @@ func start_dialogue(player: Player) -> void:
 	var last_reply := ""
 	if _offering:
 		mission_line = mission_offer
-	elif can_offer_mission() and offer_locked_line != "":
-		mission_line = offer_locked_line
 	elif npc_id != &"":
 		var lines := Missions.talk_lines(npc_id)
 		if not lines.is_empty():
 			mission_line = lines[0]
 			more_lines.assign(lines.slice(1))
 			last_reply = Missions.talk_reply(npc_id)
+	if mission_line == "" and _offer_locked() and can_offer_mission():
+		mission_line = offer_locked_line
 	# Merchants keep their shop whatever the story says
 	if mission_line == "" and shop_stock == null:
-		mission_line = Missions.everyone_line()
+		mission_line = Missions.everyone_line(active_mission_lines)
 	if mission_line == "":
 		mission_line = _active_mission_line()
 	if mission_line == "" and shop_stock == null:
@@ -314,8 +319,6 @@ func start_dialogue(player: Player) -> void:
 
 	_talking = true
 	_player = player
-	if _glow != null:
-		_glow.talk_started()
 	state_machine.change_state(&"Interact")
 
 ## Has a shop that hasn't opened yet
@@ -330,15 +333,22 @@ func is_shop_closed() -> bool:
 func _boss_standing(enemy_id: StringName) -> bool:
 	for node in get_tree().get_nodes_in_group(LockOnComponent.GROUP):
 		var boss := node as ArenaBoss
-		if boss != null and boss.enemy_id == enemy_id and boss.is_alive():
+		if boss != null and boss.enemy_id == enemy_id and boss.is_alive() and not boss.is_queued_for_deletion():
 			return true
 	return false
 
 func _active_mission_line() -> String:
 	for id in Missions.active():
-		if active_mission_lines.has(id):
+		if active_mission_lines.has(id) and not _is_past_last_step(id):
 			return active_mission_lines[id]
 	return ""
+
+func _is_past_last_step(mission: StringName) -> bool:
+	var steps := Missions.get_mission(mission).steps
+	for i in range(steps.size() - 1, -1, -1):
+		if steps[i].target == npc_id:
+			return i < Missions.step_number(mission)
+	return false
 
 func _done_mission_line() -> String:
 	var done := Missions.done()
@@ -378,7 +388,8 @@ func _show_current() -> void:
 			var page_options: Array[String] = [option]
 			Dialogue.show_dialogue(_pages[_page], page_options, display_name)
 		_:
-			Dialogue.show_dialogue(prompt, options, display_name)
+			var confession := _done_mission_line()
+			Dialogue.show_dialogue(confession if confession != "" else prompt, options, display_name)
 
 func _on_choice_made(index: int) -> void:
 	if _mode == TalkMode.CONVERSATION and _page < _pages.size() - 1:
@@ -462,9 +473,6 @@ func _choose_item_talk(item_id: StringName) -> void:
 
 func _end_dialogue() -> void:
 	_talking = false
-	if _glow != null:
-		# After the mission hears about the talk, so a finished step doesn't flash the glow back on
-		_glow.talk_ended.call_deferred()
 	if is_instance_valid(_player):
 		_player.exit_dialogue()
 	_player = null
@@ -487,6 +495,8 @@ func _open_shop() -> void:
 		push_error("NPC: no shop in the scene for %s" % name)
 		return
 	shop.open(shop_stock, display_name, dialogue_camera)
+	if shop.visible:
+		shop_opened.emit()
 
 func _handle_item_choice(index: int) -> void:
 	item_received.emit(_received_item_id, index)

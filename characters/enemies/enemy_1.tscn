@@ -68,7 +68,6 @@ shape = SubResource("BoxShape3D_3t8gh")
 [node name="StateMachine" type="Node" parent="." unique_id=152406274 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("6_jqeeg")
 initial_state = NodePath("Idle")
-print_state_changes = true
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1497806516]
 script = ExtResource("7_71ayj")

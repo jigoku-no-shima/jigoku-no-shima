@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://e51srs4mb6ed"]
+
+[ext_resource type="Script" path="res://characters/animals/animal_spot.gd" id="1_bjafg"]
+[ext_resource type="PackedScene" uid="uid://jumpmhs5pj7b" path="res://characters/animals/crow.tscn" id="2_7nf2k"]
+
+[node name="CrowSpot" type="Marker3D" unique_id=332973656]
+gizmo_extents = 1.0
+script = ExtResource("1_bjafg")
+animal = ExtResource("2_7nf2k")
+count = 5
+flock = true
+run_fright = 7.0
+
+[node name="Check" type="Timer" parent="." unique_id=2142999866]
+wait_time = 0.15
+autostart = true

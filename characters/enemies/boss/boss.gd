@@ -2,23 +2,20 @@ class_name Boss
 
 extends Enemy
 
+const EDGE_SLACK := 0.5
+
 ## Name shown above the boss health bar
 @export var boss_title: String = "Enma, King of Jigoku"
 ## Area the boss guards. The boss bar shows while the player is inside it and the boss is fighting
 @export var arena: Area3D
+## Seconds the player can stay outside the area before the boss gives up the fight and resets,
+## so stepping over the edge (dodging, being chased) doesn't reset it
+@export var leave_grace: float = 3.0
 ## Flat damage taken off every hit, so stronger weapons matter (at least 15% always gets through)
 @export var armor: float = 0.0
 ## Plays over the area's music while the boss fights and the player is in its arena
 @export var fight_music: AudioStream
 @export var fight_music_volume_db: float = 0.0
-
-@export_group("Victory Heal")
-## Health the boss gets back when it kills the player
-@export var victory_heal: float = 40.0
-## After killing the player it keeps healing this much every victory_regen_interval seconds,
-## until the player hits it again. 0 turns this off
-@export var victory_regen_amount: float = 2.0
-@export var victory_regen_interval: float = 5.0
 
 @export_group("Rest Heal")
 ## Seconds without being hurt before it starts healing on its own. 0 turns this off
@@ -52,43 +49,57 @@ var _use_upper_next: bool = false
 var _charge_wait: float = 0.0
 ## Shows the player where each attack will land
 var marker: DangerMarker
-var _victory_regen: bool = false
-var _victory_regen_wait: float = 0.0
+var _spawn: Transform3D
 var _since_hurt: float = 0.0
 var _rest_heal_wait: float = 0.0
 var _music_playing: bool = false
-
-## The killing blow counts as this boss's when it came from within this many metres of it
-const KILL_CREDIT_RANGE := 5.0
+## Seconds the player has been outside the area without a break
+var _outside_time: float = INF
 
 func _ready() -> void:
 	super._ready()
 	hurtbox.armor = armor
+	_spawn = global_transform
 	marker = DangerMarker.new()
 	marker.name = &"DangerMarker"
 	add_child(marker)
 	hurtbox.hit_received.connect(_on_struck)
-	_watch_player_death.call_deferred()
+	_watch_player_respawn.call_deferred()
 
-func _watch_player_death() -> void:
+func _watch_player_respawn() -> void:
 	var player := get_player() as Player
-	if player != null and not player.stats.died.is_connected(_on_player_died):
+	if player != null and not player.respawned.is_connected(reset_fight):
+		player.respawned.connect(reset_fight)
 		player.stats.died.connect(_on_player_died)
 
-## Killing the player heals the boss, and it keeps healing until the player hits it again
 func _on_player_died() -> void:
-	var player := get_player() as Player
-	if player == null or not is_alive():
+	if not is_alive():
 		return
-	if horizontal_distance_to(player.hurtbox.last_hit_from) > KILL_CREDIT_RANGE:
+	_target = null
+	hitbox.deactivate()
+	marker.hide_marker()
+	state_machine.change_state(&"Idle")
+
+func reset_fight() -> void:
+	if not is_alive():
 		return
-	stats.heal(victory_heal)
-	_victory_regen = true
-	_victory_regen_wait = 0.0
-	print("%s won and healed to %s HP" % [name, stats.current_health])
+	global_transform = _spawn
+	velocity = Vector3.ZERO
+	stats.heal(stats.get_stat(StatNames.MAX_HEALTH))
+	_target = null
+	_hits_since_retreat = 0
+	_use_upper_next = false
+	_charge_wait = 0.0
+	_since_hurt = 0.0
+	_rest_heal_wait = 0.0
+	hitbox.deactivate()
+	marker.hide_marker()
+	state_machine.change_state(&"Idle")
+
+func give_up_chase() -> void:
+	reset_fight()
 
 func _on_struck(_damage: float) -> void:
-	_victory_regen = false
 	_since_hurt = 0.0
 	_rest_heal_wait = 0.0
 
@@ -106,14 +117,6 @@ func _update_rest_heal(delta: float) -> void:
 		_rest_heal_wait -= rest_heal_interval
 		stats.heal(rest_heal_amount)
 
-func _update_victory_regen(delta: float) -> void:
-	if not _victory_regen or victory_regen_amount <= 0.0 or not is_alive():
-		return
-	_victory_regen_wait += delta
-	if _victory_regen_wait >= victory_regen_interval:
-		_victory_regen_wait -= victory_regen_interval
-		stats.heal(victory_regen_amount)
-
 func choose_melee_attack() -> void:
 	if _use_upper_next:
 		attack_anim = &"attackUpperpunch"
@@ -130,16 +133,51 @@ func choose_melee_attack() -> void:
 func can_leash() -> bool:
 	return false
 
-## False while the player wears the Halo, so the boss leaves them alone and walks home
+## False while the player wears the Halo, so the boss leaves them alone and resets
 func player_in_arena() -> bool:
 	var player := get_player()
 	if player == null or player_calms_enemies():
 		return false
-	return arena == null or arena.overlaps_body(player)
+	if arena == null:
+		return true
+	var center := player.global_position + Vector3.UP
+	var slack := 0.0 if state_machine.current_state.name == &"Idle" else EDGE_SLACK
+	for child in arena.get_children():
+		var shape := child as CollisionShape3D
+		if shape != null and _shape_holds(shape, center, slack):
+			return true
+	return false
 
-## True while the player is in this boss's fight, so its bar and fight music show
+func _shape_holds(shape: CollisionShape3D, point: Vector3, slack: float) -> bool:
+	var local := shape.global_transform.affine_inverse() * point
+	if shape.shape is CylinderShape3D:
+		var cylinder := shape.shape as CylinderShape3D
+		return Vector2(local.x, local.z).length() <= cylinder.radius + slack and absf(local.y) <= cylinder.height / 2.0
+	if shape.shape is BoxShape3D:
+		var half := (shape.shape as BoxShape3D).size / 2.0
+		return absf(local.x) <= half.x + slack and absf(local.y) <= half.y and absf(local.z) <= half.z + slack
+	return false
+
+func can_notice_target() -> bool:
+	if arena == null:
+		return super.can_notice_target()
+	if not player_in_arena() or player_is_down():
+		return false
+	_target = get_player()
+	return true
+
+## True once the player has been out of the area for leave_grace seconds,
+## or at once when they put on gear that calms enemies (the Halo)
+func player_gone() -> bool:
+	return get_player() == null or player_calms_enemies() or _outside_time >= leave_grace
+
+## True while the player is in this boss's fight, so its bar and fight music show.
+## The fight lasts through the grace time outside the area, but an idle boss holds the
+## player only while they are inside it
 func holds_player() -> bool:
-	return player_in_arena()
+	if state_machine.current_state.name == &"Idle":
+		return player_in_arena()
+	return not player_gone()
 
 ## True while the boss is in a fight, so the boss bar shows. Bosses that sleep override this
 func is_fighting() -> bool:
@@ -155,7 +193,7 @@ func can_target_escorts() -> bool:
 	
 func _physics_process(delta: float) -> void:
 	_charge_wait = maxf(_charge_wait - delta, 0.0)
-	_update_victory_regen(delta)
+	_outside_time = 0.0 if player_in_arena() else _outside_time + delta
 	_update_rest_heal(delta)
 	_update_fight_music()
 
@@ -189,8 +227,7 @@ func can_charge() -> bool:
 func start_charge_cooldown() -> void:
 	_charge_wait = charge_cooldown
 	
-func _on_hit_received(damage: float) -> void:
-	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
+func _on_hit_received(_damage: float) -> void:
 	if not is_alive() or state_machine.current_state.name == &"Stunned":
 		return
 	_hits_since_retreat += 1

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://0nye2vl46r48"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_85yl8"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_6a3hk"]
+
+[sub_resource type="Resource" id="Resource_7hifv"]
+script = ExtResource("2_6a3hk")
+kind = 2
+target = &"samishi_bone"
+amount = 3
+text = "Defeat the Samishi monsters in the pass for their bones"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_pv0ue"]
+script = ExtResource("2_6a3hk")
+target = &"tetsu"
+amount = 3
+item = &"samishi_bone"
+line = "Good, strong bones. Here, keep this charm close. Now go show Mezu you aren't afraid."
+text = "Bring the bones to Tetsu"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_85yl8")
+id = &"tetsus_charm"
+title = "Tetsu's Charm"
+description = "Mezu guards the pass, and plain steel won't scare him. Tetsu can forge a charm from three Samishi bones."
+start_text = "Bring Tetsu three Samishi bones from the pass."
+steps = Array[ExtResource("2_6a3hk")]([SubResource("Resource_7hifv"), SubResource("Resource_pv0ue")])
+complete_text = "Tetsu forged a charm from the bones. Mezu will not ignore you now."
+reward_item = &"bone_charm"
+next_mission = &"the_seal"
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

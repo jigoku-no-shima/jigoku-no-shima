@@ -15,6 +15,7 @@ const LINE_DIM := Color(1, 1, 1, 0.1)
 ## Seconds for one ring to spread from the current step and fade
 const PULSE_TIME := 1.8
 const PULSE_SPREAD := 2.6
+const PULSE_COLOR := Color(0.41, 0.82, 0.92)
 
 var state := State.AHEAD
 ## Line up to the step above. False on the first step
@@ -52,7 +53,7 @@ func _draw() -> void:
 			draw_colored_polygon(points, DONE_COLOR)
 		State.CURRENT:
 			var ring := radius * lerpf(1.0, PULSE_SPREAD, ease(_pulse, 0.4))
-			draw_polyline(diamond(center, ring), Color(1, 1, 1, 0.55 * (1.0 - _pulse)), 1.0, true)
+			draw_polyline(diamond(center, ring), Color(PULSE_COLOR, 0.8 * (1.0 - _pulse)), 1.0, true)
 			draw_colored_polygon(points, Color.WHITE)
 		State.AHEAD:
 			draw_polyline(points, AHEAD_COLOR, 1.0, true)

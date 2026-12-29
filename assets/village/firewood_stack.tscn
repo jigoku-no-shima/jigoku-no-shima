@@ -2,20 +2,35 @@
 
 [ext_resource type="PackedScene" uid="uid://d0h510lbo3k53" path="res://assets/village/firewood_stack.glb" id="1_xjiru"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_83yrl"]
-size = Vector3(0.94, 0.82, 0.66)
+[sub_resource type="BoxShape3D" id="BoxShape3D_4fgr3"]
+size = Vector3(0.94, 0.3, 0.62)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4kq1n"]
-size = Vector3(0.47, 0.4, 0.47)
+[sub_resource type="BoxShape3D" id="BoxShape3D_hw8d0"]
+size = Vector3(0.62, 0.27, 0.58)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8po50"]
+size = Vector3(0.31, 0.28, 0.62)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_iyacd"]
+height = 0.4
+radius = 0.23
 
 [node name="FirewoodStack" type="StaticBody3D" unique_id=1276532251]
 
 [node name="Model" parent="." unique_id=1630511307 instance=ExtResource("1_xjiru")]
 
-[node name="Stack" type="CollisionShape3D" parent="." unique_id=1489347853]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.41, 0)
-shape = SubResource("BoxShape3D_83yrl")
+[node name="Row1" type="CollisionShape3D" parent="." unique_id=1346620683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.15, 0)
+shape = SubResource("BoxShape3D_4fgr3")
 
-[node name="Stump" type="CollisionShape3D" parent="." unique_id=1598308978]
+[node name="Row2" type="CollisionShape3D" parent="." unique_id=1612885176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.42, 0)
+shape = SubResource("BoxShape3D_hw8d0")
+
+[node name="Row3" type="CollisionShape3D" parent="." unique_id=1585163945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.68, 0)
+shape = SubResource("BoxShape3D_8po50")
+
+[node name="Stump" type="CollisionShape3D" parent="." unique_id=1064748860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.2, -0.05)
-shape = SubResource("BoxShape3D_4kq1n")
+shape = SubResource("CylinderShape3D_iyacd")

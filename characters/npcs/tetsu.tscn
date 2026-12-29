@@ -2,12 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://cgq7e6t0r6sqp" path="res://assets/npcs/tetsu.glb" id="2_model"]
+[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="3_b7sfm"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
 height = 0.97
 
 [node name="Tetsu" unique_id=1759323928 instance=ExtResource("1_villager")]
+notice_player_range = 0.0
 display_name = "Tetsu"
 prompt = "Be careful out there. The island only gets stranger the further you go."
 npc_id = &"tetsu"
@@ -29,5 +31,10 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=1363178985]
 autoplay = &"idle"
+
+[node name="Work" type="Node" parent="." unique_id=1187350926 node_paths=PackedStringArray("animations")]
+script = ExtResource("3_b7sfm")
+animations = NodePath("../Model/AnimationPlayer")
+rest = &"rest"
 
 [editable path="Model"]

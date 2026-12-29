@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://5pln4bn10nsn"]
+
+[ext_resource type="PackedScene" uid="uid://bimi32d77yxp8" path="res://assets/cave/prison_cage_top.glb" id="1_jhmh5"]
+[ext_resource type="Script" uid="uid://cjwj0uom1i3og" path="res://levels/map/spirit_cage.gd" id="2_go3ci"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rkcc6"]
+size = Vector3(3.04, 2.25, 2.05)
+
+[node name="PrisonCageTop" type="StaticBody3D" unique_id=739034851 node_paths=PackedStringArray("lock")]
+collision_layer = 9
+script = ExtResource("2_go3ci")
+doors = Dictionary[NodePath, Vector3]({
+NodePath("Model/prison_cage_top_lid_l"): Vector3(0, 0, 112),
+NodePath("Model/prison_cage_top_lid_r"): Vector3(0, 0, -112)
+})
+lock = NodePath("Model/prison_cage_top_lock")
+lock_spot = Vector3(0, 1.5, 1.14)
+exit_spot = Vector3(0, 3.3, 0)
+
+[node name="Model" parent="." unique_id=313038391 instance=ExtResource("1_jhmh5")]
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=1153556709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, 0)
+shape = SubResource("BoxShape3D_rkcc6")
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=770328197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+bus = &"SFX"

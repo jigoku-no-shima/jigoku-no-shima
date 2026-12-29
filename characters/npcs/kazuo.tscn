@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://bopfwsr77jc8w" path="res://assets/npcs/kazuo.glb" id="2_model"]
+[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="3_h1ycp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
@@ -19,7 +20,7 @@ mission_offer_lead_in = "Our Fisherman told us everything. I know you're lost, b
 mission_offer_lead_in_reply = "What do you need?"
 mission_offer = "Please, we can't find our daughter. If you see her, please give her this so she knows she can trust you. It's her favorite doll, and she only gives it to us to take care of."
 mission_offer_reply = "I'll help you find her"
-mission_offer_thanks = "Thank you! Take this torch. It can get dark out there."
+mission_offer_thanks = "Thank you! Take this torch and this sword. It can get dark out there, and it isn't safe."
 offer_requires_mission = &"where_am_i"
 offer_locked_line = "None of my villagers say they know you. Please check in with my trusted Fisherman. I'm sorry, but I have a lot on my mind."
 mission_hint = "I'm a horrible father. How could I let this happen? My heart is breaking..."
@@ -42,5 +43,9 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=1368731208]
 autoplay = &"idle"
+
+[node name="Work" type="Node" parent="." unique_id=1528360947 node_paths=PackedStringArray("animations")]
+script = ExtResource("3_h1ycp")
+animations = NodePath("../Model/AnimationPlayer")
 
 [editable path="Model"]

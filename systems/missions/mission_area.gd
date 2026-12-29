@@ -1,9 +1,12 @@
 class_name MissionArea
 extends Area3D
 
+const GROUP := &"mission_area"
+
 @export var area_id: StringName = &""
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	body_entered.connect(_on_body_entered)
 	Missions.changed.connect(_check_player_inside, CONNECT_DEFERRED)
 

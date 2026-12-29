@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://omekjhsjrosi"]
+
+[ext_resource type="PackedScene" path="res://cine/boat/crash_rock.glb" id="1_r0ck5"]
+
+[node name="CrashRock" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_r0ck5")]
+
+[node name="BoatSpot" type="Marker3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.6, 0, 3.1)
+gizmo_extents = 0.5
+
+[node name="Spray" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.4, 2)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://wys460m2qsfv"]
+
+[ext_resource type="Script" path="res://characters/animals/animal_spot.gd" id="1_umrx5"]
+[ext_resource type="PackedScene" uid="uid://sq5nomefm3eh" path="res://characters/animals/shore_bird.tscn" id="2_8070q"]
+
+[node name="ShoreBirdSpot" type="Marker3D" unique_id=912887838]
+gizmo_extents = 1.0
+script = ExtResource("1_umrx5")
+animal = ExtResource("2_8070q")
+count = 5
+flock = true
+run_fright = 7.0
+
+[node name="Check" type="Timer" parent="." unique_id=1703176656]
+wait_time = 0.15
+autostart = true

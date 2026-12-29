@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://stfrgjixdndc"]
+
+[ext_resource type="Script" path="res://characters/animals/animal_spot.gd" id="1_hirkv"]
+[ext_resource type="PackedScene" uid="uid://m2hq76d5gjtg" path="res://characters/animals/crab.tscn" id="2_d8yft"]
+
+[node name="CrabSpot" type="Marker3D" unique_id=269246332]
+gizmo_extents = 1.0
+script = ExtResource("1_hirkv")
+animal = ExtResource("2_d8yft")
+count = 3
+radius = 4.0
+walk_fright = 3.0
+run_fright = 6.5
+fight_fright = 7.0
+
+[node name="Check" type="Timer" parent="." unique_id=872083947]
+wait_time = 0.15
+autostart = true

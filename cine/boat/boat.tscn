@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://s3dko4ccfyg3"]
+
+[ext_resource type="Script" path="res://cine/boat/boat.gd" id="1_pix5e"]
+[ext_resource type="Script" path="res://cine/boat/rope_line.gd" id="2_a5qom"]
+[ext_resource type="Shader" path="res://cine/boat/halo.gdshader" id="3_550jo"]
+[ext_resource type="PackedScene" path="res://cine/boat/hull.glb" id="4_j8yae"]
+[ext_resource type="PackedScene" path="res://cine/boat/hull_broken.glb" id="5_kctbr"]
+[ext_resource type="PackedScene" path="res://cine/boat/fittings.glb" id="6_5y203"]
+[ext_resource type="PackedScene" path="res://cine/boat/oar.glb" id="7_ixgci"]
+[ext_resource type="PackedScene" path="res://cine/boat/mast_foot.glb" id="8_6nq2t"]
+[ext_resource type="PackedScene" path="res://cine/boat/mast_top.glb" id="9_17yw1"]
+[ext_resource type="PackedScene" path="res://cine/boat/yard_b.glb" id="10_ovbrk"]
+[ext_resource type="PackedScene" path="res://cine/boat/boom.glb" id="11_ugnrs"]
+[ext_resource type="PackedScene" path="res://cine/boat/sail.glb" id="12_he55f"]
+[ext_resource type="PackedScene" path="res://cine/boat/sail_torn.glb" id="13_we1jb"]
+[ext_resource type="PackedScene" path="res://cine/boat/yard_a.glb" id="14_s21hc"]
+[ext_resource type="PackedScene" path="res://cine/boat/sail_torn_a.glb" id="15_cyvr7"]
+[ext_resource type="PackedScene" path="res://cine/boat/scrap.glb" id="16_pctae"]
+[ext_resource type="PackedScene" path="res://cine/boat/hook.glb" id="17_gcm1s"]
+[ext_resource type="PackedScene" path="res://cine/boat/lantern.glb" id="18_qjcvu"]
+[ext_resource type="PackedScene" path="res://cine/boat/plank_broken_1.glb" id="19_xiyy4"]
+[ext_resource type="PackedScene" path="res://cine/boat/plank_broken_2.glb" id="20_8yg7r"]
+[ext_resource type="PackedScene" path="res://cine/boat/plank_broken_3.glb" id="21_2pt2q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h4l0s"]
+render_priority = 0
+shader = ExtResource("3_550jo")
+shader_parameter/color = Color(1, 0.55, 0.2, 1)
+shader_parameter/strength = 0.6
+
+[sub_resource type="QuadMesh" id="QuadMesh_gl0wq"]
+size = Vector2(1.5, 1.5)
+
+[node name="Boat" type="Node3D"]
+script = ExtResource("1_pix5e")
+body_wreck = Transform3D(0.906307757, 0.42261827, -6e-09, -0.418505371, 0.89748764, -0.139173135, -0.0588171, 0.126133695, 0.990268052, -0.279636323, -0.079999998, -0.129995003)
+yard_wreck = Transform3D(0.071400799, 0.91776979, -0.390641242, 0.996987343, -0.077563822, 7e-09, -0.03029958, -0.389464438, -0.920542955, 0.041270524, 2.303297684, 0.090622008)
+
+[node name="Body" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, -0.27, 0)
+
+[node name="Hull" parent="Body" instance=ExtResource("4_j8yae")]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.150000006, 0)
+
+[node name="HullBroken" parent="Body" instance=ExtResource("5_kctbr")]
+unique_name_in_owner = true
+transform = Transform3D(3.14e-07, -2e-09, 0.99999994, 1.2e-08, 1.0, 2e-09, -0.99999994, 1.2e-08, 3.14e-07, 0, -1.5e-08, -1e-08)
+visible = false
+
+[node name="Fittings" parent="Body" instance=ExtResource("6_5y203")]
+
+[node name="Oar" parent="Body" instance=ExtResource("7_ixgci")]
+unique_name_in_owner = true
+transform = Transform3D(0.999657333, -0.004545594, -0.02577935, 0, 0.984807789, -0.173648134, 0.026177038, 0.173588619, 0.984470308, -0.430000007, 0.319999993, 1.129999995)
+
+[node name="Mast" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 7.1e-08, 0.099999979, -0.900000036)
+
+[node name="MastFoot" parent="Body/Mast" instance=ExtResource("8_6nq2t")]
+transform = Transform3D(3.14e-07, -2e-09, 0.99999994, 1.2e-08, 1.0, 2e-09, -0.99999994, 1.2e-08, 3.14e-07, 0, 0, 0)
+
+[node name="MastTop" type="Node3D" parent="Body/Mast"]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 2.45, 0)
+
+[node name="Pole" parent="Body/Mast/MastTop" instance=ExtResource("9_17yw1")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, -2.7e-08, 0)
+
+[node name="YardB" parent="Body/Mast/MastTop" instance=ExtResource("10_ovbrk")]
+transform = Transform3D(7.5e-08, -1.0, 0, 1.0, 7.5e-08, 0, 0, 0, 1.0, -0.300000023, 1.700000021, -0.11499995)
+
+[node name="Boom" type="Node3D" parent="Body/Mast/MastTop"]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, -0.700000075, -0.11499995)
+
+[node name="Model" parent="Body/Mast/MastTop/Boom" instance=ExtResource("11_ugnrs")]
+transform = Transform3D(7.5e-08, 1.0, 0, -1.0, 7.5e-08, 0, 0, 0, 1.0, 0, 0, 0)
+
+[node name="Sail" parent="Body/Mast/MastTop" instance=ExtResource("12_he55f")]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 1.700000021, -0.11499995)
+
+[node name="SailTorn" parent="Body/Mast/MastTop" instance=ExtResource("13_we1jb")]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 1.700000021, -0.11499995)
+visible = false
+
+[node name="YardA" type="Node3D" parent="Body/Mast"]
+unique_name_in_owner = true
+transform = Transform3D(7.5e-08, 1.0, 8.7e-08, 1.0, -7.5e-08, 0, 0, 8.7e-08, -1.0, 0, 4.150000021, -0.11499995)
+
+[node name="Model" parent="Body/Mast/YardA" instance=ExtResource("14_s21hc")]
+
+[node name="SailTornA" parent="Body/Mast/YardA" instance=ExtResource("15_cyvr7")]
+unique_name_in_owner = true
+transform = Transform3D(7.5e-08, 1.0, 0, 1.0, -7.5e-08, 8.7e-08, 8.7e-08, 0, -1.0, 0, 0, 0)
+visible = false
+
+[node name="Scrap" parent="Body/Mast/YardA" instance=ExtResource("16_pctae")]
+unique_name_in_owner = true
+transform = Transform3D(0.030299628, 0.996987438, 0.071400829, 0.38946446, -0.077563787, 0.917769695, 0.920543003, 3.4e-08, -0.390641355, -0.017382495, 0.552990037, -0.005831722)
+visible = false
+
+[node name="Lantern" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 7.1e-08, 1.720000029, -0.685000062)
+
+[node name="Hook" parent="Body/Lantern" instance=ExtResource("17_gcm1s")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, -0.006000042, -0.060000002)
+
+[node name="Swing" type="Node3D" parent="Body/Lantern"]
+unique_name_in_owner = true
+
+[node name="Model" parent="Body/Lantern/Swing" instance=ExtResource("18_qjcvu")]
+
+[node name="LanternLight" type="OmniLight3D" parent="Body/Lantern/Swing"]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, -0.2, 0)
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 3.2
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 2.0
+shadow_blur = 1.5
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="Halo" type="MeshInstance3D" parent="Body/Lantern/Swing"]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, -0.2, 0)
+material_override = SubResource("ShaderMaterial_h4l0s")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_gl0wq")
+
+[node name="Rope" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+
+[node name="SheetPort" type="MeshInstance3D" parent="Body/Rope"]
+script = ExtResource("2_a5qom")
+
+[node name="SheetStarboard" type="MeshInstance3D" parent="Body/Rope"]
+script = ExtResource("2_a5qom")
+
+[node name="StayPort" type="MeshInstance3D" parent="Body/Rope"]
+script = ExtResource("2_a5qom")
+
+[node name="StayStarboard" type="MeshInstance3D" parent="Body/Rope"]
+script = ExtResource("2_a5qom")
+
+[node name="StayStern" type="MeshInstance3D" parent="Body/Rope"]
+script = ExtResource("2_a5qom")
+
+[node name="Painter" type="MeshInstance3D" parent="Body/Rope"]
+unique_name_in_owner = true
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.02, 1.06, -2.42)
+script = ExtResource("2_a5qom")
+
+[node name="Planks" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Plank1" parent="Body/Planks" instance=ExtResource("19_xiyy4")]
+transform = Transform3D(7.1e-08, -0.86771971, -0.497053802, 0, -0.497053802, 0.86771965, -1.0, -6.7e-08, -3.5e-08, -0.723977983, 0.367727429, 0.649999917)
+
+[node name="Plank2" parent="Body/Planks" instance=ExtResource("20_8yg7r")]
+transform = Transform3D(-0.172793686, -0.8256374, 0.537089646, -0.120483637, -0.523479044, -0.843477011, 0.977561295, -0.210457981, -0.0090219, -0.65240097, 0.339778036, -0.920000076)
+
+[node name="Plank3" parent="Body/Planks" instance=ExtResource("21_2pt2q")]
+transform = Transform3D(7.1e-08, -0.940849602, -0.338824213, 0, -0.338824183, 0.940849602, -1.0, -7.5e-08, -9e-09, -0.66097796, 0.224927425, 0.49999997)
+
+[node name="Debris" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Splinters" type="Node3D" parent="Body"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Spots" type="Node3D" parent="Body"]
+
+[node name="Seat" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.632, 1.55)
+gizmo_extents = 0.12
+
+[node name="HoldMast" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.27, -0.6)
+gizmo_extents = 0.12
+
+[node name="GripLeft" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.06, 1.0, -0.85)
+gizmo_extents = 0.12
+
+[node name="GripRight" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.06, 0.86, -0.85)
+gizmo_extents = 0.12
+
+[node name="SprayBow" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.75, -2.75)
+gizmo_extents = 0.12
+
+[node name="SprayPort" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.85, 0.6, -1.3)
+gizmo_extents = 0.12
+
+[node name="SprayStarboard" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.85, 0.6, -1.3)
+gizmo_extents = 0.12
+
+[node name="SprayStern" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.6, 2.95)
+gizmo_extents = 0.12
+
+[node name="HitPoint" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(0, 0, 1.0, 0, 1.0, 0, -1.0, 0, 0, -0.85, 0.35, -0.2)
+gizmo_extents = 0.12
+
+[node name="BowPost" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 1.45, -3.0)
+gizmo_extents = 0.12
+
+[node name="MastTip" type="Marker3D" parent="Body/Spots"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 4.7, -0.9)
+gizmo_extents = 0.12

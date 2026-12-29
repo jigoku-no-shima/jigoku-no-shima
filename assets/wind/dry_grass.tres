@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://k8efcw4kckww"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "dry_grass"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.6588236, 0.509804, 0.2470588, 1)
+shader_parameter/bend = 0.36
+shader_parameter/flutter = 0.02
+shader_parameter/full_height = 0.34
+shader_parameter/pace = 2.7
+shader_parameter/roughness = 1.0
+shader_parameter/still_height = 0.0

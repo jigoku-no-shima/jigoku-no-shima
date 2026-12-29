@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ve8ahch05uyx"]
+
+[ext_resource type="Shader" path="res://assets/wind/cloth.gdshader" id="1_h2xre"]
+
+[resource]
+resource_name = "torii_paper"
+render_priority = 0
+shader = ExtResource("1_h2xre")
+shader_parameter/albedo = Color(0.972549, 0.972549, 0.972549, 1)
+shader_parameter/drop = 0.8
+shader_parameter/flap = 0.16
+shader_parameter/rope_half = 3.07
+shader_parameter/rope_swing = 0.05
+shader_parameter/roughness = 0.9
+shader_parameter/top = Vector3(2.8, 0.0, 0.0245)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmtg3714omah"]
+
+[ext_resource type="PackedScene" uid="uid://dm2rlde25iep" path="res://assets/3dMesh/fishing_hat.glb" id="1_7qcii"]
+
+[node name="FishingHat" type="Node3D" unique_id=1508656275]
+
+[node name="fishing_hat" parent="." unique_id=880221999 instance=ExtResource("1_7qcii")]
+transform = Transform3D(1, 0, 0, 0, 0.99837136, 0.057045124, 0, -0.057045124, 0.99837136, 0, 0, 0)

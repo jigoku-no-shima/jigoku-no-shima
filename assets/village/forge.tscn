@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://ddaxiiwmppegc"]
 
 [ext_resource type="PackedScene" uid="uid://ep7b1i487eai" path="res://assets/village/forge.glb" id="1_8wo4d"]
+[ext_resource type="QuadMesh" uid="uid://qmf8n58jygkv" path="res://assets/vfx/ember.tres" id="2_refue"]
+[ext_resource type="QuadMesh" uid="uid://uk5ofc2golhk" path="res://assets/vfx/smoke_puff.tres" id="3_2dejn"]
+[ext_resource type="Shader" path="res://assets/village/hot_coals.gdshader" id="4_3plmv"]
+[ext_resource type="Shader" path="res://assets/vfx/toon_fire.gdshader" id="5_1keuu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ny60u"]
 size = Vector3(0.24, 2.53, 0.24)
@@ -38,9 +42,151 @@ size = Vector3(5.6, 0.15, 2.65)
 [sub_resource type="BoxShape3D" id="BoxShape3D_uo4cd"]
 size = Vector3(5.6, 0.15, 2.65)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7nix3"]
+render_priority = 0
+shader = ExtResource("4_3plmv")
+shader_parameter/bottom = -0.02
+shader_parameter/height = 0.23
+shader_parameter/grain = 13.0
+shader_parameter/heat = 0.95
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jqrfm"]
+render_priority = 0
+shader = ExtResource("4_3plmv")
+shader_parameter/bottom = 0.45
+shader_parameter/height = 0.6
+shader_parameter/grain = 7.0
+shader_parameter/heat = 0.62
+shader_parameter/brightness = 0.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_idhlw"]
+render_priority = 0
+shader = ExtResource("5_1keuu")
+shader_parameter/speed = 0.9
+
+[sub_resource type="QuadMesh" id="QuadMesh_6mame"]
+material = SubResource("ShaderMaterial_idhlw")
+
+[sub_resource type="MultiMesh" id="MultiMesh_a56sh"]
+transform_format = 1
+instance_count = 3
+mesh = SubResource("QuadMesh_6mame")
+buffer = PackedFloat32Array(0.62, 0, 0, -0.02, 0, 0.52, 0, 0.6, 0, 0, 0.62, -0.04, 0.42, 0, 0, -0.19, 0, 0.36, 0, 0.55, 0, 0, 0.42, 0.05, 0.44, 0, 0, 0.18, 0, 0.4, 0, 0.56, 0, 0, 0.44, 0.04)
+
+[sub_resource type="Gradient" id="Gradient_kkq14"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 0.85, 0.45, 0, 1, 0.8, 0.4, 1, 1, 0.42, 0.1, 0.9, 0.7, 0.12, 0.03, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_03ayt"]
+gradient = SubResource("Gradient_kkq14")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ecswq"]
+emission_shape = 3
+emission_box_extents = Vector3(0.22, 0.03, 0.12)
+direction = Vector3(0, 1, 0.35)
+spread = 15.0
+initial_velocity_min = 0.15
+initial_velocity_max = 0.35
+gravity = Vector3(0, 0.12, 0)
+scale_min = 0.5
+color_ramp = SubResource("GradientTexture1D_03ayt")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="Gradient" id="Gradient_w6i86"]
+offsets = PackedFloat32Array(0, 0.1, 0.6, 1)
+colors = PackedColorArray(1, 0.85, 0.45, 0, 1, 0.8, 0.4, 1, 1, 0.42, 0.1, 0.9, 0.7, 0.12, 0.03, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y45ue"]
+gradient = SubResource("Gradient_w6i86")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rutis"]
+emission_shape = 1
+emission_sphere_radius = 0.08
+direction = Vector3(0, 1, 0.8)
+spread = 32.0
+initial_velocity_min = 0.7
+initial_velocity_max = 1.7
+gravity = Vector3(0, -2.6, 0)
+scale_min = 0.5
+scale_max = 1.1
+color_ramp = SubResource("GradientTexture1D_y45ue")
+
+[sub_resource type="Curve" id="Curve_y2ukf"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.4, 0.75), 0.0, 0.0, 0, 0, Vector2(1, 1.4), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_1155q"]
+curve = SubResource("Curve_y2ukf")
+
+[sub_resource type="Gradient" id="Gradient_02t87"]
+offsets = PackedFloat32Array(0, 0.12, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.6, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qo6cs"]
+gradient = SubResource("Gradient_02t87")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rvt62"]
+emission_shape = 1
+emission_sphere_radius = 0.08
+angle_max = 360.0
+direction = Vector3(0.25, 1, 0)
+spread = 8.0
+initial_velocity_min = 0.45
+initial_velocity_max = 0.65
+gravity = Vector3(0.05, 0.03, 0)
+scale_min = 1.0
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_1155q")
+color = Color(0.55, 0.53, 0.52, 1)
+color_ramp = SubResource("GradientTexture1D_qo6cs")
+
+[sub_resource type="Animation" id="Animation_v3xac"]
+resource_name = "burn"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light:light_energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.7, 1.1, 1.5, 1.9, 2.15, 2.6, 3.0, 3.5, 3.9, 4.4, 4.9, 5.15, 5.6, 6.1, 6.6, 7.0, 7.5, 8.0, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.3, 1.42, 1.2, 1.38, 1.2, 1.34, 1.75, 1.38, 1.2, 1.42, 1.2, 1.38, 1.24, 1.16, 1.38, 1.2, 1.34, 1.8, 1.38, 1.2, 1.38]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sparks:emitting")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2.05, 6.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p1vbx"]
+_data = {
+&"burn": SubResource("Animation_v3xac")
+}
+
 [node name="Forge" type="StaticBody3D" unique_id=1265946591]
 
 [node name="Model" parent="." unique_id=997052642 instance=ExtResource("1_8wo4d")]
+
+[node name="forge" parent="Model" index="0" unique_id=566047396]
+surface_material_override/7 = SubResource("ShaderMaterial_jqrfm")
+
+[node name="forge_coals" parent="Model" index="1" unique_id=627322071]
+surface_material_override/0 = SubResource("ShaderMaterial_7nix3")
 
 [node name="PostFrontLeft" type="CollisionShape3D" parent="." unique_id=1896984151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.365, 1.65)
@@ -89,3 +235,58 @@ shape = SubResource("BoxShape3D_4icib")
 [node name="RoofBack" type="CollisionShape3D" parent="." unique_id=438503507]
 transform = Transform3D(1, 0, 0, 0, 0.8480481, 0.52991927, 0, -0.52991927, 0.8480481, 0, 3.15, -1.09)
 shape = SubResource("BoxShape3D_uo4cd")
+
+[node name="Flames" type="MultiMeshInstance3D" parent="." unique_id=1896674931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.03, -1.02)
+cast_shadow = 0
+custom_aabb = AABB(-1, -1, -1, 2, 2, 2)
+multimesh = SubResource("MultiMesh_a56sh")
+
+[node name="Embers" type="GPUParticles3D" parent="." unique_id=1154077186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.62, -0.98)
+cast_shadow = 0
+visibility_range_end = 40.0
+amount = 7
+process_material = SubResource("ParticleProcessMaterial_ecswq")
+draw_pass_1 = ExtResource("2_refue")
+lifetime = 1.6
+visibility_aabb = AABB(-3, -2, -3, 6, 6, 6)
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1088990078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.62, -0.88)
+cast_shadow = 0
+visibility_range_end = 40.0
+emitting = false
+amount = 14
+process_material = SubResource("ParticleProcessMaterial_rutis")
+draw_pass_1 = ExtResource("2_refue")
+lifetime = 1.0
+one_shot = true
+explosiveness = 0.85
+visibility_aabb = AABB(-3, -2, -3, 6, 6, 6)
+
+[node name="Smoke" type="GPUParticles3D" parent="." unique_id=267736332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 4.2, -1.185)
+cast_shadow = 0
+visibility_range_end = 90.0
+amount = 16
+process_material = SubResource("ParticleProcessMaterial_rvt62")
+draw_pass_1 = ExtResource("3_2dejn")
+lifetime = 5.5
+visibility_aabb = AABB(-3, -1, -3, 6, 7, 6)
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=179677055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.95, -0.1)
+light_color = Color(1, 0.56, 0.24, 1)
+light_energy = 1.3
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 10.0
+omni_range = 5.5
+omni_attenuation = 1.3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=548329174]
+libraries/ = SubResource("AnimationLibrary_p1vbx")
+autoplay = &"burn"
+
+[editable path="Model"]

@@ -2,22 +2,33 @@
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://p36qg1cbwk2m" path="res://assets/npcs/fisherman.glb" id="2_model"]
+[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="3_u5wlc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.17
 height = 0.97
 
 [node name="Fisherman" unique_id=1570780672 instance=ExtResource("1_villager")]
+notice_player_range = 0.0
 display_name = "Fisherman"
-prompt = "Go speak to Kazuo, our elder. He can help you understand this island."
+prompt = "You look better than the day you washed up. Be careful out there."
 npc_id = &"fisherman"
+gives_mission = &"the_boat"
+mission_offer_lead_in = "Why am I here? ...I ran away from my wife while she was pregnant. I never even met my child."
+mission_offer_lead_in_reply = "I'm sorry"
+mission_offer = "Enma told you how you died. That old boat you took was mine, once. I left it behind years ago. I'm not angry. I know what it's like to want to run. What's left of it is still on the beach. Could you bring me a piece?"
+mission_offer_reply = "I'll get it"
+mission_offer_thanks = "Thank you. There's something I should have made a long time ago."
+offer_requires_mission = &"the_truth"
 done_mission_lines = Dictionary[StringName, String]({
-&"the_truth": "Why am I here? ...I ran away from my wife while she was pregnant. I never even met my child."
+&"the_truth": "Why am I here? ...I ran away from my wife while she was pregnant. I never even met my child.",
+&"the_boat": "I talk to them every morning now, facing the water. It isn't much. But it's a start."
 })
 active_mission_lines = Dictionary[StringName, String]({
 &"seek_the_elder": "I know you're scared, but Kazuo will explain everything.",
 &"lost_kairi": "Kairi has been missing for a long time now. I saw her go into the forest, but I didn't know she was alone...",
-&"field_work": "If you're looking for the Farmer, he stays by Kazuo's home, just beside the ocean. He has so many yummy crops to eat."
+&"field_work": "If you're looking for the Farmer, he stays by Kazuo's home, just beside the ocean. He has so many yummy crops to eat.",
+&"the_boat": "Take your time. I've waited this long."
 })
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
@@ -34,5 +45,10 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=198201389]
 autoplay = &"idle"
+
+[node name="Work" type="Node" parent="." unique_id=1093746258 node_paths=PackedStringArray("animations")]
+script = ExtResource("3_u5wlc")
+animations = NodePath("../Model/AnimationPlayer")
+rest = &"rest"
 
 [editable path="Model"]

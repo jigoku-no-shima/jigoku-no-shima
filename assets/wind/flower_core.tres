@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://qn42fuppucjb"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "flower_core"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.9260749, 0.735357, 0.2716998, 1)
+shader_parameter/bend = 0.08
+shader_parameter/flutter = 0.006
+shader_parameter/full_height = 0.45
+shader_parameter/pace = 2.3
+shader_parameter/roughness = 0.8
+shader_parameter/still_height = 0.0

@@ -6,11 +6,12 @@
 radius = 0.41
 height = 6.0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4q26m"]
-size = Vector3(0.9033, 1.0795, 2.0207)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_ayq6l"]
 size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_nfkkj"]
+height = 0.8
+radius = 0.6
 
 [node name="DriftwoodLog" type="StaticBody3D" unique_id=1416322496]
 
@@ -20,10 +21,6 @@ size = Vector3(0.3, 0.25, 0.3)
 transform = Transform3D(0.0036581496, -0.99993527, -0.010772792, 0.9999933, 0.003658362, 0, 3.941077e-05, -0.01077272, 0.99994195, 0.5117, 0.3585, -0.003)
 shape = SubResource("CapsuleShape3D_4q26m")
 
-[node name="Stump" type="CollisionShape3D" parent="." unique_id=709078389]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0417, 0.4397, 0.0013)
-shape = SubResource("BoxShape3D_4q26m")
-
 [node name="Box2" type="CollisionShape3D" parent="." unique_id=833513635]
 transform = Transform3D(1.21, 0, 0, 0, 1.21, 0, 0, 0, 1.21, 2.4899025, 0.77664584, -0.2335695)
 shape = SubResource("BoxShape3D_ayq6l")
@@ -31,3 +28,7 @@ shape = SubResource("BoxShape3D_ayq6l")
 [node name="Box" type="CollisionShape3D" parent="." unique_id=1597780966]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -1.147277, 0.5, 0.5230899)
 shape = SubResource("BoxShape3D_ayq6l")
+
+[node name="Roots" type="CollisionShape3D" parent="." unique_id=53889989]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -3.05, 0.38, 0)
+shape = SubResource("CylinderShape3D_nfkkj")

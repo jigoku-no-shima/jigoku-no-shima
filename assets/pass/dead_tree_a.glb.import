@@ -39,7 +39,25 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"dead_tree_bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/dead_tree_bark.tres",
+"use_external/path": "uid://xeu816gwersb"
+},
+"dead_tree_bark_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/dead_tree_bark_dark.tres",
+"use_external/path": "uid://ldkbue8whe7b"
+},
+"dead_tree_wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/dead_tree_wood.tres",
+"use_external/path": "uid://mp4kahqv5341"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

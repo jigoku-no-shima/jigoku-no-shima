@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://xeu816gwersb"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "dead_tree_bark"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.5490196, 0.5019608, 0.4509804, 1)
+shader_parameter/bend = 0.28
+shader_parameter/flutter = 0.02
+shader_parameter/full_height = 4.5
+shader_parameter/pace = 2.1
+shader_parameter/roughness = 0.92
+shader_parameter/still_height = 1.2

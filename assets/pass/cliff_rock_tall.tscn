@@ -1,35 +1,11 @@
 [gd_scene format=3 uid="uid://dvrxryij3foch"]
 
 [ext_resource type="PackedScene" uid="uid://bym2y4f85bc8e" path="res://assets/pass/cliff_rock_tall.glb" id="1_y6jts"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_y6jts"]
-size = Vector3(5.66, 3.81, 4.04)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_716sa"]
-size = Vector3(4.84, 1.4, 2.23)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_xaqir"]
-size = Vector3(4.77, 4.36, 2.83)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_akodr"]
-size = Vector3(3.77, 2.07, 2.11)
+[ext_resource type="ConcavePolygonShape3D" path="res://assets/pass/cliff_rock_tall_shape.tres" id="2_6e4ab"]
 
 [node name="CliffRockTall" type="StaticBody3D" unique_id=1405374803]
 
 [node name="Model" parent="." unique_id=588481639 instance=ExtResource("1_y6jts")]
 
-[node name="Base" type="CollisionShape3D" parent="." unique_id=846390206]
-transform = Transform3D(0.99939084, 0, -0.03489991, 0, 1, 0, 0.03489991, 0, 0.99939084, 0.04, 1.25, 0.07)
-shape = SubResource("BoxShape3D_y6jts")
-
-[node name="Step" type="CollisionShape3D" parent="." unique_id=709242421]
-transform = Transform3D(0.97437, 0, 0.22495124, 0, 1, 0, -0.22495124, 0, 0.97437, 0.02, 3.72, -0.32)
-shape = SubResource("BoxShape3D_716sa")
-
-[node name="Middle" type="CollisionShape3D" parent="." unique_id=1978089218]
-transform = Transform3D(0.9510566, 0, 0.30901673, 0, 1, 0, -0.30901673, 0, 0.9510566, 0.38, 6.6, -0.52)
-shape = SubResource("BoxShape3D_xaqir")
-
-[node name="Top" type="CollisionShape3D" parent="." unique_id=1732534198]
-transform = Transform3D(0.97437, 0, 0.22495124, 0, 1, 0, -0.22495124, 0, 0.97437, -0.02, 9.92, -0.08)
-shape = SubResource("BoxShape3D_akodr")
+[node name="Body" type="CollisionShape3D" parent="." unique_id=846390206]
+shape = ExtResource("2_6e4ab")

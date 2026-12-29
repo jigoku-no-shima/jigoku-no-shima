@@ -1,0 +1,336 @@
+[gd_scene format=3 uid="uid://p2khq30ydq12"]
+
+[ext_resource type="Script" path="res://cine/opening/film.gd" id="1_eemrh"]
+[ext_resource type="PackedScene" path="res://cine/kit/night_sky.tscn" id="2_d7muq"]
+[ext_resource type="PackedScene" path="res://cine/kit/storm_sea.tscn" id="3_8jhy6"]
+[ext_resource type="PackedScene" path="res://cine/kit/rain.tscn" id="4_vn7lj"]
+[ext_resource type="PackedScene" path="res://cine/kit/spray.tscn" id="5_8ytp0"]
+[ext_resource type="PackedScene" path="res://cine/kit/blue_flame.tscn" id="6_k2os7"]
+[ext_resource type="PackedScene" path="res://cine/island/far_island.tscn" id="7_6dos7"]
+[ext_resource type="PackedScene" path="res://cine/boat/boat.tscn" id="8_2ue5h"]
+[ext_resource type="PackedScene" path="res://cine/boat/mooring.tscn" id="9_7fvko"]
+[ext_resource type="PackedScene" path="res://cine/boat/crash_rock.tscn" id="10_2qwji"]
+[ext_resource type="PackedScene" path="res://characters/player/character1.glb" id="11_nceko"]
+[ext_resource type="Texture2D" path="res://characters/player/character1_Uv.png" id="12_5egku"]
+[ext_resource type="PackedScene" path="res://cine/boat/lantern.glb" id="13_6soky"]
+[ext_resource type="Shader" path="res://cine/boat/halo.gdshader" id="14_r2rsv"]
+[ext_resource type="Script" path="res://cine/opening/glow_spot.gd" id="15_ysau0"]
+[ext_resource type="PackedScene" path="res://assets/beach/black_pine_a.glb" id="16_f6ikn"]
+[ext_resource type="PackedScene" path="res://assets/beach/black_pine_b.glb" id="17_s48kv"]
+[ext_resource type="PackedScene" path="res://assets/beach/shore_rock_large.glb" id="18_loxyn"]
+[ext_resource type="PackedScene" path="res://assets/beach/boat_plank.glb" id="19_bjovq"]
+[ext_resource type="Shader" path="res://cine/opening/deep_dome.gdshader" id="20_80wwy"]
+[ext_resource type="Shader" path="res://cine/opening/light_shaft.gdshader" id="21_xgxte"]
+[ext_resource type="AnimationLibrary" path="res://cine/clips/player_clips.res" id="22_hj7ap"]
+
+[sub_resource type="Environment" id="Environment_siksm"]
+background_mode = 1
+background_color = Color(0.004, 0.014, 0.034, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.16, 0.42, 0.56, 1)
+ambient_light_energy = 0.5
+glow_enabled = true
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.008, 0.035, 0.075, 1)
+fog_density = 1.0
+fog_depth_curve = 1.0
+fog_depth_begin = 3.0
+fog_depth_end = 30.0
+fog_sky_affect = 0.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_5r21a"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 1.9
+dof_blur_far_transition = 2.5
+dof_blur_amount = 0.11
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwbo2"]
+albedo_color = Color(0.16, 0.17, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ulmx2"]
+material = SubResource("StandardMaterial3D_rwbo2")
+radius = 1.0
+height = 2.0
+radial_segments = 22
+rings = 7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g7sfn"]
+render_priority = 1
+shader = ExtResource("14_r2rsv")
+shader_parameter/color = Color(1, 0.55, 0.2, 1)
+shader_parameter/strength = 1.1
+
+[sub_resource type="QuadMesh" id="QuadMesh_oui60"]
+size = Vector2(3.4, 3.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gffr7"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.36, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_8y2cg"]
+material = SubResource("StandardMaterial3D_gffr7")
+radius = 0.13
+height = 0.26
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_3ey72"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pk21e"]
+render_priority = -100
+shader = ExtResource("20_80wwy")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qjfac"]
+render_priority = 0
+shader = ExtResource("21_xgxte")
+
+[sub_resource type="QuadMesh" id="QuadMesh_34n7u"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eanc3"]
+shading_mode = 0
+albedo_color = Color(0.3, 0.62, 0.74, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_p0wrh"]
+material = SubResource("StandardMaterial3D_eanc3")
+radius = 0.5
+height = 1.0
+radial_segments = 5
+rings = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ueyqo"]
+transparency = 1
+albedo_color = Color(0.62, 0.9, 1, 0.55)
+roughness = 0.1
+rim_enabled = true
+emission_enabled = true
+emission = Color(0.16, 0.4, 0.5, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1d0w0"]
+material = SubResource("StandardMaterial3D_ueyqo")
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 4
+
+[sub_resource type="MultiMesh" id="MultiMesh_6d5nd"]
+transform_format = 1
+mesh = SubResource("SphereMesh_p0wrh")
+
+[sub_resource type="MultiMesh" id="MultiMesh_i5wib"]
+transform_format = 1
+mesh = SubResource("SphereMesh_1d0w0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r3dgw"]
+render_priority = 1
+shader = ExtResource("14_r2rsv")
+shader_parameter/color = Color(1, 0.13, 0.05, 1)
+shader_parameter/strength = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_r3dqd"]
+size = Vector2(420, 300)
+
+[node name="Film" type="SubViewport"]
+process_mode = 3
+own_world_3d = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+script = ExtResource("1_eemrh")
+clips = ExtResource("22_hj7ap")
+skin = ExtResource("12_5egku")
+deep_air = SubResource("Environment_siksm")
+close_lens = SubResource("CameraAttributesPractical_5r21a")
+
+[node name="NightSky" parent="." instance=ExtResource("2_d7muq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15000)
+
+[node name="StormSea" parent="." instance=ExtResource("3_8jhy6")]
+
+[node name="Rain" parent="." instance=ExtResource("4_vn7lj")]
+
+[node name="Sprays" type="Node3D" parent="."]
+
+[node name="Spray1" parent="Sprays" instance=ExtResource("5_8ytp0")]
+
+[node name="Spray2" parent="Sprays" instance=ExtResource("5_8ytp0")]
+
+[node name="Spray3" parent="Sprays" instance=ExtResource("5_8ytp0")]
+
+[node name="Spray4" parent="Sprays" instance=ExtResource("5_8ytp0")]
+
+[node name="Spray5" parent="Sprays" instance=ExtResource("5_8ytp0")]
+
+[node name="Spray6" parent="Sprays" instance=ExtResource("5_8ytp0")]
+
+[node name="Spray7" parent="Sprays" instance=ExtResource("5_8ytp0")]
+
+[node name="Island" parent="." instance=ExtResource("7_6dos7")]
+
+[node name="SummitGlow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 338, 112, 20)
+material_override = SubResource("ShaderMaterial_r3dgw")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_r3dqd")
+
+[node name="Boat" parent="." instance=ExtResource("8_2ue5h")]
+
+[node name="LanternGlow" type="Node3D" parent="."]
+script = ExtResource("15_ysau0")
+
+[node name="Man" parent="." instance=ExtResource("11_nceko")]
+
+[node name="Harbour" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0, 0, 1, 0, 0, 0, 1.0, 0, 1.75, 0)
+
+[node name="Mooring" parent="Harbour" instance=ExtResource("9_7fvko")]
+
+[node name="Shore" type="Node3D" parent="Harbour"]
+
+[node name="Dune1" type="MeshInstance3D" parent="Harbour/Shore"]
+transform = Transform3D(17.0, 0, 0, 0, 4.4, 0, 0, 0, 12.0, -22, -3.2, -14)
+mesh = SubResource("SphereMesh_ulmx2")
+
+[node name="Dune2" type="MeshInstance3D" parent="Harbour/Shore"]
+transform = Transform3D(12.0, 0, 0, 0, 3.6, 0, 0, 0, 9.0, -9, -3.4, -26)
+mesh = SubResource("SphereMesh_ulmx2")
+
+[node name="Dune3" type="MeshInstance3D" parent="Harbour/Shore"]
+transform = Transform3D(26.0, 0, 0, 0, 8.5, 0, 0, 0, 16.0, -34, -3.5, -34)
+mesh = SubResource("SphereMesh_ulmx2")
+
+[node name="Dune4" type="MeshInstance3D" parent="Harbour/Shore"]
+transform = Transform3D(13, 0, 0, 0, 4.4, 0, 0, 0, 5, -3, -3.4, -25)
+mesh = SubResource("SphereMesh_ulmx2")
+
+[node name="Pine1" parent="Harbour/Shore" instance=ExtResource("16_f6ikn")]
+transform = Transform3D(0.766044443, 0, 0.64278761, 0, 1.0, 0, -0.64278761, 0, 0.766044443, -24, 0.8, -20)
+
+[node name="Pine2" parent="Harbour/Shore" instance=ExtResource("17_s48kv")]
+transform = Transform3D(-0.514230088, 0, 0.612835554, 0, 0.8, 0, -0.612835554, 0, -0.514230088, -17, 0.4, -27)
+
+[node name="Pine3" parent="Harbour/Shore" instance=ExtResource("16_f6ikn")]
+transform = Transform3D(-0.919253332, 0, -0.771345132, 0, 1.2, 0, 0.771345132, 0, -0.919253332, -30, 2.5, -27)
+
+[node name="Pine4" parent="Harbour/Shore" instance=ExtResource("17_s48kv")]
+transform = Transform3D(0.5, 0, -0.866025404, 0, 1.0, 0, 0.866025404, 0, 0.5, -11, -0.2, -31)
+
+[node name="Rock1" parent="Harbour/Shore" instance=ExtResource("18_loxyn")]
+transform = Transform3D(1.299038106, 0, 0.75, 0, 1.5, 0, -0.75, 0, 1.299038106, -7.5, -1.4, -13)
+
+[node name="Walker" type="Node3D" parent="Harbour"]
+
+[node name="Lamp" type="MeshInstance3D" parent="Harbour/Walker"]
+mesh = SubResource("SphereMesh_8y2cg")
+
+[node name="Halo" type="MeshInstance3D" parent="Harbour/Walker"]
+material_override = SubResource("ShaderMaterial_g7sfn")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_oui60")
+
+[node name="Light" type="OmniLight3D" parent="Harbour/Walker"]
+light_color = Color(1, 0.6, 0.28, 1)
+light_energy = 4.0
+omni_range = 9.0
+
+[node name="CrashRock" parent="." instance=ExtResource("10_2qwji")]
+
+[node name="Deep" type="Node3D" parent="."]
+
+[node name="Dome" type="MeshInstance3D" parent="Deep"]
+material_override = SubResource("ShaderMaterial_pk21e")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("SphereMesh_3ey72")
+
+[node name="Shafts" type="Node3D" parent="Deep"]
+
+[node name="Shaft1" type="MeshInstance3D" parent="Deep/Shafts"]
+transform = Transform3D(2.574697, -3.061808, 0, 0.36185, 21.785898, 0, 0, 0, 1, -1.6, 5, -4)
+material_override = SubResource("ShaderMaterial_qjfac")
+cast_shadow = 0
+extra_cull_margin = 30.0
+mesh = SubResource("QuadMesh_34n7u")
+
+[node name="Shaft2" type="MeshInstance3D" parent="Deep/Shafts"]
+transform = Transform3D(3.790743, 1.674155, 0, -0.265075, 23.941537, 0, 0, 0, 1, 1.8, 5, -6)
+material_override = SubResource("ShaderMaterial_qjfac")
+cast_shadow = 0
+extra_cull_margin = 30.0
+mesh = SubResource("QuadMesh_34n7u")
+
+[node name="Shaft3" type="MeshInstance3D" parent="Deep/Shafts"]
+transform = Transform3D(3.104946, -5.806125, 0, 0.77415, 23.287097, 0, 0, 0, 1, -4.8, 5, -8)
+material_override = SubResource("ShaderMaterial_qjfac")
+cast_shadow = 0
+extra_cull_margin = 30.0
+mesh = SubResource("QuadMesh_34n7u")
+
+[node name="Shaft4" type="MeshInstance3D" parent="Deep/Shafts"]
+transform = Transform3D(4.303849, 5.405704, 0, -0.914811, 25.431838, 0, 0, 0, 1, 5.4, 5, -9)
+material_override = SubResource("ShaderMaterial_qjfac")
+cast_shadow = 0
+extra_cull_margin = 30.0
+mesh = SubResource("QuadMesh_34n7u")
+
+[node name="Shaft5" type="MeshInstance3D" parent="Deep/Shafts"]
+transform = Transform3D(1.499086, -0.69799, 0, 0.052349, 19.987817, 0, 0, 0, 1, 0.3, 5, -2.2)
+material_override = SubResource("ShaderMaterial_qjfac")
+cast_shadow = 0
+extra_cull_margin = 30.0
+mesh = SubResource("QuadMesh_34n7u")
+
+[node name="Motes" type="MultiMeshInstance3D" parent="Deep"]
+cast_shadow = 0
+extra_cull_margin = 60.0
+multimesh = SubResource("MultiMesh_6d5nd")
+
+[node name="Bubbles" type="MultiMeshInstance3D" parent="Deep"]
+cast_shadow = 0
+extra_cull_margin = 60.0
+multimesh = SubResource("MultiMesh_i5wib")
+
+[node name="Planks" type="Node3D" parent="Deep"]
+
+[node name="Plank1" parent="Deep/Planks" instance=ExtResource("19_bjovq")]
+
+[node name="Plank2" parent="Deep/Planks" instance=ExtResource("19_bjovq")]
+
+[node name="Plank3" parent="Deep/Planks" instance=ExtResource("19_bjovq")]
+
+[node name="Plank4" parent="Deep/Planks" instance=ExtResource("19_bjovq")]
+
+[node name="Plank5" parent="Deep/Planks" instance=ExtResource("19_bjovq")]
+
+[node name="Plank6" parent="Deep/Planks" instance=ExtResource("19_bjovq")]
+
+[node name="Plank7" parent="Deep/Planks" instance=ExtResource("19_bjovq")]
+
+[node name="Flames" type="Node3D" parent="."]
+
+[node name="Flame1" parent="Flames" instance=ExtResource("6_k2os7")]
+
+[node name="Flame2" parent="Flames" instance=ExtResource("6_k2os7")]
+
+[node name="Flame3" parent="Flames" instance=ExtResource("6_k2os7")]
+
+[node name="Flame4" parent="Flames" instance=ExtResource("6_k2os7")]
+
+[node name="Flame5" parent="Flames" instance=ExtResource("6_k2os7")]
+
+[node name="FaceLight" type="SpotLight3D" parent="."]
+light_color = Color(0.62, 0.8, 1, 1)
+light_specular = 0.2
+shadow_enabled = true
+spot_range = 12.0
+spot_angle = 34.0
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+near = 0.05
+far = 6000.0

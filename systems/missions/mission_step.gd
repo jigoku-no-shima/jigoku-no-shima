@@ -5,7 +5,8 @@ enum Kind { TALK, GO_TO, PICK_UP, GIVE, ESCORT, DEFEAT }
 
 @export var kind: Kind = Kind.TALK
 @export var target: StringName = &""
-## GIVE: the item to hand over. TALK: a mission item handed over in the talk, taken from the bag
+@export var amount: int = 1
+## GIVE: the item to hand over. TALK: handed over in the talk, amount of it taken from the bag
 @export var item: StringName = &""
 ## TALK: what the NPC says. GIVE: what the NPC says when handed the item (empty uses its own thanks)
 @export_multiline var line: String = ""
@@ -18,3 +19,6 @@ enum Kind { TALK, GO_TO, PICK_UP, GIVE, ESCORT, DEFEAT }
 @export var reply: String = ""
 @export var text: String = ""
 @export var destination: StringName = &""
+
+func times() -> int:
+	return 1 if item != &"" else amount

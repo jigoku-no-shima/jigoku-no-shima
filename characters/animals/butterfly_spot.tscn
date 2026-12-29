@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://pad3j60e2ahd"]
+
+[ext_resource type="Script" path="res://characters/animals/animal_spot.gd" id="1_yicqq"]
+[ext_resource type="PackedScene" uid="uid://w4hy5gipqnfl" path="res://characters/animals/butterfly.tscn" id="2_lfecy"]
+
+[node name="ButterflySpot" type="Marker3D" unique_id=1198688160]
+gizmo_extents = 1.0
+script = ExtResource("1_yicqq")
+animal = ExtResource("2_lfecy")
+count = 4
+radius = 4.0
+day_only = true
+return_time = 5.0
+walk_fright = 1.6
+run_fright = 2.6
+fight_fright = 3.5
+
+[node name="Check" type="Timer" parent="." unique_id=1634945092]
+wait_time = 0.15
+autostart = true

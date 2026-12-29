@@ -2,14 +2,22 @@
 
 [ext_resource type="PackedScene" uid="uid://bpyhdd1oqfbw8" path="res://assets/forest/bamboo_b.glb" id="1_sdt64"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_b5g1d"]
-height = 2.3
-radius = 0.75
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_t8fb6"]
+height = 0.4
+radius = 0.74
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_w1ad5"]
+height = 3.3
+radius = 0.6
 
 [node name="BambooB" type="StaticBody3D" unique_id=730430574]
 
 [node name="Model" parent="." unique_id=450275183 instance=ExtResource("1_sdt64")]
 
-[node name="Base" type="CollisionShape3D" parent="." unique_id=1055614241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
-shape = SubResource("CylinderShape3D_b5g1d")
+[node name="Mound" type="CollisionShape3D" parent="." unique_id=1965505325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, -0.1, 0.04)
+shape = SubResource("CylinderShape3D_t8fb6")
+
+[node name="Stems" type="CollisionShape3D" parent="." unique_id=314466867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.35, -0.04)
+shape = SubResource("CylinderShape3D_w1ad5")

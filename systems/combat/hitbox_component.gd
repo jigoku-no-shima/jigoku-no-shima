@@ -3,6 +3,7 @@ extends Area3D
 
 signal hit_landed(direction: Vector3, killed: bool)
 signal hit_parried(by: HurtboxComponent)
+signal hit_withheld
 
 @export var stats: StatsComponent
 ## Damage per hit. Below 0 uses the owner's attack power, so attacks can each hit for their own amount
@@ -32,6 +33,13 @@ func _on_area_entered(area: Area3D) -> void:
 		if area.stats == stats or area.stats.current_health <= 0.0:
 			return
 		_targets_hit.append(area)
+		var enemy := area.owner as Enemy
+		if owner is Player and enemy != null and enemy.player_calms_enemies():
+			hit_withheld.emit()
+			return
+		if area.ignores_hits:
+			area.hit_ignored.emit()
+			return
 		var damage := damage_override if damage_override >= 0.0 else stats.get_stat(StatNames.ATTACK_POWER)
 		var was_parried: bool = area.take_hit(damage, global_position, unblockable)
 		if was_parried:

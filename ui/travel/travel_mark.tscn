@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://rk42rs4hymea"]
+
+[ext_resource type="Script" path="res://ui/travel/travel_mark.gd" id="1_mk4rt"]
+[ext_resource type="FontFile" uid="uid://csv0tvb5nykn4" path="res://menu/fonts/OpenSans-SemiBold.ttf" id="2_fw6dn"]
+
+[sub_resource type="Gradient" id="Gradient_v3tcu"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.55, 0.9, 1, 0.75, 0.25, 0.65, 0.95, 0.3, 0.1, 0.4, 0.9, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_p8xhe"]
+gradient = SubResource("Gradient_v3tcu")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_y2bqs"]
+blend_mode = 1
+
+[sub_resource type="FontVariation" id="FontVariation_j5rwo"]
+base_font = ExtResource("2_fw6dn")
+spacing_glyph = 3
+
+[node name="TravelMark" type="Button" unique_id=1398204571]
+custom_minimum_size = Vector2(0, 32)
+theme_override_font_sizes/font_size = 16
+script = ExtResource("1_mk4rt")
+
+[node name="Gate" type="Control" parent="." unique_id=870316942]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Glow" type="TextureRect" parent="Gate" unique_id=1530977268]
+show_behind_parent = true
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_y2bqs")
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -52.0
+offset_top = -69.0
+offset_right = 52.0
+offset_bottom = 35.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_p8xhe")
+expand_mode = 1
+
+[node name="Caption" type="Label" parent="." unique_id=2046618835]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.55)
+theme_override_fonts/font = SubResource("FontVariation_j5rwo")
+theme_override_font_sizes/font_size = 11
+text = "You are here"
+horizontal_alignment = 1
+uppercase = true
