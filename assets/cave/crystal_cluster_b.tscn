@@ -3,9 +3,13 @@
 [ext_resource type="Script" uid="uid://ci7lpkeewooba" path="res://assets/cave/cave_glow.gd" id="1_mplef"]
 [ext_resource type="PackedScene" uid="uid://fmwjhqmx5qmb" path="res://assets/cave/crystal_cluster_b.glb" id="1_rpuu2"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_mplef"]
-height = 0.55
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mefm3"]
+height = 0.4
 radius = 0.28
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_egnvf"]
+height = 0.75
+radius = 0.08
 
 [node name="CrystalClusterB" type="StaticBody3D" unique_id=825362152]
 script = ExtResource("1_mplef")
@@ -13,12 +17,19 @@ glow_energy = 2.5
 
 [node name="Model" parent="." unique_id=1920018 instance=ExtResource("1_rpuu2")]
 
-[node name="Body" type="CollisionShape3D" parent="." unique_id=743730583]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 0.225, 0.02)
-shape = SubResource("CylinderShape3D_mplef")
-
 [node name="Light" type="OmniLight3D" parent="." unique_id=1305570490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 light_color = Color(0.408, 0.816, 0.847, 1)
 light_energy = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+distance_fade_length = 10.0
 omni_range = 3.0
+
+[node name="Low" type="CollisionShape3D" parent="." unique_id=1278441517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 0.15, 0.02)
+shape = SubResource("CylinderShape3D_mefm3")
+
+[node name="Tip" type="CollisionShape3D" parent="." unique_id=203848014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.3, 0.1)
+shape = SubResource("CylinderShape3D_egnvf")
