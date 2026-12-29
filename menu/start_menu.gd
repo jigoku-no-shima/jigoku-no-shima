@@ -6,6 +6,7 @@ extends Control
 @onready var _load_game: Button = $Main/Column/Buttons/LoadGame
 @onready var _picker: SlotPicker = $SlotPicker
 @onready var _settings: SettingsMenu = $SettingsMenu
+@onready var _credits: Credits = $Credits
 
 var _error := AcceptDialog.new()
 var _error_dim := ColorRect.new()
@@ -16,10 +17,13 @@ func _ready() -> void:
 	_continue.pressed.connect(Save.start_last_slot)
 	_load_game.pressed.connect(_on_load_game_pressed)
 	$Main/Column/Buttons/Settings.pressed.connect(_on_settings_pressed)
+	$Main/Column/Buttons/Credits.pressed.connect(_on_credits_pressed)
 	$Main/Column/Buttons/Quit.pressed.connect(get_tree().quit)
 	_picker.closed.connect(_show_main)
 	_settings.closed.connect(_show_main)
+	_credits.closed.connect(_show_main)
 	_add_error_dialog()
+	$Main/Version.text = "v%s" % ProjectSettings.get_setting("application/config/version")
 	Save.open_failed.connect(_on_open_failed)
 	_show_main()
 
@@ -85,3 +89,7 @@ func _on_load_game_pressed() -> void:
 func _on_settings_pressed() -> void:
 	_main.hide()
 	_settings.open()
+
+func _on_credits_pressed() -> void:
+	_main.hide()
+	_credits.open()

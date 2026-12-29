@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://hvgah7hjwl75"]
+
+[ext_resource type="Script" path="res://cine/kit/blue_flame.gd" id="1_f6ame"]
+
+[node name="BlueFlame" type="Node3D"]
+script = ExtResource("1_f6ame")

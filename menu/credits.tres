@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CreditsData" format=3 uid="uid://bj1afwhbboakb"]
+
+[ext_resource type="Script" uid="uid://byaixb7fygacs" path="res://menu/credits_data.gd" id="1_fvtdi"]
+
+[resource]
+script = ExtResource("1_fvtdi")
+sections = Dictionary[String, PackedStringArray]({
+"Team": PackedStringArray("Norman Haydaer: Systems, economy, menus and the island", "Daniel Avalos: Player, combat, enemies, bosses and story", "Kian Hernando: NPCs, dialogue, missions and combat effects", "Andrew Ortega: Early world and models"),
+"Made With": PackedStringArray("Godot Engine", "Terrain3D", "Blender"),
+"Fonts": PackedStringArray("Open Sans: SIL Open Font License 1.1", "Reggae One: SIL Open Font License 1.1"),
+"Audio": PackedStringArray("Sound and music credits coming with version 1.0.1"),
+"Special Thanks": PackedStringArray("You, for playing Jigoku No Shima")
+})

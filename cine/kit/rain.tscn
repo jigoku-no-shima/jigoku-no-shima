@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://mq8fntduqu5l"]
+
+[ext_resource type="Script" path="res://cine/kit/rain.gd" id="1_r5ain"]
+
+[node name="Rain" type="Node3D"]
+script = ExtResource("1_r5ain")

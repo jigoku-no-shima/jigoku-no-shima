@@ -1,119 +1,119 @@
 [gd_scene format=3 uid="uid://dtlt5ma6xmgdg"]
 
-[ext_resource type="Script" uid="uid://cqciuwoo66kic" path="res://intro/intro.gd" id="1"]
-[ext_resource type="Shader" uid="uid://d0o04rmlmdfm3" path="res://intro/cloud_fog.gdshader" id="2"]
-[ext_resource type="Shader" uid="uid://bpp5jug4n1bir" path="res://intro/island_form.gdshader" id="3"]
-[ext_resource type="PackedScene" uid="uid://fagi1ueknmm7" path="res://intro/world_environment.tscn" id="3_a5lnx"]
-[ext_resource type="PackedScene" uid="uid://hnvs3q5k7na0" path="res://assets/3dMesh/island.glb" id="4"]
-[ext_resource type="Shader" uid="uid://bw2vpikxqtkd6" path="res://intro/intro_water.gdshader" id="5_1q7h5"]
-[ext_resource type="AudioStream" uid="uid://ctr20m6tgfyvp" path="res://assets/music/hush.mp3" id="6"]
+[ext_resource type="Script" path="res://intro/intro.gd" id="1_q4wnd"]
+[ext_resource type="PackedScene" path="res://cine/kit/night_sky.tscn" id="2_h7ksb"]
+[ext_resource type="PackedScene" path="res://cine/kit/storm_sea.tscn" id="3_v2rje"]
+[ext_resource type="PackedScene" path="res://cine/island/far_island.tscn" id="4_c8mtu"]
+[ext_resource type="PackedScene" path="res://cine/kit/blue_flame.tscn" id="5_x5dlo"]
+[ext_resource type="Shader" path="res://intro/title_burn.gdshader" id="6_n1gpy"]
+[ext_resource type="Texture2D" path="res://intro/title_ink.png" id="7_b6fwa"]
+[ext_resource type="Shader" path="res://intro/dark.gdshader" id="8_k3sie"]
+[ext_resource type="AudioStream" uid="uid://ctr20m6tgfyvp" path="res://assets/music/hush.mp3" id="9_t8vqm"]
+[ext_resource type="Shader" path="res://intro/fog_bank.gdshader" id="10_f5ogb"]
+[ext_resource type="Script" path="res://intro/comet.gd" id="11_c2oqe"]
+[ext_resource type="Shader" path="res://intro/comet.gdshader" id="12_m7dta"]
+[ext_resource type="Script" path="res://intro/sea_glow.gd" id="13_s4gwl"]
 
-[sub_resource type="FastNoiseLite" id="fn2"]
-frequency = 0.03
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f2rgn"]
+shader = ExtResource("10_f5ogb")
 
-[sub_resource type="NoiseTexture2D" id="nt2"]
-noise = SubResource("fn2")
-seamless = true
+[sub_resource type="QuadMesh" id="QuadMesh_j6cwv"]
+material = SubResource("ShaderMaterial_f2rgn")
+size = Vector2(1800, 260)
 
-[sub_resource type="ShaderMaterial" id="islandmat"]
-render_priority = 0
-shader = ExtResource("3")
-shader_parameter/progress = 1.0
-shader_parameter/min_height = -2.5
-shader_parameter/max_height = 11.0
-shader_parameter/noise_tex = SubResource("nt2")
-shader_parameter/noise_scale = 0.08
-shader_parameter/noise_strength = 0.3
-shader_parameter/edge_color = Color(1, 0.35, 0.05, 1)
-shader_parameter/edge_width = 0.05
-shader_parameter/edge_glow = 6.0
-shader_parameter/sand_color = Color(0.62, 0.55, 0.4, 1)
-shader_parameter/grass_color = Color(0.2, 0.3, 0.16, 1)
-shader_parameter/rock_color = Color(0.22, 0.19, 0.19, 1)
-shader_parameter/sand_line = 0.5
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c5tqe"]
+shader = ExtResource("12_m7dta")
 
-[sub_resource type="FastNoiseLite" id="fn3"]
-frequency = 0.02
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p4kxd"]
+shader = ExtResource("6_n1gpy")
+shader_parameter/core = Color(1, 0.8, 0.45, 1)
+shader_parameter/flame = Color(1, 0.22, 0.06, 1)
+shader_parameter/fringe = Color(0.62, 0.03, 0.03, 1)
+shader_parameter/ink = ExtResource("7_b6fwa")
 
-[sub_resource type="NoiseTexture3D" id="nt3"]
-noise = SubResource("fn3")
-seamless = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8jcs"]
+shader = ExtResource("8_k3sie")
 
-[sub_resource type="ShaderMaterial" id="cloudmat"]
-shader = ExtResource("2")
-shader_parameter/noise_tex = SubResource("nt3")
-shader_parameter/coverage = 0.0
-shader_parameter/density = 0.6
-shader_parameter/noise_scale = 0.04
-shader_parameter/wind = Vector3(0.02, 0.004, 0.01)
-shader_parameter/cloud_color = Color(0.75, 0.72, 0.75, 1)
-shader_parameter/glow_color = Color(0.35, 0.03, 0.02, 1)
-shader_parameter/glow_strength = 0.15
+[node name="Intro" type="Node3D"]
+script = ExtResource("1_q4wnd")
 
-[sub_resource type="ShaderMaterial" id="watermat"]
-render_priority = 0
-shader = ExtResource("5_1q7h5")
-shader_parameter/water_color = Color(0.03, 0.2, 0.55, 0.92)
-shader_parameter/speed = 0.18
-shader_parameter/scale = 3.5
-shader_parameter/strength = 0.035
+[node name="NightSky" parent="." instance=ExtResource("2_h7ksb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15000)
 
-[sub_resource type="PlaneMesh" id="waterplane"]
-material = SubResource("watermat")
-size = Vector2(300, 300)
+[node name="StormSea" parent="." instance=ExtResource("3_v2rje")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5431442, 0)
+storm = 0.22
 
-[node name="Intro" type="Node3D" unique_id=767960494 node_paths=PackedStringArray("camera_end", "look_target")]
-script = ExtResource("1")
-island_material = SubResource("islandmat")
-camera_end = NodePath("CameraEnd")
-look_target = NodePath("LookTarget")
+[node name="FarIsland" parent="." instance=ExtResource("4_c8mtu")]
 
-[node name="WorldEnvironment" parent="." unique_id=219895106 instance=ExtResource("3_a5lnx")]
+[node name="Shrine5" parent="FarIsland"]
+beam_height = 130.0
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2107479557]
-transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 20, 0)
-light_color = Color(1, 0.88, 0.8, 1)
-shadow_enabled = true
+[node name="Fog" type="Node3D" parent="."]
+transform = Transform3D(0.926466577, 0, -0.376377047, 0, 1, 0, 0.376377047, 0, 0.926466577, 20, 0, 880)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1018604039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 58)
-fov = 50.0
+[node name="Bank1" type="MeshInstance3D" parent="Fog"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 118, -190)
+cast_shadow = 0
+instance_shader_parameters/seed = 1.0
+mesh = SubResource("QuadMesh_j6cwv")
 
-[node name="CameraEnd" type="Marker3D" parent="." unique_id=679704787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 32)
+[node name="Bank2" type="MeshInstance3D" parent="Fog"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 118, -275)
+cast_shadow = 0
+instance_shader_parameters/seed = 2.0
+mesh = SubResource("QuadMesh_j6cwv")
 
-[node name="LookTarget" type="Marker3D" parent="." unique_id=469782346]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+[node name="Bank3" type="MeshInstance3D" parent="Fog"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 118, -370)
+cast_shadow = 0
+instance_shader_parameters/seed = 3.0
+mesh = SubResource("QuadMesh_j6cwv")
 
-[node name="Clouds" type="FogVolume" parent="." unique_id=845202399]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
-size = Vector3(110, 12, 110)
-material = SubResource("cloudmat")
+[node name="CraterLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 300, 140, 95)
+visible = false
+light_color = Color(1, 0.2, 0.07, 1)
+light_specular = 0.0
+omni_range = 300.0
 
-[node name="Island" parent="." unique_id=442700727 instance=ExtResource("4")]
+[node name="BlueFlame" parent="." instance=ExtResource("5_x5dlo")]
+trail_seconds = 0.0
 
-[node name="Water" type="MeshInstance3D" parent="." unique_id=827660386]
-mesh = SubResource("waterplane")
+[node name="Comet" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_c5tqe")
+cast_shadow = 0
+extra_cull_margin = 50.0
+script = ExtResource("11_c2oqe")
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2067535145]
-stream = ExtResource("6")
+[node name="SeaGlow" type="Node3D" parent="."]
+script = ExtResource("13_s4gwl")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+far = 9000.0
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_t8vqm")
 autoplay = true
 bus = &"Music"
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1053176014]
+[node name="UI" type="CanvasLayer" parent="."]
 
-[node name="Title" type="Label" parent="UI" unique_id=166400630]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Title" type="ColorRect" parent="UI"]
+visible = false
+material = SubResource("ShaderMaterial_p4kxd")
+offset_right = 760.0
+offset_bottom = 255.0
+mouse_filter = 2
 
-[node name="Fade" type="ColorRect" parent="UI" unique_id=425848116]
+[node name="Fade" type="ColorRect" parent="UI"]
+material = SubResource("ShaderMaterial_w8jcs")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0)
+
+[editable path="FarIsland"]

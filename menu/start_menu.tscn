@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dh7yw0ejpvpoq" path="res://menu/title_bg.png" id="6_3835p"]
 [ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="7_vtyi8"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="8_ucye2"]
+[ext_resource type="PackedScene" uid="uid://bnkia0iwofo8o" path="res://menu/credits.tscn" id="9_ov6yl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aj0eo"]
 shader = ExtResource("7_vtyi8")
@@ -69,7 +70,7 @@ theme_override_constants/separation = 0
 [node name="Title" type="Label" parent="Main/Column" unique_id=1973665545]
 layout_mode = 2
 theme_type_variation = &"MenuTitle"
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 43
 text = "Jigoku No Shima"
 horizontal_alignment = 1
 uppercase = true
@@ -103,16 +104,42 @@ custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 text = "Settings"
 
+[node name="Credits" type="Button" parent="Main/Column/Buttons" unique_id=1038677942]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Credits"
+
 [node name="Quit" type="Button" parent="Main/Column/Buttons" unique_id=898637803]
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 text = "Quit"
+
+[node name="Version" type="Label" parent="Main" unique_id=473696553]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.0
+offset_top = -38.0
+offset_right = -20.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"MenuNote"
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="SlotPicker" parent="." unique_id=1730381307 instance=ExtResource("2_2l2yd")]
 visible = false
 layout_mode = 1
 
 [node name="SettingsMenu" parent="." unique_id=477920967 instance=ExtResource("3_6a2xi")]
+visible = false
+layout_mode = 1
+
+[node name="Credits" parent="." unique_id=1511632976 instance=ExtResource("9_ov6yl")]
 visible = false
 layout_mode = 1
 

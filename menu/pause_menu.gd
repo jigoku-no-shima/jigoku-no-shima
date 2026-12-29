@@ -13,6 +13,7 @@ var _mouse_mode_before: Input.MouseMode
 var _debugger := EngineDebugger.is_active()
 # Last frame where click only brings window back. -1 if none
 var _ignore_clicks_until := -1
+var _open_tween: Tween
 
 func _ready() -> void:
 	$Screen/Main/Buttons/Resume.pressed.connect(close)
@@ -22,6 +23,7 @@ func _ready() -> void:
 	$Screen/Main/Buttons/QuitGame.pressed.connect(_on_quit_game_pressed)
 	_settings.closed.connect(_main.show)
 	Save.saved.connect(_on_saved)
+	$Screen/Version.text = "v%s" % ProjectSettings.get_setting("application/config/version")
 	visible = false
 	# Lost focus during load? Menu missed that message, so pause now
 	if not get_window().has_focus():
@@ -44,7 +46,7 @@ func _input(event: InputEvent) -> void:
 		# Bag or mission screen paused the tree? Leave Escape to them
 		if event.is_action_pressed("pause") and not get_tree().paused:
 			open()
-			# Take key even if open refuses, or player's quit gets Escape
+			# Take key even if open refuses
 			get_viewport().set_input_as_handled()
 		return
 	# Click that brought window back? Never press button with it
@@ -79,6 +81,7 @@ func open() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
 	visible = true
+	_open_tween = MenuFocus.play_open(_open_tween, $Screen, _main)
 
 func close() -> void:
 	if not visible:

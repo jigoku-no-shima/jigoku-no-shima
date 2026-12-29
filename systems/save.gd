@@ -40,7 +40,7 @@ var last_save_failed: bool:
 		return _failed
 
 ## Register a system by id. Needs save_state() and load_state(data)
-## load_state receives {} on New Game. A missing key must mean the default.
+## On New Game only autoloads get load_state({}). A missing key must mean the default.
 func register(id: String, system: Object) -> void:
 	if _systems.has(id) and is_instance_valid(_systems[id]):
 		push_error("Save.register: duplicate id '%s'" % id)

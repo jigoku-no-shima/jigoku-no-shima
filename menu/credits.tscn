@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bnkia0iwofo8o"]
+
+[ext_resource type="Script" uid="uid://s71gbsp50rmx" path="res://menu/credits.gd" id="1_ctcv6"]
+[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_048v1"]
+
+[node name="Credits" type="Control" unique_id=1999821440]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ctcv6")
+
+[node name="Column" type="VBoxContainer" parent="." unique_id=567110526]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 44.0
+offset_right = 320.0
+offset_bottom = 604.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Column" unique_id=1666919744]
+layout_mode = 2
+theme_type_variation = &"MenuTitle"
+text = "Credits"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Rule" parent="Column" unique_id=620127122 instance=ExtResource("2_048v1")]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Column" unique_id=1414350229]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Pages" type="VBoxContainer" parent="Column/Scroll" unique_id=1383504476]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="List" type="VBoxContainer" parent="Column/Scroll/Pages" unique_id=636258545]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Licenses" type="RichTextLabel" parent="Column/Scroll/Pages" unique_id=634852453]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+fit_content = true
+scroll_active = false
+
+[node name="BackGap" type="Control" parent="Column" unique_id=838054760]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Buttons" type="HBoxContainer" parent="Column" unique_id=1626861930]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+
+[node name="Licenses" type="Button" parent="Column/Buttons" unique_id=522726754]
+custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
+text = "Licenses"
+
+[node name="Back" type="Button" parent="Column/Buttons" unique_id=473074764]
+custom_minimum_size = Vector2(200, 46)
+layout_mode = 2
+text = "Back"
