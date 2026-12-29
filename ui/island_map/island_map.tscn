@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://wij64232r3cw"]
+
+[ext_resource type="Script" path="res://ui/island_map/island_map.gd" id="1_sjkng"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_fihyy"]
+[ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="3_40gn7"]
+[ext_resource type="PackedScene" path="res://ui/travel/island_painting.tscn" id="4_ktmqt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n1beg"]
+shader = ExtResource("3_40gn7")
+shader_parameter/blur = 3.0
+shader_parameter/brightness = 0.3
+shader_parameter/saturation = 0.75
+
+[node name="IslandMap" type="CanvasLayer" unique_id=717071718]
+process_mode = 3
+layer = 20
+script = ExtResource("1_sjkng")
+
+[node name="Screen" type="Control" parent="." unique_id=1895710732]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_fihyy")
+
+[node name="Blur" type="ColorRect" parent="Screen" unique_id=137016400]
+material = SubResource("ShaderMaterial_n1beg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Body" type="Control" parent="Screen" unique_id=770727495]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -396.0
+offset_top = -324.0
+offset_right = 396.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Island" parent="Screen/Body" unique_id=1249310262 instance=ExtResource("4_ktmqt")]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -10.0
+offset_right = 0.0
+offset_bottom = 550.0
+grow_horizontal = 2
+
+[node name="Marker" type="Control" parent="Screen/Body/Island" unique_id=159673315]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Words" type="VBoxContainer" parent="Screen/Body" unique_id=834800398]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -102.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="Screen/Body/Words" unique_id=181249930]
+layout_mode = 2
+theme_type_variation = &"MenuHeading"
+horizontal_alignment = 1
+
+[node name="Inside" type="Label" parent="Screen/Body/Words" unique_id=1121643785]
+layout_mode = 2
+theme_type_variation = &"MenuNote"
+text = "Inside the mountain"
+horizontal_alignment = 1
+
+[node name="Step" type="Label" parent="Screen/Body/Words" unique_id=1946068259]
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Hint" type="Label" parent="Screen/Body" unique_id=798229278]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"MenuNote"
+horizontal_alignment = 1
+vertical_alignment = 2

@@ -4,9 +4,11 @@ extends Control
 signal answered(amount: int)
 
 const SHOP_THEME := preload("res://shop/shop_theme.tres")
+const MENU_THEME := preload("res://menu/menu_theme.tres")
 const COIN := preload("res://shop/coin.svg")
 const COIN_COLOR := Color(0.898, 0.376, 0.29)
-const WIDTH := 300
+const WIDTH := 360
+const ICON_SIZE := 96
 const BUTTON_HEIGHT := 40
 const HOLD_DELAY := 0.4
 const HOLD_STEP := 0.06
@@ -43,69 +45,64 @@ func _ready() -> void:
 	_area.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(_area)
 	var box := PanelContainer.new()
-	box.theme_type_variation = &"ShopSwitch"
+	var style := MENU_THEME.get_stylebox(&"panel", &"AcceptDialog").duplicate() as StyleBoxFlat
+	style.bg_color.a = 1.0
+	box.add_theme_stylebox_override(&"panel", style)
 	box.custom_minimum_size.x = WIDTH
 	_area.add_child(box)
-	var margin := MarginContainer.new()
-	for side in ["left", "right"]:
-		margin.add_theme_constant_override("margin_" + side, 20)
-	for side in ["top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 18)
-	box.add_child(margin)
-	var column := _row(VBoxContainer.new(), 16)
-	margin.add_child(column)
-	var head := _row(HBoxContainer.new(), 10)
-	_icon.custom_minimum_size = Vector2(30, 30)
+	var column := _row(VBoxContainer.new(), 12)
+	box.add_child(column)
+	_icon.custom_minimum_size = Vector2(ICON_SIZE, ICON_SIZE)
 	_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_icon.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	head.add_child(_icon)
-	_name.size_flags_horizontal = SIZE_EXPAND_FILL
-	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	head.add_child(_name)
-	_tag.theme_type_variation = &"ShopTag"
-	_tag.size_flags_vertical = SIZE_SHRINK_CENTER
+	column.add_child(_icon)
+	var head := _row(VBoxContainer.new(), 2)
+	_tag.theme_type_variation = &"MenuSection"
+	_tag.uppercase = true
+	_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	head.add_child(_tag)
+	_name.theme_type_variation = &"MenuHeading"
+	_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	head.add_child(_name)
 	column.add_child(head)
-	var amount := _row(HBoxContainer.new(), 8)
-	amount.alignment = BoxContainer.ALIGNMENT_CENTER
+	var amount := _row(HBoxContainer.new(), 4)
 	_less = _step_button("−", -1)
 	amount.add_child(_less)
 	_count.theme_type_variation = &"ShopBalance"
-	_count.custom_minimum_size.x = 64
+	_count.size_flags_horizontal = SIZE_EXPAND_FILL
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	amount.add_child(_count)
 	_more = _step_button("+", 1)
 	amount.add_child(_more)
-	_max = _word_button("MAX")
-	_max.custom_minimum_size.x = 64
+	_max = _word_button("Max")
 	_max.pressed.connect(func() -> void: _set_amount(_most))
 	amount.add_child(_max)
 	column.add_child(amount)
-	var info := _row(HBoxContainer.new(), 6)
-	_have.theme_type_variation = &"ShopMeta"
+	var info := _row(HBoxContainer.new(), 8)
+	_have.theme_type_variation = &"MenuNote"
 	_have.size_flags_horizontal = SIZE_EXPAND_FILL
 	info.add_child(_have)
 	var coin := TextureRect.new()
 	coin.texture = COIN
 	coin.modulate = COIN_COLOR
-	coin.custom_minimum_size = Vector2(14, 14)
+	coin.custom_minimum_size = Vector2(20, 20)
 	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	coin.size_flags_vertical = SIZE_SHRINK_CENTER
 	info.add_child(coin)
-	_total.theme_type_variation = &"ShopPrice"
+	_total.theme_type_variation = &"ShopBalance"
 	info.add_child(_total)
 	column.add_child(info)
 	var answer := _row(HBoxContainer.new(), 8)
-	_no = _word_button("NO")
+	_no = _word_button("No")
 	_no.size_flags_horizontal = SIZE_EXPAND_FILL
 	_no.pressed.connect(_answer.bind(0))
 	answer.add_child(_no)
-	_yes = _word_button("YES")
+	_yes = _word_button("Yes")
 	_yes.size_flags_horizontal = SIZE_EXPAND_FILL
 	_yes.pressed.connect(func() -> void: _answer(_amount))
-	_paint_yes()
 	answer.add_child(_yes)
 	column.add_child(answer)
 	_link_focus()
@@ -122,7 +119,7 @@ func ask(item: ItemData, buying: bool, price: int, have: int, most: int) -> void
 	_icon.texture = item.icon
 	_icon.visible = item.icon != null
 	_name.text = item.display_name
-	_tag.text = "BUY" if buying else "SELL"
+	_tag.text = "Buy" if buying else "Sell"
 	_have.text = "You have %d" % have
 	_set_amount(1)
 	_fit()
@@ -190,34 +187,17 @@ func _row(box: BoxContainer, gap: int) -> BoxContainer:
 
 func _step_button(text: String, step: int) -> Button:
 	var button := Button.new()
-	button.theme_type_variation = &"ShopRow"
 	button.text = text
 	button.custom_minimum_size = Vector2(BUTTON_HEIGHT, BUTTON_HEIGHT)
-	button.add_theme_font_size_override("font_size", 20)
 	button.button_down.connect(_start_hold.bind(step))
 	button.button_up.connect(_stop_hold)
 	return button
 
 func _word_button(text: String) -> Button:
 	var button := Button.new()
-	button.theme_type_variation = &"ShopRow"
 	button.text = text
 	button.custom_minimum_size.y = BUTTON_HEIGHT
-	button.add_theme_font_override("font", SHOP_THEME.get_font(&"font", &"ShopTab"))
-	button.add_theme_font_size_override("font_size", 13)
 	return button
-
-func _paint_yes() -> void:
-	var red := SHOP_THEME.get_stylebox(&"pressed", &"ShopTab") as StyleBoxFlat
-	var lit := red.duplicate() as StyleBoxFlat
-	lit.bg_color = red.bg_color.lightened(0.15)
-	for state in ["normal", "pressed"]:
-		_yes.add_theme_stylebox_override(state, red)
-	for state in ["hover", "hover_pressed"]:
-		_yes.add_theme_stylebox_override(state, lit)
-	_yes.add_theme_stylebox_override("focus", SHOP_THEME.get_stylebox(&"focus", &"ShopTab"))
-	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
-		_yes.add_theme_color_override(state, Color.WHITE)
 
 func _link_focus() -> void:
 	var grid: Array[Array] = [[_less, _more, _max], [_no, _yes]]

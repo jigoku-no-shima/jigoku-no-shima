@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://cfo3elytaapmj"]
 
 [ext_resource type="PackedScene" uid="uid://dnghr2al1ojsn" path="res://levels/map/map.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://c27pos3yi2ca7" path="res://ui/waypoint/waypoint.tscn" id="2_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://dkys40qec28lb" path="res://ui/inventory/inventory_screen.tscn" id="2_nnpeh"]
+[ext_resource type="PackedScene" uid="uid://h1ntsp4n3l2q" path="res://ui/hints/hints.tscn" id="3_7sc4i"]
 [ext_resource type="PackedScene" uid="uid://d1uthh1wxm5xk" path="res://systems/missions/mission_screen.tscn" id="3_feb5d"]
 [ext_resource type="PackedScene" uid="uid://r0bo861iejil" path="res://ui/hotbar/hotbar.tscn" id="3_jnody"]
+[ext_resource type="PackedScene" path="res://ui/island_map/island_map.tscn" id="4_qv7rc"]
 [ext_resource type="PackedScene" uid="uid://h0fy7apvgcji" path="res://menu/pause_menu.tscn" id="5_7jktm"]
 [ext_resource type="PackedScene" uid="uid://e3uoe3vhu76s" path="res://shop/shop.tscn" id="6_mry11"]
 [ext_resource type="PackedScene" uid="uid://8aj6vo200h18" path="res://ui/autosave/autosave.tscn" id="7_eow3j"]
@@ -12,16 +15,23 @@
 [ext_resource type="PackedScene" uid="uid://ccrru7aay830g" path="res://ui/cutscene/cutscene.tscn" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://why1rdvah81o" path="res://ui/opening/opening.tscn" id="11_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://dnjoat5orxap1" path="res://ui/ending/ending.tscn" id="12_iotsf"]
+[ext_resource type="PackedScene" uid="uid://ine3op7dn3v1" path="res://ui/death_screen/death_screen.tscn" id="15_80cx4"]
 
 [node name="Game" type="Node3D" unique_id=966275410]
 
 [node name="Map" parent="." unique_id=577348182 instance=ExtResource("1_80nbo")]
+
+[node name="Waypoint" parent="." unique_id=1161445818 instance=ExtResource("2_lc2xo")]
+
+[node name="Hints" parent="." unique_id=1370826323 instance=ExtResource("3_7sc4i")]
 
 [node name="InventoryScreen" parent="." unique_id=1778204384 instance=ExtResource("2_nnpeh")]
 
 [node name="Hotbar" parent="." unique_id=2079818602 instance=ExtResource("3_jnody")]
 
 [node name="MissionScreen" parent="." unique_id=195472003 instance=ExtResource("3_feb5d")]
+
+[node name="IslandMap" parent="." unique_id=702363664 instance=ExtResource("4_qv7rc")]
 
 [node name="Shop" parent="." unique_id=2139741784 instance=ExtResource("6_mry11")]
 
@@ -38,3 +48,5 @@
 [node name="Opening" parent="." unique_id=847457308 instance=ExtResource("11_mfdv2")]
 
 [node name="Ending" parent="." unique_id=1730901601 instance=ExtResource("12_iotsf")]
+
+[node name="DeathScreen" parent="." unique_id=127732239 instance=ExtResource("15_80cx4")]
