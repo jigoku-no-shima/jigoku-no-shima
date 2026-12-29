@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://2ja4njpt2i21"]
+
+[ext_resource type="PackedScene" uid="uid://qu2gffguhcp8" path="res://assets/summit/lava_rock_medium.glb" id="1_ir8oo"]
+
+[node name="ArenaLavaRock" type="Node3D" unique_id=1615195916]
+
+[node name="Model" parent="." unique_id=1278727253 instance=ExtResource("1_ir8oo")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)

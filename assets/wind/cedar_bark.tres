@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://fylitpvq8cqc"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "cedar_bark"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.3529412, 0.1960784, 0.1333333, 1)
+shader_parameter/bend = 0.9
+shader_parameter/flutter = 0.05
+shader_parameter/full_height = 11.0
+shader_parameter/pace = 1.1
+shader_parameter/roughness = 0.9
+shader_parameter/still_height = 3.0

@@ -36,6 +36,8 @@ extends CharacterBody3D
 @export var death_pop_delay: float = 0.1
 
 @export_group("Reward")
+## Id missions use for this enemy in DEFEAT steps
+@export var enemy_id: StringName = &""
 @export var coin_reward: int = 0
 @export var drop_item_id: StringName = &""
 @export_range(0.0, 1.0) var drop_chance: float = 1.0
@@ -54,10 +56,24 @@ const PERCH_REACH := 1.0
 const SafeZone := preload("res://characters/enemies/safe_zone.gd")
 const TARGET_GROUP := &"enemy_target"
 const RETARGET_MARGIN := 1.5
+const REPATH_FRAMES := 15
+const PATH_REACH := 0.3
+const PATH_SEARCH := 60.0
+const STEP_HEIGHT := 0.35
+const BLOCK_REACH := 0.05
+const MOVING_SPEED := 0.3
+const SPREAD_REACH := 1.6
+const SPREAD_ANGLE := 70.0
+const STRIKE_ANGLE := 30.0
+const HOME_MARGIN := 2.0
 
 var home_position: Vector3
 var _player: Node3D
 var _target: Node3D
+var _stun_for: float = 0.0
+var _path: PackedVector3Array = []
+var _path_index: int = 0
+var _repath_frame: int = 0
 
 func _ready() -> void:
 	add_to_group(LockOnComponent.GROUP)
@@ -101,6 +117,10 @@ func player_calms_enemies() -> bool:
 			return true
 	return false
 
+func player_is_down() -> bool:
+	var player := get_player() as Player
+	return player != null and not player.is_alive()
+
 func distance_to_target() -> float:
 	var target := get_target()
 	if target == null:
@@ -130,7 +150,7 @@ func can_target_escorts() -> bool:
 func _candidates() -> Array[Node3D]:
 	var found: Array[Node3D] = []
 	var player := get_player()
-	if player != null and not player_calms_enemies():
+	if player != null and not player_calms_enemies() and not player_is_down():
 		found.append(player)
 	if can_target_escorts():
 		for node in get_tree().get_nodes_in_group(TARGET_GROUP):
@@ -142,7 +162,7 @@ func _is_target(node: Node) -> bool:
 	if node == null or not is_instance_valid(node):
 		return false
 	if node == get_player():
-		return not player_calms_enemies()
+		return not player_calms_enemies() and not player_is_down()
 	return can_target_escorts() and node.is_in_group(TARGET_GROUP) and node.call(&"can_be_attacked")
 
 func _closest_noticeable() -> Node3D:
@@ -253,6 +273,80 @@ func move_toward_point(point: Vector3, speed: float) -> void:
 	velocity.z = lerp(velocity.z, direction.z * speed, LERP_VAL)
 	face_toward(point)
 	
+func walk_toward(point: Vector3, speed: float) -> void:
+	if not is_on_floor():
+		face_toward(point)
+		return
+	var step := _next_step(point)
+	var direction := step - global_position
+	direction.y = 0.0
+	var near := direction.length() < PATH_REACH
+	direction = direction.normalized()
+	if step == point and (near or _is_blocked(direction) or not can_step_toward(direction)):
+		velocity.x = 0.0
+		velocity.z = 0.0
+		face_toward(point)
+		return
+	velocity.x = lerp(velocity.x, direction.x * speed, LERP_VAL)
+	velocity.z = lerp(velocity.z, direction.z * speed, LERP_VAL)
+	face_toward(step)
+
+func is_moving() -> bool:
+	var real := get_real_velocity()
+	return Vector2(real.x, real.z).length() > MOVING_SPEED
+
+func _next_step(point: Vector3) -> Vector3:
+	if Engine.get_physics_frames() >= _repath_frame:
+		_repath_frame = Engine.get_physics_frames() + REPATH_FRAMES + randi() % 6
+		_find_path(point)
+	if _path.is_empty():
+		return point
+	var end := _path[_path.size() - 1]
+	if Vector2(end.x - point.x, end.z - point.z).length() + PATH_REACH >= horizontal_distance_to(point):
+		return point
+	while _path_index < _path.size() - 1 and horizontal_distance_to(_path[_path_index]) < PATH_REACH:
+		_path_index += 1
+	return _path[_path_index]
+
+func _find_path(point: Vector3) -> void:
+	var query := NavigationPathQueryParameters3D.new()
+	query.map = get_world_3d().navigation_map
+	query.start_position = global_position
+	query.target_position = point
+	query.path_search_max_distance = PATH_SEARCH
+	query.metadata_flags = NavigationPathQueryParameters3D.PATH_METADATA_INCLUDE_NONE
+	var result := NavigationPathQueryResult3D.new()
+	NavigationServer3D.query_path(query, result)
+	_path = result.path
+	_path_index = mini(1, _path.size() - 1)
+
+func _is_blocked(direction: Vector3) -> bool:
+	var hit := KinematicCollision3D.new()
+	return test_move(global_transform.translated(Vector3.UP * STEP_HEIGHT), direction * BLOCK_REACH, hit) and not hit.get_collider() is Enemy
+
+func spread_point(point: Vector3) -> Vector3:
+	var mine := (global_position - point) * Vector3(1.0, 0.0, 1.0)
+	for node in get_tree().get_nodes_in_group(LockOnComponent.GROUP):
+		var other := node as Enemy
+		if other == null or other == self or global_position.distance_to(other.global_position) > SPREAD_REACH:
+			continue
+		var theirs := (other.global_position - point) * Vector3(1.0, 0.0, 1.0)
+		var turn := theirs.signed_angle_to(mine, Vector3.UP)
+		if theirs.length() < mine.length() and absf(turn) < deg_to_rad(SPREAD_ANGLE):
+			var side := 1.0 if turn >= 0.0 else -1.0
+			return point + theirs.normalized().rotated(Vector3.UP, side * deg_to_rad(SPREAD_ANGLE)) * attack_range * 0.9
+	return point
+
+func is_facing(point: Vector3) -> bool:
+	var direction := (point - global_position) * Vector3(1.0, 0.0, 1.0)
+	return direction.length_squared() < 0.001 or (-global_basis.z).angle_to(direction) < deg_to_rad(STRIKE_ANGLE)
+
+func should_turn_back() -> bool:
+	if is_far_from_home() or not can_notice_target():
+		return false
+	var gap := (get_target().global_position - home_position) * Vector3(1.0, 0.0, 1.0)
+	return gap.length() < leash_distance - HOME_MARGIN
+
 func stop_moving() -> void:
 	velocity.x = lerp(velocity.x, 0.0, LERP_VAL)
 	velocity.z = lerp(velocity.z, 0.0, LERP_VAL)
@@ -264,6 +358,13 @@ func face_toward(point: Vector3) -> void:
 		return
 	rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), LERP_VAL)
 
+func turn_toward(point: Vector3, degrees_per_second: float, delta: float) -> void:
+	var direction := point - global_position
+	direction.y = 0.0
+	if direction.length_squared() < 0.001:
+		return
+	rotation.y = rotate_toward(rotation.y, atan2(-direction.x, -direction.z), deg_to_rad(degrees_per_second) * delta)
+
 func play_anim(anim: StringName, blend: float = 0.15, speed: float = 1.0) -> void:
 	if anim_player != null and anim_player.has_animation(anim):
 		anim_player.play(anim, blend, speed)
@@ -271,10 +372,18 @@ func play_anim(anim: StringName, blend: float = 0.15, speed: float = 1.0) -> voi
 func has_anim(anim: StringName) -> bool:
 	return anim_player != null and anim_player.has_animation(anim)
 
-func _on_hit_received(damage: float) -> void:
-	print("%s took %s damage (%s HP left)" % [name, damage, stats.current_health])
+func _on_hit_received(_damage: float) -> void:
 	if is_alive() and state_machine.current_state.name != &"Stunned":
 		state_machine.change_state(&"Hurt")
+
+func stun_for(seconds: float) -> void:
+	_stun_for = seconds
+	state_machine.change_state(&"Stunned")
+
+func next_stun_time() -> float:
+	var seconds := _stun_for if _stun_for > 0.0 else stun_duration
+	_stun_for = 0.0
+	return seconds
 
 func _on_hit_parried(_by: HurtboxComponent) -> void:
 	if is_alive():
@@ -283,10 +392,12 @@ func _on_hit_parried(_by: HurtboxComponent) -> void:
 func _on_died() -> void:
 	_pay_reward()
 	state_machine.change_state(&"Dead")
+	if enemy_id != &"":
+		Missions.defeated(enemy_id)
 
 func _pay_reward() -> void:
 	Money.add(coin_reward)
-	var dropped := drop_item_id != &"" and randf() < drop_chance
+	var dropped := drop_item_id != &"" and (Missions.is_collecting(drop_item_id) or randf() < drop_chance)
 	var kept := dropped and Inventory.add(drop_item_id, 1)
 	var hud := get_tree().get_first_node_in_group(&"hud")
 	if hud != null:

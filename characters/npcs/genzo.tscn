@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://clqkqq5o8lqkk" path="res://assets/3dMesh/merchant.glb" id="2_model"]
 [ext_resource type="Resource" uid="uid://k01k7jnhpbap" path="res://shop/stocks/genzo.tres" id="3_stock"]
 [ext_resource type="AudioStream" uid="uid://bdlqyysvevd1q" path="res://assets/music/melting.mp3" id="4_music"]
+[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="5_m4vki"]
+[ext_resource type="AnimationLibrary" path="res://assets/npcs/genzo_calm.tres" id="6_e3bwf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
@@ -14,6 +16,9 @@ display_name = "Genzo"
 prompt = "You got past Gozu? Then you've earned a look at my finest steel... and something sweet for the road."
 options = Array[String](["Shop", "Goodbye"])
 npc_id = &"genzo"
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "I drank away everything my family had. Then I drank away my family."
+})
 shop_stock = ExtResource("3_stock")
 shop_music = ExtResource("4_music")
 shop_requires_beaten = &"gozu"
@@ -33,6 +38,13 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 transform = Transform3D(0.6143, 0, 0, 0, 0.6143, 0, 0, 0, 0.6143, 0, 0, 0)
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=1150613341]
+libraries/calm = ExtResource("6_e3bwf")
 autoplay = &"idle"
+
+[node name="Work" type="Node" parent="." unique_id=1360758219 node_paths=PackedStringArray("animations")]
+script = ExtResource("5_m4vki")
+animations = NodePath("../Model/AnimationPlayer")
+work = &"calm/work"
+rest = &"calm/rest"
 
 [editable path="Model"]

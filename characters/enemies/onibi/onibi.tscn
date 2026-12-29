@@ -66,9 +66,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 
 [node name="Light" type="OmniLight3D" parent="Flame" index="0" unique_id=997764927]
 light_color = Color(0.408, 0.816, 0.847, 1)
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_length = 10.0
 omni_range = 4.0
 
 [node name="Model" parent="Flame" index="1" unique_id=253312644 instance=ExtResource("7_4fqcf")]
+transform = Transform3D(-1.3, 0, 1.1364961e-07, 0, 1.3, 0, -1.1364961e-07, 0, -1.3, 0, 0, 0)
 
 [node name="FlameSway" type="Node" parent="." index="8" unique_id=1801927546 node_paths=PackedStringArray("flame")]
 script = ExtResource("9_c8uvt")

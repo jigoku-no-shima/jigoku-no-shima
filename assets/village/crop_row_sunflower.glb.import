@@ -39,7 +39,30 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"farm_leaf": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/farm_leaf.tres",
+"use_external/path": "uid://qc2gqgijxfn2"
+},
+"farm_petal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/farm_petal.tres",
+"use_external/path": "uid://jb4b8numk2gj"
+},
+"farm_seeds": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/farm_seeds.tres",
+"use_external/path": "uid://nef0lgn3nwci"
+},
+"farm_stem": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/wind/farm_stem.tres",
+"use_external/path": "uid://hc7bdyfk5fev"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

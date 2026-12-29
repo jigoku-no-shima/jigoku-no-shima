@@ -35,7 +35,14 @@ bark_lines = Array[String]([])
 conversation = Array[String](["Ahhhh, a stranger! Please don't hurt me!"])
 repeat_line = "Ahhhh, a stranger! Please don't hurt me!"
 npc_id = &"kairi"
-mission_glow = false
+active_mission_lines = Dictionary[StringName, String]({
+&"kairis_flower": "Mama says I can't go to the cliff anymore. I didn't get to say goodbye to it.",
+&"jigoku_no_shima": "Why is everyone so sad today? Did something bad happen to you?",
+&"the_truth": "Papa is waiting for you. He looks sad."
+})
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "Papa says everyone here did something bad once. You helped me, so I don't care what you did."
+})
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
 visible = false

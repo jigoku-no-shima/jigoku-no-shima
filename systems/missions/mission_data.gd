@@ -3,6 +3,8 @@ extends Resource
 
 @export var id: StringName = &""
 @export var title: String = "Mission"
+## The corner tracker shows it only when no main mission is active, or the player picks it
+@export var optional: bool = false
 @export_multiline var description: String = ""
 ## Text on the New Mission popup. Empty uses description, which the mission screen always shows
 @export_multiline var start_text: String = ""
@@ -13,7 +15,7 @@ extends Resource
 
 @export var steps: Array[MissionStep] = []
 ## While this mission is active, every villager without a mission talk of their own says this
-## instead of their usual talk. Merchants keep their shop. Empty changes nothing
+## instead of their usual talk, or their own active_mission_lines entry for it. Merchants keep their shop. Empty changes nothing
 @export_multiline var everyone_line: String = ""
 
 @export_multiline var complete_text: String = ""

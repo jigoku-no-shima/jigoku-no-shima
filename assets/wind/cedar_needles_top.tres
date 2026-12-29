@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://hw84fsdwyos3"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "cedar_needles_top"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.3764706, 0.6901961, 0.3137255, 1)
+shader_parameter/bend = 0.9
+shader_parameter/flutter = 0.05
+shader_parameter/full_height = 11.0
+shader_parameter/pace = 1.1
+shader_parameter/roughness = 0.85
+shader_parameter/still_height = 3.0

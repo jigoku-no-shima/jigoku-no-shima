@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://nynw06m4z8wb"]
+[gd_scene format=3 uid="uid://nynw06m408wb"]
 
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_enemy"]
 [ext_resource type="Script" uid="uid://dtbd2dnrc4nb6" path="res://characters/enemies/enma/enma.gd" id="2_script"]
@@ -10,7 +10,7 @@
 [ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="8_attack_script"]
 [ext_resource type="Resource" uid="uid://b47wufwlq5dh" path="res://characters/enemies/enma/enma_belly_flop.tres" id="9_flop"]
 [ext_resource type="Resource" uid="uid://cwddafm7mqff" path="res://characters/enemies/enma/enma_stomp.tres" id="10_stomp"]
-[ext_resource type="Resource" uid="uid://bc9ev42dnw8v" path="res://characters/enemies/enma/enma_leap.tres" id="11_leap"]
+[ext_resource type="Resource" uid="uid://bdaev42dnw8v" path="res://characters/enemies/enma/enma_leap.tres" id="11_leap"]
 [ext_resource type="AudioStream" uid="uid://ci3ojl135rhp2" path="res://assets/music/what_is_this_place.mp3" id="20_fight_music"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
@@ -27,7 +27,7 @@ size = Vector3(4.6, 2.5, 4)
 [node name="Enma" unique_id=2135635772 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_enemy")]
 script = ExtResource("2_script")
 leap_attack = ExtResource("11_leap")
-speech = Array[String](["Ahhhhh, I was expecting you. I know you traveled far in hopes of finding out why you're here.", "I know Kazuo told you what this all means, but has he told you?", "I didn't think so. You're nothing more than a servant for the villagers.", "They don't care about your worries or frustrations. Instead, they use you, even after all the help you've given them.", "It's a shame you made it this far for me to tell you this. Understand that you are in HELL!", "Your boat did not crash and wash up on shore. You drowned on an island as you tried to steal a fisherman's boat.", "This place is for lost souls, and you're helping nothing but scum who plagued the Earth...", "...and now they've plagued OUR island.", "This is unforgivable, and they need to understand that this is not their home...", "...and for slaying my kind and helping those filthy villagers, I will banish you into OBLIVION!"])
+speech = Array[String](["Ahhhhh, I was expecting you. I know you traveled far in hopes of finding out why you're here.", "I know you have been helping Kazuo. But did he ever tell you what this place is?", "I didn't think so. You're nothing more than a servant for the villagers.", "They don't care about your worries or frustrations. Instead, they use you, even after all the help you've given them.", "It's a shame you made it this far for me to tell you this. Understand that you are in HELL!", "You did not survive that wreck. You drowned, in a boat you were stealing from a fisherman.", "This place is for lost souls, and you're helping nothing but scum who plagued the Earth...", "...and now they've plagued OUR island.", "This is unforgivable, and they need to understand that this is not their home...", "...and for slaying my kind and helping those filthy villagers, I will banish you into OBLIVION!"])
 speech_replies = Array[String](["...", "No...", "...", "...", "...", "...", "...", "...", "...", "..."])
 regen_amount = 2.0
 regen_interval = 15.0
@@ -35,14 +35,12 @@ boss_title = "Enma, King of Jigoku"
 fight_music = ExtResource("20_fight_music")
 enemy_id = &"enma"
 armor = 10.0
-victory_heal = 50.0
-victory_regen_amount = 0.0
 attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_flop"), ExtResource("10_stomp")])
 attack_range = 6.0
 attack_cooldown = 0.7
 aggro_range = 30.0
 death_pop_delay = 4.5
-coin_reward = 250
+coin_reward = 0
 alert_duration = 0.0
 hurt_duration = 0.0
 anim_player = NodePath("Model/AnimationPlayer")
@@ -51,9 +49,7 @@ walk_anim = &"run"
 death_anim = &"death"
 knockback_force = 0.0
 leash_distance = 9999.0
-return_timeout = 60.0
 eye_height = 2.5
-heal_on_return = true
 collision_layer = 9
 rush_speed = 5.5
 rush_distance = 10.0

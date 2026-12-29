@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://w4hy5gipqnfl"]
+
+[ext_resource type="Script" path="res://characters/animals/butterfly.gd" id="1_kjbdo"]
+[ext_resource type="PackedScene" path="res://characters/animals/butterfly.glb" id="2_7y167"]
+
+[node name="Butterfly" type="Node3D" unique_id=675108024]
+script = ExtResource("1_kjbdo")
+
+[node name="Model" parent="." unique_id=1384763233 instance=ExtResource("2_7y167")]

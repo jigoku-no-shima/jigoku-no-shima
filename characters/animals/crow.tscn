@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://jumpmhs5pj7b"]
+
+[ext_resource type="Script" path="res://characters/animals/bird.gd" id="1_rb6lm"]
+[ext_resource type="PackedScene" path="res://characters/animals/crow.glb" id="2_7ylvu"]
+
+[node name="Crow" type="Node3D" unique_id=351917617]
+script = ExtResource("1_rb6lm")
+speed = 9.5
+climb = 1.9
+
+[node name="Model" parent="." unique_id=287222683 instance=ExtResource("2_7ylvu")]

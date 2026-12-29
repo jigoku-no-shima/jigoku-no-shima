@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://rxv5m2dalbwo"]
+
+[ext_resource type="Shader" path="res://assets/wind/cloth.gdshader" id="1_h2xre"]
+
+[resource]
+resource_name = "boat_sail_strip"
+render_priority = 0
+shader = ExtResource("1_h2xre")
+shader_parameter/albedo = Color(0.8392157, 0.7921569, 0.6901961, 1)
+shader_parameter/drop = 1.4
+shader_parameter/flap = 0.22
+shader_parameter/rope_half = 0.0
+shader_parameter/rope_swing = 0.0
+shader_parameter/roughness = 0.95
+shader_parameter/top = Vector3(2.1, 0.0, 0.0)

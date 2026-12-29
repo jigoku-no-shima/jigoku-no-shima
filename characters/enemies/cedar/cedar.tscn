@@ -51,11 +51,11 @@ walk_anim = &"run"
 death_anim = &"death"
 knockback_force = 0.0
 death_pop_delay = 3.0
+enemy_id = &"cedar"
 coin_reward = 50
+drop_item_id = &"boss_trophy"
 leash_distance = 9999.0
-return_timeout = 600.0
 eye_height = 3.0
-heal_on_return = false
 collision_layer = 9
 
 [node name="character2" parent="." index="0" unique_id=1185948977]

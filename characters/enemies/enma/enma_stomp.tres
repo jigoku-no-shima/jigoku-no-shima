@@ -9,6 +9,7 @@ duration = 2.583
 hit_start = 1.22
 hit_end = 1.37
 damage = 45.0
+turn_until = 0.8
 unblockable = true
 max_distance = 6.5
 flank_bonus = 2.0

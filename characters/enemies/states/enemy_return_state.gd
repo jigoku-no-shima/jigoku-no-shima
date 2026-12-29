@@ -9,14 +9,19 @@ func enter(_previous_state: State) -> void:
 
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
-	actor.move_toward_point(actor.home_position, actor.stats.get_stat(StatNames.MOVE_SPEED))
+	actor.walk_toward(actor.home_position, actor.stats.get_stat(StatNames.MOVE_SPEED))
 	actor.move_and_slide()
 	_time_left -= delta
+
+	if actor.should_turn_back():
+		state_machine.change_state(&"Chase")
+		return
 
 	var arrived: bool = actor.horizontal_distance_to(actor.home_position) <= actor.waypoint_reach_distance
 	if arrived or _time_left <= 0.0:
 		if not arrived:
-			actor.home_position = actor.global_position
+			actor.global_position = actor.home_position
+			actor.velocity = Vector3.ZERO
 		if actor.heal_on_return:
 			actor.stats.heal(actor.stats.get_stat(StatNames.MAX_HEALTH))
 		state_machine.change_state(&"Idle")

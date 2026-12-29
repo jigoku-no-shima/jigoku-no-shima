@@ -1,6 +1,7 @@
 ## Leap to juke the player. Crouches facing them while the landing spot beside them shows on
 ## the ground, sails over to it, and lands with a hit on anyone right under him.
-## Then goes straight into an attack from the new angle if the player is in reach.
+## Then stands stunned for the leap's stun_after if it has one, or else goes straight into an
+## attack from the new angle if the player is in reach.
 extends State
 
 var _elapsed: float = 0.0
@@ -70,7 +71,9 @@ func _land() -> void:
 	_restore_collision()
 
 func _follow_up() -> void:
-	if actor.distance_to_player() <= actor.attack_range and actor.has_melee_attacks():
+	if actor.current_attack.stun_after > 0.0:
+		actor.stun_for(actor.current_attack.stun_after)
+	elif actor.distance_to_player() <= actor.attack_range and actor.has_melee_attacks():
 		actor.choose_melee_attack()
 		state_machine.change_state(&"Attack")
 	else:

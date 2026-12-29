@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cjoku5jaddi6"]
 
 [ext_resource type="PackedScene" uid="uid://cf7dlljt55sie" path="res://assets/summit/enma_gate.glb" id="2_0ltio"]
+[ext_resource type="Script" uid="uid://dchtru3kgdwia" path="res://levels/map/enma_gate.gd" id="3_gkw4t"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n7b3e"]
 size = Vector3(7.02, 11.94, 0.76)
@@ -25,6 +26,15 @@ size = Vector3(17.8, 1.34, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5hm2i"]
 size = Vector3(18.4, 2.22, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk3vd"]
+size = Vector3(6, 4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rx580"]
+size = Vector3(2.6, 11.5, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0qytf"]
+size = Vector3(2.6, 11.5, 0.8)
 
 [node name="EnmaGate" type="Node3D" unique_id=1189554563]
 
@@ -79,3 +89,23 @@ shape = SubResource("BoxShape3D_x1dg4")
 [node name="Roof" type="CollisionShape3D" parent="Frame" unique_id=1474743431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.51, 0.35)
 shape = SubResource("BoxShape3D_5hm2i")
+
+[node name="SideL" type="CollisionShape3D" parent="Frame" unique_id=1083029010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 5, 0.35)
+shape = SubResource("BoxShape3D_rx580")
+
+[node name="SideR" type="CollisionShape3D" parent="Frame" unique_id=589004692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 5, 0.35)
+shape = SubResource("BoxShape3D_0qytf")
+
+[node name="Lock" type="StaticBody3D" parent="." unique_id=1521291988]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_gkw4t")
+
+[node name="Shape" type="CollisionShape3D" parent="Lock" unique_id=2027254267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.35)
+shape = SubResource("BoxShape3D_lk3vd")
+
+[node name="Shot" type="Marker3D" parent="." unique_id=1495045067]
+transform = Transform3D(0.99414446, -0.018409728, -0.10647943, -0, 0.98538067, -0.17036708, 0.10805918, 0.16936949, 0.97961073, -2.5, 3.2, 23)

@@ -5,6 +5,8 @@ signal picked_up(holder: Node3D)
 signal dropped
 signal delivered(receiver: Node3D)
 
+const GROUP := &"carry_item"
+
 @export var item_id: StringName = &"temp_cube"
 @export var drop_push: float = 1.0
 
@@ -20,6 +22,7 @@ var _world_mask: int
 var _home: Transform3D
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_world_layer = collision_layer
 	_world_mask = collision_mask
 	_home = global_transform

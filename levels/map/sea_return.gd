@@ -2,24 +2,19 @@
 ## the last shrine they prayed at, or where the game started if they haven't prayed at one
 extends Node
 
+const FADE_COVER := preload("res://levels/map/fade_cover.gd")
+
 @export var deep_below: float = 0.5
 @export var fade_out_time: float = 0.25
 @export var fade_in_time: float = 0.35
 
 var _player: Player
 var _returning := false
-var _cover: ColorRect
+var _cover := FADE_COVER.new()
 
 
 func _ready() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 100
-	add_child(layer)
-	_cover = ColorRect.new()
-	_cover.color = Color(0.0, 0.0, 0.0, 0.0)
-	_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cover.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(_cover)
+	add_child(_cover)
 
 
 func _physics_process(_delta: float) -> void:
@@ -39,11 +34,7 @@ func _physics_process(_delta: float) -> void:
 
 func _send_back() -> void:
 	_returning = true
-	var fade := create_tween()
-	fade.tween_property(_cover, "color:a", 1.0, fade_out_time)
-	fade.tween_callback(_move_player)
-	fade.tween_property(_cover, "color:a", 0.0, fade_in_time)
-	fade.tween_callback(func() -> void: _returning = false)
+	_cover.fade_through(fade_out_time, fade_in_time, _move_player).finished.connect(func() -> void: _returning = false)
 
 
 func _move_player() -> void:

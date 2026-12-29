@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bnp1jkuts88wa" path="res://assets/npcs/mitsu.glb" id="2_model"]
 [ext_resource type="Resource" path="res://shop/stocks/island_merchants.tres" id="3_stock"]
 [ext_resource type="AudioStream" uid="uid://bdlqyysvevd1q" path="res://assets/music/melting.mp3" id="4_music"]
+[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="5_d8nqa"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
@@ -11,9 +12,12 @@ height = 0.97
 
 [node name="Mitsu" unique_id=1181592241 instance=ExtResource("1_villager")]
 display_name = "Mitsu"
-prompt = "You made it through the pass! Take a look at what I carry."
+prompt = "You made it past the thorns! Take a look at what I carry."
 options = Array[String](["Shop", "Goodbye"])
 npc_id = &"mitsu"
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "I sold swords to both sides of a war, and I prayed it would never end."
+})
 shop_stock = ExtResource("3_stock")
 shop_music = ExtResource("4_music")
 shop_requires_mission = &"splinter"
@@ -33,5 +37,9 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=1788242817]
 autoplay = &"idle"
+
+[node name="Work" type="Node" parent="." unique_id=1719205384 node_paths=PackedStringArray("animations")]
+script = ExtResource("5_d8nqa")
+animations = NodePath("../Model/AnimationPlayer")
 
 [editable path="Model"]

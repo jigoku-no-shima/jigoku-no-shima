@@ -1,13 +1,14 @@
 ## Enma, King of Jigoku: the final boss, fought on the summit arena.
 ## Belly flops onto the player after lunging in, and stomps a wide ring around himself that
 ## only a jump clears; both hit hard and can't be blocked. From range he leaps to land beside
-## the player, then goes straight into an attack from the new angle.
-## Heals regen_amount every regen_interval seconds he goes without being hurt,
-## and victory_heal every time the player dies.
+## the player. After a flop or a leap he is stunned for a moment, open to hits.
+## Heals regen_amount every regen_interval seconds he goes without being hurt.
 ## Waits on his throne, untouchable, until the player talks to him. His speech starts the
 ## mission story_mission, whose Defeat step wakes him and starts the fight.
 class_name EnmaBoss
 extends ArenaBoss
+
+const Death := preload("res://characters/enemies/enma/enma_death.gd")
 
 @export_group("Talk")
 @export var speaker_name: String = "Enma"
@@ -121,12 +122,14 @@ func _on_struck(damage: float) -> void:
 	super._on_struck(damage)
 	_regen_wait = 0.0
 
-## Every death of the player heals him, wherever it happened
-func _on_player_died() -> void:
-	if not is_alive():
-		return
-	stats.heal(victory_heal)
-	print("%s healed to %s HP as the player fell" % [name, stats.current_health])
+func _on_died() -> void:
+	Death.play(self)
+	super._on_died()
+
+func reset_fight() -> void:
+	super.reset_fight()
+	_leap_wait = 0.0
+	_regen_wait = 0.0
 
 func gap_closer() -> StringName:
 	return &"Leap"

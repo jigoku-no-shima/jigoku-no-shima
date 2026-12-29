@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://itvsy6kgi5mr"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_ko4in"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_1r5vg"]
+
+[sub_resource type="Resource" id="Resource_glfdg"]
+script = ExtResource("2_1r5vg")
+target = &"kairi_flowers"
+text = "Pick a white flower at the forest cliff"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_r0klx"]
+script = ExtResource("2_1r5vg")
+target = &"kairi"
+item = &"cliff_flower"
+line = "You went to my cliff! ...It still smells like the ocean."
+more_lines = Array[String](["Papa says there's nothing out there, only water. I like to look anyway. What if somebody is looking back?"])
+reply = "Maybe they are"
+text = "Give the flower to Kairi"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_uplv8"]
+script = ExtResource("2_1r5vg")
+target = &"hisako"
+line = "She won't let go of it. Did you see her smile?"
+more_lines = Array[String](["All those times I scolded her, I could have just gone with her. ...Here, I made too much stew. Eat it while it's warm."])
+reply = "Thank you"
+text = "Talk to Hisako"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_ko4in")
+id = &"kairis_flower"
+title = "Kairi's Flower"
+optional = true
+description = "Kairi misses the cliff in the forest where she used to watch the ocean. Hisako won't let her go back, so she asked me to bring home one of the white flowers that grow there."
+start_text = "Bring Kairi a white flower from the forest cliff, past the place where you found her."
+steps = Array[ExtResource("2_1r5vg")]([SubResource("Resource_glfdg"), SubResource("Resource_r0klx"), SubResource("Resource_uplv8")])
+complete_text = "Kairi has a piece of her cliff at home now."
+reward_item = &"stew"
+reward_money = 60
+metadata/_custom_type_script = "uid://bjses15ylb1ik"

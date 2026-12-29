@@ -4,8 +4,7 @@ extends CanvasLayer
 const CHIP_DELAY := 0.4
 const CHIP_DRAIN := 0.8
 const FADE_TIME := 0.25
-const BACK := Color(0.078, 0.078, 0.078, 0.65)
-const EDGE := Color(1.0, 1.0, 1.0, 0.3)
+const BACK := Color(0.047, 0.047, 0.059, 0.65)
 const CHIP := Color(0.949, 0.863, 0.651)
 const HURT_TINT := Color(1.0, 0.45, 0.45)
 
@@ -74,14 +73,24 @@ func _fraction() -> float:
 	return clampf(_npc.stats.current_health / top, 0.0, 1.0) if top > 0.0 else 0.0
 
 func _draw_fill() -> void:
-	var rect := Rect2(Vector2.ZERO, _fill.size)
 	var fraction := _fraction()
 	var color := low_color if fraction <= low_fraction else fill_color
 	if _flash > 0.0:
 		color = color.lerp(HURT_TINT, 0.6)
+	draw_bar(_fill, Rect2(Vector2.ZERO, _fill.size), fraction, _chip, color, 1.0)
+
+static func draw_bar(canvas: Control, rect: Rect2, fraction: float, chip: float, fill: Color, alpha: float) -> void:
+	var fade := Color(1.0, 1.0, 1.0, alpha)
 	var inner := rect.grow(-1.0)
 	var filled := inner.size.x * fraction
-	_fill.draw_rect(rect, BACK)
-	_fill.draw_rect(Rect2(inner.position + Vector2(filled, 0.0), Vector2(inner.size.x * _chip - filled, inner.size.y)), CHIP)
-	_fill.draw_rect(Rect2(inner.position, Vector2(filled, inner.size.y)), color)
-	_fill.draw_rect(rect, EDGE, false, 1.0)
+	var chip_end := inner.size.x * chip
+	canvas.draw_style_box(StatBar._style(BACK * fade, StatBar.RADIUS, StatBar.RADIUS), rect)
+	if chip_end - filled >= 1.0:
+		canvas.draw_style_box(StatBar._style(CHIP * fade, 0, StatBar.RADIUS), Rect2(inner.position + Vector2(filled, 0.0), Vector2(chip_end - filled, inner.size.y)))
+	if filled >= 1.0:
+		canvas.draw_style_box(StatBar._style(fill * fade, StatBar.RADIUS, StatBar.RADIUS), Rect2(inner.position, Vector2(filled, inner.size.y)))
+	var edge := StatBar._style(Color.TRANSPARENT, StatBar.RADIUS, StatBar.RADIUS)
+	edge.draw_center = false
+	edge.set_border_width_all(1)
+	edge.border_color = StatBar.EDGE * fade
+	canvas.draw_style_box(edge, rect)

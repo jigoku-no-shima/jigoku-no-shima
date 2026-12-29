@@ -2,19 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://djcf33bpddyhx" path="res://assets/npcs/farmer.glb" id="2_model"]
+[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="3_kq3dn"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.2
 height = 1.04
 
 [node name="Farmer" unique_id=682298468 instance=ExtResource("1_villager")]
+notice_player_range = 0.0
 display_name = "Farmer"
 prompt = "It's about to be harvest time. I need to get back to work."
 npc_id = &"farmer"
+done_mission_lines = Dictionary[StringName, String]({
+&"the_truth": "One winter my storehouse was full, and my neighbors were starving. I told them I had nothing."
+})
 gives_mission = &"sticky_situation"
-mission_offer = "Cedar has been causing chaos in the forest. We have asked for peace since I was a child, so I offer him this last offering. Give him this tree sap and ask him to please leave."
-mission_offer_reply = "okay"
-offer_requires_mission = &"lost_kairi"
+mission_offer_lead_in = "The beach is quiet again. Thank you. Now, about Cedar..."
+mission_offer_lead_in_reply = "I'm listening"
+mission_offer = "Cedar has been causing chaos in the forest. For as long as I can remember, we have asked for peace, so I offer him this last offering. Give him this tree sap and ask him to please leave."
+mission_offer_reply = "Okay"
+offer_requires_mission = &"shore_pests"
 offer_locked_line = "It's about to be harvest time. I need to get back to work."
 
 [node name="character2" parent="." index="0" unique_id=1849521488]
@@ -31,5 +38,10 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=953715554]
 autoplay = &"idle"
+
+[node name="Work" type="Node" parent="." unique_id=1402877311 node_paths=PackedStringArray("animations")]
+script = ExtResource("3_kq3dn")
+animations = NodePath("../Model/AnimationPlayer")
+rest = &"rest"
 
 [editable path="Model"]

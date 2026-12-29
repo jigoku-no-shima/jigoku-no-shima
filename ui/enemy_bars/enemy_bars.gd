@@ -9,11 +9,8 @@ const HEAD_GAP := 0.3
 const FALLBACK_HEIGHT := 2.0
 const SIGHT_MASK := 1
 const ROOM_NAME := "BossTriggerRoom"
-const BACK := Color(0.078, 0.078, 0.078, 0.65)
-const EDGE := Color(1.0, 1.0, 1.0, 0.3)
 const FILL := Color(0.8, 0.067, 0.0)
 const BOSS_FILL := Color(0.557, 0.106, 0.071)
-const CHIP := Color(0.949, 0.863, 0.651)
 
 
 class Track:
@@ -143,21 +140,12 @@ func _draw_bars() -> void:
 		if not is_instance_valid(enemy):
 			continue
 		var entry: Array = _shown[enemy]
-		_draw_bar(_bars, entry[0], _fraction(enemy as Enemy), (_tracks[enemy] as Track).chip, FILL, entry[1])
+		EscortBar.draw_bar(_bars, entry[0], _fraction(enemy as Enemy), (_tracks[enemy] as Track).chip, FILL, entry[1])
 
 func _draw_boss_fill() -> void:
 	if not is_instance_valid(_boss):
 		return
-	_draw_bar(_boss_fill, Rect2(Vector2.ZERO, _boss_fill.size), _fraction(_boss), (_tracks[_boss] as Track).chip, BOSS_FILL, 1.0)
-
-func _draw_bar(canvas: Control, rect: Rect2, fraction: float, chip: float, fill: Color, alpha: float) -> void:
-	var fade := Color(1.0, 1.0, 1.0, alpha)
-	var inner := rect.grow(-1.0)
-	var filled := inner.size.x * fraction
-	canvas.draw_rect(rect, BACK * fade)
-	canvas.draw_rect(Rect2(inner.position + Vector2(filled, 0.0), Vector2(inner.size.x * chip - filled, inner.size.y)), CHIP * fade)
-	canvas.draw_rect(Rect2(inner.position, Vector2(filled, inner.size.y)), fill * fade)
-	canvas.draw_rect(rect, EDGE * fade, false, 1.0)
+	EscortBar.draw_bar(_boss_fill, Rect2(Vector2.ZERO, _boss_fill.size), _fraction(_boss), (_tracks[_boss] as Track).chip, BOSS_FILL, 1.0)
 
 func _fraction(enemy: Enemy) -> float:
 	var top := enemy.stats.get_stat(StatNames.MAX_HEALTH)

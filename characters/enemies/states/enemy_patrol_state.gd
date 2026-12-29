@@ -14,7 +14,7 @@ func physics_update(delta: float) -> void:
 		
 	var target: Node3D = actor.waypoints[_index % actor.waypoints.size()]
 	var speed: float = actor.patrol_speed
-	actor.move_toward_point(target.global_position, speed)
+	actor.walk_toward(target.global_position, speed)
 	actor.move_and_slide()
 	
 	if actor.can_notice_target():

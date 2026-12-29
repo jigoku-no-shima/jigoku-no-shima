@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BossAttack" format=3 uid="uid://kg5jupprqrf7"]
+
+[ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="1_x4k2m"]
+
+[resource]
+script = ExtResource("1_x4k2m")
+anim = &"attackScratch"
+duration = 1.75
+hit_start = 0.69
+hit_end = 0.84
+damage = 40.0
+turn_until = 0.0
+speed = 1.5
+lunge = 3.0
+min_distance = 2.8
+max_distance = 5.2
+from_chase = true
+area = 0
+width = 1.8
+near_edge = 0.4
+length = 1.6
+hit_bottom = 0.4
+hit_height = 1.2
+metadata/_custom_type_script = "uid://doqcmsnmkax4c"

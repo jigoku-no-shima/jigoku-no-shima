@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://e0kwdb6npwom"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant_two_sided.gdshader" id="1_m7tuv"]
+
+[resource]
+resource_name = "black_pine_bark"
+render_priority = 0
+shader = ExtResource("1_m7tuv")
+shader_parameter/albedo = Color(0.2901961, 0.2352941, 0.1882353, 1)
+shader_parameter/bend = 0.55
+shader_parameter/flutter = 0.045
+shader_parameter/full_height = 6.5
+shader_parameter/pace = 1.2
+shader_parameter/roughness = 0.9
+shader_parameter/still_height = 1.8

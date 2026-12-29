@@ -15,6 +15,7 @@ sky = SubResource("Sky_f3sb7")
 glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0il2"]
+disable_fog = true
 albedo_color = Color(1, 0.63529414, 0.18039216, 0.972549)
 emission_enabled = true
 emission = Color(1, 0.63529414, 0.18039216, 0.972549)
@@ -26,6 +27,7 @@ radial_segments = 10
 rings = 8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_loq3h"]
+disable_fog = true
 albedo_color = Color(0.29803923, 0.5529412, 1, 1)
 emission_enabled = true
 emission = Color(0.29803923, 0.5529412, 1, 1)
@@ -75,12 +77,12 @@ autostart = true
 top_level = true
 
 [node name="Sun" type="MeshInstance3D" parent="SkyAnchor"]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -8.298359, 27.761848, 0.179048)
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -165.96718, 555.23696, 3.58096)
 mesh = SubResource("SphereMesh_ostoq")
 cast_shadow = 0
 
 [node name="Moon" type="MeshInstance3D" parent="SkyAnchor"]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -30.112984, 27.114971, 61.752521)
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -602.25968, 542.29942, 1235.05042)
 mesh = SubResource("SphereMesh_ajtct")
 cast_shadow = 0
 

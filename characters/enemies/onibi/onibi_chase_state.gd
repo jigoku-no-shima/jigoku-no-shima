@@ -1,5 +1,12 @@
 extends State
 
+const FLEE_SECONDS := 2.5
+
+var _flee_left: float = 0.0
+
+func enter(_previous_state: State) -> void:
+	_flee_left = FLEE_SECONDS
+
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	var player: Node3D = actor.get_player()
@@ -15,13 +22,15 @@ func physics_update(delta: float) -> void:
 		return
 	var speed: float = actor.stats.get_stat(StatNames.MOVE_SPEED)
 	var sees: bool = actor.can_see_player()
-	if distance < actor.keep_min:
-		actor.move_toward_point(actor.away_point(player.global_position), speed)
+	var fleeing: bool = sees and distance < actor.keep_min and _flee_left > 0.0 and actor.find_retreat(player.global_position)
+	if fleeing:
+		_flee_left -= delta
+		actor.walk_toward(actor.retreat_spot, speed)
 	elif distance > actor.keep_max or not sees:
-		actor.move_toward_point(player.global_position, speed)
+		actor.walk_toward(player.global_position, speed)
 	else:
 		actor.stop_moving()
 		actor.face_toward(player.global_position)
 	actor.move_and_slide()
-	if sees and distance >= actor.keep_min and distance <= actor.keep_max:
+	if sees and not fleeing and distance <= actor.keep_max:
 		state_machine.change_state(&"Attack")

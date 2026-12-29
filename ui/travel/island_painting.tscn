@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://yewcf3jmlrd4"]
+
+[ext_resource type="Script" path="res://ui/travel/island_painting.gd" id="1_h0wu5"]
+[ext_resource type="Texture2D" uid="uid://65drlwnma7ok" path="res://ui/travel/island.png" id="2_q3jda"]
+[ext_resource type="Shader" path="res://ui/travel/painting.gdshader" id="3_x5eup"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e4tyc"]
+resource_local_to_scene = true
+shader = ExtResource("3_x5eup")
+
+[node name="IslandPainting" type="Control" unique_id=1710916920]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 580.0
+offset_bottom = 410.0
+script = ExtResource("1_h0wu5")
+
+[node name="Painting" type="TextureRect" parent="." unique_id=1836205947]
+texture_filter = 4
+material = SubResource("ShaderMaterial_e4tyc")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_q3jda")
+expand_mode = 1
+
+[node name="Marks" type="Control" parent="." unique_id=1462983507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

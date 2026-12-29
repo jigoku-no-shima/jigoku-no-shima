@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://vn6hm7gcavex"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "farm_corn"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.9568627, 0.8, 0.2196078, 1)
+shader_parameter/bend = 0.22
+shader_parameter/flutter = 0.012
+shader_parameter/full_height = 1.6
+shader_parameter/pace = 1.9
+shader_parameter/roughness = 0.8
+shader_parameter/still_height = 0.15

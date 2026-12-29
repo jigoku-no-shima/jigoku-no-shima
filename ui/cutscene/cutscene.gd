@@ -9,6 +9,7 @@ const SAMPLES := 24
 const STEPS := 64
 const MAX_LIFT := 90.0
 const LIFT_TRIES: Array[float] = [1.0, 1.5, 2.2, 3.2]
+const CLEAR_PER_METER := 0.15
 const PULL_TRIES: Array[float] = [1.0, 1.8, 2.8]
 
 @export var bar_height: float = 64.0
@@ -26,8 +27,6 @@ const PULL_TRIES: Array[float] = [1.0, 1.8, 2.8]
 @export var max_pull: float = 16.0
 @export var camera_radius: float = 1.2
 @export var fade_seconds: float = 0.35
-@export var focus_distance: float = 8.0
-@export var focus_weight: float = 0.6
 
 @onready var _camera: Camera3D = $Camera
 @onready var _bars: CanvasLayer = $Bars
@@ -48,6 +47,9 @@ func _ready() -> void:
 
 func play(shot: Transform3D, effect: Callable) -> void:
 	_queue.append({"shot": shot, "effect": effect})
+
+func cancel(effect: Callable) -> void:
+	_queue = _queue.filter(func(item: Dictionary) -> bool: return item["effect"] != effect)
 
 func is_playing() -> bool:
 	return _playing
@@ -170,20 +172,19 @@ func _fly(path: PackedVector3Array, from: Transform3D, to: Transform3D, from_shi
 	var turn_from := from.basis.get_rotation_quaternion()
 	var turn_to := to.basis.get_rotation_quaternion()
 	var tween := _tween()
-	var focus := to.origin - to.basis.z * focus_distance
-	tween.tween_method(_pose.bind(path, turn_from, turn_to, focus, from_shift, to_shift), 0.0, 1.0, seconds)
+	tween.tween_method(_pose.bind(path, turn_from, turn_to, from_shift, to_shift), 0.0, 1.0, seconds)
 	if closing:
 		tween.parallel().tween_method(_set_bars, 1.0, 0.0, bar_seconds).set_delay(maxf(seconds - bar_seconds, 0.0)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	await tween.finished
 
-func _pose(t: float, path: PackedVector3Array, turn_from: Quaternion, turn_to: Quaternion, focus: Vector3, from_shift: float, to_shift: float) -> void:
+func _pose(t: float, path: PackedVector3Array, turn_from: Quaternion, turn_to: Quaternion, from_shift: float, to_shift: float) -> void:
 	var eased := 0.5 - 0.5 * cos(PI * t)
 	var at := _curve(path, eased)
-	var turn := turn_from.slerp(turn_to, eased)
-	if not at.is_equal_approx(focus) and absf((focus - at).normalized().y) < 0.99:
-		var facing := Basis.looking_at(focus - at).get_rotation_quaternion()
-		turn = turn.slerp(facing, focus_weight * sin(PI * eased))
-	_camera.global_transform = Transform3D(Basis(turn), at)
+	var start := Basis(turn_from).get_euler()
+	var end := Basis(turn_to).get_euler()
+	var pitch := lerpf(start.x, end.x, eased)
+	var yaw := lerp_angle(start.y, end.y, eased)
+	_camera.global_transform = Transform3D(Basis.from_euler(Vector3(pitch, yaw, 0.0)), at)
 	_camera.h_offset = lerpf(from_shift, to_shift, eased)
 
 func _plan(from: Transform3D, to: Transform3D) -> PackedVector3Array:
@@ -218,7 +219,7 @@ func _lift(path: PackedVector3Array, distance: float) -> float:
 		var ground: float = data.get_height(at)
 		if is_nan(ground):
 			continue
-		var floor_height := ground + clearance * sin(PI * t)
+		var floor_height := ground + minf(clearance, distance * CLEAR_PER_METER) * sin(PI * t)
 		lift = maxf(lift, (floor_height - at.y) / (3.0 * t * (1.0 - t)))
 	return lift
 

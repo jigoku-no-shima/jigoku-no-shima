@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://djwq6slamv84"]
+
+[ext_resource type="PackedScene" uid="uid://c4ns6h26ouuw" path="res://assets/route/chest.glb" id="1_3jy1b"]
+[ext_resource type="Script" uid="uid://dactbkoc1dbec" path="res://levels/map/chest_opening.gd" id="2_k4wxe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3jy1b"]
+size = Vector3(0.62, 0.4, 0.41)
+
+[node name="Chest" type="StaticBody3D" unique_id=592992215]
+
+[node name="Model" parent="." unique_id=498774032 instance=ExtResource("1_3jy1b")]
+
+[node name="Box" type="CollisionShape3D" parent="." unique_id=1985673587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_3jy1b")
+
+[node name="Opening" type="Node3D" parent="." unique_id=1204478317]
+script = ExtResource("2_k4wxe")
+
+[node name="Light" type="OmniLight3D" parent="Opening" unique_id=873316094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.02)
+light_color = Color(1, 0.72, 0.3, 1)
+light_energy = 0.0
+omni_range = 3.5
+distance_fade_enabled = true
+distance_fade_begin = 25.0

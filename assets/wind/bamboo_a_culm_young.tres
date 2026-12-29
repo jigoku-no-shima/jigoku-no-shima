@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d3ivv26esg44"]
+
+[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+
+[resource]
+resource_name = "bamboo_a_culm_young"
+render_priority = 0
+shader = ExtResource("1_k3wqd")
+shader_parameter/albedo = Color(0.3843137, 0.6588235, 0.2901961, 1)
+shader_parameter/bend = 1.1
+shader_parameter/flutter = 0.05
+shader_parameter/full_height = 6.5
+shader_parameter/pace = 1.4
+shader_parameter/roughness = 0.6
+shader_parameter/still_height = 0.8

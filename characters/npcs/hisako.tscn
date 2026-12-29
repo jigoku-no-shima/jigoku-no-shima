@@ -2,16 +2,28 @@
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://dheai87lti6kx" path="res://assets/npcs/hisako.glb" id="2_model"]
+[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="3_xg2ro"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
 height = 1.02
 
 [node name="Hisako" unique_id=1773000919 instance=ExtResource("1_villager")]
+notice_player_range = 0.0
 display_name = "Hisako"
 prompt = "Thank you for bringing our Kairi home. I don't know what we would have done without you."
 bark_lines = Array[String]([])
 npc_id = &"hisako"
+gives_mission = &"kairis_flower"
+mission_offer_lead_in = "Kairi keeps asking about the cliff in the forest, the one with the view of the ocean. She wants to go back."
+mission_offer_lead_in_reply = "Why the cliff?"
+mission_offer = "White flowers grow there. She used to bring me one every time, and every time I scolded her for going. I can't let her go again. Could you bring one home for her?"
+mission_offer_reply = "I'll bring her one"
+mission_offer_thanks = "Thank you. Keep going past the place where you found her, until the trees stop."
+offer_requires_mission = &"lost_kairi"
+active_mission_lines = Dictionary[StringName, String]({
+&"kairis_flower": "Keep going past the place where you found her, until the trees stop. Please be careful at the edge."
+})
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "Kazuo and I envied our family and friends. They gave us nothing but love and care, and we felt only hatred."
 })
@@ -31,7 +43,15 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 
 [node name="Model" parent="." unique_id=1551806490 instance=ExtResource("2_model")]
 
+[node name="cane" parent="Model/Armature/Skeleton3D/lowerarm_r" index="0" unique_id=1836027491]
+visible = false
+
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=847625339]
 autoplay = &"idle"
+
+[node name="Work" type="Node" parent="." unique_id=1650942873 node_paths=PackedStringArray("animations")]
+script = ExtResource("3_xg2ro")
+animations = NodePath("../Model/AnimationPlayer")
+rest = &"rest"
 
 [editable path="Model"]

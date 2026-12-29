@@ -37,6 +37,8 @@ const DONE_ALPHA := 0.45
 # What the tracker shows once its animation ends
 var _shown_id: StringName = &""
 var _shown_step := 0
+var _drawn_id: StringName = &""
+var _drawn_step := 0
 # Active missions at the last change, to tell a mission that just started
 var _known: Array[StringName] = []
 var _first := true
@@ -47,21 +49,27 @@ func _ready() -> void:
 	# Wait for the frame's last change, since finishing one mission starts the next in the same call
 	Missions.changed.connect(_refresh, CONNECT_DEFERRED)
 	Missions.tracked_changed.connect(_refresh, CONNECT_DEFERRED)
+	Inventory.changed.connect(_refresh, CONNECT_DEFERRED)
 	_refresh.call_deferred()
 
 func _refresh() -> void:
 	var active := Missions.active()
 	var id := Missions.tracked()
 	var step := Missions.step_number(id) if id != &"" else 0
-	var fresh := not _first and not id in _known
+	var fresh := id != &"" and not _first and not id in _known
 	_known = active
 	_first = false
 	if id == _shown_id and step == _shown_step:
+		if id != &"" and id == _drawn_id and step == _drawn_step:
+			_draw_objective(id, step)
 		return
 	var from_id := _shown_id
 	var from_step := _shown_step
 	_shown_id = id
 	_shown_step = step
+	if id != from_id and get_tree().paused and not fresh and not Missions.is_done(from_id):
+		_settle(id, step)
+		return
 	_settle(from_id, from_step)
 	_tween = create_tween()
 	if id == from_id:
@@ -106,11 +114,12 @@ func _rest(id: StringName, step: int) -> void:
 	_objective_mark.ring = 0.0
 	if id != &"":
 		_title.text = Missions.get_mission(id).title
-		_objective.text = _step_text(id, step)
+		_draw_objective(id, step)
 
-func _step_text(id: StringName, step: int) -> String:
-	var steps := Missions.get_mission(id).steps
-	return steps[clampi(step, 0, steps.size() - 1)].text
+func _draw_objective(id: StringName, step: int) -> void:
+	_drawn_id = id
+	_drawn_step = step
+	_objective.text = Missions.step_text(id, step)
 
 ## Header fades out, changes, and fades back in
 func _queue_header(text: String) -> void:
@@ -131,12 +140,12 @@ func _queue_tick(note: String, hold: float) -> void:
 
 ## New objective writes itself in left to right
 func _queue_objective(id: StringName, step: int) -> void:
-	var text := _step_text(id, step)
-	_tween.tween_callback(_start_objective.bind(text))
+	var text := Missions.step_text(id, step)
+	_tween.tween_callback(_start_objective.bind(id, step))
 	_tween.tween_property(_objective, ^"visible_ratio", 1.0, clampf(text.length() / TYPE_SPEED, MIN_TYPE_TIME, MAX_TYPE_TIME))
 
-func _start_objective(text: String) -> void:
-	_objective.text = text
+func _start_objective(id: StringName, step: int) -> void:
+	_draw_objective(id, step)
 	_objective.visible_ratio = 0.0
 	_objective.modulate.a = 1.0
 	_objective_mark.fill = 0.0

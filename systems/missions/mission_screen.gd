@@ -15,17 +15,20 @@ const SWAP_TIME := 0.18
 
 @onready var _screen: Control = $Screen
 @onready var _column: Control = $Screen/Column
+@onready var _scroll: ScrollContainer = $Screen/Column/Body/Scroll
 @onready var _active_header: Control = $Screen/Column/Body/Scroll/List/ActiveHeader
 @onready var _active_list: VBoxContainer = $Screen/Column/Body/Scroll/List/Active
 @onready var _done_gap: Control = $Screen/Column/Body/Scroll/List/DoneGap
 @onready var _done_header: Control = $Screen/Column/Body/Scroll/List/DoneHeader
 @onready var _done_list: VBoxContainer = $Screen/Column/Body/Scroll/List/Done
 @onready var _detail: Control = $Screen/Column/Body/Detail
-@onready var _status: Label = $Screen/Column/Body/Detail/Status
+@onready var _status: Label = $Screen/Column/Body/Detail/Header/Status
+@onready var _track: Button = $Screen/Column/Body/Detail/Header/Track
 @onready var _name: Label = $Screen/Column/Body/Detail/Name
 @onready var _description: Label = $Screen/Column/Body/Detail/Description
 @onready var _objectives_header: Control = $Screen/Column/Body/Detail/ObjectivesHeader
 @onready var _steps: VBoxContainer = $Screen/Column/Body/Detail/Steps
+@onready var _hint: Label = $Screen/Column/Hint
 
 var _rows: Dictionary = {}
 var _selected: StringName = &""
@@ -35,15 +38,23 @@ var _column_top: float
 var _column_bottom: float
 var _open_tween: Tween
 var _swap_tween: Tween
+var _using_pad: bool = false
 
 func _ready() -> void:
 	Missions.changed.connect(_redraw)
 	Missions.tracked_changed.connect(_on_tracked_changed)
+	Settings.bindings_changed.connect(_show_hint)
+	_track.pressed.connect(_on_track_pressed)
 	_column_top = _column.offset_top
 	_column_bottom = _column.offset_bottom
+	_show_hint()
 	visible = false
 
 func _input(event: InputEvent) -> void:
+	var pad := ControlsMenu.pad_used(event, _using_pad)
+	if pad != _using_pad:
+		_using_pad = pad
+		_show_hint()
 	if event.is_action_pressed("missions"):
 		if visible:
 			close()
@@ -55,6 +66,13 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif visible:
 		MenuFocus.on_input(event, get_viewport())
+		if _track.visible and event.is_action_pressed("ui_accept") and get_viewport().gui_get_focus_owner() == _rows[_selected]:
+			_track.grab_focus()
+			get_viewport().set_input_as_handled()
+
+func _show_hint() -> void:
+	var track := "Press %s on a mission, then again to track or untrack it" % ControlsMenu.pad_name(&"ui_accept") if _using_pad else "Click a mission, then Track to follow it"
+	_hint.text = "%s   ·   %s or %s to close" % [track, ControlsMenu.button_name(&"missions", _using_pad), ControlsMenu.button_name(&"ui_cancel", _using_pad)]
 
 ## First key press highlights the mission already shown, not the top of the list
 func _unhandled_input(event: InputEvent) -> void:
@@ -67,21 +85,30 @@ func _unhandled_input(event: InputEvent) -> void:
 func open() -> void:
 	if visible or Dialogue.active or get_tree().paused:
 		return
-	_selected = &""
+	_selected = Missions.tracked()
 	_redraw()
 	_mouse_mode_before = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
+	Dialogue.shade_hud(true)
 	visible = true
 	_play_open()
+	_scroll_to_selected()
 
 func close() -> void:
 	if not visible:
 		return
 	get_viewport().gui_release_focus()
 	visible = false
+	Dialogue.shade_hud(false)
 	Input.set_mouse_mode(_mouse_mode_before)
 	get_tree().set_deferred(&"paused", false)
+
+func _scroll_to_selected() -> void:
+	_scroll.scroll_vertical = 0
+	await get_tree().process_frame
+	if _rows.has(_selected):
+		_scroll.ensure_control_visible(_rows[_selected])
 
 ## Fade in while the column rises a little into place
 func _play_open() -> void:
@@ -109,6 +136,9 @@ func _redraw() -> void:
 		_add_row(id, _active_list)
 	for id in done:
 		_add_row(id, _done_list)
+	if not _rows.is_empty():
+		_rows.values().front().focus_neighbor_top = ^"."
+		_rows.values().back().focus_neighbor_bottom = ^"."
 	_active_header.visible = not active.is_empty()
 	_done_header.visible = not done.is_empty()
 	_done_gap.visible = not active.is_empty() and not done.is_empty()
@@ -123,16 +153,17 @@ func _add_row(id: StringName, list: VBoxContainer) -> void:
 	row.text = Missions.get_mission(id).title
 	row.done = Missions.is_done(id)
 	row.tracked = id == Missions.tracked()
-	row.pressed.connect(_on_row_pressed.bind(id))
+	row.pressed.connect(_show_mission.bind(id))
 	row.focus_entered.connect(_show_mission.bind(id))
 	list.add_child(row)
+	row.focus_neighbor_right = row.get_path_to(_track)
 	_rows[id] = row
 
-## Clicking an active mission also shows it in the corner tracker
-func _on_row_pressed(id: StringName) -> void:
-	_show_mission(id)
-	if id in Missions.active():
-		Missions.track(id)
+func _on_track_pressed() -> void:
+	if _selected == Missions.tracked():
+		Missions.untrack()
+	else:
+		Missions.track(_selected)
 
 ## Move the Tracking label, keeping the list (and keyboard focus) as it is
 func _on_tracked_changed() -> void:
@@ -148,6 +179,7 @@ func _show_mission(id: StringName, animate: bool = true) -> void:
 	_selected = id
 	if _rows.has(id):
 		_rows[id].selected = true
+		_track.focus_neighbor_left = _track.get_path_to(_rows[id])
 	_fill_detail(id)
 	if animate:
 		_play_swap()
@@ -167,6 +199,7 @@ func _fill_detail(id: StringName) -> void:
 	var mission := Missions.get_mission(id)
 	_description.visible = mission != null
 	_objectives_header.visible = mission != null
+	_track.visible = mission != null and not Missions.is_done(id)
 	if mission == null:
 		_status.text = ""
 		_name.text = "No missions yet"
@@ -179,16 +212,16 @@ func _fill_detail(id: StringName) -> void:
 	if finished:
 		_status.text = "Complete"
 	else:
-		_status.text = "In progress   ·   Step %d of %d" % [reached + 1, total]
-		if id == Missions.tracked():
-			_status.text += "   ·   Tracking"
+		var is_tracked := id == Missions.tracked()
+		_status.text = "%s   ·   Step %d of %d" % ["Tracking" if is_tracked else "In progress", reached + 1, total]
+		_track.text = "Untrack" if is_tracked else "Track"
 	for i in total:
 		var state := StepMarker.State.AHEAD
 		if i < reached:
 			state = StepMarker.State.DONE
 		elif i == reached:
 			state = StepMarker.State.CURRENT
-		var text := mission.steps[i].text if state != StepMarker.State.AHEAD else AHEAD_TEXT
+		var text := Missions.step_text(id, i) if state != StepMarker.State.AHEAD else AHEAD_TEXT
 		_add_step(text, state, i == 0, i == total - 1, i + 1 <= reached)
 
 func _add_step(text: String, state: StepMarker.State, first: bool, last: bool, lit_below: bool) -> void:

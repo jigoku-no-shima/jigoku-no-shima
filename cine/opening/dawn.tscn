@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://g1ah2yavm4v6"]
+
+[ext_resource type="Script" path="res://cine/opening/dawn.gd" id="1_d4wn0"]
+[ext_resource type="AnimationLibrary" path="res://cine/clips/player_clips.res" id="2_c1ips"]
+[ext_resource type="Shader" path="res://cine/opening/wash.gdshader" id="3_w4shs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w4shm"]
+render_priority = 0
+shader = ExtResource("3_w4shs")
+
+[node name="Dawn" type="Node3D"]
+process_mode = 3
+script = ExtResource("1_d4wn0")
+clips = ExtResource("2_c1ips")
+wash = SubResource("ShaderMaterial_w4shm")
+
+[node name="Camera" type="Camera3D" parent="."]
+near = 0.05
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+visible = false
+light_angular_distance = 0.6
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Wash" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_w4shm")
+cast_shadow = 0

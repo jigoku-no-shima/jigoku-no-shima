@@ -21,7 +21,7 @@ enum Area {
 @export var damage: float = 20.0
 ## Health at or below which this attack joins the cycle. INF means it is always available
 @export var unlock_health: float = INF
-## Seconds the boss keeps turning toward the player. Below 0 turns until hit_start
+## Seconds the boss keeps turning toward the player, then its aim is locked. Below 0 turns until hit_start
 @export var turn_until: float = -1.0
 ## Clip playback speed. Every time above is in clip seconds and gets divided by this
 @export var speed: float = 1.0
@@ -29,11 +29,15 @@ enum Area {
 @export var unblockable: bool = false
 ## Metres the boss steps toward the player during the wind-up, so backing off isn't enough
 @export var lunge: float = 0.0
+@export var turn_rate: float = 120.0
+@export var lies_ahead: float = 0.0
+@export var stun_after: float = 0.0
 
 @export_group("Use")
 ## The boss picks this attack only when the player is between these distances
 @export var min_distance: float = 0.0
 @export var max_distance: float = 99.0
+@export var from_chase: bool = false
 ## Extra chance to pick it when the player is beside or behind the boss (for spins and sweeps)
 @export var flank_bonus: float = 0.0
 

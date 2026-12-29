@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://2urmmhqn3ccm"]
+
+[ext_resource type="PackedScene" uid="uid://chevdjb1t1yot" path="res://assets/forest/thorn_brush_b.glb" id="1_5f6i4"]
+
+[node name="ArenaThorns" type="Node3D" unique_id=984967960]
+
+[node name="Model" parent="." unique_id=1836741614 instance=ExtResource("1_5f6i4")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)

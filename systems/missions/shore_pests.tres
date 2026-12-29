@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="MissionData" format=3 uid="uid://0s06bepk52w3"]
+
+[ext_resource type="Script" uid="uid://bjses15ylb1ik" path="res://systems/missions/mission_data.gd" id="1_1kr8w"]
+[ext_resource type="Script" uid="uid://cnecj72cd6gav" path="res://systems/missions/mission_step.gd" id="2_k5c0n"]
+
+[sub_resource type="Resource" id="Resource_2fpxs"]
+script = ExtResource("2_k5c0n")
+kind = 5
+target = &"akaname"
+amount = 5
+text = "Clear the monsters off the west beach"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[sub_resource type="Resource" id="Resource_hrh38"]
+script = ExtResource("2_k5c0n")
+target = &"farmer"
+text = "Tell the Farmer the beach is clear"
+metadata/_custom_type_script = "uid://cnecj72cd6gav"
+
+[resource]
+script = ExtResource("1_1kr8w")
+id = &"shore_pests"
+title = "Pests on the Shore"
+description = "Monsters crawl up the west beach and eat the Farmer's crops. He wants five of them gone before he will talk about Cedar."
+start_text = "Clear five monsters off the west beach for the Farmer."
+steps = Array[ExtResource("2_k5c0n")]([SubResource("Resource_2fpxs"), SubResource("Resource_hrh38")])
+complete_text = "The west beach is quiet, and the Farmer's crops are safe."
+reward_money = 60
+metadata/_custom_type_script = "uid://bjses15ylb1ik"
