@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ww84kn0s6lep"]
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
-[ext_resource type="PackedScene" uid="uid://clqkqq5o8lqkk" path="res://assets/3dMesh/merchant.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://hqj0lqgsrwd1" path="res://assets/npcs/genzo.glb" id="2_model"]
 [ext_resource type="Resource" uid="uid://k01k7jnhpbap" path="res://shop/stocks/genzo.tres" id="3_stock"]
 [ext_resource type="AudioStream" uid="uid://bdlqyysvevd1q" path="res://assets/music/melting.mp3" id="4_music"]
 [ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="5_m4vki"]
@@ -12,10 +12,13 @@ radius = 0.16
 height = 1.0
 
 [node name="Genzo" unique_id=1535583695 instance=ExtResource("1_villager")]
+belly = Vector2(0.35, 0.33)
 display_name = "Genzo"
 prompt = "You got past Gozu? Then you've earned a look at my finest steel... and something sweet for the road."
 options = Array[String](["Shop", "Goodbye"])
 npc_id = &"genzo"
+everyone_step_line = "This one is for my family. I was sober when I made it."
+everyone_step_reply = "I'll carry it"
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "I drank away everything my family had. Then I drank away my family."
 })

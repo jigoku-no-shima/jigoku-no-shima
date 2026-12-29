@@ -1,15 +1,20 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://cfv08j5gs3in"]
 
 [ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+[ext_resource type="Texture2D" uid="uid://ian8oauqyr2w" path="res://assets/wind/bark.png" id="2_flook"]
 
 [resource]
 resource_name = "bamboo_b_node"
 render_priority = 0
 shader = ExtResource("1_k3wqd")
-shader_parameter/albedo = Color(0.3607843, 0.4235294, 0.1568627, 1)
-shader_parameter/bend = 1.1
-shader_parameter/flutter = 0.05
+shader_parameter/albedo = Color(0.3072, 0.3420, 0.1942, 1)
+shader_parameter/bend = 1.54
+shader_parameter/flutter = 0.07
+shader_parameter/foot_dark = 0.35
 shader_parameter/full_height = 6.5
 shader_parameter/pace = 1.4
+shader_parameter/painted = 1.0
 shader_parameter/roughness = 0.7
 shader_parameter/still_height = 0.8
+shader_parameter/stroke_size = Vector2(0.5, 2.4)
+shader_parameter/strokes = ExtResource("2_flook")

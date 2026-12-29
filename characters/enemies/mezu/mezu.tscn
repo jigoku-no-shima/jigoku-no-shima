@@ -3,15 +3,41 @@
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_enemy"]
 [ext_resource type="Script" path="res://characters/enemies/mezu/mezu.gd" id="2_script"]
 [ext_resource type="Resource" path="res://characters/enemies/mezu/mezu_stats.tres" id="3_stats"]
-[ext_resource type="Script" path="res://characters/enemies/boss/arena_chase_state.gd" id="4_chase"]
-[ext_resource type="Script" path="res://characters/enemies/boss/arena_attack_state.gd" id="5_attack"]
-[ext_resource type="Script" path="res://characters/enemies/boss/arena_charge_state.gd" id="6_charge"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_chase_state.gd" id="4_chase"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_attack_state.gd" id="5_attack"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_charge_state.gd" id="6_charge"]
 [ext_resource type="PackedScene" uid="uid://b4e32sn6et85v" path="res://assets/pass/mezu.glb" id="7_model"]
 [ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="8_attack_script"]
 [ext_resource type="Resource" path="res://characters/enemies/mezu/mezu_thrust.tres" id="9_thrust"]
 [ext_resource type="Resource" path="res://characters/enemies/mezu/mezu_sweep.tres" id="10_sweep"]
 [ext_resource type="Resource" path="res://characters/enemies/mezu/mezu_charge.tres" id="11_charge"]
 [ext_resource type="Resource" path="res://characters/enemies/mezu/mezu_thrust_again.tres" id="12_k3wdn"]
+[ext_resource type="AudioStream" uid="uid://dlpfbwdirrq7" path="res://assets/sfx/enemies/heavy_swing.wav" id="13_ahv6e"]
+[ext_resource type="AudioStream" uid="uid://c37end8nlf5u" path="res://assets/sfx/enemies/mezu/spear.tres" id="14_521r1"]
+[ext_resource type="AudioStream" uid="uid://c3s61fgkkger" path="res://assets/sfx/enemies/mezu/sweep.tres" id="15_bs5bf"]
+[ext_resource type="AudioStream" uid="uid://cpd1v4sop3qe" path="res://assets/sfx/enemies/mezu/hoof.tres" id="16_n3ryg"]
+[ext_resource type="AudioStream" uid="uid://bnyqb06hwd8x" path="res://assets/sfx/enemies/mezu/skid.tres" id="17_yvsv3"]
+[ext_resource type="Resource" uid="uid://76cbj6cu0ygn" path="res://characters/enemies/mezu/mezu_cut.tres" id="18_uj0de"]
+[ext_resource type="Resource" uid="uid://g6c4jjsexgwh" path="res://characters/enemies/mezu/mezu_cleave.tres" id="19_gxd7n"]
+[ext_resource type="Resource" uid="uid://run0mpjnhgn8" path="res://characters/enemies/mezu/mezu_slash.tres" id="20_cf21e"]
+[ext_resource type="Resource" uid="uid://ecahkl53nmsp" path="res://characters/enemies/mezu/mezu_smash.tres" id="21_pf2dh"]
+[ext_resource type="Resource" uid="uid://6f0lynj8sxu1" path="res://characters/enemies/mezu/mezu_lash.tres" id="22_od0do"]
+[ext_resource type="Resource" uid="uid://h0wauu42fvtn" path="res://characters/enemies/mezu/mezu_fog_charge.tres" id="23_cis1j"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_idle_state.gd" id="24_htlgm"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_shift_state.gd" id="25_xgedn"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_fog_state.gd" id="26_62u44"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_whirl_state.gd" id="27_xtplp"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_leap_state.gd" id="28_ft86v"]
+[ext_resource type="AudioStream" uid="uid://bh2t80engyc4" path="res://assets/sfx/enemies/mezu/whet_1.wav" id="29_whtaa"]
+[ext_resource type="AudioStream" uid="uid://dd1i5nxtwmco" path="res://assets/sfx/seal/gust.wav" id="30_1kvj6"]
+[ext_resource type="AudioStream" uid="uid://bk8ssdtut8bu" path="res://assets/sfx/secrets/chest_settle.wav" id="31_1ceuv"]
+[ext_resource type="AudioStream" uid="uid://b1hyxnduwkd3" path="res://assets/sfx/seal/snap.wav" id="32_w64ef"]
+[ext_resource type="AudioStream" uid="uid://dg887vlvfx00" path="res://assets/sfx/bath/gate_crack.wav" id="33_r5edt"]
+[ext_resource type="AudioStream" uid="uid://b8eccm2owty5" path="res://assets/sfx/ambience/chain_1.ogg" id="34_3sywb"]
+[ext_resource type="AudioStream" uid="uid://ci78xetmkmy5" path="res://assets/sfx/secrets/blade_show.wav" id="35_4wkh6"]
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_dead_state.gd" id="44_kq7wd"]
+[ext_resource type="AudioStream" uid="uid://c3a1gekf6l88" path="res://assets/sfx/enemies/mezu/whet_2.wav" id="45_whtbb"]
+[ext_resource type="AudioStream" uid="uid://bhojesoaaaoj" path="res://assets/sfx/enemies/mezu/whet_3.wav" id="46_whtcc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.55
@@ -29,18 +55,18 @@ script = ExtResource("2_script")
 boss_title = "Mezu, Horse-Head of the Pass"
 leave_grace = 6.0
 enemy_id = &"mezu"
-attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_thrust"), ExtResource("10_sweep")])
+attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_thrust"), ExtResource("18_uj0de"), ExtResource("19_gxd7n")])
 charge_attack = ExtResource("11_charge")
 charge_range = 7.0
 charge_cooldown = 8.0
 charge_speed = 7.5
-charge_anim_speed = 1.49
+charge_anim_speed = 1.0
 charge_recovery = 0.35
 attack_range = 3.2
 attack_cooldown = 0.45
-death_pop_delay = 3.0
+death_pop_delay = 2.2
 coin_reward = 75
-drop_item_id = &"boss_trophy"
+drop_item_id = &"mezu_shackle"
 alert_duration = 0.0
 hurt_duration = 0.0
 anim_player = NodePath("Model/AnimationPlayer")
@@ -62,8 +88,9 @@ charge_overshoot = 1.5
 attack_lead = 1.0
 rush_speed = 6.5
 rush_distance = 8.0
-run_anim_speed = 1.2
-run_feet_speed = 3.74
+run_anim_speed = 0.61
+run_feet_speed = 7.4
+walk_feet_speed = 2.07
 combo_chance = 0.5
 combo_delay = 0.2
 combo_turn_rate = 240.0
@@ -77,6 +104,32 @@ enrage_rest_scale = 0.65
 space_time = 0.6
 space_distance = 4.0
 weapon = &"yari"
+strike_sound = ExtResource("13_ahv6e")
+phase_two_health = 155.0
+phase_three_health = 88.0
+fog_attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_thrust"), ExtResource("18_uj0de"), ExtResource("10_sweep"), ExtResource("19_gxd7n")])
+broken_attacks = Array[ExtResource("8_attack_script")]([ExtResource("20_cf21e"), ExtResource("21_pf2dh"), ExtResource("22_od0do")])
+follow_ups = Dictionary[StringName, ExtResource("8_attack_script")]({
+&"attackScratch": ExtResource("12_k3wdn"),
+&"attackUpperpunch": ExtResource("12_k3wdn"),
+&"cut": ExtResource("12_k3wdn"),
+&"slash": ExtResource("21_pf2dh"),
+&"smash": ExtResource("20_cf21e")
+})
+broken_cut_off = ExtResource("20_cf21e")
+broken_far_cut_off = ExtResource("22_od0do")
+fog_charge = ExtResource("23_cis1j")
+spear_sound = ExtResource("14_521r1")
+sweep_sound = ExtResource("15_bs5bf")
+hoof_sound = ExtResource("16_n3ryg")
+skid_sound = ExtResource("17_yvsv3")
+whet_sounds = Array[AudioStream]([ExtResource("29_whtaa"), ExtResource("45_whtbb"), ExtResource("46_whtcc")])
+fog_sound = ExtResource("30_1kvj6")
+stamp_sound = ExtResource("31_1ceuv")
+crack_sound = ExtResource("32_w64ef")
+snap_sound = ExtResource("33_r5edt")
+chain_sound = ExtResource("34_3sywb")
+rise_sound = ExtResource("35_4wkh6")
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false
@@ -96,14 +149,32 @@ shape = SubResource("CapsuleShape3D_hurt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1.5)
 shape = SubResource("BoxShape3D_hit")
 
+[node name="Idle" parent="StateMachine" index="0" unique_id=1497806516]
+script = ExtResource("24_htlgm")
+
 [node name="Chase" parent="StateMachine" index="1" unique_id=2144682807]
 script = ExtResource("4_chase")
 
 [node name="Attack" parent="StateMachine" index="2" unique_id=227016472]
 script = ExtResource("5_attack")
 
+[node name="Dead" parent="StateMachine" index="3" unique_id=762888872]
+script = ExtResource("44_kq7wd")
+
 [node name="Charge" type="Node" parent="StateMachine" unique_id=2137822335]
 script = ExtResource("6_charge")
 
+[node name="Shift" type="Node" parent="StateMachine" unique_id=226603648]
+script = ExtResource("25_xgedn")
+
+[node name="Fog" type="Node" parent="StateMachine" unique_id=568597629]
+script = ExtResource("26_62u44")
+
+[node name="Whirl" type="Node" parent="StateMachine" unique_id=1749767776]
+script = ExtResource("27_xtplp")
+
+[node name="Leap" type="Node" parent="StateMachine" unique_id=717255372]
+script = ExtResource("28_ft86v")
+
 [node name="Model" parent="." unique_id=992695476 instance=ExtResource("7_model")]
-transform = Transform3D(-1.4, 0, -1.223919e-07, 0, 1.4, 0, 1.223919e-07, 0, -1.4, 0, 0, 0)
+transform = Transform3D(-0.85, 0, -7.4309e-08, 0, 0.85, 0, 7.4309e-08, 0, -0.85, 0, 0, 0)

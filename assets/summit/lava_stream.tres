@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bbl2dt0jgf1b6"]
+
+[ext_resource type="Shader" uid="uid://cm44qy2os6ob" path="res://assets/summit/lava.gdshader" id="1_gkal0"]
+[ext_resource type="Texture2D" uid="uid://byvokysryapb3" path="res://assets/summit/lava_plates.png" id="2_vk3nt"]
+[ext_resource type="Texture2D" uid="uid://bx5ibhgjldruo" path="res://assets/summit/lava_shore_fissure.png" id="3_ye6rm"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gkal0")
+shader_parameter/plates = ExtResource("2_vk3nt")
+shader_parameter/shore = ExtResource("3_ye6rm")
+shader_parameter/area = Vector2(50, 15)
+shader_parameter/middle = Vector2(236, 111.5)
+shader_parameter/turn = 0.0
+shader_parameter/drift = Vector2(-0.14, 0)
+shader_parameter/tile = 12.0
+shader_parameter/bank_in = 0.12

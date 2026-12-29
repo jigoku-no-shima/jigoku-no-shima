@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://xrqcswnd3vym"]
+
+[ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_lwgp0"]
+[ext_resource type="Script" uid="uid://78l62yhbb5cp" path="res://characters/enemies/akaname_giant/akaname_giant.gd" id="2_u4xtr"]
+[ext_resource type="Script" uid="uid://cikyuwl0obb0" path="res://characters/enemies/akaname_giant/giant_attack.gd" id="3_n61dt"]
+[ext_resource type="Script" uid="uid://de72wet08sb0" path="res://characters/enemies/akaname_giant/giant_attack_state.gd" id="4_srtsq"]
+[ext_resource type="Script" uid="uid://6udb3ko26pg1" path="res://characters/enemies/akaname_giant/giant_chase_state.gd" id="5_8u5qp"]
+[ext_resource type="Script" uid="uid://wem2c1s6rhi7" path="res://characters/enemies/akaname_giant/giant_break_state.gd" id="6_rcdck"]
+[ext_resource type="Script" uid="uid://b2mfjqthxytj" path="res://characters/enemies/akaname_giant/giant_wall_state.gd" id="7_jsrjn"]
+[ext_resource type="PackedScene" uid="uid://gmdsu54plhm2" path="res://characters/enemies/akaname_giant/akaname_giant.glb" id="8_cjfbg"]
+[ext_resource type="Resource" uid="uid://fds2orlmqmvu" path="res://characters/enemies/akaname_giant/akaname_giant_stats.tres" id="9_fds2o"]
+[ext_resource type="Resource" uid="uid://4tgom5j1fwrp" path="res://characters/enemies/akaname_giant/giant_claws.tres" id="10_4tgom"]
+[ext_resource type="Resource" uid="uid://uggq4h8vkx7i" path="res://characters/enemies/akaname_giant/giant_frenzy.tres" id="11_uggq4"]
+[ext_resource type="Resource" uid="uid://15ddgrnl48lf" path="res://characters/enemies/akaname_giant/giant_whip.tres" id="12_15ddg"]
+[ext_resource type="Resource" uid="uid://0rw2u81hmuib" path="res://characters/enemies/akaname_giant/giant_double_whip.tres" id="13_0rw2u"]
+[ext_resource type="Resource" uid="uid://tdog1sdgl0vk" path="res://characters/enemies/akaname_giant/giant_sweep.tres" id="14_tdog1"]
+[ext_resource type="Resource" uid="uid://6cvoe1plrbn8" path="res://characters/enemies/akaname_giant/giant_slam.tres" id="15_6cvoe"]
+[ext_resource type="Resource" uid="uid://l81jkk3ey7cp" path="res://characters/enemies/akaname_giant/giant_drop.tres" id="16_l81jk"]
+[ext_resource type="Resource" uid="uid://hvi8fqvktfsd" path="res://characters/enemies/akaname_giant/giant_break.tres" id="17_hvi8f"]
+[ext_resource type="Script" uid="uid://d25dhw0qp34y5" path="res://systems/combat/bone_shapes.gd" id="18_mb34y"]
+[ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="19_kssr1"]
+[ext_resource type="Material" uid="uid://pjqhhxt76nbj" path="res://characters/enemies/akaname/akaname_drool.tres" id="20_tid24"]
+[ext_resource type="AudioStream" uid="uid://d6ibkfsystd5" path="res://assets/sfx/enemies/akaname_giant/rise.tres" id="21_g8jcg"]
+[ext_resource type="AudioStream" uid="uid://d55gvhsk7cby" path="res://assets/sfx/enemies/akaname_giant/roar.tres" id="22_ocm5r"]
+[ext_resource type="AudioStream" uid="uid://bomhv0ww87vt" path="res://assets/sfx/enemies/akaname_giant/warn.tres" id="23_s4yeh"]
+[ext_resource type="AudioStream" uid="uid://crl85luiyk6t" path="res://assets/sfx/enemies/akaname_giant/climb.tres" id="24_dgjf8"]
+[ext_resource type="AudioStream" uid="uid://bytliwvqdxir" path="res://assets/sfx/enemies/akaname_giant/fall.tres" id="25_q1stw"]
+[ext_resource type="Script" path="res://characters/enemies/akaname_giant/giant_tongue.gd" id="26_h1wgt"]
+[ext_resource type="Resource" uid="uid://cqjco6sq2bc6" path="res://characters/enemies/akaname_giant/giant_lash.tres" id="27_lixae"]
+[ext_resource type="Resource" uid="uid://cgvscvqqvtk5" path="res://characters/enemies/akaname_giant/giant_pounce.tres" id="28_paqp6"]
+[ext_resource type="Script" path="res://characters/enemies/akaname_giant/giant_lash_state.gd" id="29_l4shc"]
+[ext_resource type="Script" path="res://characters/enemies/akaname_giant/giant_pounce_state.gd" id="30_p0unc"]
+[ext_resource type="Script" path="res://characters/enemies/akaname_giant/giant_flood_state.gd" id="31_f1o0d"]
+[ext_resource type="Script" path="res://characters/enemies/akaname_giant/wash_tub.gd" id="32_w4sht"]
+[ext_resource type="PackedScene" uid="uid://dc4fk18crn5o" path="res://assets/bathhouse/bath_tub.glb" id="33_t8bmd"]
+[ext_resource type="AudioStream" path="res://assets/sfx/world/chest_lid.wav" id="34_shut5"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bath/rush.wav" id="35_spew3"]
+[ext_resource type="AudioStream" path="res://assets/sfx/enemies/akaname/whip_warn.tres" id="36_spit4"]
+[ext_resource type="AudioStream" path="res://assets/sfx/player/splash.tres" id="37_sp1at"]
+[ext_resource type="AudioStream" path="res://assets/sfx/player/step_water.tres" id="38_squ3l"]
+[ext_resource type="AudioStream" path="res://assets/sfx/enemies/akaname/lick.tres" id="39_1ick5"]
+[ext_resource type="AudioStream" path="res://assets/sfx/enemies/akaname/whip.tres" id="40_pu11x"]
+[ext_resource type="AudioStream" path="res://assets/sfx/bath/gate_crack.wav" id="41_crunc"]
+[ext_resource type="AudioStream" path="res://assets/sfx/player/shield_block.wav" id="42_c1onk"]
+[ext_resource type="Script" path="res://characters/enemies/akaname_giant/giant_pose.gd" id="43_p0se1"]
+[ext_resource type="Script" path="res://characters/enemies/akaname_giant/giant_flesh.gd" id="44_f1esh"]
+[ext_resource type="Script" path="res://characters/enemies/akaname/wet_steps.gd" id="70_w5tep"]
+[ext_resource type="AudioStream" path="res://assets/sfx/player/step_water.tres" id="71_w5snd"]
+[ext_resource type="AudioStream" path="res://assets/sfx/enemies/akaname/lick.tres" id="72_w5snd"]
+[ext_resource type="AudioStream" path="res://assets/sfx/world/drip_1.wav" id="73_w5snd"]
+[ext_resource type="AudioStream" path="res://assets/sfx/world/drip_2.wav" id="74_w5snd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lgwgu"]
+resource_local_to_scene = true
+radius = 0.8
+height = 2.4
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7w1jf"]
+radius = 0.95
+height = 2.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b75w8"]
+size = Vector3(1.9, 2, 3)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qe8fl"]
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.04, 0.12)
+direction = Vector3(0, -1, 0)
+spread = 10.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.3
+gravity = Vector3(0, -7, 0)
+scale_min = 0.6
+scale_max = 1.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_iu6bf"]
+material = ExtResource("20_tid24")
+radius = 0.026
+height = 0.1
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s7ymt"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 70.0
+initial_velocity_min = 0.8
+initial_velocity_max = 3.0
+gravity = Vector3(0, -9, 0)
+scale_min = 1.2
+scale_max = 3.2
+
+[node name="AkanameGiant" node_paths=PackedStringArray("anim_player") instance=ExtResource("1_lwgp0")]
+script = ExtResource("2_u4xtr")
+break_attack = ExtResource("17_hvi8f")
+lash_attack = ExtResource("27_lixae")
+pounce_attack = ExtResource("28_paqp6")
+drop_attack = ExtResource("16_l81jk")
+attacks = Array[ExtResource("19_kssr1")]([ExtResource("10_4tgom"), ExtResource("11_uggq4"), ExtResource("12_15ddg"), ExtResource("13_0rw2u"), ExtResource("14_tdog1"), ExtResource("15_6cvoe")])
+rush_speed = 6.2
+rush_distance = 8.0
+run_feet_speed = 4.4
+attack_lead = 1.0
+combo_chance = 0.35
+combo_turn_rate = 200.0
+combo_reach = 0.6
+combo_blend = 0.2
+cut_off_attack = ExtResource("14_tdog1")
+far_cut_off_attack = ExtResource("14_tdog1")
+cut_off_range = 5.5
+cut_off_reach = 4.5
+space_time = 1.0
+space_distance = 4.2
+enrage_speed = 1.2
+enrage_rest_scale = 0.6
+boss_title = "Giant Akaname, Filth-Licker"
+leave_grace = 6.0
+armor = 5.0
+rest_heal_delay = 60.0
+rest_heal_amount = 2.0
+rest_heal_interval = 10.0
+wakes_for = &"foul_water"
+enemy_id = &"akaname_giant"
+coin_reward = 45
+drop_item_id = &"giant_tongue"
+aggro_range = 20.0
+attack_range = 3.4
+hurt_duration = 0.0
+anim_player = NodePath("Model/AnimationPlayer")
+stun_duration = 2.0
+walk_anim = &"walk"
+death_pop_delay = 3.6
+knockback_force = 0.0
+leash_distance = 9999.0
+eye_height = 1.8
+collision_layer = 9
+rise_sound = ExtResource("21_g8jcg")
+roar_sound = ExtResource("22_ocm5r")
+warn_sound = ExtResource("23_s4yeh")
+climb_sound = ExtResource("24_dgjf8")
+fall_sound = ExtResource("25_q1stw")
+shut_sound = ExtResource("34_shut5")
+spew_sound = ExtResource("35_spew3")
+spit_sound = ExtResource("36_spit4")
+splat_sound = ExtResource("37_sp1at")
+squelch_sound = ExtResource("38_squ3l")
+leak_sound = ExtResource("37_sp1at")
+clonk_sound = ExtResource("42_c1onk")
+
+[node name="character2" parent="." index="0"]
+visible = false
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CapsuleShape3D_lgwgu")
+
+[node name="StatsComponent" parent="." index="2"]
+base_stats = ExtResource("9_fds2o")
+
+[node name="CollisionShape3D" parent="HurtboxComponent" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CapsuleShape3D_7w1jf")
+
+[node name="CollisionShape3D" parent="HitboxComponent" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.5)
+shape = SubResource("BoxShape3D_b75w8")
+
+[node name="Chase" parent="StateMachine" index="1"]
+script = ExtResource("5_8u5qp")
+
+[node name="Attack" parent="StateMachine" index="2"]
+script = ExtResource("4_srtsq")
+
+[node name="Wall" type="Node" parent="StateMachine"]
+script = ExtResource("7_jsrjn")
+
+[node name="Break" type="Node" parent="StateMachine"]
+script = ExtResource("6_rcdck")
+
+[node name="Lash" type="Node" parent="StateMachine"]
+script = ExtResource("29_l4shc")
+
+[node name="Pounce" type="Node" parent="StateMachine"]
+script = ExtResource("30_p0unc")
+
+[node name="Flood" type="Node" parent="StateMachine"]
+script = ExtResource("31_f1o0d")
+
+[node name="Model" parent="." instance=ExtResource("8_cjfbg")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.035, 0)
+
+[node name="Head" type="Node" parent="." node_paths=PackedStringArray("area", "model")]
+script = ExtResource("18_mb34y")
+area = NodePath("../HurtboxComponent")
+model = NodePath("../Model")
+bones = PackedStringArray("head")
+tip = Vector3(0, 0.48, 0)
+radius = 0.45
+active = true
+
+[node name="Pose" type="SkeletonModifier3D" parent="Model/Armature/Skeleton3D"]
+script = ExtResource("43_p0se1")
+
+[node name="TongueGround" type="SkeletonModifier3D" parent="Model/Armature/Skeleton3D"]
+script = ExtResource("26_h1wgt")
+clearance = 0.135
+
+[node name="Flesh" type="Node" parent="."]
+script = ExtResource("44_f1esh")
+
+[node name="WetSteps" type="Node" parent="."]
+script = ExtResource("70_w5tep")
+step_sounds = Array[AudioStream]([ExtResource("71_w5snd")])
+idle_sounds = Array[AudioStream]([ExtResource("72_w5snd"), ExtResource("73_w5snd"), ExtResource("74_w5snd")])
+step_reach = 40.0
+step_loudness = 4.0
+idle_loudness = 0.0
+
+[node name="Mouth" type="BoneAttachment3D" parent="."]
+bone_name = "jaw"
+use_external_skeleton = true
+external_skeleton = NodePath("../Model/Armature/Skeleton3D")
+
+[node name="Drool" type="GPUParticles3D" parent="Mouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+amount = 7
+lifetime = 0.75
+randomness = 1.0
+visibility_aabb = AABB(-3, -4, -3, 6, 7, 6)
+process_material = SubResource("ParticleProcessMaterial_qe8fl")
+draw_pass_1 = SubResource("SphereMesh_iu6bf")
+
+[node name="TongueTip" type="BoneAttachment3D" parent="."]
+bone_name = "tongue11"
+use_external_skeleton = true
+external_skeleton = NodePath("../Model/Armature/Skeleton3D")
+
+[node name="Slime" type="GPUParticles3D" parent="TongueTip"]
+emitting = false
+amount = 60
+lifetime = 0.8
+visibility_aabb = AABB(-10, -5, -10, 20, 10, 20)
+process_material = SubResource("ParticleProcessMaterial_s7ymt")
+draw_pass_1 = SubResource("SphereMesh_iu6bf")
+
+[node name="WashTub" type="Node3D" parent="."]
+process_mode = 3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -2.2)
+script = ExtResource("32_w4sht")
+lick_sound = ExtResource("39_1ick5")
+pull_sound = ExtResource("40_pu11x")
+crunch_sound = ExtResource("41_crunc")
+
+[node name="Model" parent="WashTub" instance=ExtResource("33_t8bmd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.02, 0)
+
+[editable path="Model"]

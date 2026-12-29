@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://l7cbuka3p414"]
+
+[ext_resource type="Texture2D" uid="uid://i02rw3lxyenx" path="res://assets/npcs/joen_paint.png" id="1_5wufq"]
+
+[resource]
+resource_name = "skin"
+albedo_texture = ExtResource("1_5wufq")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false
+metadata/lid_color = Color(0.846, 0.653, 0.498, 1)

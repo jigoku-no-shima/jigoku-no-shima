@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://gd1w7v0c81sm"]
+
+[ext_resource type="Shader" uid="uid://mgs5halt2fa3" path="res://characters/enemies/painted_skin.gdshader" id="1_3cc67"]
+[ext_resource type="Texture2D" uid="uid://o2n1qlr52hyn" path="res://characters/enemies/samishi/samishi_paint.png" id="2_63eeb"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3cc67")
+shader_parameter/picture = ExtResource("2_63eeb")
+shader_parameter/bump = 1.6
+shader_parameter/wet_look = 0.5
+shader_parameter/cut = 0.06
+shader_parameter/glow = 3.0

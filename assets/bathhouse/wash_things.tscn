@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dr1eii70mfcu"]
+
+[ext_resource type="PackedScene" uid="uid://dsvy2en27b0q" path="res://assets/bathhouse/wash_things.glb" id="1_n8805"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y2bpy"]
+size = Vector3(1.1, 0.42, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wuuck"]
+size = Vector3(0.42, 0.29, 0.26)
+
+[node name="WashThings" type="StaticBody3D" unique_id=1593437206]
+
+[node name="Model" parent="." unique_id=1678082258 instance=ExtResource("1_n8805")]
+
+[node name="wash_things" parent="Model" index="0"]
+cast_shadow = 0
+visibility_range_end = 75.0
+
+[node name="Buckets" type="CollisionShape3D" parent="." unique_id=802550206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.2, 0.02)
+shape = SubResource("BoxShape3D_y2bpy")
+
+[node name="Stool1" type="CollisionShape3D" parent="." unique_id=742913920]
+transform = Transform3D(0.9659258, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.9659258, 0.95, 0.145, 0.12)
+shape = SubResource("BoxShape3D_wuuck")
+
+[node name="Stool2" type="CollisionShape3D" parent="." unique_id=193799451]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -1.05, 0.145, -0.12)
+shape = SubResource("BoxShape3D_wuuck")
+
+[editable path="Model"]

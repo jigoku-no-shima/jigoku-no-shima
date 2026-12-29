@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_nmwxq"]
 [ext_resource type="PackedScene" uid="uid://mhdb50e1s4p6" path="res://menu/option_picker.tscn" id="3_ctk4e"]
 [ext_resource type="PackedScene" uid="uid://bieem3qhq4w2s" path="res://menu/controls_menu.tscn" id="4_w2nqd"]
+[ext_resource type="PackedScene" path="res://menu/ink_page.tscn" id="5_p4get"]
 
 [node name="SettingsMenu" type="Control" unique_id=941044491]
 layout_mode = 3
@@ -13,6 +14,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kmtxt")
+
+[node name="Page" parent="." instance=ExtResource("5_p4get")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -296.0
+offset_top = 114.0
+offset_right = 296.0
+offset_bottom = 598.0
+grow_horizontal = 2
 
 [node name="Column" type="VBoxContainer" parent="." unique_id=818828128]
 layout_mode = 1
@@ -100,6 +112,36 @@ value = 1.0
 scrollable = false
 
 [node name="Value" type="Label" parent="Column/Scroll/Rows/Music" unique_id=1752447155]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+theme_type_variation = &"MenuNote"
+theme_override_font_sizes/font_size = 14
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Ambience" type="HBoxContainer" parent="Column/Scroll/Rows" unique_id=1816087198]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Column/Scroll/Rows/Ambience" unique_id=642730241]
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+theme_type_variation = &"MenuLabel"
+text = "Ambience"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="Column/Scroll/Rows/Ambience" unique_id=799878127]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+accessibility_name = "Ambience volume"
+max_value = 1.0
+step = 0.05
+value = 1.0
+scrollable = false
+
+[node name="Value" type="Label" parent="Column/Scroll/Rows/Ambience" unique_id=523729283]
 custom_minimum_size = Vector2(44, 44)
 layout_mode = 2
 theme_type_variation = &"MenuNote"

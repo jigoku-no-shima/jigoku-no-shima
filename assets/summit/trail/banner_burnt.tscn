@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bn8ueqi1xuru"]
+
+[ext_resource type="PackedScene" uid="uid://we1l6e7qd0bp" path="res://assets/summit/trail/banner_burnt.glb" id="1_c43fy"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_i8adj"]
+height = 6.0
+radius = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_do1ky"]
+height = 0.38
+radius = 0.33
+
+[node name="BannerBurnt" type="StaticBody3D" unique_id=1542249761]
+
+[node name="Model" parent="." unique_id=855477455 instance=ExtResource("1_c43fy")]
+
+[node name="Pole" type="CollisionShape3D" parent="." unique_id=655410777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("CylinderShape3D_i8adj")
+
+[node name="Foot" type="CollisionShape3D" parent="." unique_id=1398795554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+shape = SubResource("CylinderShape3D_do1ky")

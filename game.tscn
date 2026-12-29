@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://e3uoe3vhu76s" path="res://shop/shop.tscn" id="6_mry11"]
 [ext_resource type="PackedScene" uid="uid://8aj6vo200h18" path="res://ui/autosave/autosave.tscn" id="7_eow3j"]
 [ext_resource type="PackedScene" uid="uid://bgbeoi4gsualj" path="res://systems/world_state/world_state.tscn" id="8_j5wjh"]
+[ext_resource type="Script" path="res://systems/combat/fight_warmup.gd" id="16_fw3km"]
 [ext_resource type="PackedScene" uid="uid://eerjro4s76do" path="res://ui/enemy_bars/enemy_bars.tscn" id="9_vef74"]
 [ext_resource type="PackedScene" uid="uid://ccrru7aay830g" path="res://ui/cutscene/cutscene.tscn" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://why1rdvah81o" path="res://ui/opening/opening.tscn" id="11_mfdv2"]
@@ -50,3 +51,6 @@
 [node name="Ending" parent="." unique_id=1730901601 instance=ExtResource("12_iotsf")]
 
 [node name="DeathScreen" parent="." unique_id=127732239 instance=ExtResource("15_80cx4")]
+
+[node name="FightWarmup" type="Node3D" parent="." unique_id=1804417263]
+script = ExtResource("16_fw3km")

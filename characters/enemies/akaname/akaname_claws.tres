@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://cj0bde7dx3ir"]
+
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="1_87e6h"]
+[ext_resource type="AudioStream" uid="uid://cf3bid0jdrrm" path="res://assets/sfx/enemies/akaname/claws_warn.tres" id="2_30uj6"]
+[ext_resource type="AudioStream" uid="uid://d30n1houww3n" path="res://assets/sfx/enemies/akaname/claws.tres" id="3_vps4m"]
+
+[resource]
+script = ExtResource("1_87e6h")
+anim = &"attack"
+duration = 1.27
+hit_start = 0.47
+hit_end = 0.96
+damage = 12.0
+turn_until = 0.36
+turn_rate = 260.0
+max_distance = 1.5
+weight = 0.6
+area = 0
+width = 1.1
+near_edge = 0.2
+length = 1.2
+hit_height = 1.4
+warn_sound = ExtResource("2_30uj6")
+strike_sound = ExtResource("3_vps4m")

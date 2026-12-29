@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cee3kcvbu0d17" path="res://characters/enemies/enemy_1.gd" id="1_sw221"]
 [ext_resource type="PackedScene" uid="uid://blgtgtwjyx8fp" path="res://characters/npcs/character2.glb" id="2_urx4y"]
-[ext_resource type="AudioStream" uid="uid://d1cne3aelph6n" path="res://assets/sfx/sword-slash-4.mp3" id="2_yo3sh"]
+[ext_resource type="AudioStream" uid="uid://cqsnd74dm31a" path="res://assets/sfx/enemies/dies.wav" id="2_yo3sh"]
 [ext_resource type="Script" uid="uid://cxijn7rar0rtx" path="res://systems/stats/stats_component.gd" id="3_7ypmt"]
-[ext_resource type="AudioStream" uid="uid://b1ljvyctwjpjy" path="res://assets/sfx/blood-splatter.mp3" id="3_y17mf"]
 [ext_resource type="Resource" uid="uid://4v337yk8kgb8" path="res://characters/enemies/enemy_stats.tres" id="4_jqeeg"]
 [ext_resource type="Script" uid="uid://cftp1ir1vkq5n" path="res://systems/combat/hurtbox_component.gd" id="5_urx4y"]
 [ext_resource type="Script" uid="uid://ddf1a5jb2vdcf" path="res://systems/state_machine/state_machine.gd" id="6_jqeeg"]
@@ -30,7 +29,7 @@ radius = 0.464
 
 [node name="Enemy" type="CharacterBody3D" unique_id=342421787]
 script = ExtResource("1_sw221")
-death_sounds = Array[AudioStream]([ExtResource("2_yo3sh"), ExtResource("3_y17mf")])
+death_sounds = Array[AudioStream]([ExtResource("2_yo3sh")])
 
 [node name="character2" parent="." unique_id=1185948977 instance=ExtResource("2_urx4y")]
 

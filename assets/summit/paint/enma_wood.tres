@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://xlhm4ktg3845"]
+
+[ext_resource type="Shader" uid="uid://gr1b61a7om0m" path="res://assets/paint/painted.gdshader" id="1_i605j"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_i605j"]
+[ext_resource type="Texture2D" uid="uid://e2h8feyypaoj" path="res://assets/paint/painted_wood_normal.png" id="3_i605j"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_i605j"]
+
+[resource]
+resource_name = "enma_wood"
+render_priority = 0
+shader = ExtResource("1_i605j")
+shader_parameter/picture = ExtResource("2_i605j")
+shader_parameter/relief = ExtResource("3_i605j")
+shader_parameter/blots = ExtResource("4_i605j")
+shader_parameter/size = 3.4
+shader_parameter/relief_depth = 0.7
+shader_parameter/worn_light = 1.9
+shader_parameter/dirt_height = 1.2
+shader_parameter/roughness = 0.88
+shader_parameter/strength = 0.6

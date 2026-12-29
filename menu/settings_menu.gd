@@ -3,6 +3,7 @@ extends Control
 
 signal closed
 
+@onready var _page: Control = $Page
 @onready var _column: VBoxContainer = $Column
 @onready var _scroll: ScrollContainer = $Column/Scroll
 @onready var _rows: VBoxContainer = $Column/Scroll/Rows
@@ -50,7 +51,7 @@ func _ready() -> void:
 	_chain_focus()
 	$Column/Buttons/Controls.pressed.connect(_on_controls_pressed)
 	$Column/Buttons/Back.pressed.connect(close)
-	_controls.closed.connect(_column.show)
+	_controls.closed.connect(_show_rows.bind(true))
 
 ## Move every slider and display picker to saved settings then show
 func open() -> void:
@@ -76,7 +77,7 @@ func open() -> void:
 ## Write settings file, hide, then emit closed. Reopens on main page
 func close() -> void:
 	_controls.hide()
-	_column.show()
+	_show_rows(true)
 	Settings.save()
 	hide()
 	closed.emit()
@@ -149,5 +150,9 @@ func _on_hints_changed(index: int) -> void:
 	Settings.set_hints(index == 0)
 
 func _on_controls_pressed() -> void:
-	_column.hide()
+	_show_rows(false)
 	_controls.open()
+
+func _show_rows(on: bool) -> void:
+	_column.visible = on
+	_page.visible = on

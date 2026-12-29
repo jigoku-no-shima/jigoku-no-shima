@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TonicData" format=3 uid="uid://cdta2mhoo6my"]
+
+[ext_resource type="Script" uid="uid://cd8nhvsy6ke6" path="res://systems/items/tonic_data.gd" id="1_yxjd6"]
+[ext_resource type="Texture2D" uid="uid://cmf84x7q6wot" path="res://assets/icons/viper_tonic.png" id="2_t33if"]
+[ext_resource type="PackedScene" uid="uid://cvrgqdnjx3vi" path="res://systems/items/models/viper_tonic.tscn" id="3_aup3b"]
+[ext_resource type="AudioStream" uid="uid://b2boididobuk" path="res://assets/sfx/player/tonic_viper.wav" id="4_k65ca"]
+
+[resource]
+script = ExtResource("1_yxjd6")
+power = 0.25
+seconds = 15.0
+color = Color(0.72, 0.42, 1, 1)
+sound = ExtResource("4_k65ca")
+id = &"viper_tonic"
+display_name = "Viper Tonic"
+description = "A strong brew. The snake on the bottle is only clay. Probably."
+category = 6
+sellable = false
+max_stack = 3
+icon = ExtResource("2_t33if")
+model = ExtResource("3_aup3b")
+metadata/_custom_type_script = "uid://cd8nhvsy6ke6"

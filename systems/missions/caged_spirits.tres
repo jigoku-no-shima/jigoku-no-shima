@@ -15,7 +15,6 @@ script = ExtResource("1_wumh4")
 id = &"caged_spirits"
 title = "Free the Spirits"
 description = "The Gate Seal went cold when Gozu fell, and it won't open the great gate like this. Gozu kept spirits caged in this cave. Free five of them, and their fire may warm it."
-start_text = "The Gate Seal went cold when Gozu fell, and it won't open the great gate like this. Gozu kept spirits caged in this cave. Free five of them, and their fire may warm it."
 steps = Array[ExtResource("2_4b1sr")]([SubResource("Resource_sf23k")])
 complete_text = "The spirits' fire fills the Gate Seal. It is warm again."
 reward_money = 100

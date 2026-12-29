@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cds2p2kjjhoc"]
+
+[ext_resource type="PackedScene" uid="uid://bp1kn3ekxekd" path="res://assets/village/chief_gate.glb" id="1_f1pct"]
+[ext_resource type="Material" uid="uid://cq1723dj8750" path="res://assets/village/lantern_wood.tres" id="2_xinpt"]
+[ext_resource type="Material" uid="uid://b33vc2h36er4" path="res://assets/village/lantern_timber.tres" id="3_24buu"]
+[ext_resource type="Material" uid="uid://bs2wv3sfvh6n" path="res://assets/village/lantern_paper.tres" id="4_ybrhy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bmukg"]
+size = Vector3(0.28, 2.7, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5tvis"]
+size = Vector3(0.28, 2.7, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8fjan"]
+size = Vector3(3.8, 0.28, 0.24)
+
+[node name="ChiefGate" type="StaticBody3D" unique_id=812000358]
+
+[node name="Model" parent="." unique_id=876474078 instance=ExtResource("1_f1pct")]
+
+[node name="lantern_1" parent="Model" index="1"]
+instance_shader_parameters/hang = -0.3
+cast_shadow = 0
+surface_material_override/0 = ExtResource("2_xinpt")
+surface_material_override/1 = ExtResource("3_24buu")
+surface_material_override/2 = ExtResource("4_ybrhy")
+
+[node name="lantern_2" parent="Model" index="2"]
+instance_shader_parameters/hang = -0.3
+cast_shadow = 0
+surface_material_override/0 = ExtResource("2_xinpt")
+surface_material_override/1 = ExtResource("3_24buu")
+surface_material_override/2 = ExtResource("4_ybrhy")
+
+[node name="PostLeft" type="CollisionShape3D" parent="." unique_id=1384515890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.35, 0)
+shape = SubResource("BoxShape3D_bmukg")
+
+[node name="PostRight" type="CollisionShape3D" parent="." unique_id=1113698709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.35, 0)
+shape = SubResource("BoxShape3D_5tvis")
+
+[node name="Beam" type="CollisionShape3D" parent="." unique_id=288305004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.31, 0)
+shape = SubResource("BoxShape3D_8fjan")
+
+[editable path="Model"]

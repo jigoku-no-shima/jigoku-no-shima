@@ -13,6 +13,12 @@ uniform mat4 boom = mat4(vec4(1.0, 0.0, 0.0, 0.0), vec4(0.0, 1.0, 0.0, 0.0), vec
 uniform vec3 down = vec3(0.0, -1.0, 0.0);
 uniform vec3 blow = vec3(0.0, 0.0, -1.0);
 uniform int cut = 0;
+uniform sampler2D weave : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D blots : filter_linear_mipmap, repeat_enable;
+uniform vec3 dirt : source_color = vec3(0.66, 0.55, 0.4);
+uniform vec4 patch = vec4(0.3, 0.2, 0.2, 0.15);
+
+varying vec2 flat_place;
 
 vec3 held(float x, float v) {
 	float across = sin(3.14159 * clamp(x / WIDE + 0.5, 0.0, 1.0));
@@ -41,6 +47,7 @@ vec3 strip(vec3 from, float along, float across, float seed) {
 }
 
 void vertex() {
+	flat_place = cut == 2 ? vec2(VERTEX.z, -VERTEX.y) / WIDE + vec2(0.4, 0.0) : vec2(VERTEX.x / WIDE + 0.5, -VERTEX.y / TALL);
 	if (cut == 0) {
 		VERTEX = held(VERTEX.x, -VERTEX.y / TALL);
 	} else if (cut == 1) {
@@ -76,8 +83,17 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = color;
+	float broad = texture(blots, flat_place * 0.55).r;
+	float brush = texture(blots, flat_place * vec2(2.6, 0.7) + 0.37).r;
+	vec2 off = abs(flat_place - patch.xy) - patch.zw * 0.5;
+	float out_of = max(off.x, off.y);
+	vec3 paint = mix(color, dirt, (1.0 - smoothstep(-0.004, 0.004, out_of)) * 0.6);
+	paint *= 1.0 - 0.45 * (1.0 - smoothstep(0.004, 0.012, abs(out_of + 0.012)));
+	paint = mix(paint, dirt * 0.8, smoothstep(0.84, 1.0, flat_place.y + (broad - 0.5) * 0.12) * 0.6);
+	paint *= mix(0.84, 1.16, smoothstep(0.2, 0.8, broad)) * mix(0.9, 1.08, brush);
+	paint *= mix(vec3(1.0), texture(weave, flat_place / 0.3).rgb * 4.0, 0.35);
+	ALBEDO = paint;
 	ROUGHNESS = 0.95;
-	BACKLIGHT = color * 0.55;
+	BACKLIGHT = paint * 0.55;
 	NORMAL = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)));
 }

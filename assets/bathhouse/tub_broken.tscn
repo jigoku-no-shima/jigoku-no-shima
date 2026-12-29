@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cxqsryo2nj2f"]
+
+[ext_resource type="PackedScene" uid="uid://bqietyjdfv2l" path="res://assets/bathhouse/tub_broken.glb" id="1_sm5jm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_njir4"]
+size = Vector3(0.62, 1.1, 0.11)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tmm6h"]
+height = 0.2
+radius = 0.93
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rmp4k"]
+size = Vector3(0.654, 0.1, 0.86)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kk8ly"]
+size = Vector3(0.9212, 0.3241, 0.1021)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m371y"]
+size = Vector3(0.6258, 0.3416, 0.09898)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fsm5g"]
+size = Vector3(0.6863, 0.3401, 0.0993)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_84gmf"]
+size = Vector3(0.4929, 0.2997, 0.1006)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b3xy5"]
+size = Vector3(0.5002, 0.412, 0.1066)
+
+[node name="TubBroken" type="StaticBody3D" unique_id=1944368208]
+
+[node name="Model" parent="." unique_id=802231632 instance=ExtResource("1_sm5jm")]
+
+[node name="Wall1" type="CollisionShape3D" parent="." unique_id=585689082]
+transform = Transform3D(0.997141344, 0, 0.0755588529, 0, 1, 0, -0.0755588529, 0, 0.997141344, 0.0721587045, 0.5, 1.00726998)
+shape = SubResource("BoxShape3D_njir4")
+
+[node name="Wall2" type="CollisionShape3D" parent="." unique_id=1257942199]
+transform = Transform3D(0.857167301, 0, -0.515038075, 0, 1, 0, 0.515038075, 0, 0.857167301, -0.491861362, 0.5, 0.873594772)
+shape = SubResource("BoxShape3D_njir4")
+
+[node name="Wall3" type="CollisionShape3D" parent="." unique_id=1257942211]
+transform = Transform3D(0.401414998, 0, -0.915896282, 0, 1, 0, 0.915896282, 0, 0.401414998, -0.874680949, 0.5, 0.438351323)
+shape = SubResource("BoxShape3D_njir4")
+
+[node name="Wall4" type="CollisionShape3D" parent="." unique_id=1257942223]
+transform = Transform3D(-0.202217572, 0, -0.979340622, 0, 1, 0, 0.979340622, 0, -0.202217572, -0.935270294, 0.5, -0.138117782)
+shape = SubResource("BoxShape3D_njir4")
+
+[node name="Wall5" type="CollisionShape3D" parent="." unique_id=1257942235]
+transform = Transform3D(-0.731353702, 0, -0.68199836, 0, 1, 0, 0.68199836, 0, -0.731353702, -0.651308434, 0.5, -0.643442785)
+shape = SubResource("BoxShape3D_njir4")
+
+[node name="Wall6" type="CollisionShape3D" parent="." unique_id=1257942247]
+transform = Transform3D(-0.991060982, 0, -0.133409632, 0, 1, 0, 0.133409632, 0, -0.991060982, -0.127406199, 0.5, -0.891463238)
+shape = SubResource("BoxShape3D_njir4")
+
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=1257942099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.03)
+shape = SubResource("CylinderShape3D_tmm6h")
+
+[node name="Ramp" type="CollisionShape3D" parent="." unique_id=1257942259]
+transform = Transform3D(0.917555625, 0.397607438, 0, -0.397607438, 0.917555625, 0, 0, 0, 1, 1.18, 0.024, 0.08)
+shape = SubResource("BoxShape3D_rmp4k")
+
+[node name="Stave1" type="CollisionShape3D" parent="." unique_id=501321165]
+transform = Transform3D(0.03244717, -0.94608641, -0.32228511, 0.99911665, 0.03931835, -0.01483174, 0.02670383, -0.32151917, 0.94652645, 0.30561993, 0.51854547, -0.89150406)
+shape = SubResource("BoxShape3D_kk8ly")
+
+[node name="Stave2" type="CollisionShape3D" parent="." unique_id=1723487653]
+transform = Transform3D(0.05631582, 0.86495487, -0.49867987, 0.99360968, 0.00038166, 0.11287012, 0.09781788, -0.50184952, -0.85940603, 0.47909918, 0.24556766, 0.86205163)
+shape = SubResource("BoxShape3D_m371y")
+
+[node name="Stave3" type="CollisionShape3D" parent="." unique_id=260721789]
+transform = Transform3D(0.01562897, -0.80385849, -0.59461522, 0.99973225, 0.02271182, -0.00442691, 0.01706341, -0.59438683, 0.80399822, 0.57944334, 0.39055555, -0.74732217)
+shape = SubResource("BoxShape3D_fsm5g")
+
+[node name="Stave4" type="CollisionShape3D" parent="." unique_id=829239551]
+transform = Transform3D(-0.04552625, 0.6752835, 0.73615186, -0.99439421, 0.039765, -0.09797393, -0.09543325, -0.73648554, 0.66968765, 0.71133053, 0.1955553, 0.67281102)
+shape = SubResource("BoxShape3D_84gmf")
+
+[node name="Stave5" type="CollisionShape3D" parent="." unique_id=106323811]
+transform = Transform3D(-0.07616658, -0.53538454, 0.84116707, -0.99156109, 0.12942858, -0.00740608, -0.10490596, -0.83463263, -0.54072461, 0.80917838, 0.2715595, -0.50511517)
+shape = SubResource("BoxShape3D_b3xy5")

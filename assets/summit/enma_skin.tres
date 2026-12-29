@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://r7yvl7vej2h7"]
+
+[ext_resource type="Shader" uid="uid://c4skq7e3nmax2" path="res://characters/enemies/enma/enma_skin.gdshader" id="1_ensh7"]
+[ext_resource type="Texture2D" uid="uid://k1xoy4tcw3pi" path="res://assets/summit/enma_paint.png" id="2_enpt4"]
+
+[resource]
+shader = ExtResource("1_ensh7")
+shader_parameter/paint = ExtResource("2_enpt4")
+shader_parameter/tint = Vector3(1, 1, 1.05)
+shader_parameter/own_light = 0.75

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://oyko3mn4l5js"]
+
+[sub_resource type="Shader" id="Shader_enth2"]
+code = "shader_type spatial;
+render_mode fog_disabled;
+
+uniform float light = 1.0;
+uniform float own_light = 0.2;
+
+void fragment() {
+	ALBEDO = COLOR.rgb * light;
+	EMISSION = COLOR.rgb * own_light;
+	ROUGHNESS = 0.65;
+	SPECULAR = 0.3;
+}
+"
+
+[resource]
+shader = SubResource("Shader_enth2")
+shader_parameter/light = 1.0
+shader_parameter/own_light = 0.5

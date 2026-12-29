@@ -35,16 +35,26 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"shrinestone_paper": {
+"shrinestone_base": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/shrinestone_paper.tres",
-"use_external/path": "uid://n6bemi2lb554"
+"use_external/fallback_path": "res://assets/village/paint/village_moss_waystone.tres",
+"use_external/path": "uid://hal8evcmov5c"
+},
+"shrinestone_carving": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_stone_dark.tres",
+"use_external/path": "uid://sl5b3oe4s4w7"
+},
+"shrinestone_stone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_moss_waystone.tres",
+"use_external/path": "uid://hal8evcmov5c"
 }
 }
 }

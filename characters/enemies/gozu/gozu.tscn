@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_enemy"]
 [ext_resource type="Script" path="res://characters/enemies/gozu/gozu.gd" id="2_script"]
 [ext_resource type="Resource" path="res://characters/enemies/gozu/gozu_stats.tres" id="3_stats"]
-[ext_resource type="Script" path="res://characters/enemies/boss/arena_chase_state.gd" id="4_chase"]
+[ext_resource type="Script" path="res://characters/enemies/gozu/gozu_chase_state.gd" id="4_chase"]
 [ext_resource type="Script" path="res://characters/enemies/boss/arena_attack_state.gd" id="5_attack"]
 [ext_resource type="Script" path="res://characters/enemies/boss/arena_charge_state.gd" id="6_charge"]
 [ext_resource type="PackedScene" uid="uid://s6jhwlko0rdo" path="res://assets/cave/gozu.glb" id="7_model"]
@@ -13,6 +13,33 @@
 [ext_resource type="Resource" path="res://characters/enemies/gozu/gozu_charge.tres" id="11_charge"]
 [ext_resource type="Resource" uid="uid://kg5jupprqrf7" path="res://characters/enemies/gozu/gozu_rush.tres" id="12_r7sh4"]
 [ext_resource type="AudioStream" uid="uid://cb2mb11t8y5rw" path="res://assets/music/alley.mp3" id="20_fight_music"]
+[ext_resource type="AudioStream" uid="uid://dlpfbwdirrq7" path="res://assets/sfx/enemies/heavy_swing.wav" id="14_5r8wj"]
+[ext_resource type="Resource" uid="uid://mgj2cydm4lw1" path="res://characters/enemies/gozu/gozu_sweep.tres" id="30_ikghg"]
+[ext_resource type="Resource" uid="uid://mnnjgqb8qlwf" path="res://characters/enemies/gozu/gozu_kick.tres" id="31_djprt"]
+[ext_resource type="Resource" uid="uid://bwmjo7hbua71" path="res://characters/enemies/gozu/gozu_cast.tres" id="32_heruv"]
+[ext_resource type="Resource" uid="uid://eqpdwoltmbh2" path="res://characters/enemies/gozu/gozu_whirl.tres" id="33_qaiap"]
+[ext_resource type="Resource" uid="uid://pfybfotysrl7" path="res://characters/enemies/gozu/gozu_heave.tres" id="34_fgqmf"]
+[ext_resource type="Resource" uid="uid://nef3evqa6t46" path="res://characters/enemies/gozu/gozu_gore.tres" id="35_kkdcr"]
+[ext_resource type="AudioStream" uid="uid://d1g1q80fsbrj" path="res://assets/sfx/spirit/door.wav" id="36_yirpg"]
+[ext_resource type="AudioStream" uid="uid://bfl0kfdldi86" path="res://assets/sfx/world/fire_out.wav" id="37_hgccg"]
+[ext_resource type="AudioStream" uid="uid://dbb31u26peac" path="res://assets/sfx/enemies/mezu/hoof_1.wav" id="38_wrotw"]
+[ext_resource type="AudioStream" uid="uid://bk8ssdtut8bu" path="res://assets/sfx/secrets/chest_settle.wav" id="39_rcdwx"]
+[ext_resource type="AudioStream" uid="uid://b8eccm2owty5" path="res://assets/sfx/ambience/chain_1.ogg" id="40_gxkcd"]
+[ext_resource type="AudioStream" uid="uid://d0cma4x2glg3" path="res://assets/sfx/world/hammer_1.wav" id="41_socrd"]
+[ext_resource type="AudioStream" uid="uid://40f5kbu5bhp8" path="res://assets/sfx/ambience/chain_3.ogg" id="42_iouyr"]
+[ext_resource type="AudioStream" uid="uid://blx644pfoov6" path="res://assets/sfx/seal/fire.wav" id="43_dlqby"]
+[ext_resource type="AudioStream" uid="uid://bieubhwdo3sk" path="res://assets/sfx/enemies/mezu/skid_1.wav" id="44_mystq"]
+[ext_resource type="Script" path="res://characters/enemies/gozu/gozu_shift_state.gd" id="45_hhspm"]
+[ext_resource type="Script" path="res://characters/enemies/gozu/gozu_idle_state.gd" id="47_wq3km"]
+[ext_resource type="AudioStream" uid="uid://c6bysrpcfmnf" path="res://assets/sfx/enemies/mezu/hoof_2.wav" id="48_hoof2"]
+[ext_resource type="AudioStream" uid="uid://ctwchpnytvch" path="res://assets/sfx/enemies/mezu/hoof_3.wav" id="49_hoof3"]
+[ext_resource type="AudioStream" uid="uid://blbvl5cj4u0t" path="res://assets/sfx/enemies/mezu/hoof_4.wav" id="50_hoof4"]
+[ext_resource type="AudioStream" uid="uid://isoi11vn2bbx" path="res://assets/sfx/ambience/creak_1.ogg" id="51_creak"]
+[ext_resource type="AudioStream" uid="uid://duy4bk6nlf3r" path="res://assets/sfx/world/hammer_3.wav" id="52_knock"]
+[ext_resource type="AudioStream" uid="uid://b8y1f66prbwi" path="res://assets/sfx/enemies/akaname_giant/slam_1.wav" id="53_smash"]
+[ext_resource type="AudioStream" uid="uid://cmdwqx25eli5" path="res://assets/sfx/seal/snap_big.wav" id="54_snap"]
+[ext_resource type="PackedScene" uid="uid://c5hungs3al7wk" path="res://assets/summit/gate_seal_hung.tscn" id="46_sealh"]
+[ext_resource type="Script" path="res://characters/enemies/gozu/gozu_hitbox.gd" id="55_hitbx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.55
@@ -30,12 +57,12 @@ script = ExtResource("2_script")
 boss_title = "Gozu, Ox-Head of the Cave"
 fight_music = ExtResource("20_fight_music")
 enemy_id = &"gozu"
-attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_swing"), ExtResource("10_smash"), ExtResource("12_r7sh4")])
+attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_swing"), ExtResource("10_smash"), ExtResource("12_r7sh4"), ExtResource("30_ikghg"), ExtResource("31_djprt")])
 charge_attack = ExtResource("11_charge")
 charge_range = 6.5
 charge_cooldown = 4.5
 charge_speed = 7.5
-charge_anim_speed = 2.15
+charge_anim_speed = 1.27
 charge_recovery = 0.6
 attack_range = 2.8
 attack_cooldown = 0.5
@@ -47,7 +74,6 @@ alert_duration = 0.0
 hurt_duration = 0.0
 anim_player = NodePath("Model/AnimationPlayer")
 stun_duration = 2.0
-walk_anim = &"run"
 death_anim = &"death"
 knockback_force = 0.0
 leash_distance = 9999.0
@@ -65,7 +91,9 @@ attack_lead = 1.0
 rush_speed = 4.0
 rush_distance = 5.0
 run_anim_speed = 1.03
-run_feet_speed = 2.73
+run_feet_speed = 3.31
+walk_feet_speed = 1.3
+touch_turn_rate = 360.0
 combo_chance = 0.45
 max_combo = 1
 combo_delay = 0.15
@@ -77,6 +105,24 @@ enrage_fraction = 0.4
 enrage_speed = 1.15
 enrage_rest_scale = 0.65
 weapon = &"kanabo"
+strike_sound = ExtResource("14_5r8wj")
+second_attacks = Array[ExtResource("8_attack_script")]([ExtResource("32_heruv"), ExtResource("33_qaiap"), ExtResource("34_fgqmf"), ExtResource("30_ikghg"), ExtResource("31_djprt")])
+third_attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_swing"), ExtResource("10_smash"), ExtResource("12_r7sh4"), ExtResource("35_kkdcr"), ExtResource("31_djprt")])
+second_cut_off = ExtResource("30_ikghg")
+second_far_cut_off = ExtResource("32_heruv")
+lock_sound = ExtResource("36_yirpg")
+out_sound = ExtResource("37_hgccg")
+hoof_sounds = Array[AudioStream]([ExtResource("38_wrotw"), ExtResource("48_hoof2"), ExtResource("49_hoof3"), ExtResource("50_hoof4")])
+creak_sound = ExtResource("51_creak")
+knock_sound = ExtResource("52_knock")
+smash_sound = ExtResource("53_smash")
+snap_sound = ExtResource("54_snap")
+thump_sound = ExtResource("39_rcdwx")
+chain_sound = ExtResource("40_gxkcd")
+crash_sound = ExtResource("41_socrd")
+throw_sound = ExtResource("42_iouyr")
+ignite_sound = ExtResource("43_dlqby")
+scrape_sound = ExtResource("44_mystq")
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false
@@ -92,9 +138,15 @@ base_stats = ExtResource("3_stats")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 shape = SubResource("CapsuleShape3D_hurt")
 
+[node name="HitboxComponent" parent="." index="4"]
+script = ExtResource("55_hitbx")
+
 [node name="CollisionShape3D" parent="HitboxComponent" index="0" unique_id=1068735055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1.5)
 shape = SubResource("BoxShape3D_hit")
+
+[node name="Idle" parent="StateMachine" index="0" unique_id=1742093356]
+script = ExtResource("47_wq3km")
 
 [node name="Chase" parent="StateMachine" index="1" unique_id=2144682807]
 script = ExtResource("4_chase")
@@ -105,5 +157,16 @@ script = ExtResource("5_attack")
 [node name="Charge" type="Node" parent="StateMachine" unique_id=161098808]
 script = ExtResource("6_charge")
 
+[node name="Shift" type="Node" parent="StateMachine" unique_id=1384620958]
+script = ExtResource("45_hhspm")
+
 [node name="Model" parent="." unique_id=1424107815 instance=ExtResource("7_model")]
-transform = Transform3D(-1.45, 0, -1.26763e-07, 0, 1.45, 0, 1.26763e-07, 0, -1.45, 0, 0, 0)
+transform = Transform3D(-0.87, 0, -7.60578e-08, 0, 0.87, 0, 7.60578e-08, 0, -0.87, 0, 0, 0)
+
+[node name="gate_seal" parent="Model/Armature/Skeleton3D/seal" index="0"]
+visible = false
+
+[node name="GateSeal" parent="Model/Armature/Skeleton3D/seal" instance=ExtResource("46_sealh")]
+transform = Transform3D(0.7245, 0, 0, 0, -0.7245, 0, 0, 0, -0.7245, 0, 0.1803, 0)
+
+[editable path="Model"]

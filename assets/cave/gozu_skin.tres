@@ -1,0 +1,53 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://k7wo2t4yhype"]
+
+[ext_resource type="Texture2D" uid="uid://mame68q7olhk" path="res://assets/cave/gozu_paint.png" id="1_gzp4t"]
+[ext_resource type="Texture2D" uid="uid://ppxxa7w1leib" path="res://assets/cave/gozu_glow.png" id="2_gzg7w"]
+
+[sub_resource type="Shader" id="Shader_gzr1m"]
+code = "shader_type spatial;
+
+uniform sampler2D paint : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D glow : source_color, filter_linear_mipmap, repeat_enable;
+uniform vec3 tint = vec3(1.12, 1.13, 1.15);
+uniform float own_light = 0.45;
+uniform float edge = 0.6;
+uniform float neutral = 0.6;
+uniform float gain = 1.5;
+uniform float wrap = 0.35;
+instance uniform float fire_edge = 0.0;
+instance uniform float awake = 1.0;
+varying vec3 side_out;
+
+void vertex() {
+	vec3 out_of_body = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - MODEL_MATRIX[3].xyz;
+	side_out = mat3(VIEW_MATRIX) * vec3(out_of_body.x, 0.0, out_of_body.z);
+}
+
+void fragment() {
+	ALBEDO = texture(paint, UV).rgb * tint;
+	EMISSION = texture(glow, UV).rgb * own_light * awake;
+	ROUGHNESS = 0.85;
+	SPECULAR = 0.25;
+}
+
+void light() {
+	float strength = dot(LIGHT_COLOR, vec3(0.3, 0.5, 0.2));
+	vec3 calm = mix(LIGHT_COLOR, vec3(strength), neutral);
+	float lit = clamp((dot(NORMAL, LIGHT) + wrap) / (1.0 + wrap), 0.0, 1.0);
+	DIFFUSE_LIGHT += lit * gain * ATTENUATION * calm / PI;
+	float outline = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0) * smoothstep(0.75, 1.0, 1.0 - abs(dot(normalize(side_out), VIEW)));
+	float behind = smoothstep(0.1, 0.8, -dot(LIGHT, VIEW));
+	SPECULAR_LIGHT += fire_edge * edge * outline * behind * ATTENUATION * LIGHT_COLOR / PI;
+}
+"
+
+[resource]
+shader = SubResource("Shader_gzr1m")
+shader_parameter/paint = ExtResource("1_gzp4t")
+shader_parameter/glow = ExtResource("2_gzg7w")
+shader_parameter/tint = Vector3(1.12, 1.13, 1.15)
+shader_parameter/own_light = 0.32
+shader_parameter/edge = 0.6
+shader_parameter/neutral = 0.6
+shader_parameter/gain = 1.5
+shader_parameter/wrap = 0.35

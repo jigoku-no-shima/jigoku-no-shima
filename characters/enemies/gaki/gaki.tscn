@@ -3,21 +3,54 @@
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_i6wst"]
 [ext_resource type="PackedScene" uid="uid://c1c5kr7c36t03" path="res://characters/enemies/gaki/gaki.glb" id="2_h8mke"]
 [ext_resource type="Resource" uid="uid://eqmu5k1qjjn5" path="res://characters/enemies/gaki/gaki_stats.tres" id="2_nkefs"]
+[ext_resource type="Script" uid="uid://cytfrgjixdnd8" path="res://characters/enemies/gaki/gaki.gd" id="4_4ad3j"]
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="5_60e2a"]
+[ext_resource type="Script" uid="uid://dp2voqcrcks1c" path="res://characters/enemies/states/prowl_state.gd" id="6_hcyic"]
+[ext_resource type="Script" uid="uid://cr4anabc0pex4" path="res://characters/enemies/states/prowl_attack_state.gd" id="7_qqlfe"]
+[ext_resource type="Script" uid="uid://bhirkvd8yftfx" path="res://characters/enemies/gaki/gaki_feed_state.gd" id="8_cy7el"]
+[ext_resource type="Resource" uid="uid://bbapf4hy5gipq" path="res://characters/enemies/gaki/gaki_lunge.tres" id="9_5nuu5"]
+[ext_resource type="Resource" uid="uid://bdo7y167rg51s" path="res://characters/enemies/gaki/gaki_grab.tres" id="10_om62y"]
+[ext_resource type="Resource" uid="uid://d6ecbjafg7nf2" path="res://characters/enemies/gaki/gaki_bite.tres" id="11_m0gnt"]
+[ext_resource type="Resource" uid="uid://c0m2qsf8uumrx" path="res://characters/enemies/gaki/gaki_rake.tres" id="12_vv2m7"]
+[ext_resource type="AudioStream" uid="uid://cq73fen2oh83" path="res://assets/sfx/enemies/gaki/notice.tres" id="13_tktpi"]
+[ext_resource type="AudioStream" uid="uid://bvx0kvvc37fr" path="res://assets/sfx/enemies/gaki/hurt.tres" id="14_jk3ix"]
+[ext_resource type="AudioStream" uid="uid://b8ioe73t450h" path="res://assets/sfx/enemies/gaki/stun.tres" id="15_17p2k"]
+[ext_resource type="AudioStream" uid="uid://b3ix17p2ktvg" path="res://assets/sfx/enemies/gaki/dash.tres" id="16_tvgwc"]
+[ext_resource type="AudioStream" uid="uid://dj6vps4m7vch" path="res://assets/sfx/enemies/gaki/hold.tres" id="17_uedm5"]
+[ext_resource type="AudioStream" uid="uid://djcwp530wlyk" path="res://assets/sfx/enemies/gaki/gnaw.tres" id="18_nqjfl"]
 
-[node name="Gaki" unique_id=342421787 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_i6wst")]
-attack_duration = 1.25
+[node name="Gaki" unique_id=342421787 node_paths=PackedStringArray("belly_light", "eyes", "anim_player") instance=ExtResource("1_i6wst")]
+script = ExtResource("4_4ad3j")
+belly_light = NodePath("Belly/Light")
+grab = ExtResource("10_om62y")
+attacks = Array[ExtResource("5_60e2a")]([ExtResource("9_5nuu5"), ExtResource("10_om62y"), ExtResource("11_m0gnt"), ExtResource("12_vv2m7")])
+eyes = NodePath("gaki/Armature/Skeleton3D/gaki_body")
+aim_lead = 0.6
+turn_gap = 0.8
+open_time = 1.0
+open_speed = 1.1
+prowl_range = 2.7
+prowl_speed = 1.9
+prowl_feet_speed = 1.0
+prowl_time = Vector2(0.5, 1.2)
+dash_speed = 5.0
+dash_anim_speed = 1.9
 hurt_duration = 0.42
 anim_player = NodePath("gaki/AnimationPlayer")
 patrol_speed = 1.0
 alert_duration = 1.29
-attack_hit_start = 0.8
-attack_hit_end = 0.95
-run_anim_speed = 2.0
+run_anim_speed = 1.3
 stun_duration = 2.0
 death_pop_delay = 1.0
 coin_reward = 6
 drop_item_id = &"gaki_tooth"
 drop_chance = 0.5
+notice_sound = ExtResource("13_tktpi")
+hurt_sound = ExtResource("14_jk3ix")
+stun_sound = ExtResource("15_17p2k")
+dash_sound = ExtResource("16_tvgwc")
+hold_sound = ExtResource("17_uedm5")
+gnaw_sound = ExtResource("18_nqjfl")
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false
@@ -28,36 +61,28 @@ base_stats = ExtResource("2_nkefs")
 [node name="CollisionShape3D" parent="HurtboxComponent" parent_id_path=PackedInt32Array(527959227) index="0" unique_id=30144347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72443783, 0)
 
+[node name="Chase" parent="StateMachine" parent_id_path=PackedInt32Array(152406274) index="1" unique_id=2144682807]
+script = ExtResource("6_hcyic")
+
+[node name="Attack" parent="StateMachine" parent_id_path=PackedInt32Array(152406274) index="2" unique_id=227016472]
+script = ExtResource("7_qqlfe")
+
+[node name="Feed" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(152406274) index="9" unique_id=613930026]
+script = ExtResource("8_cy7el")
+
 [node name="gaki" parent="." index="7" unique_id=842236670 instance=ExtResource("2_h8mke")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="gaki/Armature" parent_id_path=PackedInt32Array(842236670, 1075157926) index="0" unique_id=386406287]
-bones/0/position = Vector3(0.010807529, 0.2579568, -0.04685597)
-bones/0/rotation = Quaternion(0.07947801, 0.00043880666, 0.017446889, 0.99668384)
-bones/1/rotation = Quaternion(-0.0040476196, -0.00025475273, 0.0058690184, 0.9999746)
-bones/2/rotation = Quaternion(-0.011171496, -6.152524e-11, -1.2868717e-09, 0.99993765)
-bones/3/rotation = Quaternion(-0.097090796, -0.1323906, 0.6486392, 0.74317783)
-bones/4/rotation = Quaternion(0.031941336, 0.17643699, -0.21593201, 0.95980364)
-bones/5/rotation = Quaternion(0.06459803, -0.04627536, 0.037451066, 0.9961341)
-bones/6/rotation = Quaternion(0.27993903, -0.04744457, -0.16639872, 0.9442959)
-bones/7/rotation = Quaternion(0.13584012, -0.019915303, -0.3541232, 0.92506635)
-bones/8/rotation = Quaternion(-0.10959983, 0.07729703, -0.592223, 0.79453444)
-bones/9/rotation = Quaternion(0.18018907, 0.0442019, -0.10922328, 0.9765493)
-bones/10/rotation = Quaternion(0.01520442, 0.012845312, 0.10121625, 0.9946654)
-bones/11/rotation = Quaternion(-0.02175743, 0.004144086, 0.37819815, 0.92545974)
-bones/12/rotation = Quaternion(-0.020606318, 0.0017210603, 0.20747115, 0.9780226)
-bones/13/rotation = Quaternion(-0.49758822, 0.11974225, 0.559608, 0.65184873)
-bones/14/rotation = Quaternion(-0.009829998, -0.011782341, 0.25316954, 0.96730024)
-bones/15/rotation = Quaternion(0.48058152, -0.00954025, -0.26939577, 0.83449167)
-bones/16/rotation = Quaternion(-0.61047876, 0.0013655666, 0.4411653, 0.6577895)
-bones/17/rotation = Quaternion(-0.039097898, 0.20026515, 0.7455984, 0.63438815)
-bones/18/rotation = Quaternion(0.11716995, -0.005130069, -0.26713416, 0.9564959)
-bones/19/rotation = Quaternion(0.017351385, -0.14876361, 0.7738881, 0.6153581)
-bones/20/rotation = Quaternion(0.54779124, 0.48413232, 0.5031496, -0.46084836)
-bones/21/rotation = Quaternion(0.23803012, -0.007835986, -0.3610145, 0.9016367)
-bones/22/rotation = Quaternion(-0.5736346, -0.05492269, -0.0013688654, 0.8172668)
-bones/24/rotation = Quaternion(0.54583836, 0.024097579, 0.6861467, -0.48029423)
-bones/25/rotation = Quaternion(0.560319, -0.15034658, -0.31407675, 0.751528)
-bones/26/rotation = Quaternion(-0.5567053, 0.009205889, 0.47931919, 0.67841554)
+[node name="Belly" type="BoneAttachment3D" parent="." index="8" unique_id=1594636491]
+bone_name = "belly"
+use_external_skeleton = true
+external_skeleton = NodePath("../gaki/Armature/Skeleton3D")
 
-[editable path="gaki"]
+[node name="Light" type="OmniLight3D" parent="Belly" index="0" unique_id=301914045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 0.12
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+distance_fade_length = 8.0
+omni_range = 2.5

@@ -4,11 +4,15 @@
 class_name BossAttack
 extends Resource
 
+const HALF_STEPS := 12
+
 enum Area {
 	## Rectangle straight ahead, from near_edge out to near_edge + length
 	STRIP,
 	## Disc whose centre sits center_ahead in front of the boss
 	CIRCLE,
+	## Front half of a disc round the boss itself
+	HALF,
 }
 
 @export var anim: StringName = &"attackScratch"
@@ -53,6 +57,7 @@ enum Area {
 @export var center_ahead: float = 0.0
 ## CIRCLE: disc radius in metres
 @export var radius: float = 1.0
+@export var beside: float = 0.0
 ## Height of the hitbox above the boss's feet
 @export var hit_bottom: float = 0.0
 @export var hit_height: float = 2.0
@@ -68,11 +73,20 @@ func make_shape() -> Shape3D:
 		cylinder.radius = radius
 		cylinder.height = hit_height
 		return cylinder
+	if area == Area.HALF:
+		var points := PackedVector3Array()
+		for i in HALF_STEPS + 1:
+			var out := Vector3.RIGHT.rotated(Vector3.UP, PI * i / HALF_STEPS) * radius
+			points.append(out + Vector3.UP * hit_height / 2.0)
+			points.append(out - Vector3.UP * hit_height / 2.0)
+		var half := ConvexPolygonShape3D.new()
+		half.points = points
+		return half
 	var box := BoxShape3D.new()
 	box.size = Vector3(width, hit_height, length)
 	return box
 
 func shape_position() -> Vector3:
-	var ahead := center_ahead if area == Area.CIRCLE else near_edge + length / 2.0
+	var ahead := center_ahead if area != Area.STRIP else near_edge + length / 2.0
 	# Bosses face -Z
-	return Vector3(0.0, hit_bottom + hit_height / 2.0, -ahead)
+	return Vector3(0.0, hit_bottom + hit_height / 2.0, -ahead).rotated(Vector3.UP, deg_to_rad(beside))

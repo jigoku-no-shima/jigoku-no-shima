@@ -16,9 +16,9 @@ var _trail: GPUParticles3D
 
 func _ready() -> void:
 	_look = Fx.flame_material(0.3, -0.27, 1.25)
-	_look.set_shader_parameter(&"heat", 1.0)
+	_look.set_shader_parameter(&"hot", 1.0)
 	_look.set_shader_parameter(&"halo_radius", 0.5)
-	_flame = Fx.cards(Fx.flame_quad(Vector2(1.3, 1.9), 0.45), _look, [Transform3D.IDENTITY])
+	_flame = Fx.cards(Fx.flame_box(0.3, -0.27, 1.25), _look, [Transform3D.IDENTITY])
 	_flame.visible = false
 	add_child(_flame)
 	_trail = Fx.wisps(18, TRAIL_LIFE, 0.2, 0.06)

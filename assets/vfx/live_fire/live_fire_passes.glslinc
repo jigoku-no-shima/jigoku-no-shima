@@ -1,0 +1,836 @@
+layout(local_size_x = 4, local_size_y = 4, local_size_z = 4) in;
+
+layout(set = 0, binding = 0, std140) uniform Now {
+	vec4 grid;
+	vec4 wind;
+	vec4 bed;
+	vec4 bend;
+	vec4 tune;
+	vec4 more;
+	vec4 from;
+	vec4 to;
+	vec4 move;
+	vec4 tile;
+	vec4 cell;
+#ifdef GOZU
+	mat4 before;
+	vec4 horn[6];
+	vec4 ages[16];
+#endif
+} now;
+
+layout(push_constant) uniform Step {
+	float dt;
+	float time;
+	float turn;
+	float first;
+} step_now;
+
+const float RISE = 44.0;
+
+vec3 fine() {
+	return now.grid.xyz;
+}
+
+ivec3 coarse() {
+	return ivec3(now.grid.xyz) / 2;
+}
+
+vec3 hash3(ivec3 p) {
+	uint h = uint(p.x) * 1597334677u ^ uint(p.y) * 3812015801u ^ uint(p.z) * 2798796415u;
+	h = (h ^ (h >> 15u)) * 2246822519u;
+	h ^= h >> 13u;
+	h *= 3266489917u;
+	h ^= h >> 16u;
+	return vec3(h & 1023u, (h >> 10u) & 1023u, (h >> 20u) & 1023u) / 511.5 - 1.0;
+}
+
+vec3 swirl(vec3 p) {
+	ivec3 i = ivec3(floor(p));
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(hash3(i), hash3(i + ivec3(1, 0, 0)), f.x), mix(hash3(i + ivec3(0, 1, 0)), hash3(i + ivec3(1, 1, 0)), f.x), f.y),
+		mix(mix(hash3(i + ivec3(0, 0, 1)), hash3(i + ivec3(1, 0, 1)), f.x), mix(hash3(i + ivec3(0, 1, 1)), hash3(i + ivec3(1, 1, 1)), f.x), f.y), f.z);
+}
+
+ivec3 cell_now(int share) {
+	return ivec3(gl_GlobalInvocationID) + ivec3(int(step_now.first) / share, 0, 0);
+}
+
+
+#ifdef RING
+int round_x(int x, int wide) {
+	return (x + wide) % wide;
+}
+
+vec3 bent_round(vec3 p) {
+	float turn = p.x / now.grid.x * 6.2831853;
+	float far = now.grid.x / 6.2831853 + p.z - now.grid.z * 0.5;
+	return vec3(far * cos(turn), p.y, far * sin(turn));
+}
+#endif
+#ifdef COMET
+float high(vec3 p) {
+	return clamp((p.y - now.bed.y) / (now.grid.y - now.bed.y), 0.0, 1.0);
+}
+
+vec3 came_from(vec3 p) {
+	return p;
+}
+
+vec3 turned(vec3 v) {
+	return v;
+}
+
+float dying(vec3 p) {
+	return 0.0;
+}
+
+float in_bed(vec3 p) {
+	vec3 off = p - vec3(now.grid.x * 0.5, now.bed.y, now.grid.z * 0.5);
+	return (1.0 - smoothstep(now.bed.x - 2.0, now.bed.x + 0.6, length(off))) * step(0.5, now.bed.x);
+}
+
+float pull_down(vec3 p) {
+	return now.bend.z;
+}
+
+float left_alight(vec3 p) {
+	return now.bed.w;
+}
+
+float up_in_fuel(vec3 p) {
+	return p.y * 0.6;
+}
+
+float depth_of_bed(vec3 p, float soft) {
+	return 1.0;
+}
+
+float rim(vec3 p) {
+	return 1.0;
+}
+
+float low_fuel() {
+	return now.bend.x;
+}
+
+vec3 kick(vec3 p, float height, float hot) {
+	return vec3(0.0, now.bend.w, 0.0);
+}
+
+float at_floor(vec3 p) {
+	return p.y;
+}
+
+float smoke_room(vec3 p) {
+	vec3 edge = min(p, fine() - p);
+	return (1.0 - smoothstep(0.55, 0.92, high(p))) * smoothstep(1.0, 10.0, min(edge.x, edge.z));
+}
+#elif defined(GOZU)
+bool on_horns() {
+	return now.tile.x > 0.5;
+}
+
+float high(vec3 p) {
+	return clamp((p.y - now.tile.y) / (now.grid.y - now.tile.y), 0.0, 1.0);
+}
+
+vec3 came_from(vec3 p) {
+	return on_horns() ? (now.before * vec4(p, 1.0)).xyz : p;
+}
+
+vec3 turned(vec3 v) {
+	return on_horns() ? v * mat3(now.before) : v;
+}
+
+float age_at(float x) {
+	float at = clamp(x / 8.0 - 0.5, 0.0, 62.999);
+	int i = int(at);
+	return mix(now.ages[i >> 2][i & 3], now.ages[(i + 1) >> 2][(i + 1) & 3], fract(at));
+}
+
+float dying(vec3 p) {
+	return on_horns() ? 0.0 : smoothstep(now.tile.z, now.tile.w, age_at(p.x));
+}
+
+float in_bed(vec3 p) {
+	if (on_horns()) {
+		float near = 0.0;
+		for (int h = 0; h < 6; h += 3) {
+			for (int i = h; i < h + 2; i++) {
+				vec3 line = now.horn[i + 1].xyz - now.horn[i].xyz;
+				float at = clamp(dot(p - now.horn[i].xyz, line) / max(dot(line, line), 0.01), 0.0, 1.0);
+				float wide = mix(now.horn[i].w, now.horn[i + 1].w, at);
+				near = max(near, 1.0 - smoothstep(wide - 1.5, wide + 0.8, length(p - now.horn[i].xyz - line * at)));
+			}
+		}
+		return near * step(0.01, now.bed.x);
+	}
+	float start = now.bed.y;
+	float front = now.wind.w - 4.0 - 5.0 * swirl(vec3(p.z / 7.0, step_now.time * 3.0, 4.5)).x;
+	if (front < start) {
+		return 0.0;
+	}
+	float aside = p.z - now.grid.z * 0.5;
+	float inner = now.bed.x * 0.8;
+	vec2 off = vec2(p.x - clamp(p.x, start + inner, max(front - inner, start + inner)), aside);
+	float wide = now.bed.x * (0.94 + 0.3 * swirl(vec3(p.x / 13.0, step_now.time * 0.5, aside > 0.0 ? 3.5 : 9.5)).x);
+	return (1.0 - smoothstep(wide - 3.0, wide + 0.5, length(off))) * (1.0 - smoothstep(front - 2.0, front + 2.0, p.x));
+}
+
+float pull_down(vec3 p) {
+	if (on_horns()) {
+		return now.bend.z;
+	}
+	float peak = swirl(vec3(p.x / 19.0, step_now.time * 1.3, step_now.turn * 50.0)).x + 0.5 * swirl(vec3(p.x / 8.0, step_now.time * 2.6, p.z / 14.0)).y;
+	return exp(now.bend.z * peak);
+}
+
+float left_alight(vec3 p) {
+	float gone = dying(p);
+	if (gone <= 0.0) {
+		return 1.0;
+	}
+	float patch_of = 0.5 + 0.5 * swirl(vec3(p.x / 15.0, step_now.turn * 60.0, p.z / 12.0)).x + 0.22 * swirl(vec3(p.x / 6.0, step_now.time * 2.0, p.z / 6.0)).y;
+	return smoothstep(gone * 1.5 - 0.35, gone * 1.5 - 0.05, patch_of) * (1.0 - smoothstep(0.8, 1.0, gone));
+}
+
+float up_in_fuel(vec3 p) {
+	return on_horns() ? p.y * 0.6 : 0.0;
+}
+
+float depth_of_bed(vec3 p, float soft) {
+	return on_horns() ? 1.0 : 1.0 - smoothstep(now.bed.w + soft - 2.0, now.bed.w + soft, p.y);
+}
+
+float rim(vec3 p) {
+	float aside = (p.z - now.grid.z * 0.5) / now.bed.x;
+	return on_horns() ? 1.0 : mix(1.0, now.bend.y, min(aside * aside, 1.0));
+}
+
+float low_fuel() {
+	return now.bend.x;
+}
+
+vec3 kick(vec3 p, float height, float hot) {
+	if (on_horns()) {
+		return vec3(0.0);
+	}
+	float wake = 420.0 * exp(-max(now.wind.w - p.x, 0.0) / 26.0) * step(p.x, now.wind.w) * now.bend.w * (1.0 - smoothstep(0.1, 0.7, height));
+	return vec3(wake, 900.0 * hot * (1.0 - smoothstep(0.12, 0.5, age_at(p.x))), 0.0);
+}
+
+float at_floor(vec3 p) {
+	return on_horns() ? p.y : 6.0;
+}
+
+float smoke_room(vec3 p) {
+	vec3 edge = min(p, fine() - p);
+	return (1.0 - smoothstep(0.55, 0.92, high(p))) * smoothstep(1.0, 10.0, min(edge.x, edge.z));
+}
+#elif defined(ENMA)
+bool on_scroll() {
+	return now.cell.x < 0.0;
+}
+
+float hash2(vec2 p) {
+	uvec2 q = uvec2(ivec2(floor(p + 0.5))) * uvec2(1597334673u, 3812015801u);
+	return float(((q.x ^ q.y) * 1597334673u) >> 8u) * (1.0 / 16777215.0);
+}
+
+float noise2(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash2(i), hash2(i + vec2(1.0, 0.0)), u.x), mix(hash2(i + vec2(0.0, 1.0)), hash2(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+
+float paper_left(vec3 p) {
+	vec2 sheet = vec2((p.z - now.tile.y) / now.tile.z, now.bed.x + p.x * now.bed.y);
+	float n = noise2(sheet * vec2(3.2, 2.6)) * 0.6 + noise2(sheet * vec2(9.0, 8.0)) * 0.4;
+	float from_hand = smoothstep(0.0, 0.5, now.cell.y);
+	float gone = from_hand * (1.0 - smoothstep(0.0, 1.0, sheet.y - from_hand * now.grid.w));
+	return n + 0.22 * (1.0 - abs(sheet.x)) + 0.12 - now.cell.y * 1.42 - gone * 1.3;
+}
+
+float inside(vec3 p) {
+	if (on_scroll()) {
+		return min(now.tile.z - abs(p.z - now.tile.y), min(p.x - 10.0, now.tile.w - 10.0 - p.x));
+	}
+	vec2 off = p.xz - now.tile.xy;
+	float away = length(off);
+	return min(min(now.tile.w - away, away - now.tile.z), sin(clamp(now.cell.x - abs(atan(off.y, off.x)), -1.57, 1.57)) * away);
+}
+
+float in_bed(vec3 p) {
+	vec3 q = vec3(p.x / now.cell.w, step_now.time * 0.7 + step_now.turn * 30.0, p.z / now.cell.w);
+	float clump = smoothstep(-0.02, 0.3, swirl(q).x * 0.75 + swirl(q * 2.3 + 5.0).z * 0.4);
+	float fed = mix(now.wind.w, 1.0, clump);
+	if (on_scroll()) {
+		float left = paper_left(p);
+		float burst = fed * (1.0 - smoothstep(0.25, 0.5, now.cell.z));
+		fed = max(burst, (1.0 - smoothstep(-0.05, 0.08, left)) * (1.0 - smoothstep(0.2, 0.55, -left)) * mix(0.45, 1.0, clump));
+	}
+	return fed * smoothstep(-0.5, 1.5, inside(p) - 0.8 - 0.8 * swirl(vec3(p.x / 9.0, step_now.time * 0.6, p.z / 9.0)).x);
+}
+
+float high(vec3 p) {
+	return p.y / now.grid.y;
+}
+
+vec3 came_from(vec3 p) {
+	return p;
+}
+
+vec3 turned(vec3 v) {
+	return v;
+}
+
+float dying(vec3 p) {
+	return on_scroll() ? smoothstep(1.0, 1.35, now.cell.y) : now.cell.y;
+}
+
+float pull_down(vec3 p) {
+	float peak = swirl(vec3(p.x / 17.0, step_now.time * 1.2, p.z / 17.0 + step_now.turn * 50.0)).x + 0.5 * swirl(vec3(p.x / 8.0, step_now.time * 2.4, p.z / 8.0)).y;
+	return exp(now.bend.z * peak);
+}
+
+float left_alight(vec3 p) {
+	float gone = dying(p);
+	if (gone <= 0.0) {
+		return 1.0;
+	}
+	float patch_of = 0.5 + 0.5 * swirl(vec3(p.x / 14.0, step_now.turn * 60.0, p.z / 14.0)).x + 0.22 * swirl(vec3(p.x / 6.0, step_now.time * 2.0, p.z / 6.0)).y;
+	return smoothstep(gone * 1.5 - 0.35, gone * 1.5 - 0.05, patch_of) * (1.0 - smoothstep(0.8, 1.0, gone));
+}
+
+float up_in_fuel(vec3 p) {
+	return 0.0;
+}
+
+float depth_of_bed(vec3 p, float soft) {
+	return 1.0 - smoothstep(now.bed.w + soft - 2.0, now.bed.w + soft, p.y);
+}
+
+float rim(vec3 p) {
+	return mix(now.bend.y, 1.0, smoothstep(0.0, 7.0, inside(p)));
+}
+
+float low_fuel() {
+	return now.bend.x;
+}
+
+vec3 kick(vec3 p, float height, float hot) {
+	return vec3(0.0, now.bend.w * hot * (1.0 - smoothstep(0.15, 0.5, now.cell.z)), 0.0);
+}
+
+float at_floor(vec3 p) {
+	return 6.0;
+}
+
+float smoke_room(vec3 p) {
+	vec3 edge = min(p, fine() - p);
+	return (1.0 - smoothstep(0.55, 0.92, high(p))) * smoothstep(1.0, 8.0, min(edge.x, edge.z));
+}
+#elif defined(RING)
+float high(vec3 p) {
+	return p.y / now.grid.y;
+}
+
+vec3 came_from(vec3 p) {
+	return p;
+}
+
+vec3 turned(vec3 v) {
+	return v;
+}
+
+float dying(vec3 p) {
+	return 0.5 * (1.0 - now.tile.x);
+}
+
+float in_bed(vec3 p) {
+	vec3 q = bent_round(p);
+	float aside = p.z - now.grid.z * 0.5 - 3.0 * swirl(q / 17.0 + vec3(0.0, step_now.time * 0.3, 0.0)).y;
+	float wide = now.bed.x * (0.92 + 0.3 * swirl(vec3(q.x / 13.0, step_now.time * 0.5 + (aside > 0.0 ? 40.0 : 0.0), q.z / 13.0)).x);
+	return 1.0 - smoothstep(wide - 3.0, wide + 0.5, abs(aside));
+}
+
+float pull_down(vec3 p) {
+	vec3 q = bent_round(vec3(p.x, 0.0, now.grid.z * 0.5));
+	float peak = swirl(vec3(q.x / 19.0, step_now.time * 0.9, q.z / 19.0)).x + 0.5 * swirl(vec3(q.x / 8.0, step_now.time * 2.0, q.z / 8.0)).y;
+	return exp(now.bend.z * peak);
+}
+
+float left_alight(vec3 p) {
+	float gone = 1.0 - now.tile.x;
+	if (gone <= 0.0) {
+		return 1.0;
+	}
+	vec3 q = bent_round(p);
+	float patch_of = 0.5 + 0.5 * swirl(vec3(q.x / 15.0, 60.0, q.z / 15.0)).x + 0.22 * swirl(vec3(q.x / 6.0, step_now.time * 2.0, q.z / 6.0)).y;
+	return smoothstep(gone * 1.5 - 0.35, gone * 1.5 - 0.05, patch_of);
+}
+
+float up_in_fuel(vec3 p) {
+	return 0.0;
+}
+
+float depth_of_bed(vec3 p, float soft) {
+	return 1.0 - smoothstep(now.bed.w + soft - 2.0, now.bed.w + soft, p.y);
+}
+
+float rim(vec3 p) {
+	float aside = (p.z - now.grid.z * 0.5) / now.bed.x;
+	return mix(1.0, now.bend.y, min(aside * aside, 1.0));
+}
+
+float low_fuel() {
+	return now.bend.x;
+}
+
+vec3 kick(vec3 p, float height, float hot) {
+	return vec3(0.0, now.tile.y * hot, 0.0);
+}
+
+float at_floor(vec3 p) {
+	return 6.0;
+}
+
+float smoke_room(vec3 p) {
+	return (1.0 - smoothstep(0.55, 0.92, high(p))) * smoothstep(1.0, 8.0, min(p.z, now.grid.z - p.z));
+}
+#else
+float middle_z(float x) {
+	float at = x / now.grid.x * 6.2832;
+	return now.grid.z * 0.5 + now.bend.x * sin(at * now.bend.y + 0.6) + now.bend.x * 0.35 * sin(at * now.bend.y * 2.3);
+}
+
+float in_bed(vec3 p) {
+	vec2 off = vec2(p.x - clamp(p.x, now.grid.x * 0.5 - now.bed.y, now.grid.x * 0.5 + now.bed.y), p.z - (now.bed.y > 0.0 ? middle_z(p.x) : now.grid.z * 0.5));
+	float wide = now.bed.x * (now.bed.y > 0.0 ? 0.8 + 0.45 * swirl(vec3(p.x / 13.0, step_now.time * 0.5, p.z > middle_z(p.x) ? 3.5 : 9.5)).x : 1.0);
+	return 1.0 - smoothstep(wide - 2.5, wide + 0.5, length(off));
+}
+
+float high(vec3 p) {
+	return p.y / now.grid.y;
+}
+
+vec3 came_from(vec3 p) {
+	return p;
+}
+
+vec3 turned(vec3 v) {
+	return v;
+}
+
+float dying(vec3 p) {
+	return 0.0;
+}
+
+float pull_down(vec3 p) {
+	return 1.0;
+}
+
+float left_alight(vec3 p) {
+	return 1.0;
+}
+
+float up_in_fuel(vec3 p) {
+	return 0.0;
+}
+
+float depth_of_bed(vec3 p, float soft) {
+	return 1.0 - smoothstep(now.bed.w + soft - 2.0, now.bed.w + soft, p.y);
+}
+
+float rim(vec3 p) {
+	vec2 off = vec2(p.x - clamp(p.x, now.grid.x * 0.5 - now.bed.y, now.grid.x * 0.5 + now.bed.y), p.z - (now.bed.y > 0.0 ? middle_z(p.x) : now.grid.z * 0.5));
+	float out_there = length(off) / now.bed.x;
+	return mix(1.0, now.bend.w, out_there * out_there);
+}
+
+float low_fuel() {
+	return now.bend.z;
+}
+
+vec3 kick(vec3 p, float height, float hot) {
+	return vec3(0.0);
+}
+
+float at_floor(vec3 p) {
+	return 6.0;
+}
+
+float smoke_room(vec3 p) {
+	return 1.0;
+}
+#endif
+
+float fuel(vec3 p) {
+	vec3 q = vec3(p.x, up_in_fuel(p), p.z) / now.bed.z + vec3(step_now.turn * 90.0, step_now.time * 1.9, step_now.turn * 40.0);
+#ifdef RING
+	q = bent_round(vec3(p.x, 0.0, p.z)) / now.bed.z + vec3(0.0, step_now.time * 1.9, 0.0);
+#endif
+	float lumps = swirl(q).x * 0.65 + swirl(q * 2.1 + 7.0).y * 0.35;
+	return smoothstep(-0.35, 0.3, lumps);
+}
+
+#ifdef CURL
+layout(set = 0, binding = 1) uniform sampler3D flow;
+layout(set = 0, binding = 2, rgba16f) uniform restrict writeonly image3D curl;
+
+vec3 at(ivec3 c) {
+#ifdef RING
+	c.x = round_x(c.x, coarse().x);
+#endif
+	return texelFetch(flow, clamp(c, ivec3(0), coarse() - 1), 0).xyz;
+}
+
+void main() {
+	ivec3 c = cell_now(2);
+	if (any(greaterThanEqual(c, coarse()))) {
+		return;
+	}
+	vec3 dx = at(c + ivec3(1, 0, 0)) - at(c - ivec3(1, 0, 0));
+	vec3 dy = at(c + ivec3(0, 1, 0)) - at(c - ivec3(0, 1, 0));
+	vec3 dz = at(c + ivec3(0, 0, 1)) - at(c - ivec3(0, 0, 1));
+	vec3 spin = 0.25 * vec3(dy.z - dz.y, dz.x - dx.z, dx.y - dy.x);
+	imageStore(curl, c, vec4(spin, length(spin)));
+}
+#endif
+
+#ifdef FLOW
+layout(set = 0, binding = 1) uniform sampler3D old_flow;
+layout(set = 0, binding = 2) uniform sampler3D heat;
+layout(set = 0, binding = 3) uniform sampler3D curl;
+layout(set = 0, binding = 4, rgba16f) uniform restrict writeonly image3D new_flow;
+
+vec3 flow_at(vec3 p) {
+	return textureLod(old_flow, p / fine(), 0.0).xyz;
+}
+
+float spin_at(ivec3 c) {
+#ifdef RING
+	c.x = round_x(c.x, coarse().x);
+#endif
+	return texelFetch(curl, clamp(c, ivec3(0), coarse() - 1), 0).w;
+}
+
+void main() {
+	ivec3 c = cell_now(2);
+	if (any(greaterThanEqual(c, coarse()))) {
+		return;
+	}
+	float dt = step_now.dt;
+	float time = step_now.time;
+	vec3 p = (vec3(c) + 0.5) * 2.0;
+	vec3 drift = vec3(0.0, RISE, 0.0);
+	vec3 half_way = p - 0.5 * dt * (flow_at(p) + drift);
+	vec3 back = came_from(p - dt * (flow_at(half_way) + drift));
+	vec3 flow = turned(flow_at(back)) * exp(-now.tune.w * dt);
+	vec2 hot = textureLod(heat, p / fine(), 0.0).rg;
+	float height = high(p);
+	flow.y += dt * now.tune.x * hot.g;
+	flow += dt * now.wind.xyz * smoothstep(0.0, 0.3, height);
+	flow += dt * kick(p, height, hot.g);
+
+	vec3 q = p + vec3(step_now.turn * 200.0, -time * 62.0, step_now.turn * 90.0);
+#ifdef RING
+	q = bent_round(p) + vec3(0.0, -time * 62.0, 0.0);
+#endif
+	vec3 stir = swirl(q / 21.0 + vec3(time * 0.4, 0.0, 0.0)) + 0.6 * swirl(q / 10.0 - vec3(0.0, 0.0, time * 0.7));
+	flow += dt * stir * now.tune.z * (0.2 + 0.8 * hot.g) * smoothstep(0.0, 0.14, height) * vec3(1.0, 0.5, 1.0);
+
+	vec3 toward = vec3(spin_at(c + ivec3(1, 0, 0)) - spin_at(c - ivec3(1, 0, 0)), spin_at(c + ivec3(0, 1, 0)) - spin_at(c - ivec3(0, 1, 0)), spin_at(c + ivec3(0, 0, 1)) - spin_at(c - ivec3(0, 0, 1)));
+	flow += dt * now.more.y * cross(toward / max(length(toward), 0.5), texelFetch(curl, c, 0).xyz);
+
+	if (now.from.w > 0.0) {
+		vec3 a = now.from.xyz;
+		vec3 line = now.to.xyz - a;
+		float at = clamp(dot(p - a, line) / max(dot(line, line), 0.01), 0.0, 1.0);
+		float near = 1.0 - smoothstep(0.35, 1.0, length(p - a - line * at) / now.from.w);
+		flow = mix(flow, now.move.xyz * mix(now.move.w, 1.0, at), near * 0.85);
+	}
+
+	vec3 edge = min(p, fine() - p);
+#ifdef RING
+	edge.x = 99.0;
+	flow.xz *= exp(-now.tile.z * dt);
+#endif
+	flow.xz *= mix(0.9, 1.0, smoothstep(0.0, 6.0, min(edge.x, edge.z)));
+	flow *= min(1.0, 330.0 / max(length(flow), 1.0));
+	imageStore(new_flow, c, vec4(flow, 0.0));
+}
+#endif
+
+#ifdef DIVIDE
+layout(set = 0, binding = 1) uniform sampler3D flow;
+layout(set = 0, binding = 2, r16f) uniform restrict writeonly image3D parted;
+
+vec3 at(ivec3 c) {
+#ifdef RING
+	c.x = round_x(c.x, coarse().x);
+#endif
+	vec3 v = texelFetch(flow, clamp(c, ivec3(0), coarse() - 1), 0).xyz;
+	return c.y < 0 ? vec3(v.x, -v.y, v.z) : v;
+}
+
+void main() {
+	ivec3 c = cell_now(2);
+	if (any(greaterThanEqual(c, coarse()))) {
+		return;
+	}
+	float d = at(c + ivec3(1, 0, 0)).x - at(c - ivec3(1, 0, 0)).x + at(c + ivec3(0, 1, 0)).y - at(c - ivec3(0, 1, 0)).y + at(c + ivec3(0, 0, 1)).z - at(c - ivec3(0, 0, 1)).z;
+	vec3 p = (vec3(c) + 0.5) * 2.0;
+	float swell = depth_of_bed(p, 4.0) > 0.0 ? now.more.z * in_bed(p) * fuel(p) * left_alight(p) : 0.0;
+	imageStore(parted, c, vec4(d - 4.0 * swell));
+}
+#endif
+
+#ifdef PRESS
+layout(set = 0, binding = 1, r16f) uniform restrict readonly image3D parted;
+layout(set = 0, binding = 2, r16f) uniform restrict readonly image3D before;
+layout(set = 0, binding = 3, r16f) uniform restrict writeonly image3D after;
+
+float at(ivec3 c) {
+#ifdef RING
+	c.x = round_x(c.x, coarse().x);
+#endif
+	c.y = max(c.y, 0);
+	return any(lessThan(c, ivec3(0))) || any(greaterThanEqual(c, coarse())) ? 0.0 : imageLoad(before, c).r;
+}
+
+void main() {
+	ivec3 c = cell_now(2);
+	if (any(greaterThanEqual(c, coarse()))) {
+		return;
+	}
+	float sum = at(c + ivec3(1, 0, 0)) + at(c - ivec3(1, 0, 0)) + at(c + ivec3(0, 1, 0)) + at(c - ivec3(0, 1, 0)) + at(c + ivec3(0, 0, 1)) + at(c - ivec3(0, 0, 1));
+	imageStore(after, c, vec4((sum - imageLoad(parted, c).r) / 6.0));
+}
+#endif
+
+#ifdef SETTLE
+layout(set = 0, binding = 1) uniform sampler3D flow;
+layout(set = 0, binding = 2) uniform sampler3D pressure;
+layout(set = 0, binding = 3, rgba16f) uniform restrict writeonly image3D flow_out;
+
+float at(ivec3 c) {
+#ifdef RING
+	c.x = round_x(c.x, coarse().x);
+#endif
+	c.y = max(c.y, 0);
+	return any(lessThan(c, ivec3(0))) || any(greaterThanEqual(c, coarse())) ? 0.0 : texelFetch(pressure, c, 0).r;
+}
+
+void main() {
+	ivec3 c = cell_now(2);
+	if (any(greaterThanEqual(c, coarse()))) {
+		return;
+	}
+	vec3 slope = vec3(at(c + ivec3(1, 0, 0)) - at(c - ivec3(1, 0, 0)), at(c + ivec3(0, 1, 0)) - at(c - ivec3(0, 1, 0)), at(c + ivec3(0, 0, 1)) - at(c - ivec3(0, 0, 1)));
+	imageStore(flow_out, c, vec4(texelFetch(flow, c, 0).xyz - 0.25 * slope, 0.0));
+}
+#endif
+
+#ifdef HEAT
+layout(set = 0, binding = 1) uniform sampler3D flow;
+layout(set = 0, binding = 2) uniform sampler3D old_heat;
+layout(set = 0, binding = 3, rg16f) uniform restrict writeonly image3D new_heat;
+
+vec3 flow_at(vec3 p) {
+	return textureLod(flow, p / fine(), 0.0).xyz + vec3(0.0, RISE, 0.0);
+}
+
+float sharp_heat(vec3 p) {
+	vec3 q = p - 0.5;
+	ivec3 b = ivec3(floor(q));
+	vec3 f = q - vec3(b);
+	vec3 w[4];
+	w[0] = f * (-0.5 + f * (1.0 - 0.5 * f));
+	w[1] = 1.0 + f * f * (-2.5 + 1.5 * f);
+	w[2] = f * (0.5 + f * (2.0 - 1.5 * f));
+	w[3] = f * f * (-0.5 + 0.5 * f);
+	float sum = 0.0;
+	float low = 9.0;
+	float high = 0.0;
+	ivec3 top = ivec3(fine()) - 1;
+	for (int z = 0; z < 4; z++) {
+		for (int y = 0; y < 4; y++) {
+			for (int x = 0; x < 4; x++) {
+				float h = texelFetch(old_heat, clamp(b + ivec3(x - 1, y - 1, z - 1), ivec3(0), top), 0).r;
+#ifdef RING
+				h = texelFetch(old_heat, clamp(ivec3(round_x(b.x + x - 1, top.x + 1), b.y + y - 1, b.z + z - 1), ivec3(0), top), 0).r;
+#endif
+				sum += h * w[x].x * w[y].y * w[z].z;
+				if (x > 0 && x < 3 && y > 0 && y < 3 && z > 0 && z < 3) {
+					low = min(low, h);
+					high = max(high, h);
+				}
+			}
+		}
+	}
+	return clamp(sum, low, high);
+}
+
+void main() {
+	ivec3 c = cell_now(1);
+	if (any(greaterThanEqual(c, ivec3(fine())))) {
+		return;
+	}
+	float dt = step_now.dt;
+	vec3 p = vec3(c) + 0.5;
+	float height = high(p);
+	vec3 back = came_from(p - dt * flow_at(p - 0.5 * dt * flow_at(p)));
+	vec2 there = textureLod(old_heat, back / fine(), 0.0).rg;
+	float heat = 0.0;
+	float gas = there.g * exp(-1.5 * dt);
+	if (there.r > 0.002) {
+		vec3 q = p + vec3(step_now.turn * 170.0, -step_now.time * 80.0, 0.0);
+#ifdef RING
+		q = bent_round(p) + vec3(0.0, -step_now.time * 80.0, 0.0);
+#endif
+		back -= dt * now.more.w * swirl(q / 5.5) * smoothstep(0.05, 0.3, height);
+		heat = back.y < 0.0 ? 0.0 : sharp_heat(back);
+		float burn = now.tune.y * (1.0 + now.more.x * (1.0 - smoothstep(0.1, 0.6, heat)) * smoothstep(0.1, 0.4, height) + 1.2 * smoothstep(0.35, 0.85, height) + 4.0 * dying(p)) * pull_down(p);
+#ifdef COOLS_ALONE
+		if (now.grid.w > 0.0) {
+			float thick = 0.0;
+			for (int i = 0; i < 4; i++) {
+				vec2 off = 7.0 * vec2(i < 2 ? 1.0 - 2.0 * float(i) : 0.0, i < 2 ? 0.0 : 5.0 - 2.0 * float(i));
+				thick += 0.25 * textureLod(old_heat, (p + vec3(off.x, 0.0, off.y)) / fine(), 0.0).r;
+			}
+			burn *= 1.0 + now.grid.w * (1.0 - smoothstep(0.02, 0.25, thick)) * smoothstep(0.6, 0.85, height);
+		}
+#endif
+		heat = max(heat - dt * burn, 0.0);
+	}
+	float deep = depth_of_bed(p, 2.0);
+	if (deep > 0.0) {
+		float fed = in_bed(p) * deep * mix(low_fuel(), 1.0, fuel(p)) * rim(p) * left_alight(p);
+		heat = max(heat, fed);
+		gas = max(gas, fed);
+	}
+	if (now.from.w > 0.0) {
+		vec3 a = now.from.xyz;
+		vec3 line = now.to.xyz - a;
+		float at = clamp(dot(p - a, line) / max(dot(line, line), 0.01), 0.0, 1.0);
+		float near = 1.0 - smoothstep(0.35, 1.0, length(p - a - line * at) / now.from.w);
+		heat *= 1.0 - near * clamp(length(now.move.xyz * mix(now.move.w, 1.0, at)) * dt * 0.03, 0.0, 0.3);
+	}
+	vec3 edge = min(p, fine() - p);
+#ifdef RING
+	edge.x = 99.0;
+#endif
+	heat *= smoothstep(0.0, 6.0, min(min(edge.x, edge.z), at_floor(p))) * smoothstep(0.0, 12.0, now.grid.y - p.y);
+	imageStore(new_heat, c, vec4(heat, gas, 0.0, 0.0));
+}
+#endif
+
+#ifdef SHOWN
+layout(set = 0, binding = 1) uniform sampler3D flow;
+layout(set = 0, binding = 2) uniform sampler3D heat;
+layout(set = 0, binding = 3, rg16f) uniform restrict writeonly image3D shown;
+
+const float SHARE[5] = float[](0.28, 0.24, 0.2, 0.16, 0.12);
+
+vec3 way_at(vec3 p) {
+	vec3 way = textureLod(flow, p / fine(), 0.0).xyz + vec3(0.0, RISE, 0.0);
+	return way / max(length(way), 1.0);
+}
+
+void main() {
+	ivec3 c = cell_now(1);
+	if (any(greaterThanEqual(c, ivec3(fine())))) {
+		return;
+	}
+	vec3 p = vec3(c) + 0.5;
+	vec2 own = textureLod(heat, p / fine(), 0.0).rg;
+	vec3 way = way_at(p);
+	if (own.r + textureLod(heat, (p - way * 4.0) / fine(), 0.0).r + own.g < 0.004) {
+		imageStore(shown, c, vec4(0.0));
+		return;
+	}
+	float part = smoothstep(0.05, 0.3, high(p));
+	float least = max(own.r, 0.06);
+	float ahead = 0.0;
+	vec3 q = p;
+	for (int i = 0; i < 5; i++) {
+		q += 3.8 * way_at(q);
+		ahead += 0.2 * min(textureLod(heat, q / fine(), 0.0).r / least, 1.0);
+	}
+	float taper = min(ahead * 1.5, 1.0);
+	float sum = 0.0;
+	q = p;
+	for (int i = 0; i < 5; i++) {
+		sum += SHARE[i] * textureLod(heat, q / fine(), 0.0).r;
+		q -= 1.9 * part * way_at(q);
+	}
+	sum *= mix(1.0, pow(taper, 1.5), part);
+	imageStore(shown, c, vec4(sum, max(own.g - 1.4 * own.r, 0.0) * smoothstep(0.1, 0.35, high(p)) * smoke_room(p), 0.0, 0.0));
+}
+#endif
+
+#ifdef GLOW
+layout(set = 0, binding = 1) uniform sampler3D shown;
+layout(set = 0, binding = 2) uniform sampler3D old_glow;
+layout(set = 0, binding = 3, r16f) uniform restrict writeonly image3D glow;
+
+void main() {
+	ivec3 c = cell_now(4);
+	ivec3 size = ivec3(fine()) / 4;
+	if (any(greaterThanEqual(c, size))) {
+		return;
+	}
+	float hot = 0.0;
+	for (int i = 0; i < 8; i++) {
+		hot += 0.125 * textureLod(shown, (vec3(c) * 4.0 + 1.0 + 2.0 * vec3(i & 1, (i >> 1) & 1, i >> 2)) / fine(), 0.0).r;
+	}
+	float round_it = 0.0;
+	for (int i = 0; i < 6; i++) {
+		ivec3 off = ivec3(0);
+		off[i >> 1] = (i & 1) * 2 - 1;
+		ivec3 at = c + off;
+#ifdef RING
+		at.x = round_x(at.x, size.x);
+#endif
+		round_it += any(lessThan(at, ivec3(0))) || any(greaterThanEqual(at, size)) ? 0.0 : texelFetch(old_glow, at, 0).r;
+	}
+	imageStore(glow, c, vec4((hot * 1.6 + round_it) / 7.3));
+}
+#endif
+
+#ifdef SEED
+layout(set = 0, binding = 1) uniform sampler3D recorded;
+layout(set = 0, binding = 2, rgba16f) uniform restrict writeonly image3D flow_out;
+layout(set = 0, binding = 3, rg16f) uniform restrict writeonly image3D heat_out;
+
+float look(vec3 at, float frame) {
+	at = clamp(at * now.cell.xyz, vec3(0.5), now.cell.xyz - 0.5);
+	at.xz += vec2(mod(frame, 4.0), floor(frame / 4.0)) * now.cell.xz;
+	return textureLod(recorded, at / vec3(textureSize(recorded, 0)), 0.0).r;
+}
+
+float heat_at(vec3 at) {
+	float go = now.tile.w * smoothstep(0.02, 0.3, at.y);
+	return mix(look(at - vec3(0.0, go * now.tile.z, 0.0), now.tile.x), look(at + vec3(0.0, go * (1.0 - now.tile.z), 0.0), now.tile.y), now.tile.z);
+}
+
+void main() {
+	ivec3 c = cell_now(1);
+	if (any(greaterThanEqual(c, ivec3(fine())))) {
+		return;
+	}
+	vec3 at = (vec3(c) + 0.5) / fine();
+	float heat = heat_at(at);
+	imageStore(heat_out, c, vec4(heat, heat, 0.0, 0.0));
+	if (all(lessThan(c, coarse()))) {
+		at = (vec3(c) + 0.5) / vec3(coarse());
+		heat = smoothstep(0.02, 0.3, heat_at(at));
+		vec3 stir = swirl((vec3(c) + step_now.turn * 170.0) / 6.5) * 16.0 * heat;
+		imageStore(flow_out, c, vec4(stir + vec3(0.0, 52.0 * smoothstep(0.0, 0.3, at.y) * heat, 0.0), 0.0));
+	}
+}
+#endif

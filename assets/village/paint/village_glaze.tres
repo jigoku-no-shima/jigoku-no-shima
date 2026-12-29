@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cd3m7yrv5hq1p"]
+
+[ext_resource type="Shader" path="res://assets/village/lamp.gdshader" id="1_j15b0"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_f8yow"]
+
+[resource]
+resource_name = "village_glaze"
+render_priority = 0
+shader = ExtResource("1_j15b0")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/glow = Color(0, 0, 0, 1)
+shader_parameter/strength = 0.0
+shader_parameter/lit = 0.0
+shader_parameter/swing = 0.0
+shader_parameter/paper = ExtResource("2_f8yow")
+shader_parameter/paper_depth = 0.55
+shader_parameter/painted = true
+shader_parameter/glaze = 1.0

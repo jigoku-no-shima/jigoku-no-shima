@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://biyed5lyuk1b7"]
+
+[ext_resource type="PackedScene" uid="uid://bv1w00uy8dp0t" path="res://assets/pass/lean_to.glb" id="1_3kuyr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqhhm"]
+size = Vector3(2.9, 0.08, 2.85)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dfut0"]
+height = 1.9
+radius = 0.07
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0p3by"]
+size = Vector3(0.46, 0.34, 0.4)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fqw38"]
+height = 0.4
+radius = 0.18
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rs7vc"]
+height = 0.28
+radius = 0.17
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vxneh"]
+size = Vector3(1.02, 0.2, 0.2)
+
+[node name="LeanTo" type="StaticBody3D" unique_id=118821959]
+
+[node name="Model" parent="." unique_id=1899341326 instance=ExtResource("1_3kuyr")]
+
+[node name="Cloth" type="CollisionShape3D" parent="." unique_id=1131095163]
+transform = Transform3D(1, 0, 0, 0, 0.7774094, 0.6289949, 0, -0.6289949, 0.7774094, 0, 0.96, -0.32)
+shape = SubResource("BoxShape3D_kqhhm")
+
+[node name="Post1" type="CollisionShape3D" parent="." unique_id=180867045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.29, 0.95, 0.82)
+shape = SubResource("CylinderShape3D_dfut0")
+
+[node name="Post2" type="CollisionShape3D" parent="." unique_id=1330548571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.29, 0.95, 0.82)
+shape = SubResource("CylinderShape3D_dfut0")
+
+[node name="Crate" type="CollisionShape3D" parent="." unique_id=1227741566]
+transform = Transform3D(0.9510565, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.9510565, 0.72, 0.17, -0.22)
+shape = SubResource("BoxShape3D_0p3by")
+
+[node name="Jar1" type="CollisionShape3D" parent="." unique_id=605305311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98, 0.2, 0.38)
+shape = SubResource("CylinderShape3D_fqw38")
+
+[node name="Jar2" type="CollisionShape3D" parent="." unique_id=344138041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.22, 0.12, 0.05)
+shape = SubResource("CylinderShape3D_rs7vc")
+
+[node name="Roll" type="CollisionShape3D" parent="." unique_id=442721631]
+transform = Transform3D(0.9975641, 0, 0.0697565, 0, 1, 0, -0.0697565, 0, 0.9975641, -0.61, 0.11, -0.76)
+shape = SubResource("BoxShape3D_vxneh")

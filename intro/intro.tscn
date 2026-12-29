@@ -10,9 +10,8 @@
 [ext_resource type="Shader" path="res://intro/dark.gdshader" id="8_k3sie"]
 [ext_resource type="AudioStream" uid="uid://ctr20m6tgfyvp" path="res://assets/music/hush.mp3" id="9_t8vqm"]
 [ext_resource type="Shader" path="res://intro/fog_bank.gdshader" id="10_f5ogb"]
-[ext_resource type="Script" path="res://intro/comet.gd" id="11_c2oqe"]
-[ext_resource type="Shader" path="res://intro/comet.gdshader" id="12_m7dta"]
 [ext_resource type="Script" path="res://intro/sea_glow.gd" id="13_s4gwl"]
+[ext_resource type="AudioStream" uid="uid://cumpmhs5pj7a" path="res://assets/sfx/films/intro.wav" id="12_uj0de"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f2rgn"]
 shader = ExtResource("10_f5ogb")
@@ -20,9 +19,6 @@ shader = ExtResource("10_f5ogb")
 [sub_resource type="QuadMesh" id="QuadMesh_j6cwv"]
 material = SubResource("ShaderMaterial_f2rgn")
 size = Vector2(1800, 260)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_c5tqe"]
-shader = ExtResource("12_m7dta")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p4kxd"]
 shader = ExtResource("6_n1gpy")
@@ -78,13 +74,7 @@ light_specular = 0.0
 omni_range = 300.0
 
 [node name="BlueFlame" parent="." instance=ExtResource("5_x5dlo")]
-trail_seconds = 0.0
-
-[node name="Comet" type="MeshInstance3D" parent="."]
-material_override = SubResource("ShaderMaterial_c5tqe")
-cast_shadow = 0
-extra_cull_margin = 50.0
-script = ExtResource("11_c2oqe")
+trail_seconds = 1.2
 
 [node name="SeaGlow" type="Node3D" parent="."]
 script = ExtResource("13_s4gwl")
@@ -97,6 +87,10 @@ far = 9000.0
 stream = ExtResource("9_t8vqm")
 autoplay = true
 bus = &"Music"
+
+[node name="Sounds" type="AudioStreamPlayer" parent="." unique_id=1204417733]
+stream = ExtResource("12_uj0de")
+bus = &"SFX"
 
 [node name="UI" type="CanvasLayer" parent="."]
 

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d8u7tl5wpqnr"]
+
+[ext_resource type="PackedScene" uid="uid://bvq5bslo0vqy" path="res://assets/bathhouse/bamboo_spout.glb" id="1_jsuhe"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_knn2g"]
+height = 1.5
+radius = 0.08
+
+[node name="BambooSpout" type="StaticBody3D" unique_id=1764702460]
+
+[node name="Model" parent="." unique_id=403507525 instance=ExtResource("1_jsuhe")]
+
+[node name="bamboo_spout" parent="Model" index="0"]
+cast_shadow = 0
+visibility_range_end = 75.0
+
+[node name="Post" type="CollisionShape3D" parent="." unique_id=1930231139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.5, 0)
+shape = SubResource("CylinderShape3D_knn2g")
+
+[editable path="Model"]

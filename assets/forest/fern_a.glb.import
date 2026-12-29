@@ -45,11 +45,6 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/wind/fern_leaf.tres",
 "use_external/path": "uid://sop37l5jfbw1"
-},
-"fern_tip": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/fern_tip.tres",
-"use_external/path": "uid://nm2hbird7pss"
 }
 }
 }

@@ -29,7 +29,9 @@ void vertex() {
 
 void fragment() {
 	float h = clamp((lpos.y - base) / tall, 0.0, 1.0);
-	float facing = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
+	vec3 out_way = (lpos - vec3(0.0, base + tall * 0.32, 0.0)) * vec3(1.0, 0.7, 1.0);
+	float facing = clamp(dot(normalize(mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX) * out_way), normalize(VIEW)), 0.0, 1.0);
+	facing = facing * facing;
 	float n = noise3(lpos * vec3(11.0, 8.0, 11.0) + vec3(seed, seed - TIME * 2.2, seed));
 	float v = facing * 0.8 + (n - 0.5) * 0.6 - h * 0.3 + heat * 0.25 - shade * 0.6;
 	vec3 col = deep;

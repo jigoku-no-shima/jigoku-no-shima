@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://rcjed0dng02n"]
+
+[ext_resource type="PackedScene" uid="uid://eoifj24genx4" path="res://assets/cave/glow_worms.glb" id="1_lkugf"]
+
+[node name="GlowWorms" type="Node3D" unique_id=1022950779]
+
+[node name="Model" parent="." unique_id=1484161707 instance=ExtResource("1_lkugf")]
+
+[node name="glow_worms" parent="Model" index="0" unique_id=1517235363]
+cast_shadow = 0
+
+[editable path="Model"]

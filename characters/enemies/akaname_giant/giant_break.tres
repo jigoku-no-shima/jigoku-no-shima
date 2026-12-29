@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GiantAttack" format=3 uid="uid://hvi8fqvktfsd"]
+
+[ext_resource type="Script" uid="uid://cikyuwl0obb0" path="res://characters/enemies/akaname_giant/giant_attack.gd" id="1_hvi8f"]
+[ext_resource type="AudioStream" uid="uid://cwghvtjoe2fr" path="res://assets/sfx/enemies/akaname_giant/break.tres" id="2_gkfww"]
+
+[resource]
+script = ExtResource("1_hvi8f")
+anim = &"tub_break"
+duration = 2.8
+hit_start = 1.03
+hit_end = 1.2
+damage = 20.0
+unblockable = true
+area = 1
+radius = 3.0
+hit_height = 2.0
+strike_sound = ExtResource("2_gkfww")

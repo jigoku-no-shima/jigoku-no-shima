@@ -28,17 +28,22 @@ const REPEAT_WEIGHT := 0.35
 const GUARD_BREAK_WEIGHT := 2.0
 const LANE_LIFT := 0.25
 const LANE_MARGIN := 0.3
+const LANE_STEP := 0.6
+const LANE_LOOK := 1.4
+const LANE_BUMP := 0.12
 const STRIKE_HEIGHT := 0.65
 const STEEPEST_DIP := 0.7
 const DIP_TIME := 0.12
 const AIM_STEPS := 8
 const PLAYER_REACH := 0.3
+const TOUCH_SLACK := 0.25
 const TURN_LIMIT := 2.5
 const TURN_SMOOTHING := 0.3
 const CIRCLE_SPEED := 4.5
 const CIRCLE_TURN := 1.2
 const CIRCLE_SLANT := 0.6
 const LOOSE_AIM := 30.0
+const AIM_EASE := 10.0
 const CHARGE_LEAD := 0.1
 const DRIFT_SETTLE := 0.1
 const FAIR_WARNING := 0.65
@@ -77,6 +82,12 @@ const FAIR_WARNING := 0.65
 @export var rush_distance: float = 8.0
 ## Metres per second the run clip's feet cover at playback speed 1, so the feet don't slide
 @export var run_feet_speed: float = 2.0
+## The same for a walk clip, used while it moves slowly. 0 always runs
+@export var walk_feet_speed: float = 0.0
+## Any value above 0 makes it turn on the spot while chasing a player who touches it, so circling
+## right against it can't keep it from attacking. Its cut_off_attack then also answers one who
+## only walks round it. 0 turns both off
+@export var touch_turn_rate: float = 0.0
 ## Chance to chain straight into another attack while the player is still in reach.
 ## Halves for each attack already chained, so long strings are rare
 @export_range(0.0, 1.0) var combo_chance: float = 0.4
@@ -139,7 +150,6 @@ var _swings_left := 1
 func _ready() -> void:
 	super._ready()
 	_hurt_rest = hurtbox_shape.position
-	hurtbox.hit_ignored.connect(_on_hit_ignored)
 	set_process(weapon != &"")
 	if weapon != &"":
 		_weapon = $Model.find_child(weapon)
@@ -154,11 +164,16 @@ func _physics_process(delta: float) -> void:
 	if wakes_for == &"":
 		return
 	hurtbox.monitorable = is_alive()
-	hurtbox.ignores_hits = not is_awake()
 	var ignored := is_alive() and not is_awake() and player_in_arena()
 	if ignored and not _noticed_asleep and asleep_notice != "":
 		Missions.notice(asleep_notice)
 	_noticed_asleep = ignored
+
+func may_break_off(elapsed: float) -> bool:
+	return is_blown() or elapsed < attack_hit_start - LAST_MOMENT or elapsed > attack_hit_end
+
+func ignores_blows() -> bool:
+	return super.ignores_blows() or (wakes_for != &"" and not is_awake())
 
 func _process(delta: float) -> void:
 	_dip = move_toward(_dip, 1.0 if _is_striking() else 0.0, delta / DIP_TIME)
@@ -194,7 +209,8 @@ func _watch_player(delta: float) -> void:
 func _watch_circling(player: Node3D, delta: float) -> void:
 	var out := (player.global_position - global_position) * Vector3(1.0, 0.0, 1.0) if player != null else Vector3.ZERO
 	var turning := 0.0
-	if _player_moving.length() > CIRCLE_SPEED and out.length() <= cut_off_range and out.length() > 0.1:
+	var slowest := MOVING_SPEED if touch_turn_rate > 0.0 and player != null and touches_player() else CIRCLE_SPEED
+	if _player_moving.length() > slowest and out.length() <= cut_off_range and out.length() > 0.1:
 		if absf(out.normalized().dot(_player_moving.normalized())) < CIRCLE_SLANT:
 			turning = out.cross(_player_moving).y / out.length_squared()
 	var keeps_on := absf(turning) > CIRCLE_TURN and turning * _circling >= 0.0
@@ -205,7 +221,12 @@ func is_circled() -> bool:
 	return cut_off_attack != null and _circled_for >= cut_off_delay
 
 func wants_cut_off() -> bool:
-	return is_circled() and (can_charge() if _cut_off_with() == charge_attack else _swings_left <= 0)
+	if not is_circled():
+		return false
+	var attack := _cut_off_with()
+	if attack == charge_attack:
+		return can_charge() and _lane_reaches(charge_aim(charge_brace_time()))
+	return _swings_left <= 0 and _spans(attack, distance_to_player())
 
 func _cut_off_with() -> BossAttack:
 	return far_cut_off_attack if distance_to_player() > cut_off_reach else cut_off_attack
@@ -285,27 +306,38 @@ func _can_aim(attack: BossAttack) -> bool:
 	return (around and distance_to_player() <= attack.max_distance) or _player_angle() <= (LOOSE_AIM if is_circled() else AIM_ANGLE)
 
 func _suits_chase(attack: BossAttack) -> bool:
-	return distance_to_player() >= attack.min_distance if is_circled() else _will_land(attack)
+	return distance_to_player() >= attack.min_distance and _spans(attack, distance_to_player()) if is_circled() else _will_land(attack)
 
 func _will_land(attack: BossAttack) -> bool:
 	if attack_lead <= 0.0:
-		return true
+		return _spans(attack, distance_to_player())
 	var pace := attack.speed * attack_rate()
 	var toward := (player_in(attack.hit_start / pace) - global_position) * Vector3(1.0, 0.0, 1.0)
 	var turned := deg_to_rad(attack.turn_rate * attack.turn_time() / pace)
 	var off := maxf((-global_basis.z).angle_to(toward) - turned, 0.0)
 	var strip := attack.area == BossAttack.Area.STRIP
-	var ahead := attack.near_edge + attack.length if strip else attack.center_ahead + attack.radius
 	var half := attack.width / 2.0 if strip else attack.radius
 	var distance := toward.length()
-	return distance <= ahead + attack.lunge + PLAYER_REACH and (off < PI / 2.0 and distance * sin(off) <= half + PLAYER_REACH or distance <= half)
+	return _spans(attack, distance) and (off < PI / 2.0 and distance * sin(off) <= half + PLAYER_REACH or distance <= half)
+
+func _spans(attack: BossAttack, distance: float) -> bool:
+	var ahead := attack.near_edge + attack.length if attack.area == BossAttack.Area.STRIP else attack.center_ahead + attack.radius
+	return distance <= ahead + attack.lunge + PLAYER_REACH
+
+func _will_reach(attack: BossAttack) -> bool:
+	var spot := player_in(attack.hit_start / (attack.speed * attack_rate()) * attack_lead)
+	return _spans(attack, maxf(distance_to_player(), horizontal_distance_to(spot)))
+
+func touches_player() -> bool:
+	return distance_to_player() <= (body_shape.shape as CapsuleShape3D).radius + PLAYER_REACH + TOUCH_SLACK
 
 func has_melee_attacks() -> bool:
 	return not available_attacks().is_empty()
 
 func attack_reaches(distance: float) -> bool:
 	for attack in available_attacks():
-		if distance <= attack_range or (attack.from_chase and distance >= attack.min_distance and distance <= attack.max_distance):
+		var chases := attack.from_chase and distance >= attack.min_distance
+		if distance <= attack.max_distance and (distance <= attack_range or chases) and (_spans(attack, distance) if is_circled() else _will_land(attack)):
 			return true
 	return false
 
@@ -321,6 +353,10 @@ func choose_melee_attack() -> void:
 	for attack in unlocked:
 		if distance >= attack.min_distance and distance <= attack.max_distance and _will_land(attack):
 			fits.append(attack)
+	if fits.is_empty():
+		fits = unlocked.filter(func(attack: BossAttack) -> bool: return distance <= attack.max_distance and _will_land(attack))
+	if fits.is_empty():
+		fits = unlocked.filter(func(attack: BossAttack) -> bool: return distance <= attack.max_distance and _spans(attack, distance))
 	if fits.is_empty():
 		fits = unlocked
 	var blocking := player_is_blocking()
@@ -346,9 +382,13 @@ func choose_melee_attack() -> void:
 			break
 	use_attack(picked)
 
+func combo_next() -> BossAttack:
+	return combo_attack
+
 func choose_combo_attack() -> void:
-	if combo_attack != null:
-		use_attack(combo_attack)
+	var next := combo_next()
+	if next != null:
+		use_attack(next)
 	else:
 		choose_melee_attack()
 
@@ -368,10 +408,15 @@ func use_attack(attack: BossAttack) -> void:
 		_shapes[attack] = attack.make_shape()
 	hitbox_shape.shape = _shapes[attack]
 	hitbox_shape.position = attack.shape_position()
+	hitbox_shape.rotation.y = deg_to_rad(attack.beside)
 
 ## Whether to chain another attack now, after combo_count chained so far
 func wants_combo(combo_count: int) -> bool:
-	if combo_count >= max_combo or distance_to_player() > attack_range + combo_reach:
+	var distance := distance_to_player()
+	if combo_count >= max_combo or distance > attack_range + combo_reach or wants_shift():
+		return false
+	var next := combo_next()
+	if not (attack_reaches(distance) if next == null else _will_reach(next)):
 		return false
 	return randf() < combo_chance * pow(0.5, combo_count)
 
@@ -387,8 +432,10 @@ func wants_charge(distance: float) -> bool:
 	var turns_for := minf(charge_turn_time(), charge_brace_time() - FAIR_WARNING + _charge_gap() / charge_speed)
 	if _angle_to(charge_aim(charge_brace_time())) > charge_attack.turn_rate * turns_for:
 		return false
-	var toward := _charge_meeting(charge_brace_time()) - global_position
-	toward.y = 0.0
+	return _lane_reaches(_charge_meeting(charge_brace_time()))
+
+func _lane_reaches(point: Vector3) -> bool:
+	var toward := (point - global_position) * Vector3(1.0, 0.0, 1.0)
 	return charge_lane_length(charge_clear_travel(toward.normalized())) >= maxf(charge_min_range, toward.length() + PLAYER_REACH)
 
 ## State the chase switches to when wants_charge says to close the gap
@@ -417,6 +464,12 @@ func charge_lane_length(travel: float) -> float:
 func charge_must_lock(brace_left: float) -> bool:
 	return brace_left + _charge_gap() / charge_speed < FAIR_WARNING
 
+func charge_lane_aim(brace_left: float) -> Vector3:
+	if is_circled():
+		return charge_aim(brace_left)
+	var till_lock := clampf(brace_left + _charge_gap() / charge_speed - FAIR_WARNING, 0.0, brace_left)
+	return charge_aim(brace_left) + _player_drift * till_lock
+
 func _charge_gap() -> float:
 	return maxf(distance_to_player() - charge_lane_length(PLAYER_REACH), 0.0)
 
@@ -436,15 +489,36 @@ func charge_parry_distance(travel: float) -> float:
 	return charge_lane_length(travel) * charge_parry_reach
 
 func charge_clear_travel(direction: Vector3) -> float:
-	var travel := charge_speed * charge_run_time()
+	return room_ahead(direction, charge_speed * charge_run_time())
+
+func room_ahead(direction: Vector3, most: float) -> float:
+	var space := get_world_3d().direct_space_state
+	var skip := _self_and_player()
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = body_shape.shape
-	query.transform = body_shape.global_transform.translated(Vector3.UP * LANE_LIFT)
-	query.motion = direction * travel
 	query.collision_mask = collision_mask
-	query.exclude = _self_and_player()
-	var safe := get_world_3d().direct_space_state.cast_motion(query)[0]
-	return travel if safe >= 1.0 else maxf(travel * safe - LANE_MARGIN, 0.0)
+	query.exclude = skip
+	var body := body_shape.global_transform.translated(Vector3.UP * LANE_LIFT - global_position)
+	var at := global_position
+	var room := 0.0
+	while room < most:
+		var step := minf(LANE_STEP, most - room)
+		var next := at + direction * step
+		var ground := space.intersect_ray(PhysicsRayQueryParameters3D.create(next + Vector3.UP * LANE_LOOK, next + Vector3.DOWN * LANE_LOOK, collision_mask, skip))
+		var rise: float = ground.position.y - at.y if not ground.is_empty() else -INF
+		var steepest := step * tan(floor_max_angle) + LANE_BUMP
+		if rise < -steepest:
+			return room
+		if rise <= steepest:
+			next.y = ground.position.y
+		query.transform = body.translated(at)
+		query.motion = next - at
+		var safe := space.cast_motion(query)[0]
+		if safe < 1.0:
+			return maxf(room + step * safe - LANE_MARGIN, 0.0)
+		at = next
+		room += step
+	return most
 
 func charge_hit_wall() -> bool:
 	var skip := _self_and_player()
@@ -453,6 +527,13 @@ func charge_hit_wall() -> bool:
 		if hit.get_angle() > floor_max_angle and hit.get_collider_rid() not in skip:
 			return true
 	return false
+
+func aim_toward(point: Vector3, degrees_per_second: float, delta: float) -> void:
+	var toward := (point - global_position) * Vector3(1.0, 0.0, 1.0)
+	if toward.length_squared() < 0.001:
+		return
+	var most := deg_to_rad(degrees_per_second)
+	rotation.y += clampf(angle_difference(rotation.y, atan2(-toward.x, -toward.z)) * AIM_EASE, -most, most) * delta
 
 func shift_hurtbox(ahead: float) -> void:
 	hurtbox_shape.position = _hurt_rest + Vector3.FORWARD * ahead
@@ -507,13 +588,21 @@ func _on_hit_received(_damage: float) -> void:
 		state_machine.change_state(&"Chase")
 
 func _on_hit_ignored() -> void:
-	if asleep_notice != "" and not Missions.has_popups():
+	super._on_hit_ignored()
+	if not is_awake() and asleep_notice != "" and not Missions.is_box_next():
 		Missions.notice(asleep_notice)
 
 func _on_died() -> void:
 	super._on_died()
 	_remove_defeat_nodes()
 	beaten.emit()
+	var ending := make_ending()
+	if ending != null:
+		ending.begin(self)
+
+## The scene that ends the fight, none by default
+func make_ending() -> BossEnding:
+	return null
 
 ## Used by WorldState when loading a game where this boss was already beaten
 func remove_beaten() -> void:

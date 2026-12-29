@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://c5hungs3al7wk"]
+
+[ext_resource type="PackedScene" uid="uid://c4sealg3n7wdk" path="res://assets/summit/gate_seal.tscn" id="1_s4hqe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0rdr"]
+albedo_color = Color(0.48, 0.035, 0.03, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3dge"]
+albedo_color = Color(0.62, 0.45, 0.19, 1)
+metallic = 0.8
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1scf"]
+albedo_color = Color(0.5, 0.35, 0.14, 1)
+metallic = 0.3
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r1mbr"]
+albedo_color = Color(0.76, 0.56, 0.23, 1)
+metallic = 0.35
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5gnr"]
+albedo_color = Color(0.6, 0.045, 0.03, 1)
+metallic = 0.0
+roughness = 0.7
+
+[sub_resource type="TorusMesh" id="TorusMesh_l0opc"]
+material = SubResource("StandardMaterial3D_c0rdr")
+inner_radius = 0.026
+outer_radius = 0.05
+rings = 16
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_k1not"]
+material = SubResource("StandardMaterial3D_c0rdr")
+radius = 0.03
+height = 0.06
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c0rda"]
+material = SubResource("StandardMaterial3D_c0rdr")
+radius = 0.013
+height = 0.15
+radial_segments = 8
+rings = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b4nde"]
+material = SubResource("StandardMaterial3D_g3dge")
+top_radius = 0.026
+bottom_radius = 0.028
+height = 0.03
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t4sse"]
+material = SubResource("StandardMaterial3D_c0rdr")
+top_radius = 0.024
+bottom_radius = 0.045
+height = 0.11
+radial_segments = 12
+rings = 1
+
+[node name="GateSealHung" type="Node3D"]
+
+[node name="Seal" parent="." instance=ExtResource("1_s4hqe")]
+
+[node name="Disc" parent="Seal" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_d1scf")
+
+[node name="Rim" parent="Seal" index="1"]
+surface_material_override/0 = SubResource("StandardMaterial3D_r1mbr")
+
+[node name="SignTop" parent="Seal" index="2"]
+surface_material_override/0 = SubResource("StandardMaterial3D_s5gnr")
+
+[node name="SignBottom" parent="Seal" index="3"]
+surface_material_override/0 = SubResource("StandardMaterial3D_s5gnr")
+
+[node name="SignLeft" parent="Seal" index="4"]
+surface_material_override/0 = SubResource("StandardMaterial3D_s5gnr")
+
+[node name="SignRight" parent="Seal" index="5"]
+surface_material_override/0 = SubResource("StandardMaterial3D_s5gnr")
+
+[node name="StrokeHigh" parent="Seal" index="6"]
+surface_material_override/0 = SubResource("StandardMaterial3D_s5gnr")
+
+[node name="StrokeLow" parent="Seal" index="7"]
+surface_material_override/0 = SubResource("StandardMaterial3D_s5gnr")
+
+[node name="StrokeDown" parent="Seal" index="8"]
+surface_material_override/0 = SubResource("StandardMaterial3D_s5gnr")
+
+[node name="Loop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.226, 0)
+mesh = SubResource("TorusMesh_l0opc")
+
+[node name="Knot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.143, 0.143, 0.045)
+mesh = SubResource("SphereMesh_k1not")
+
+[node name="Cord" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.747665, -0.664076, 0, 0.664076, 0.747665, 0, 0, 0, 1, 0.187, 0.094, 0.045)
+mesh = SubResource("CapsuleMesh_c0rda")
+
+[node name="Band" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 0.03, 0.045)
+mesh = SubResource("CylinderMesh_b4nde")
+
+[node name="Tassel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, -0.035, 0.045)
+mesh = SubResource("CylinderMesh_t4sse")
+
+[editable path="Seal"]

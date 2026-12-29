@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://levels/map/water_drop_flight.gdshader" id="1_flight"]
+
+[resource]
+shader = ExtResource("1_flight")

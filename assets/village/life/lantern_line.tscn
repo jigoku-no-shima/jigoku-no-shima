@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://ktuer4qfx051"]
+
+[ext_resource type="PackedScene" uid="uid://c01iq7jd62yk" path="res://assets/village/life/lantern_line.glb" id="1_8c6w5"]
+[ext_resource type="PackedScene" uid="uid://im6wssixcg86" path="res://assets/village/life/paper_lantern.tscn" id="2_rydd4"]
+[ext_resource type="Script" uid="uid://d2u1ljwa0afnr" path="res://assets/village/lantern_flicker.gd" id="3_pi3rd"]
+[ext_resource type="Material" uid="uid://b4ryjdn3rt46" path="res://assets/village/lantern_red.tres" id="4_dce7i"]
+[ext_resource type="AudioStream" uid="uid://c56a5qxn64k6" path="res://assets/sfx/village/lantern_creak.ogg" id="5_7rcke"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o7wtc"]
+height = 3.8
+radius = 0.08
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kgocg"]
+height = 3.8
+radius = 0.08
+
+[node name="LanternLine" type="StaticBody3D" unique_id=48304511]
+
+[node name="Model" parent="." unique_id=159712064 instance=ExtResource("1_8c6w5")]
+
+[node name="lantern_line" parent="Model" index="0"]
+visibility_range_end = 160.0
+
+[node name="PostLeft" type="CollisionShape3D" parent="." unique_id=204182525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.02, 1.9, 0)
+shape = SubResource("CylinderShape3D_o7wtc")
+
+[node name="PostRight" type="CollisionShape3D" parent="." unique_id=2318615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.02, 1.9, 0)
+shape = SubResource("CylinderShape3D_kgocg")
+
+[node name="Lantern1" parent="." unique_id=127368504 instance=ExtResource("2_rydd4")]
+transform = Transform3D(0.992809, 0, 0.119712, 0, 1, 0, -0.119712, 0, 0.992809, -3.9, 3.235, 0)
+
+[node name="Lantern2" parent="." unique_id=237308402 instance=ExtResource("2_rydd4")]
+transform = Transform3D(0.992809, 0, -0.119712, 0, 1, 0, 0.119712, 0, 0.992809, -2.6, 3.049, 0)
+
+[node name="paper_lantern" parent="Lantern2/Model" index="0"]
+surface_material_override/2 = ExtResource("4_dce7i")
+
+[node name="Lantern3" parent="." unique_id=219765665 instance=ExtResource("2_rydd4")]
+transform = Transform3D(0.992809, 0, 0.119712, 0, 1, 0, -0.119712, 0, 0.992809, -1.3, 2.937, 0)
+
+[node name="Lantern4" parent="." unique_id=122219545 instance=ExtResource("2_rydd4")]
+transform = Transform3D(0.992809, 0, -0.119712, 0, 1, 0, 0.119712, 0, 0.992809, 0, 2.900, 0)
+
+[node name="paper_lantern" parent="Lantern4/Model" index="0"]
+surface_material_override/2 = ExtResource("4_dce7i")
+
+[node name="Lantern5" parent="." unique_id=72640769 instance=ExtResource("2_rydd4")]
+transform = Transform3D(0.992809, 0, 0.119712, 0, 1, 0, -0.119712, 0, 0.992809, 1.3, 2.937, 0)
+
+[node name="Lantern6" parent="." unique_id=194623412 instance=ExtResource("2_rydd4")]
+transform = Transform3D(0.992809, 0, -0.119712, 0, 1, 0, 0.119712, 0, 0.992809, 2.6, 3.049, 0)
+
+[node name="paper_lantern" parent="Lantern6/Model" index="0"]
+surface_material_override/2 = ExtResource("4_dce7i")
+
+[node name="Lantern7" parent="." unique_id=57943349 instance=ExtResource("2_rydd4")]
+transform = Transform3D(0.992809, 0, 0.119712, 0, 1, 0, -0.119712, 0, 0.992809, 3.9, 3.235, 0)
+
+[node name="Lamp1" type="OmniLight3D" parent="." unique_id=141403941 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.5, 0)
+visible = false
+light_color = Color(1.4, 0.868, 0.42, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_length = 10.0
+omni_range = 7.0
+omni_attenuation = 1.0
+script = ExtResource("3_pi3rd")
+
+[node name="Lamp2" type="OmniLight3D" parent="." unique_id=19698414 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.5, 0)
+visible = false
+light_color = Color(1.4, 0.868, 0.42, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_length = 10.0
+omni_range = 7.0
+omni_attenuation = 1.0
+script = ExtResource("3_pi3rd")
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="." unique_id=89925427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+stream = ExtResource("5_7rcke")
+volume_db = -14.0
+autoplay = true
+max_distance = 14.0
+bus = &"SFX"
+
+[editable path="Model"]
+[editable path="Lantern2"]
+[editable path="Lantern2/Model"]
+[editable path="Lantern4"]
+[editable path="Lantern4/Model"]
+[editable path="Lantern6"]
+[editable path="Lantern6/Model"]

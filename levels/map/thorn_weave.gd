@@ -59,9 +59,12 @@ func _add_surface(model: MeshInstance3D, surface: int, ground: float) -> void:
 	var first := _points.size()
 	var corners: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
 	_points.append_array(model.global_transform * (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array))
-	for normal: Vector3 in arrays[Mesh.ARRAY_NORMAL]:
-		_normals.append((model.global_basis * normal).normalized())
-		_colors.append(tint)
+	var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var shades: PackedColorArray = arrays[Mesh.ARRAY_COLOR] if arrays[Mesh.ARRAY_COLOR] != null else PackedColorArray()
+	for i in normals.size():
+		_normals.append((model.global_basis * normals[i]).normalized())
+		var shade := shades[i] if i < shades.size() else Color.WHITE
+		_colors.append(Color(tint.r * sqrt(shade.r), tint.g * sqrt(shade.g), tint.b * sqrt(shade.b), tint.a))
 	_roots.resize(_points.size() * 4)
 	_timing.resize(_points.size())
 	_sides.resize(_points.size())

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://bowgh5ghs4ix"]
+
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="1_e1qp6"]
+[ext_resource type="AudioStream" uid="uid://bg3lh0t571n3" path="res://assets/sfx/enemies/akaname/lick_warn.tres" id="2_6wsyj"]
+[ext_resource type="AudioStream" uid="uid://bshkjyeoecij" path="res://assets/sfx/enemies/akaname/lick.tres" id="3_4174m"]
+
+[resource]
+script = ExtResource("1_e1qp6")
+anim = &"lick"
+duration = 1.4
+hit_start = 0.5
+hit_end = 0.73
+damage = 10.0
+turn_until = 0.36
+turn_rate = 260.0
+max_distance = 1.7
+weight = 0.6
+uses_tongue = true
+warn_sound = ExtResource("2_6wsyj")
+strike_sound = ExtResource("3_4174m")

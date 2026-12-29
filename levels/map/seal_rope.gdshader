@@ -3,6 +3,7 @@ render_mode cull_disabled;
 
 #include "res://characters/enemies/onibi/spirit_noise.gdshaderinc"
 #include "res://levels/map/seal_swing.gdshaderinc"
+#include "res://assets/wind/cloth.gdshaderinc"
 
 uniform vec3 base : source_color = vec3(0.84, 0.68, 0.28);
 uniform vec3 glow : source_color = vec3(1.0, 0.36, 0.05);
@@ -40,6 +41,7 @@ float fuse(vec2 p) {
 void vertex() {
 	rest = VERTEX;
 	kind = floor(UV.x + 0.5);
+	VERTEX = mix(blow(VERTEX, MODEL_MATRIX, TIME), VERTEX, smoothstep(0.0, 0.3, strain));
 	if (kind < CROSS) {
 		float side = abs(VERTEX.x);
 		float slack = max(1.0 - side * side / (HALF_SPAN * HALF_SPAN), 0.0);
@@ -47,9 +49,9 @@ void vertex() {
 		VERTEX.y += slack * strain * 0.04 * sin(TIME * 37.0 + VERTEX.x * 5.0 + kind);
 		float loose = snapped[int(kind)];
 		if (loose > 0.0) {
-			float angle = swing_angle(VERTEX.xy, loose);
-			NORMAL.xy = mat2(vec2(cos(angle), sin(angle)), vec2(-sin(angle), cos(angle))) * NORMAL.xy;
-			VERTEX = swing(VERTEX, anchor_height(kind), loose);
+			vec3 facing = NORMAL;
+			VERTEX = swing(rest, kind, facing);
+			NORMAL = facing;
 		}
 	}
 }

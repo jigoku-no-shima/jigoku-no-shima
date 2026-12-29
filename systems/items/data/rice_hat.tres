@@ -19,6 +19,7 @@ id = &"rice_hat"
 display_name = "Rice Hat"
 description = "A wide straw hat. Keeps the sun off and the breath steady."
 category = 4
+sell_price = 40
 max_stack = 1
 icon = ExtResource("4_icon")
 model = ExtResource("1_model")

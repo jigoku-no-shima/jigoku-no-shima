@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://6phwmts8bglr" path="res://shop/shop.gd" id="1_j3ied"]
 [ext_resource type="Theme" uid="uid://dphrpuutu1ppj" path="res://shop/shop_theme.tres" id="3_0b35m"]
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="4_yvkeu"]
-[ext_resource type="Texture2D" uid="uid://cqob1tk6ai015" path="res://shop/seigaiha.svg" id="5_ymcq1"]
-[ext_resource type="Texture2D" uid="uid://c8f2t8coyg358" path="res://shop/coin.svg" id="6_jpfco"]
+[ext_resource type="Texture2D" uid="uid://cyool7w86yiy" path="res://ui/hud/coin_big.png" id="20_c0ing"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="7_tq4ds"]
 [ext_resource type="Script" path="res://shop/item_details.gd" id="8_xn3ah"]
 [ext_resource type="Shader" path="res://shop/side_blur.gdshader" id="9_gc5vm"]
+[ext_resource type="Script" path="res://menu/brush_line.gd" id="10_l1nes"]
+[ext_resource type="Script" path="res://ui/hud/ink_back.gd" id="11_b4cks"]
+[ext_resource type="Material" path="res://ui/hud/ink_slot.tres" id="12_s7ots"]
+[ext_resource type="Shader" path="res://shop/ink_ring.gdshader" id="13_r1ng"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w2kfn"]
 shader = ExtResource("9_gc5vm")
@@ -15,6 +18,9 @@ shader_parameter/blur = 3.0
 shader_parameter/brightness = 0.3
 shader_parameter/saturation = 0.75
 shader_parameter/fade = 0.14
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r1ngm"]
+shader = ExtResource("13_r1ng")
 
 [sub_resource type="Gradient" id="Gradient_i1c6n"]
 offsets = PackedFloat32Array(0, 0.58, 1)
@@ -140,18 +146,29 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Coin" type="TextureRect" parent="Screen/Panel/Header" unique_id=485505913]
-modulate = Color(0.898, 0.376, 0.29, 1)
-custom_minimum_size = Vector2(20, 20)
+texture_filter = 4
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("6_jpfco")
+texture = ExtResource("20_c0ing")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Ink" type="Control" parent="Screen/Panel/Header/Coin" node_paths=PackedStringArray("words")]
+show_behind_parent = true
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("11_b4cks")
+words = NodePath("../../Amount")
+left = 42.0
+right = 12.0
+tall = 32.0
 
 [node name="Amount" type="Label" parent="Screen/Panel/Header" unique_id=285342729]
 layout_mode = 2
 theme_type_variation = &"ShopBalance"
+vertical_alignment = 1
 
 [node name="Line" type="MarginContainer" parent="Screen/Panel" unique_id=498899305]
 layout_mode = 2
@@ -159,11 +176,11 @@ mouse_filter = 2
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_bottom = 16
 
-[node name="Line" type="ColorRect" parent="Screen/Panel/Line" unique_id=642730241]
-custom_minimum_size = Vector2(0, 1)
+[node name="Line" type="Control" parent="Screen/Panel/Line" unique_id=642730241]
+custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 0.12)
+script = ExtResource("10_l1nes")
 
 [node name="Body" type="HBoxContainer" parent="Screen/Panel" unique_id=2098719325]
 layout_mode = 2
@@ -187,11 +204,11 @@ mouse_filter = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_right = 24
 
-[node name="Line" type="ColorRect" parent="Screen/Panel/Body/Divider" unique_id=523729283]
-custom_minimum_size = Vector2(1, 0)
+[node name="Line" type="Control" parent="Screen/Panel/Body/Divider" unique_id=523729283]
+custom_minimum_size = Vector2(5, 0)
 layout_mode = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 0.12)
+script = ExtResource("10_l1nes")
 
 [node name="Details" type="VBoxContainer" parent="Screen/Panel/Body" unique_id=616455894]
 layout_mode = 2
@@ -200,19 +217,22 @@ theme_override_constants/separation = 8
 script = ExtResource("8_xn3ah")
 
 [node name="Stage" type="PanelContainer" parent="Screen/Panel/Body/Details" unique_id=514743897]
-clip_contents = true
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"ShopStage"
 
-[node name="Pattern" type="TextureRect" parent="Screen/Panel/Body/Details/Stage" unique_id=1866425269]
-modulate = Color(1, 1, 1, 0.6)
+[node name="Ink" type="Control" parent="Screen/Panel/Body/Details/Stage"]
+material = ExtResource("12_s7ots")
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("5_ymcq1")
-expand_mode = 1
-stretch_mode = 1
+
+[node name="Ring" type="ColorRect" parent="Screen/Panel/Body/Details/Stage"]
+material = SubResource("ShaderMaterial_r1ngm")
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
 
 [node name="Picture" type="TextureRect" parent="Screen/Panel/Body/Details/Stage" unique_id=347094926]
 texture_filter = 4
@@ -230,9 +250,21 @@ theme_type_variation = &"MenuSection"
 uppercase = true
 
 [node name="Name" type="Label" parent="Screen/Panel/Body/Details" unique_id=1122710673]
+custom_minimum_size = Vector2(0, 42)
 layout_mode = 2
-theme_type_variation = &"MenuHeading"
-autowrap_mode = 3
+theme_type_variation = &"MenuItemName"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Ink" type="Control" parent="Screen/Panel/Body/Details/Name" node_paths=PackedStringArray("words")]
+show_behind_parent = true
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("11_b4cks")
+words = NodePath("..")
+left = 14.0
+right = 16.0
+tall = 34.0
 
 [node name="Stats" type="VBoxContainer" parent="Screen/Panel/Body/Details" unique_id=1298069806]
 layout_mode = 2
@@ -244,11 +276,11 @@ size_flags_vertical = 3
 theme_type_variation = &"MenuLabel"
 autowrap_mode = 3
 
-[node name="Line" type="ColorRect" parent="Screen/Panel/Body/Details" unique_id=610694214]
-custom_minimum_size = Vector2(0, 1)
+[node name="Line" type="Control" parent="Screen/Panel/Body/Details" unique_id=610694214]
+custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 0.12)
+script = ExtResource("10_l1nes")
 
 [node name="Foot" type="HBoxContainer" parent="Screen/Panel/Body/Details" unique_id=412397592]
 custom_minimum_size = Vector2(0, 32)
@@ -265,18 +297,29 @@ layout_mode = 2
 theme_type_variation = &"MenuNote"
 
 [node name="Coin" type="TextureRect" parent="Screen/Panel/Body/Details/Foot" unique_id=1519745620]
-modulate = Color(0.898, 0.376, 0.29, 1)
-custom_minimum_size = Vector2(20, 20)
+texture_filter = 4
+custom_minimum_size = Vector2(26, 26)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("6_jpfco")
+texture = ExtResource("20_c0ing")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Ink" type="Control" parent="Screen/Panel/Body/Details/Foot/Coin" node_paths=PackedStringArray("words")]
+show_behind_parent = true
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("11_b4cks")
+words = NodePath("../../Price")
+left = 40.0
+right = 12.0
+tall = 30.0
 
 [node name="Price" type="Label" parent="Screen/Panel/Body/Details/Foot" unique_id=1175072793]
 layout_mode = 2
 theme_type_variation = &"ShopBalance"
+vertical_alignment = 1
 
 [node name="Empty" type="Label" parent="Screen/Panel/Body" unique_id=105210123]
 visible = false

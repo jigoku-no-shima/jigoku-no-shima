@@ -8,6 +8,9 @@ extends StaticBody3D
 
 @onready var _look: Node3D = $Opening
 
+const KNEEL_LOCK := 1.05
+const STAND_OFF := 0.62
+
 var _taken := false
 var _opening := false
 
@@ -26,12 +29,22 @@ func start_dialogue(player: Player) -> void:
 		return
 	_opening = true
 	_look.open(player, coins, _item(), item_count)
+	var act := HandAct.quick(player, &"chest", global_position, KNEEL_LOCK)
+	act.spare()
+	var away := (player.global_position - global_position) * Vector3(1.0, 0.0, 1.0)
+	act.approach(global_position + away.normalized() * STAND_OFF)
+
+func burst(player: Player) -> void:
+	if _taken or _opening or item_id != &"" and not Inventory.can_add(item_id, item_count):
+		return
+	_opening = true
+	_look.open(player, coins, _item(), item_count, true)
 
 func _item() -> ItemData:
 	return Items.get_item(item_id) if item_id != &"" else null
 
 func _refuse() -> void:
-	Missions.notify("", "Your bag is full. Make room for the %s, then come back." % _item().display_name)
+	Missions.notify("", "Your inventory is full. Make room for the %s, then come back." % _item().display_name)
 
 func _give() -> void:
 	if item_id != &"" and not Inventory.add(item_id, item_count):

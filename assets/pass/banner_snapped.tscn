@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://clod6nyrb6iok"]
+
+[ext_resource type="PackedScene" uid="uid://crxkcs6yd7dtn" path="res://assets/pass/banner_snapped.glb" id="1_g5drc"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_18e8j"]
+height = 1.35
+radius = 0.09
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8rhyh"]
+height = 0.38
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4wgb7"]
+size = Vector3(3.4844368, 0.13, 0.13)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uad1r"]
+size = Vector3(2.1, 1, 0.07)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mmy45"]
+size = Vector3(2.35, 0.08, 0.8)
+
+[node name="BannerSnapped" type="StaticBody3D" unique_id=1217959199]
+
+[node name="Model" parent="." unique_id=840748896 instance=ExtResource("1_g5drc")]
+
+[node name="Stump" type="CollisionShape3D" parent="." unique_id=829941349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.675, 0)
+shape = SubResource("CylinderShape3D_18e8j")
+
+[node name="Foot" type="CollisionShape3D" parent="." unique_id=1330902536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0.02)
+shape = SubResource("CylinderShape3D_8rhyh")
+
+[node name="FallenPole" type="CollisionShape3D" parent="." unique_id=1310347574]
+transform = Transform3D(0.9441985, 0.3015253, 0.1325584, -0.3042098, 0.952605, -0, -0.1262758, -0.0403256, 0.9911752, 1.805, 0.62, -0.2)
+shape = SubResource("BoxShape3D_4wgb7")
+
+[node name="Cloth" type="CollisionShape3D" parent="." unique_id=847685081]
+transform = Transform3D(0.9429899, 0.331573, -0.0288004, -0.3076063, 0.8352379, -0.4558026, -0.1270767, 0.4386764, 0.8896148, 1.7259, 0.1879, -0.4308)
+shape = SubResource("BoxShape3D_uad1r")
+
+[node name="ClothFlat" type="CollisionShape3D" parent="." unique_id=1795875213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.03, -0.95)
+shape = SubResource("BoxShape3D_mmy45")

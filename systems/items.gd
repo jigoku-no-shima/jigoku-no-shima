@@ -24,10 +24,13 @@ const _ITEMS: Array = [
 	preload("res://systems/items/data/samishi_bone.tres"),
 	preload("res://systems/items/data/onibi_ember.tres"),
 	preload("res://systems/items/data/boss_trophy.tres"),
+	preload("res://systems/items/data/mezu_shackle.tres"),
+	preload("res://systems/items/data/giant_tongue.tres"),
 	preload("res://systems/items/data/gate_seal.tres"),
 	preload("res://systems/items/data/bone_charm.tres"),
 	preload("res://systems/items/data/wreck_plank.tres"),
 	preload("res://systems/items/data/toy_boat.tres"),
+	preload("res://systems/items/data/paper_lantern.tres"),
 	preload("res://systems/items/data/smithing_cube.tres"),
 	preload("res://systems/items/data/frog_hat.tres"),
 	preload("res://systems/items/data/tree_sap.tres"),
@@ -38,7 +41,17 @@ const _ITEMS: Array = [
 	preload("res://systems/items/data/sushi.tres"),
 	preload("res://systems/items/data/rice_hat.tres"),
 	preload("res://systems/items/data/fishing_hat.tres"),
-	preload("res://systems/items/data/halo.tres")
+	preload("res://systems/items/data/halo.tres"),
+	preload("res://systems/items/data/tanto.tres"),
+	preload("res://systems/items/data/naginata.tres"),
+	preload("res://systems/items/data/wooden_mallet.tres"),
+	preload("res://systems/items/data/twin_sickles.tres"),
+	preload("res://systems/items/data/painting_gate.tres"),
+	preload("res://systems/items/data/painting_bamboo.tres"),
+	preload("res://systems/items/data/painting_cart.tres"),
+	preload("res://systems/items/data/mugwort_tonic.tres"),
+	preload("res://systems/items/data/ginger_tonic.tres"),
+	preload("res://systems/items/data/viper_tonic.tres"),
 ]
 
 var _by_id: Dictionary = {}

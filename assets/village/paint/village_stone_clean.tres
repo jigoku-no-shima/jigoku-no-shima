@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://wyf6aj75py8a"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_mly1j"]
+[ext_resource type="Texture2D" uid="uid://p3bw0wkeme24" path="res://assets/paint/painted_mineral.png" id="2_mly1j"]
+[ext_resource type="Texture2D" uid="uid://n6q72gi7xsf1" path="res://assets/paint/painted_mineral_normal.png" id="3_mly1j"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_mly1j"]
+
+[resource]
+resource_name = "village_stone_clean"
+render_priority = 0
+shader = ExtResource("1_mly1j")
+shader_parameter/picture = ExtResource("2_mly1j")
+shader_parameter/relief = ExtResource("3_mly1j")
+shader_parameter/blots = ExtResource("4_mly1j")
+shader_parameter/tint = Color(0.5, 0.485, 0.44, 1)
+shader_parameter/size = 2.2
+shader_parameter/relief_depth = 0.6
+shader_parameter/worn_light = 1.4
+shader_parameter/foot = 0.25
+shader_parameter/roughness = 0.88
+shader_parameter/vary = 0.14
+shader_parameter/strength = 0.6

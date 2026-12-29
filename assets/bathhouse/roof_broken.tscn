@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b1sn0j8f6mse"]
+
+[ext_resource type="PackedScene" uid="uid://cxuswcicegnh" path="res://assets/bathhouse/roof_broken.glb" id="1_j8nuk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k4x48"]
+size = Vector3(7.2, 0.34, 3.8642855)
+
+[node name="RoofBroken" type="StaticBody3D" unique_id=983609352]
+
+[node name="Model" parent="." unique_id=346305038 instance=ExtResource("1_j8nuk")]
+
+[node name="RoofOuter" type="CollisionShape3D" parent="." unique_id=605862104]
+transform = Transform3D(1, 0, 0, 0, 0.9186692, 0.3950278, 0, -0.3950278, 0.9186692, 0, 6.68175, -0.075)
+shape = SubResource("BoxShape3D_k4x48")

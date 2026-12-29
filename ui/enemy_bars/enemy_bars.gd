@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const SHOW_TIME := 3.0
 const FADE_TIME := 0.5
+const DEAD_TIME := 1.2
 const CHIP_DELAY := 0.4
 const CHIP_DRAIN := 0.8
 const BAR_SIZE := Vector2(60.0, 6.0)
@@ -9,22 +10,26 @@ const HEAD_GAP := 0.3
 const FALLBACK_HEIGHT := 2.0
 const SIGHT_MASK := 1
 const ROOM_NAME := "BossTriggerRoom"
-const FILL := Color(0.8, 0.067, 0.0)
-const BOSS_FILL := Color(0.557, 0.106, 0.071)
+const FLASH_TIME := 0.3
+const FILL := Color(0.8, 0.05, 0.1)
+const COMMON_BAR := preload("res://ui/boss_bar/boss_bar.tscn")
 
 
 class Track:
 	var shown := 0.0
 	var chip := 1.0
 	var chip_wait := 0.0
+	var flash := 0.0
 
 	func hit(before: float) -> void:
 		chip = before if shown <= 0.0 else maxf(chip, before)
 		chip_wait = CHIP_DELAY
 		shown = SHOW_TIME
+		flash = 1.0
 
 	func tick(fraction: float, delta: float) -> void:
 		shown = maxf(shown - delta, 0.0)
+		flash = maxf(flash - delta / FLASH_TIME, 0.0)
 		chip_wait -= delta
 		if chip_wait <= 0.0:
 			chip = move_toward(chip, fraction, CHIP_DRAIN * delta)
@@ -32,13 +37,14 @@ class Track:
 
 
 @onready var _bars: Control = $Bars
-@onready var _boss_bar: Control = $BossBar
-@onready var _boss_fill: Control = $BossBar/Fill
-@onready var _boss_name: Label = $BossBar/Name
 
 var _player: Player
 ## Boss whose bar shows now: the one fighting in the arena the player is in
 var _boss: Boss
+var _boss_bar: BossBar
+## Plays its ending after its boss fell
+var _fallen_bar: BossBar
+var _bar_owner: Boss
 var _bosses: Array[Boss] = []
 var _tracks: Dictionary = {}
 var _shown: Dictionary = {}
@@ -50,8 +56,7 @@ func _ready() -> void:
 		_watch(node as Enemy)
 	get_tree().node_added.connect(_on_node_added)
 	_bars.draw.connect(_draw_bars)
-	_boss_fill.draw.connect(_draw_boss_fill)
-	_boss_bar.visible = false
+	StatBar.dress(_bars, BAR_SIZE, FILL)
 	var room := get_tree().root.find_child(ROOM_NAME, true, false) as Area3D
 	if room == null:
 		# Only bosses without their own arena need the shared room
@@ -66,7 +71,7 @@ func shows_bar_for(enemy: Enemy) -> bool:
 	return _shown.has(enemy)
 
 func shows_boss_bar() -> bool:
-	return _boss_bar.visible
+	return _boss != null
 
 ## Enemies added later (respawns) get a bar once their stats are ready
 func _on_node_added(node: Node) -> void:
@@ -101,11 +106,49 @@ func _process(delta: float) -> void:
 	var hidden := paused or Dialogue.active or _player == null or not _player.camera.current
 	_find_shown(hidden)
 	_boss = null if hidden else _fighting_boss()
-	_boss_bar.visible = _boss != null
-	if _boss != null:
-		_boss_name.text = _boss.boss_title
+	_update_boss_bar(hidden)
 	_bars.queue_redraw()
-	_boss_fill.queue_redraw()
+
+func _update_boss_bar(hidden: bool) -> void:
+	if _boss_bar != null and is_instance_valid(_bar_owner) and not _bar_owner.is_alive() and _bar_owner.bar == null:
+		_boss_bar.hide()
+		_boss_bar.queue_free()
+		_boss_bar = null
+		_bar_owner = null
+	if is_instance_valid(_fallen_bar) and get_tree().paused:
+		_fallen_bar.queue_free()
+		_fallen_bar = null
+	for bar: Variant in [_boss_bar, _fallen_bar]:
+		if not is_instance_valid(bar) or bar.visible != hidden:
+			continue
+		bar.visible = not hidden
+		if bar == _boss_bar and not hidden and not bar.has_arrived():
+			bar.arrive()
+	if hidden:
+		return
+	if _boss_bar != null and _boss != _bar_owner:
+		if is_instance_valid(_bar_owner) and not _bar_owner.is_alive():
+			_boss_bar.set_health(0.0, (_tracks[_bar_owner] as Track).chip, 0.0)
+			_boss_bar.fall()
+			_fallen_bar = _boss_bar
+		else:
+			_boss_bar.queue_free()
+		_boss_bar = null
+		_bar_owner = null
+	if _boss == null:
+		return
+	if _boss_bar == null:
+		_boss_bar = (_boss.bar if _boss.bar != null else COMMON_BAR).instantiate()
+		add_child(_boss_bar)
+		_bar_owner = _boss
+		_boss_bar.set_title(_boss.boss_title)
+		_boss_bar.set_phases(_boss.phase_borders())
+		_boss_bar.arrive()
+		_boss.blow_refused.connect(_boss_bar.clank)
+	var track: Track = _tracks[_boss]
+	_boss_bar.set_health(_fraction(_boss), track.chip, track.flash)
+	_boss_bar.set_guarded(_boss.ignores_blows())
+	_boss_bar.set_raging(_boss is ArenaBoss and (_boss as ArenaBoss).is_enraged())
 
 func _tick(delta: float) -> void:
 	for enemy in _tracks.keys():
@@ -126,26 +169,23 @@ func _find_shown(hidden: bool) -> void:
 		var enemy := key as Enemy
 		var track: Track = _tracks[enemy]
 		var locked := enemy == target
-		if track.shown <= 0.0 and not locked:
+		var left := track.shown if enemy.is_alive() else track.shown - SHOW_TIME + DEAD_TIME
+		if left <= 0.0 and not locked:
 			continue
 		var head := _head_of(enemy)
 		if camera.is_position_behind(head) or not _can_see(enemy, head):
 			continue
 		var bottom := camera.unproject_position(head)
 		var rect := Rect2(bottom - Vector2(BAR_SIZE.x / 2.0, BAR_SIZE.y), BAR_SIZE)
-		_shown[enemy] = [rect, 1.0 if locked else clampf(track.shown / FADE_TIME, 0.0, 1.0)]
+		_shown[enemy] = [rect, 1.0 if locked else clampf(left / FADE_TIME, 0.0, 1.0)]
 
 func _draw_bars() -> void:
 	for enemy in _shown:
 		if not is_instance_valid(enemy):
 			continue
 		var entry: Array = _shown[enemy]
-		EscortBar.draw_bar(_bars, entry[0], _fraction(enemy as Enemy), (_tracks[enemy] as Track).chip, FILL, entry[1])
-
-func _draw_boss_fill() -> void:
-	if not is_instance_valid(_boss):
-		return
-	EscortBar.draw_bar(_boss_fill, Rect2(Vector2.ZERO, _boss_fill.size), _fraction(_boss), (_tracks[_boss] as Track).chip, BOSS_FILL, 1.0)
+		var track: Track = _tracks[enemy]
+		StatBar.draw_ink(_bars, entry[0], _fraction(enemy as Enemy), track.chip, track.flash, entry[1])
 
 func _fraction(enemy: Enemy) -> float:
 	var top := enemy.stats.get_stat(StatNames.MAX_HEALTH)
@@ -169,7 +209,7 @@ func _can_see(enemy: Enemy, point: Vector3) -> bool:
 ## Bosses without an arena use the shared BossTriggerRoom
 func _fighting_boss() -> Boss:
 	for boss in _bosses:
-		if not is_instance_valid(boss) or not boss.is_fighting():
+		if not is_instance_valid(boss) or not boss.is_fighting() or not boss.is_introduced():
 			continue
 		var inside := boss.holds_player() if boss.arena != null else _in_boss_room
 		if inside:

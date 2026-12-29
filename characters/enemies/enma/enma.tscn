@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_enemy"]
 [ext_resource type="Script" uid="uid://dtbd2dnrc4nb6" path="res://characters/enemies/enma/enma.gd" id="2_script"]
 [ext_resource type="Resource" uid="uid://51m4x8oe41iu" path="res://characters/enemies/enma/enma_stats.tres" id="3_stats"]
-[ext_resource type="Script" uid="uid://bfv6kql0dwbgs" path="res://characters/enemies/boss/arena_chase_state.gd" id="4_chase"]
 [ext_resource type="Script" uid="uid://byvacckleepiw" path="res://characters/enemies/boss/arena_attack_state.gd" id="5_attack"]
 [ext_resource type="Script" uid="uid://bu8caffmdeuv1" path="res://characters/enemies/enma/enma_leap_state.gd" id="6_leap"]
 [ext_resource type="PackedScene" uid="uid://c273725yy76yv" path="res://assets/summit/enma.glb" id="7_model"]
@@ -12,14 +11,45 @@
 [ext_resource type="Resource" uid="uid://cwddafm7mqff" path="res://characters/enemies/enma/enma_stomp.tres" id="10_stomp"]
 [ext_resource type="Resource" uid="uid://bdaev42dnw8v" path="res://characters/enemies/enma/enma_leap.tres" id="11_leap"]
 [ext_resource type="AudioStream" uid="uid://ci3ojl135rhp2" path="res://assets/music/what_is_this_place.mp3" id="20_fight_music"]
+[ext_resource type="AudioStream" uid="uid://dlpfbwdirrq7" path="res://assets/sfx/enemies/heavy_swing.wav" id="13_1qkid"]
+[ext_resource type="PackedScene" uid="uid://bw6xqn2ekr4sy" path="res://ui/boss_bar/enma_bar.tscn" id="14_b4rsc"]
+[ext_resource type="Resource" uid="uid://ut511quj3m7x" path="res://characters/enemies/enma/enma_slam.tres" id="30_esl3m"]
+[ext_resource type="Resource" uid="uid://pmdyf8dtnfu0" path="res://characters/enemies/enma/enma_sweep.tres" id="31_esw5p"]
+[ext_resource type="AudioStream" uid="uid://c7w2enmabrush" path="res://assets/sfx/enemies/enma_brush.tres" id="32_en1br"]
+[ext_resource type="AudioStream" path="res://assets/sfx/enemies/enma_stamp_rise.wav" id="44_enris"]
+[ext_resource type="AudioStream" path="res://assets/sfx/enemies/enma_stamp.wav" id="45_enhit"]
+[ext_resource type="AudioStream" uid="uid://dacgr4etjarl" path="res://assets/sfx/secrets/wood_hit_1.wav" id="33_en2la"]
+[ext_resource type="AudioStream" uid="uid://cxjgdgwofn3p" path="res://assets/sfx/ui/scroll_stamp.wav" id="34_en3st"]
+[ext_resource type="AudioStream" uid="uid://dvmfqmq51ry1" path="res://assets/sfx/secrets/paper_open.wav" id="35_en4pa"]
+[ext_resource type="AudioStream" uid="uid://cvhd2fnl176f" path="res://assets/sfx/ui/scroll_fire.wav" id="36_en5er"]
+[ext_resource type="AudioStream" uid="uid://blx644pfoov6" path="res://assets/sfx/seal/fire.wav" id="37_en6fi"]
+[ext_resource type="AudioStream" uid="uid://blh764mjsnk8" path="res://assets/sfx/secrets/wood_tug_1.wav" id="38_en7ri"]
+[ext_resource type="AudioStream" uid="uid://cmdwqx25eli5" path="res://assets/sfx/seal/snap_big.wav" id="39_en8cr"]
+[ext_resource type="AudioStream" uid="uid://bk8ssdtut8bu" path="res://assets/sfx/secrets/chest_settle.wav" id="40_enbve"]
+[ext_resource type="AudioStream" uid="uid://d3o7uc5514m5" path="res://assets/sfx/ui/scroll_burn.wav" id="41_encgh"]
+[ext_resource type="AudioStream" uid="uid://c37end8nlf5u" path="res://assets/sfx/enemies/mezu/spear.tres" id="42_endsp"]
+[ext_resource type="AudioStream" uid="uid://c3s61fgkkger" path="res://assets/sfx/enemies/mezu/sweep.tres" id="43_enesw"]
+[ext_resource type="Script" path="res://characters/enemies/enma/enma_chase_state.gd" id="24_ecs4k"]
+[ext_resource type="Script" path="res://characters/enemies/enma/enma_move_state.gd" id="25_ems7r"]
+[ext_resource type="Script" path="res://characters/enemies/enma/enma_shift_state.gd" id="26_ess2w"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
-radius = 1.7
+radius = 1.4
 height = 4.6
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hurt"]
-radius = 2.1
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h4kwp"]
+height = 2.6
+radius = 1.4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hrt4e"]
+radius = 1.6
 height = 5.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ed4sk"]
+size = Vector3(3.5, 1.4, 1.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_es3bk"]
+size = Vector3(3.72, 4.6, 2.72)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
 size = Vector3(4.6, 2.5, 4)
@@ -32,20 +62,35 @@ speech_replies = Array[String](["...", "No...", "...", "...", "...", "...", "...
 regen_amount = 2.0
 regen_interval = 15.0
 boss_title = "Enma, King of Jigoku"
+bar = ExtResource("14_b4rsc")
 fight_music = ExtResource("20_fight_music")
 enemy_id = &"enma"
 armor = 10.0
-attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_flop"), ExtResource("10_stomp")])
+attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_flop"), ExtResource("10_stomp"), ExtResource("30_esl3m"), ExtResource("31_esw5p")])
+third_attacks = Array[ExtResource("8_attack_script")]([ExtResource("9_flop"), ExtResource("10_stomp"), ExtResource("31_esw5p")])
+brush_sound = ExtResource("32_en1br")
+lay_sound = ExtResource("33_en2la")
+stamp_sound = ExtResource("34_en3st")
+name_rise_sound = ExtResource("44_enris")
+name_sound = ExtResource("45_enhit")
+paper_sound = ExtResource("35_en4pa")
+erupt_sound = ExtResource("36_en5er")
+fire_sound = ExtResource("37_en6fi")
+rise_sound = ExtResource("38_en7ri")
+crash_sound = ExtResource("39_en8cr")
+verdict_sound = ExtResource("40_enbve")
+ghost_sound = ExtResource("41_encgh")
+spear_sound = ExtResource("42_endsp")
+sweep_sound = ExtResource("43_enesw")
 attack_range = 6.0
 attack_cooldown = 0.7
 aggro_range = 30.0
-death_pop_delay = 4.5
+death_pop_delay = 9.0
 coin_reward = 0
 alert_duration = 0.0
 hurt_duration = 0.0
 anim_player = NodePath("Model/AnimationPlayer")
 stun_duration = 2.5
-walk_anim = &"run"
 death_anim = &"death"
 knockback_force = 0.0
 leash_distance = 9999.0
@@ -53,13 +98,15 @@ eye_height = 2.5
 collision_layer = 9
 rush_speed = 5.5
 rush_distance = 10.0
-run_feet_speed = 2.5
+run_feet_speed = 4.92
+walk_feet_speed = 2.61
 combo_chance = 0.3
 max_combo = 1
 combo_delay = 0.2
 enrage_fraction = 0.35
 enrage_speed = 1.15
 enrage_rest_scale = 0.6
+strike_sound = ExtResource("13_1qkid")
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false
@@ -73,14 +120,28 @@ base_stats = ExtResource("3_stats")
 
 [node name="CollisionShape3D" parent="HurtboxComponent" index="0" unique_id=30144347]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
-shape = SubResource("CapsuleShape3D_hurt")
+shape = SubResource("CylinderShape3D_hrt4e")
 
 [node name="CollisionShape3D" parent="HitboxComponent" index="0" unique_id=1068735055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -2.5)
 shape = SubResource("BoxShape3D_hit")
 
+[node name="Belly" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -0.05)
+shape = SubResource("CylinderShape3D_h4kwp")
+
+[node name="Desk" type="CollisionShape3D" parent="." unique_id=1530551203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -1.71)
+shape = SubResource("BoxShape3D_ed4sk")
+disabled = true
+
+[node name="SeatBack" type="CollisionShape3D" parent="." unique_id=1530551204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0.16)
+shape = SubResource("BoxShape3D_es3bk")
+disabled = true
+
 [node name="Chase" parent="StateMachine" index="1" unique_id=2144682807]
-script = ExtResource("4_chase")
+script = ExtResource("24_ecs4k")
 
 [node name="Attack" parent="StateMachine" index="2" unique_id=227016472]
 script = ExtResource("5_attack")
@@ -88,5 +149,11 @@ script = ExtResource("5_attack")
 [node name="Leap" type="Node" parent="StateMachine"]
 script = ExtResource("6_leap")
 
+[node name="Move" type="Node" parent="StateMachine" unique_id=1530551201]
+script = ExtResource("25_ems7r")
+
+[node name="Shift" type="Node" parent="StateMachine" unique_id=1530551202]
+script = ExtResource("26_ess2w")
+
 [node name="Model" parent="." instance=ExtResource("7_model")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+transform = Transform3D(-2, 0, -1.7484556e-07, 0, 2, 0, 1.7484556e-07, 0, -2, 0, 0, 0)

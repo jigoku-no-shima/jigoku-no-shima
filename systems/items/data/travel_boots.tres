@@ -25,6 +25,7 @@ id = &"travel_boots"
 display_name = "Travel Boots"
 description = "Soft boots made for walking far."
 category = 4
+sell_price = 45
 max_stack = 1
 icon = ExtResource("4_jekdm")
 model = ExtResource("1_gf4bs")

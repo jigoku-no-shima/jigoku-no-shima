@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GiantAttack" format=3 uid="uid://cgvscvqqvtk5"]
+
+[ext_resource type="Script" uid="uid://cikyuwl0obb0" path="res://characters/enemies/akaname_giant/giant_attack.gd" id="1_howgh"]
+[ext_resource type="AudioStream" uid="uid://crql1pyf4eih" path="res://assets/sfx/enemies/akaname_giant/slam.tres" id="2_5ghs4"]
+
+[resource]
+script = ExtResource("1_howgh")
+anim = &"wall_jump"
+duration = 1.6
+hit_start = 0.1
+hit_end = 0.26
+damage = 12.0
+area = 1
+radius = 2.0
+hit_height = 2.0
+phase = 2
+strike_sound = ExtResource("2_5ghs4")

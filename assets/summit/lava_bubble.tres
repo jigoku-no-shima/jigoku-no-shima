@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b0obfie402rba"]
+
+[ext_resource type="Shader" path="res://assets/summit/lava_bubble.gdshader" id="1_h4wqe"]
+[ext_resource type="Texture2D" uid="uid://byvokysryapb3" path="res://assets/summit/lava_plates.png" id="2_vk3nt"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_h4wqe")
+shader_parameter/plates = ExtResource("2_vk3nt")

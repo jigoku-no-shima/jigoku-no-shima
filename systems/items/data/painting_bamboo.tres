@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cj70vgpidbtgf"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_iqygp"]
+[ext_resource type="Texture2D" uid="uid://dfkeyjxh3crri" path="res://assets/icons/painting_bamboo.png" id="2_in1ce"]
+[ext_resource type="Texture2D" uid="uid://d3twsoophp8i1" path="res://assets/secrets/painting_bamboo.png" id="3_5kiq8"]
+
+[resource]
+script = ExtResource("1_iqygp")
+id = &"painting_bamboo"
+display_name = "Bamboo Painting"
+description = "Found in a bottle on the beach. A small red ring marks one spot."
+category = 4
+buyable = false
+sellable = false
+max_stack = 1
+unique = true
+icon = ExtResource("2_in1ce")
+picture = ExtResource("3_5kiq8")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

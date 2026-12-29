@@ -2,7 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://djcf33bpddyhx" path="res://assets/npcs/farmer.glb" id="2_model"]
-[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="3_kq3dn"]
+[ext_resource type="Script" path="res://characters/npcs/field_work.gd" id="3_kq3dn"]
+[ext_resource type="AudioStream" uid="uid://d0h8s3qu3ruw" path="res://assets/sfx/life/hoe.tres" id="4_by6s5"]
+[ext_resource type="Script" path="res://characters/npcs/hoe_marks.gd" id="5_hm3rk"]
+[ext_resource type="AudioStream" path="res://assets/sfx/player/step_dirt.tres" id="6_sd4rt"]
+[ext_resource type="AnimationLibrary" path="res://assets/npcs/farmer_dig.res" id="7_fd5dg"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.2
@@ -13,14 +17,17 @@ notice_player_range = 0.0
 display_name = "Farmer"
 prompt = "It's about to be harvest time. I need to get back to work."
 npc_id = &"farmer"
+everyone_step_line = "This one is for my neighbors. I should have opened the door."
+everyone_step_reply = "I'll carry it"
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "One winter my storehouse was full, and my neighbors were starving. I told them I had nothing."
 })
-gives_mission = &"sticky_situation"
-mission_offer_lead_in = "The beach is quiet again. Thank you. Now, about Cedar..."
-mission_offer_lead_in_reply = "I'm listening"
-mission_offer = "Cedar has been causing chaos in the forest. For as long as I can remember, we have asked for peace, so I offer him this last offering. Give him this tree sap and ask him to please leave."
-mission_offer_reply = "Okay"
+gives_mission = &"foul_water"
+mission_offer_lead_in = "The beach is quiet again. Thank you. But come and look at my rice."
+mission_offer_lead_in_reply = "What happened?"
+mission_offer = "Water from the old bathhouse feeds my fields. Now it comes down foul, the rice is dying, and those things keep crawling back. Something is nesting up there. Follow the stream and drive it out. After that, we'll talk about Cedar."
+mission_offer_reply = "I'll find it"
+mission_hint = "The foul water comes from the old bathhouse, west of the village. Follow the stream."
 offer_requires_mission = &"shore_pests"
 offer_locked_line = "It's about to be harvest time. I need to get back to work."
 
@@ -37,11 +44,20 @@ transform = Transform3D(0.633238, 0.107848, -0.766406, 0, 0.990244, 0.139347, 0.
 [node name="Model" parent="." unique_id=1558214806 instance=ExtResource("2_model")]
 
 [node name="AnimationPlayer" parent="Model" index="1" unique_id=953715554]
+libraries/dig = ExtResource("7_fd5dg")
 autoplay = &"idle"
 
 [node name="Work" type="Node" parent="." unique_id=1402877311 node_paths=PackedStringArray("animations")]
 script = ExtResource("3_kq3dn")
 animations = NodePath("../Model/AnimationPlayer")
+work = &"dig/work"
 rest = &"rest"
+work_sound = ExtResource("4_by6s5")
+work_beats = Array[float]([0.96, 2.46, 3.96])
+step_sound = ExtResource("6_sd4rt")
+
+[node name="HoeMarks" type="Node3D" parent="." node_paths=PackedStringArray("work")]
+script = ExtResource("5_hm3rk")
+work = NodePath("../Work")
 
 [editable path="Model"]

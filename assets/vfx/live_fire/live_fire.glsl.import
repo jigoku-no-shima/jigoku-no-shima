@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b8livefire0q1"
+path="res://.godot/imported/live_fire.glsl-dc298e123ef3da14a14c05266dad3ba2.res"
+
+[deps]
+
+source_file="res://assets/vfx/live_fire/live_fire.glsl"
+dest_files=["res://.godot/imported/live_fire.glsl-dc298e123ef3da14a14c05266dad3ba2.res"]
+
+[params]
+

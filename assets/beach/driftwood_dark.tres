@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://frah3w5g8ppq"]
+
+[ext_resource type="Shader" path="res://assets/terrain/painted_bark.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://ian8oauqyr2w" path="res://assets/wind/bark.png" id="2_flook"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="3_flook"]
+
+[resource]
+resource_name = "driftwood_dark"
+render_priority = 0
+shader = ExtResource("1_flook")
+shader_parameter/blots = ExtResource("3_flook")
+shader_parameter/dark = Color(0.2196, 0.1922, 0.1608, 1)
+shader_parameter/grain = Vector3(1, 0, 0)
+shader_parameter/light = Color(0.4392, 0.4000, 0.3529, 1)
+shader_parameter/strokes = ExtResource("2_flook")

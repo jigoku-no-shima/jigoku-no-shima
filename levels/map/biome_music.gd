@@ -43,6 +43,9 @@ func clear_override() -> void:
 	_override = null
 	_update()
 
+func is_overridden() -> bool:
+	return _override != null
+
 func _process(delta: float) -> void:
 	_wait -= delta
 	if _wait > 0.0:

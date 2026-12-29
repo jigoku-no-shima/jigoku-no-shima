@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://fajqjb041ox8"]
+
+[ext_resource type="Script" path="res://characters/enemies/gozu/gozu_pillar.gd" id="1_gzpil"]
+[ext_resource type="PackedScene" uid="uid://y6voqdrg704p" path="res://assets/cave/gozu_pillar.glb" id="2_gzpil"]
+[ext_resource type="AudioStream" uid="uid://cmdwqx25eli5" path="res://assets/sfx/seal/snap_big.wav" id="3_gzpil"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gzpil"]
+height = 3.4
+radius = 0.5
+
+[node name="GozuPillar" type="StaticBody3D" unique_id=1530442111]
+script = ExtResource("1_gzpil")
+break_sound = ExtResource("3_gzpil")
+
+[node name="Model" parent="." unique_id=1530442112 instance=ExtResource("2_gzpil")]
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1530442113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+shape = SubResource("CylinderShape3D_gzpil")

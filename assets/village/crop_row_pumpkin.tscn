@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bw4clppk5r7n"]
+
+[ext_resource type="PackedScene" uid="uid://djot5bt5r3spq" path="res://assets/village/crop_row_pumpkin.glb" id="1_p7mkd"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pw4rr"]
+height = 0.27
+radius = 0.2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yofg0"]
+height = 0.235
+radius = 0.175
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7cvip"]
+height = 0.21
+radius = 0.155
+
+[node name="CropRowPumpkin" type="StaticBody3D" unique_id=1180524189]
+
+[node name="Model" parent="." unique_id=247509874 instance=ExtResource("1_p7mkd")]
+
+[node name="Pumpkin1" type="CollisionShape3D" parent="." unique_id=1986238343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.278, 0.006)
+shape = SubResource("CylinderShape3D_pw4rr")
+
+[node name="Pumpkin2" type="CollisionShape3D" parent="." unique_id=263818934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013, 0.266, -0.002)
+shape = SubResource("CylinderShape3D_yofg0")
+
+[node name="Pumpkin3" type="CollisionShape3D" parent="." unique_id=811188380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.251, 0.259, -0.012)
+shape = SubResource("CylinderShape3D_7cvip")

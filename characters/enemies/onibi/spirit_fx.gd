@@ -1,10 +1,14 @@
 extends RefCounted
 
-const FLAME := preload("res://characters/enemies/onibi/spirit_flame.gdshader")
+const FLAME := preload("res://assets/vfx/live_fire/small_fire.gdshader")
+const RECORDED := preload("res://assets/vfx/live_fire/torch_far.png")
 const BODY := preload("res://characters/enemies/onibi/spirit_body.gdshader")
 const Burst := preload("res://characters/enemies/onibi/spirit_burst.gd")
 const COLOR := Color(0.15, 0.45, 1.0)
 const HOT := Color(0.7, 0.9, 1.0)
+const SMOULDER := Color(0.02, 0.07, 0.45)
+const BODY_BLUE := Color(0.08, 0.35, 1.0)
+const HEART := Color(0.6, 0.9, 1.0)
 
 static func body_material(base: float, tall: float) -> ShaderMaterial:
 	var look := ShaderMaterial.new()
@@ -17,17 +21,20 @@ static func body_material(base: float, tall: float) -> ShaderMaterial:
 static func flame_material(width: float, base: float, tall: float) -> ShaderMaterial:
 	var look := ShaderMaterial.new()
 	look.shader = FLAME
+	look.set_shader_parameter(&"recorded", RECORDED)
+	look.set_shader_parameter(&"smoulder", SMOULDER)
+	look.set_shader_parameter(&"body", BODY_BLUE)
+	look.set_shader_parameter(&"heart", HEART)
 	look.set_shader_parameter(&"width", width)
 	look.set_shader_parameter(&"base", base)
 	look.set_shader_parameter(&"tall", tall)
 	look.set_shader_parameter(&"seed", randf() * 50.0)
 	return look
 
-static func flame_quad(size: Vector2, middle: float) -> QuadMesh:
-	var quad := QuadMesh.new()
-	quad.size = size
-	quad.center_offset = Vector3(0.0, middle, 0.0)
-	return quad
+static func flame_box(width: float, base: float, tall: float) -> BoxMesh:
+	var box := BoxMesh.new()
+	box.size = Vector3(width * 5.4, (tall * 1.7 - base) * 2.0, width * 5.4)
+	return box
 
 static func cards(mesh: Mesh, look: Material, spots: Array[Transform3D]) -> MultiMeshInstance3D:
 	var copies := MultiMesh.new()
@@ -91,6 +98,12 @@ static func wisps(count: int, life: float, size: float, area: float) -> GPUParti
 	var look := soft_material()
 	look.vertex_color_use_as_albedo = true
 	look.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	look.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	look.distance_fade_min_distance = 0.5
+	look.distance_fade_max_distance = 1.5
+	var glow := (look.albedo_texture as GradientTexture2D).gradient
+	glow.add_point(0.25, Color(1.0, 1.0, 1.0, 0.45))
+	glow.add_point(0.55, Color(1.0, 1.0, 1.0, 0.1))
 	dot.material = look
 	particles.draw_pass_1 = dot
 	return particles

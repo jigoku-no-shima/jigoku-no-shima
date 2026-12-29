@@ -1,6 +1,7 @@
 extends MeshInstance3D
 
 const SHADER := preload("res://cine/boat/rope.gdshader")
+const FIBRE := preload("res://assets/paint/painted_fibre.png")
 
 var rings := 0
 var _material: ShaderMaterial
@@ -50,6 +51,7 @@ func build(count: int, radius: float, laid := false, whipped := 0.0) -> void:
 	custom_aabb = AABB(Vector3.ONE * -8.0, Vector3.ONE * 16.0)
 	_material = ShaderMaterial.new()
 	_material.shader = SHADER
+	_material.set_shader_parameter("fibre", FIBRE)
 	_material.set_shader_parameter("rings", count)
 	_material.set_shader_parameter("radius", radius)
 	_material.set_shader_parameter("whipped", whipped)

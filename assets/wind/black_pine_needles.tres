@@ -1,15 +1,20 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://nlore183w6jg"]
 
-[ext_resource type="Shader" path="res://assets/wind/plant_two_sided.gdshader" id="1_m7tuv"]
+[ext_resource type="Shader" uid="uid://m3h43j0n6pdi" path="res://assets/wind/leaves.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://lfdpfkw0ep0e" path="res://assets/wind/leaves_pine.png" id="2_flook"]
 
 [resource]
 resource_name = "black_pine_needles"
 render_priority = 0
-shader = ExtResource("1_m7tuv")
-shader_parameter/albedo = Color(0.1254902, 0.3764706, 0.0941176, 1)
-shader_parameter/bend = 0.55
-shader_parameter/flutter = 0.045
+shader = ExtResource("1_flook")
+shader_parameter/bend = 0.825
+shader_parameter/dark = Color(0.0784, 0.1216, 0.0784, 1)
+shader_parameter/flutter = 0.061
 shader_parameter/full_height = 6.5
+shader_parameter/leaves = ExtResource("2_flook")
+shader_parameter/light = Color(0.3451, 0.4275, 0.2392, 1)
+shader_parameter/mid = Color(0.1804, 0.2706, 0.1529, 1)
+shader_parameter/mixed = 0.3
+shader_parameter/other = Color(0.3804, 0.3882, 0.2275, 1)
 shader_parameter/pace = 1.2
-shader_parameter/roughness = 0.85
 shader_parameter/still_height = 1.8

@@ -45,11 +45,6 @@ _subresources={
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/wind/bush_leaf.tres",
 "use_external/path": "uid://vtex3pn817g1"
-},
-"bush_top": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/bush_top.tres",
-"use_external/path": "uid://u7hmgl851mtf"
 }
 }
 }

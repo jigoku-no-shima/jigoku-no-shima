@@ -2,6 +2,8 @@ extends Node3D
 
 const RopeLine := preload("res://cine/boat/rope_line.gd")
 const CLOTH := preload("res://cine/boat/cloth.gdshader")
+const WEAVE := preload("res://assets/paint/kit_weave.png")
+const BLOTS := preload("res://assets/cave/cave_rock_top.png")
 const PLANK := preload("res://assets/beach/boat_plank.glb")
 
 const SEA_START := "void fragment() {"
@@ -11,7 +13,7 @@ const YARD_AT := Vector3(0.0, 4.15, -0.115)
 const TALL := 2.4
 const YARD_WHOLE := Transform3D(Vector3(0.0, 1.0, 0.0), Vector3(1.0, 0.0, 0.0), Vector3(0.0, 0.0, -1.0), YARD_AT)
 const HOLE := Vector3(-0.8, 0.35, -0.2)
-const DEBRIS := 24
+const DEBRIS := 40
 const SPLINTERS := 9
 const BREAK := Vector3(0.0, 2.6, -0.9)
 const TOP_TIP := Vector3(0.0, 1.95, 0.0)
@@ -66,7 +68,7 @@ func _ready() -> void:
 	for part: MeshInstance3D in _lantern.find_children("*", "MeshInstance3D", true, false):
 		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in part.mesh.get_surface_count() if part != _halo else 0:
-			var source := part.mesh.surface_get_material(i) as StandardMaterial3D
+			var source := part.mesh.surface_get_material(i)
 			if source.resource_name == "lantern_paper":
 				_paper = source.duplicate()
 				_paper.emission_enabled = true
@@ -91,7 +93,7 @@ func _ready() -> void:
 			"axis": Vector3(dice.randf_range(-1.0, 1.0), dice.randf_range(-1.0, 1.0), dice.randf_range(-1.0, 1.0)).normalized(),
 			"spin": dice.randf_range(5.0, 13.0),
 			"turn": dice.randf_range(0.0, TAU),
-			"size": dice.randf_range(0.8, 1.25) if i < 9 else dice.randf_range(0.25, 0.55),
+			"size": dice.randf_range(0.8, 1.25) if i < 14 else dice.randf_range(0.25, 0.55),
 		})
 	for i in SPLINTERS:
 		var piece := PLANK.instantiate() as Node3D
@@ -294,6 +296,8 @@ func _dress(part: Node3D, cut: int) -> void:
 			cloth.shader = CLOTH
 			cloth.set_shader_parameter("color", (item.mesh.surface_get_material(i) as BaseMaterial3D).albedo_color)
 			cloth.set_shader_parameter("cut", cut)
+			cloth.set_shader_parameter("weave", WEAVE)
+			cloth.set_shader_parameter("blots", BLOTS)
 			cloth.set_meta(&"part", part)
 			item.set_surface_override_material(i, cloth)
 			_cloth.append(cloth)

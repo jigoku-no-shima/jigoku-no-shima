@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_fihyy"]
 [ext_resource type="Shader" uid="uid://da35vw3nwqw6q" path="res://menu/blur.gdshader" id="3_40gn7"]
 [ext_resource type="PackedScene" path="res://ui/travel/island_painting.tscn" id="4_ktmqt"]
+[ext_resource type="PackedScene" uid="uid://cq4v7hn2wkd3y" path="res://ui/travel/cave_painting.tscn" id="5_c8vpm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n1beg"]
 shader = ExtResource("3_40gn7")
@@ -57,13 +58,23 @@ offset_right = 0.0
 offset_bottom = 550.0
 grow_horizontal = 2
 
-[node name="Marker" type="Control" parent="Screen/Body/Island" unique_id=159673315]
+[node name="Cave" parent="Screen/Body" unique_id=1530277614 instance=ExtResource("5_c8vpm")]
+visible = false
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
+offset_top = -10.0
+offset_right = 0.0
+offset_bottom = 550.0
 grow_horizontal = 2
-grow_vertical = 2
+
+[node name="Marker" type="Control" parent="Screen/Body" unique_id=159673315]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -10.0
+offset_bottom = 550.0
+grow_horizontal = 2
 mouse_filter = 2
 
 [node name="Words" type="VBoxContainer" parent="Screen/Body" unique_id=834800398]
@@ -82,12 +93,6 @@ theme_override_constants/separation = 0
 [node name="Name" type="Label" parent="Screen/Body/Words" unique_id=181249930]
 layout_mode = 2
 theme_type_variation = &"MenuHeading"
-horizontal_alignment = 1
-
-[node name="Inside" type="Label" parent="Screen/Body/Words" unique_id=1121643785]
-layout_mode = 2
-theme_type_variation = &"MenuNote"
-text = "Inside the mountain"
 horizontal_alignment = 1
 
 [node name="Step" type="Label" parent="Screen/Body/Words" unique_id=1946068259]

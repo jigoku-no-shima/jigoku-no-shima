@@ -2,7 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://dilblptb7r11y" path="res://characters/npcs/villager.tscn" id="1_villager"]
 [ext_resource type="PackedScene" uid="uid://cgq7e6t0r6sqp" path="res://assets/npcs/tetsu.glb" id="2_model"]
-[ext_resource type="Script" path="res://characters/npcs/npc_work.gd" id="3_b7sfm"]
+[ext_resource type="Script" path="res://characters/npcs/smith_work.gd" id="3_b7sfm"]
+[ext_resource type="AudioStream" uid="uid://bawsmkq1o1w0" path="res://assets/sfx/world/hammer.tres" id="4_0lq4v"]
+[ext_resource type="AudioStream" uid="uid://bq7h2steamk4" path="res://assets/sfx/world/quench_plunge.wav" id="5_qp2st"]
+[ext_resource type="AudioStream" uid="uid://b7kq4wn2xc5ty" path="res://assets/sfx/world/forge_crackle.tres" id="6_fc7kr"]
+[ext_resource type="AudioStream" path="res://assets/sfx/secrets/wood_hit.tres" id="7_wh4pk"]
+[ext_resource type="AudioStream" path="res://assets/sfx/player/step_stone.tres" id="8_st3pn"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.16
@@ -13,6 +18,8 @@ notice_player_range = 0.0
 display_name = "Tetsu"
 prompt = "Be careful out there. The island only gets stranger the further you go."
 npc_id = &"tetsu"
+everyone_step_line = "I bent the frame myself. No tricks this time."
+everyone_step_reply = "I'll carry it"
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "Joen and I were conmen. We'd shake your hand and empty your pockets. Nobody we met ever kept their coin."
 })
@@ -36,5 +43,11 @@ autoplay = &"idle"
 script = ExtResource("3_b7sfm")
 animations = NodePath("../Model/AnimationPlayer")
 rest = &"rest"
+work_sound = ExtResource("4_0lq4v")
+work_beats = Array[float]([0.65, 1.63, 2.61])
+step_sound = ExtResource("8_st3pn")
+plunge_sound = ExtResource("5_qp2st")
+fire_sound = ExtResource("6_fc7kr")
+hang_sound = ExtResource("7_wh4pk")
 
 [editable path="Model"]

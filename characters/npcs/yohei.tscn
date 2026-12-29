@@ -15,6 +15,8 @@ display_name = "Yohei"
 prompt = "Welcome, traveler. Have a look at my wares."
 options = Array[String](["Shop", "Goodbye"])
 npc_id = &"yohei"
+everyone_step_line = "This light is real. No charge."
+everyone_step_reply = "I'll carry it"
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "I sold medicine to the sick. It was only colored water."
 })

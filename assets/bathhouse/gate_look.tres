@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://llkg0o2ghwkp"]
+
+[ext_resource type="Shader" uid="uid://qo2ykb2rfv67" path="res://assets/bathhouse/gate_look.gdshader" id="1_gk3wd"]
+[ext_resource type="Texture2D" uid="uid://y1jxdr6x3r1v" path="res://assets/bathhouse/gate_wood.png" id="2_pn5tc"]
+[ext_resource type="Texture2D" uid="uid://t0oi5t688356" path="res://assets/bathhouse/gate_wood_normal.png" id="3_xe7hb"]
+[ext_resource type="Texture2D" uid="uid://bet28hoionmnr" path="res://assets/terrain/stone.png" id="4_md2qy"]
+[ext_resource type="Texture2D" uid="uid://thf752oym1ce" path="res://levels/map/sea_noise.png" id="5_ru6fv"]
+
+[resource]
+resource_name = "gate_look"
+render_priority = 0
+shader = ExtResource("1_gk3wd")
+shader_parameter/wood = ExtResource("2_pn5tc")
+shader_parameter/wood_normal = ExtResource("3_xe7hb")
+shader_parameter/stone = ExtResource("4_md2qy")
+shader_parameter/blots = ExtResource("5_ru6fv")

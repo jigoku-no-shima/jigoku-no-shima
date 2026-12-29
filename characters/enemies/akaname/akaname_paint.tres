@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://s1em1gb3rvhr"]
+
+[ext_resource type="Shader" uid="uid://mgs5halt2fa3" path="res://characters/enemies/painted_skin.gdshader" id="1_1ex5e"]
+[ext_resource type="Texture2D" uid="uid://r5s6yabororl" path="res://characters/enemies/akaname/akaname_paint.png" id="2_534c8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_1ex5e")
+shader_parameter/picture = ExtResource("2_534c8")
+shader_parameter/bump = 1.6
+shader_parameter/wet_look = 0.9
+shader_parameter/run_speed = 0.05

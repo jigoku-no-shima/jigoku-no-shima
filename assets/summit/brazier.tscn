@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://bggwkbnai82jo" path="res://assets/summit/brazier.glb" id="1_plegj"]
 [ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="2_4atqv"]
+[ext_resource type="AudioStream" uid="uid://dgrvh88bktmv" path="res://assets/sfx/world/fire_small.wav" id="3_0cdv7"]
+[ext_resource type="Script" path="res://systems/audio/near_loop.gd" id="4_osk3d"]
+[ext_resource type="PackedScene" path="res://assets/vfx/live_fire/bowl_fire.tscn" id="5_u2hfc"]
+[ext_resource type="QuadMesh" uid="uid://qmf8n58jygkv" path="res://assets/vfx/ember.tres" id="6_b7pwe"]
+[ext_resource type="Shader" path="res://assets/village/hot_coals.gdshader" id="9_c4hyt"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qumpm"]
 height = 0.25
@@ -15,24 +20,75 @@ radius = 0.34
 height = 0.36
 radius = 0.39
 
+[sub_resource type="Gradient" id="Gradient_n7lio"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 0.85, 0.45, 0, 1, 0.8, 0.4, 1, 1, 0.42, 0.1, 0.9, 0.7, 0.12, 0.03, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n0vfp"]
+gradient = SubResource("Gradient_n7lio")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vr54x"]
+emission_shape = 1
+emission_sphere_radius = 0.22
+direction = Vector3(0, 1, 0)
+spread = 20.0
+initial_velocity_min = 0.4
+initial_velocity_max = 1.1
+gravity = Vector3(0, 0.35, 0)
+scale_min = 0.4
+color_ramp = SubResource("GradientTexture1D_n0vfp")
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+turbulence_noise_scale = 3.0
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n5gwk"]
+render_priority = 0
+shader = ExtResource("9_c4hyt")
+shader_parameter/bottom = 0.95
+shader_parameter/height = 0.3
+shader_parameter/grain = 9.0
+shader_parameter/heat = 0.9
+
 [node name="Brazier" type="StaticBody3D" unique_id=1041260991]
 
 [node name="Model" parent="." unique_id=1212672689 instance=ExtResource("1_plegj")]
 
+[node name="brazier" parent="Model" index="0"]
+surface_material_override/3 = SubResource("ShaderMaterial_n5gwk")
+
+[node name="brazier_flame" parent="Model" index="1" unique_id=1304471192]
+visible = false
+
+[node name="Flame" parent="." instance=ExtResource("5_u2hfc")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0.97, 0)
+
+[node name="Embers" type="GPUParticles3D" parent="." unique_id=1629087345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+cast_shadow = 0
+visibility_range_end = 45.0
+amount = 26
+process_material = SubResource("ParticleProcessMaterial_vr54x")
+draw_pass_1 = ExtResource("6_b7pwe")
+lifetime = 1.8
+visibility_aabb = AABB(-4, -2, -4, 8, 9, 8)
+
 [node name="Light" type="OmniLight3D" parent="." unique_id=1066260257]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 light_color = Color(1, 0.6, 0.3, 1)
-light_energy = 2.0
+light_energy = 2.3
 distance_fade_enabled = true
 distance_fade_begin = 40.0
 distance_fade_length = 15.0
-omni_range = 8.0
+omni_range = 11.0
 omni_attenuation = 1.5
 
-[node name="FlameSway" type="Node" parent="." unique_id=1866804824 node_paths=PackedStringArray("flame", "light")]
+[node name="FlameSway" type="Node" parent="." unique_id=1866804824 node_paths=PackedStringArray("light")]
 script = ExtResource("2_4atqv")
-flame = NodePath("../Model/brazier_flame")
 light = NodePath("../Light")
+flicker = 0.3
+speed = 2.2
 
 [node name="Base" type="CollisionShape3D" parent="." unique_id=1766425270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.075, 0.015)
@@ -45,3 +101,13 @@ shape = SubResource("CylinderShape3D_hs5pj")
 [node name="Bowl" type="CollisionShape3D" parent="." unique_id=370827151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
 shape = SubResource("CylinderShape3D_7arb6")
+
+[node name="Crackle" type="AudioStreamPlayer3D" parent="." unique_id=1593655021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+stream = ExtResource("3_0cdv7")
+unit_size = 3.0
+max_distance = 14.0
+bus = &"SFX"
+script = ExtResource("4_osk3d")
+
+[editable path="Model"]

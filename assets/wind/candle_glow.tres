@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://drdo7ulv4r6rt"]
+
+[ext_resource type="Shader" uid="uid://b1dpd4vjurnsh" path="res://assets/wind/candle_glow.gdshader" id="1_p4ql8"]
+
+[resource]
+resource_name = "candle_glow"
+render_priority = 0
+shader = ExtResource("1_p4ql8")

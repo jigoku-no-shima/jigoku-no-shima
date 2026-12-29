@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://rkjdporoldal"]
+
+[ext_resource type="Shader" path="res://assets/beach/painted_rock_weed.gdshader" id="1_ba3kw"]
+[ext_resource type="Texture2D" uid="uid://di1ykugdabt3l" path="res://assets/terrain/cliff.png" id="2_bb3kw"]
+[ext_resource type="Texture2D" uid="uid://bet28hoionmnr" path="res://assets/terrain/stone.png" id="3_bc3kw"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_bd3kw"]
+
+[resource]
+resource_name = "rock_weed"
+render_priority = 0
+shader = ExtResource("1_ba3kw")
+shader_parameter/side_paint = ExtResource("2_bb3kw")
+shader_parameter/top_paint = ExtResource("3_bc3kw")
+shader_parameter/blots = ExtResource("4_bd3kw")
+shader_parameter/tint = Color(0.8434, 0.8323, 0.8323, 1)
+shader_parameter/size = 4
+shader_parameter/dark = Color(0.12, 0.17, 0.08, 1)
+shader_parameter/light = Color(0.33, 0.4, 0.17, 1)

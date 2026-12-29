@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://mldae03otri1"]
+
+[ext_resource type="PackedScene" uid="uid://daq6esklyja7q" path="res://assets/beach/boat_plank.glb" id="1_ov0uy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g77h3"]
+size = Vector3(1.18, 0.06, 0.19)
+
+[node name="BoatPlank" type="StaticBody3D" unique_id=1209271964 groups=["wood_floor"]]
+
+[node name="Model" parent="." unique_id=303769838 instance=ExtResource("1_ov0uy")]
+
+[node name="Box" type="CollisionShape3D" parent="." unique_id=1091705021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.005)
+shape = SubResource("BoxShape3D_g77h3")

@@ -5,6 +5,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 
 uniform float clock = 0.0;
 uniform float light = 1.0;
+uniform float brightness = 1.0;
 uniform float blue = 0.0;
 uniform vec3 over : source_color = vec3(0.07, 0.24, 0.34);
 uniform vec3 middle : source_color = vec3(0.012, 0.055, 0.115);
@@ -30,5 +31,5 @@ void fragment() {
 	float mist = noise(d.xy * 3.0 + vec2(0.0, clock * 0.05)) * 0.6 + noise(d.zy * 6.0 - vec2(0.0, clock * 0.08)) * 0.4;
 	color *= 0.82 + 0.36 * floor(mist * 5.0 + 0.5) / 5.0;
 	color += rising * blue * pow(clamp(-d.y * 0.5 + 0.5, 0.0, 1.0), 2.2);
-	ALBEDO = color;
+	ALBEDO = color * brightness;
 }

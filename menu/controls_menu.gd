@@ -43,9 +43,10 @@ const COLUMNS := [
 			{"name": "Look", "keys": "Mouse", "pad": "Right stick"},
 			{"name": "Run", "actions": [&"run"]},
 			{"name": "Jump", "actions": [&"jump"]},
+			{"name": "Dodge", "actions": [&"dodge"]},
 		]],
 		["Menus", [
-			{"name": "Bag", "actions": [&"inventory"]},
+			{"name": "Inventory", "actions": [&"inventory"]},
 			{"name": "Map", "actions": [&"island_map"]},
 			{"name": "Missions", "actions": [&"missions"]},
 			{"name": "Pause", "actions": [&"pause"]},
@@ -67,8 +68,14 @@ const COLUMNS := [
 		]],
 	],
 ]
-const MENU_ACTIONS: Array[StringName] = [&"pause", &"inventory", &"missions"]
+const MENU_ACTIONS: Array[StringName] = [&"pause", &"inventory", &"missions", &"drop"]
 const MENU_KEYS: Array[StringName] = [&"ui_accept", &"ui_up", &"ui_down", &"ui_left", &"ui_right", &"take_half", &"mission_scroll_up", &"mission_scroll_down"]
+const KEY_FONT_SIZE := 15
+const CELL_WIDTH := 124.0
+const CELL_TALL := 25.0
+const CELL_KEY_TALL := 21.0
+const CELL_KEY_ENDS := 5.0
+const CELL_KEY_LINE := 0.45
 const CELL_STATES: Array[StringName] = [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus"]
 
 @onready var _speeds: VBoxContainer = $Column/Speeds
@@ -152,12 +159,16 @@ static func _key_text(key: InputEventKey) -> String:
 		return OS.get_keycode_string(key.physical_keycode)
 	return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(key.physical_keycode))
 
-static func _names(actions: Array, name_of: Callable, span: bool) -> String:
+static func _name_list(actions: Array, name_of: Callable) -> PackedStringArray:
 	var names := PackedStringArray()
 	for action: StringName in actions:
 		var text: String = name_of.call(action)
 		if text != NONE and text not in names:
 			names.append(text)
+	return names
+
+static func _names(actions: Array, name_of: Callable, span: bool) -> String:
+	var names := _name_list(actions, name_of)
 	if names.is_empty():
 		return NONE
 	if span and names.size() > 1 and _in_order(names):
@@ -197,17 +208,17 @@ func _row(row: Dictionary) -> HBoxContainer:
 	var line := HBoxContainer.new()
 	line.name = row["name"].to_pascal_case()
 	line.add_theme_constant_override(&"separation", 8)
-	line.add_child(_cell("Action", row["name"], &"MenuLabel", 124))
+	line.add_child(_cell("Action", row["name"], &"MenuLabel", CELL_WIDTH))
 	var actions: Array = row.get("actions", [])
-	var keys: Control = _cell("Keys", row.get("keys", ""), &"", 124)
-	var pad: Control = _cell("Pad", row.get("pad", ""), &"", 0)
+	var keys: Control
+	var pad: Control
 	if actions.is_empty():
-		for cell: Control in [keys, pad]:
-			cell.add_theme_stylebox_override(&"normal", _styles[&"normal"])
+		keys = _set_cell("Keys", row["keys"])
+		pad = _set_cell("Pad", row["pad"])
 	else:
 		for action: StringName in actions:
 			_row_names[action] = row["name"]
-		keys = _bind_cell("Keys", actions, false, row.get("span", false), 124)
+		keys = _bind_cell("Keys", actions, false, row.get("span", false), CELL_WIDTH)
 		pad = _bind_cell("Pad", actions, true, row.get("span", false), 0)
 	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(keys)
@@ -222,6 +233,25 @@ func _cell(cell_name: String, text: String, variation: StringName, width: float)
 	label.custom_minimum_size.x = width
 	return label
 
+## Key that can't be changed
+func _set_cell(cell_name: String, text: String) -> KeyWords:
+	var words := _key_words(CELL_WIDTH)
+	words.name = cell_name
+	words.add_theme_stylebox_override(&"normal", _styles[&"normal"])
+	words.show_words(text, [text])
+	return words
+
+func _key_words(narrowest: float) -> KeyWords:
+	var words := KeyWords.new()
+	words.stroked = false
+	words.line_height = CELL_TALL
+	words.key_tall = CELL_KEY_TALL
+	words.key_line = CELL_KEY_LINE
+	words.key_ends = CELL_KEY_ENDS
+	words.narrowest = narrowest
+	words.add_theme_font_size_override(&"font_size", KEY_FONT_SIZE)
+	return words
+
 func _bind_cell(cell_name: String, actions: Array, pad: bool, span: bool, width: float) -> Button:
 	var button := Button.new()
 	button.name = cell_name
@@ -229,17 +259,29 @@ func _bind_cell(cell_name: String, actions: Array, pad: bool, span: bool, width:
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.clip_text = true
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	button.add_theme_font_size_override(&"font_size", 16)
-	button.add_theme_color_override(&"font_color", Color.WHITE)
+	button.add_theme_font_size_override(&"font_size", KEY_FONT_SIZE)
+	button.add_theme_color_override(&"font_color", Color.TRANSPARENT)
+	button.custom_minimum_size.y = CELL_TALL
 	for state: StringName in _styles:
 		button.add_theme_stylebox_override(state, _styles[state])
 	button.pressed.connect(_start_capture.bind(button, actions, pad))
-	_cells.append({"cell": button, "actions": actions, "pad": pad, "span": span})
+	var words := _key_words(0.0)
+	words.mouse_filter = MOUSE_FILTER_IGNORE
+	button.add_child(words)
+	button.draw.connect(func() -> void: words.visible = not button.has_focus() and not button.is_hovered())
+	_cells.append({"cell": button, "words": words, "actions": actions, "pad": pad, "span": span})
 	return button
 
 func _refresh() -> void:
 	for entry in _cells:
-		entry["cell"].text = _names(entry["actions"], pad_name if entry["pad"] else key_name, entry["span"])
+		var name_of := pad_name if entry["pad"] else key_name
+		var text := _names(entry["actions"], name_of, entry["span"])
+		entry["cell"].text = text
+		var keys: Array[String] = []
+		for key in _name_list(entry["actions"], name_of):
+			if " to " not in text or key in text.split(" "):
+				keys.append(key)
+		entry["words"].show_words(text, keys)
 	if not _capture.is_empty():
 		_prompt()
 
@@ -251,10 +293,13 @@ func _start_capture(cell: Button, actions: Array, pad: bool) -> void:
 func _prompt() -> void:
 	var actions: Array = _capture["actions"]
 	var what := "button" if _capture["pad"] else "key"
-	if actions.size() == 1:
-		_capture["cell"].text = "Press a %s" % what
-	else:
-		_capture["cell"].text = "%s for %s" % [what.capitalize(), String(actions[_capture["step"]]).capitalize()]
+	var text := "Press a %s" % what
+	if actions.size() > 1:
+		text = "%s for %s" % [what.capitalize(), String(actions[_capture["step"]]).capitalize()]
+	for entry in _cells:
+		if entry["cell"] == _capture["cell"]:
+			entry["cell"].text = text
+			entry["words"].show_words(text)
 
 func _end_capture(note: String) -> void:
 	_capture = {}
@@ -300,7 +345,7 @@ func _assign(action: StringName, pad: bool, event: InputEvent) -> String:
 			old = bound
 	var note := ""
 	for other: StringName in _row_names:
-		if other == action or not InputMap.event_is_action(event, other):
+		if other == action or not InputMap.event_is_action(event, other, event is InputEventJoypadMotion):
 			continue
 		if old == null or not _allowed(other, old):
 			return "!%s is taken by %s" % [event_name(event), _row_names[other]]

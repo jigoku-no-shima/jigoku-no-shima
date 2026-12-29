@@ -1,15 +1,15 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://qc2gqgijxfn2"]
 
-[ext_resource type="Shader" path="res://assets/wind/plant_two_sided.gdshader" id="1_m7tuv"]
+[ext_resource type="Shader" uid="uid://rqju4an6dbyb" path="res://assets/wind/crop.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://qb7g1u0jnblx" path="res://assets/wind/crops.png" id="2_flook"]
 
 [resource]
 resource_name = "farm_leaf"
 render_priority = 0
-shader = ExtResource("1_m7tuv")
-shader_parameter/albedo = Color(0.3607843, 0.6901961, 0.2745098, 1)
+shader = ExtResource("1_flook")
 shader_parameter/bend = 0.22
 shader_parameter/flutter = 0.012
 shader_parameter/full_height = 1.6
+shader_parameter/leaves = ExtResource("2_flook")
 shader_parameter/pace = 1.9
-shader_parameter/roughness = 0.85
 shader_parameter/still_height = 0.15

@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://vlgf2xdw1wco"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_ba3kw"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_bb3kw"]
+[ext_resource type="Texture2D" uid="uid://e2h8feyypaoj" path="res://assets/paint/painted_wood_normal.png" id="3_bc3kw"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_bd3kw"]
+
+[resource]
+resource_name = "jetty_wood_end"
+render_priority = 0
+shader = ExtResource("1_ba3kw")
+shader_parameter/picture = ExtResource("2_bb3kw")
+shader_parameter/relief = ExtResource("3_bc3kw")
+shader_parameter/blots = ExtResource("4_bd3kw")
+shader_parameter/tint = Color(0.54, 0.45, 0.36, 1)
+shader_parameter/foot = 0
+shader_parameter/size = 2.4
+shader_parameter/strength = 0.5
+shader_parameter/relief_depth = 0.7
+shader_parameter/worn_light = 1.6
+shader_parameter/wear = 0.22
+shader_parameter/roughness = 0.88
+shader_parameter/cut_light = 0.7
+shader_parameter/vary = 0.2
+shader_parameter/edge_width = 0.018

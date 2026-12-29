@@ -1,0 +1,16 @@
+[gd_resource type="QuadMesh" format=3 uid="uid://cv6spr4ypuf1"]
+
+[ext_resource type="Shader" path="res://assets/vfx/smoke_puff.gdshader" id="1_v6pff"]
+[ext_resource type="Texture3D" uid="uid://cv6sm0k3n01s" path="res://assets/vfx/smoke_noise.tres" id="2_v6nse"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v6smk"]
+shader = ExtResource("1_v6pff")
+shader_parameter/lumps = ExtResource("2_v6nse")
+shader_parameter/own_light = 1.0
+shader_parameter/fullness = 1.0
+shader_parameter/thickness = 1.3
+shader_parameter/raggedness = 0.95
+
+[resource]
+material = SubResource("ShaderMaterial_v6smk")
+size = Vector2(0.7, 0.7)

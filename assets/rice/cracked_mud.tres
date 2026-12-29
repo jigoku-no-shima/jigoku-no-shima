@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bp4cn2hv5i5h"]
+
+[ext_resource type="Shader" uid="uid://bchyr1wyyyg1" path="res://assets/rice/cracked_mud.gdshader" id="1_xgi1q"]
+
+[resource]
+resource_name = "cracked_mud"
+render_priority = -1
+shader = ExtResource("1_xgi1q")
+shader_parameter/plate = 0.72

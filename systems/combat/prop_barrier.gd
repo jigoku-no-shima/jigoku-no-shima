@@ -36,15 +36,12 @@ func _build() -> void:
 	qm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	qm.vertex_color_use_as_albedo = true
 	qm.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
-	var tex := GradientTexture2D.new()
-	tex.fill = GradientTexture2D.FILL_RADIAL
-	tex.fill_from = Vector2(0.5, 0.5)
-	tex.fill_to = Vector2(0.5, 0.0)
-	var g := Gradient.new()
-	g.set_color(0, Color(1, 1, 1, 1))
-	g.set_color(1, Color(1, 1, 1, 0))
-	tex.gradient = g
-	qm.albedo_texture = tex
+	qm.billboard_keep_scale = true
+	qm.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	qm.distance_fade_min_distance = 0.8
+	qm.distance_fade_max_distance = 2.6
+	qm.proximity_fade_enabled = true
+	qm.proximity_fade_distance = 0.5
 	quad.material = qm
 	for i in count:
 		var spot := spots[i]
@@ -68,22 +65,24 @@ func _build() -> void:
 		pm.emission_sphere_radius = 0.8
 		pm.direction = Vector3.UP
 		pm.spread = 70.0
-		pm.initial_velocity_min = 1.5
-		pm.initial_velocity_max = 4.0
-		pm.gravity = Vector3(0, -3.0, 0)
+		pm.initial_velocity_min = 0.4
+		pm.initial_velocity_max = 1.8
+		pm.gravity = Vector3(0, 0.2, 0)
 		pm.damping_min = 1.5
 		pm.damping_max = 2.5
-		pm.scale_min = 1.0 * dust_size
-		pm.scale_max = 2.6 * dust_size
+		pm.scale_min = 2.4 * dust_size
+		pm.scale_max = 4.4 * dust_size
 		var sc := Curve.new()
-		sc.add_point(Vector2(0, 0.4))
-		sc.add_point(Vector2(1, 1.6))
+		sc.add_point(Vector2(0, 0.6))
+		sc.add_point(Vector2(1, 1.1))
 		var sct := CurveTexture.new()
 		sct.curve = sc
 		pm.scale_curve = sct
+		GroundBurst.Debris.paint_puffs(qm, pm)
 		var ramp := Gradient.new()
-		ramp.set_color(0, Color(dust.r, dust.g, dust.b, 0.85))
-		ramp.set_color(1, Color(dust.r, dust.g, dust.b, 0.0))
+		ramp.set_color(0, Color(dust, 0.0))
+		ramp.set_color(1, Color(dust, 0.0))
+		ramp.add_point(0.12, Color(dust, 0.42))
 		var rt := GradientTexture1D.new()
 		rt.gradient = ramp
 		pm.color_ramp = rt
@@ -95,7 +94,7 @@ func _build() -> void:
 		d.emitting = false
 		d.draw_pass_1 = quad
 		add_child(d)
-		d.global_position = spot + Vector3.UP * 0.3
+		d.global_position = spot + spot.direction_to(global_position) * 0.8 + Vector3.UP * 0.3
 		_dusts.append(d)
 		var light := OmniLight3D.new()
 		light.light_color = glow
@@ -104,6 +103,7 @@ func _build() -> void:
 		add_child(light)
 		light.global_position = spot + Vector3.UP * 1.0
 		_lights.append(light)
+		Save.keep_drawing()
 	if mystic:
 		_build_mystic()
 
@@ -145,7 +145,7 @@ func _puff(i: int) -> void:
 	var d := _dusts[i]
 	d.visible = true
 	d.restart()
-	create_tween().tween_interval(d.lifetime + 0.1).finished.connect(func() -> void:
+	_tween().tween_interval(d.lifetime + 0.1).finished.connect(func() -> void:
 		d.emitting = false
 		d.visible = false)
 
@@ -153,6 +153,8 @@ const VEIL_CLEAR := 0.75
 const VEIL_MARGIN := 0.45
 const VEIL_STOP := 1.0
 const VEIL_SPEED := 5.0
+const LENS_MARGIN := 1.0
+const LENS_SPEED := 14.0
 var _veils: Array[Dictionary] = []
 
 func _add_veil(meshes: Array[Node]) -> void:
@@ -182,8 +184,10 @@ func _clear_view(delta: float) -> void:
 		var near := Geometry3D.get_closest_points_between_segments(eye, stop, veil["from"], veil["to"])
 		var gap: float = near[0].distance_to(near[1]) - veil["reach"]
 		var clear := VEIL_CLEAR * (1.0 - smoothstep(0.0, VEIL_MARGIN, gap))
+		var lens := eye.distance_to(Geometry3D.get_closest_point_to_segment(eye, veil["from"], veil["to"])) - float(veil["reach"])
+		var gone := 1.0 - smoothstep(LENS_MARGIN * 0.4, LENS_MARGIN, lens)
 		for mesh: MeshInstance3D in veil["meshes"]:
-			mesh.transparency = move_toward(mesh.transparency, clear, VEIL_SPEED * delta)
+			mesh.transparency = move_toward(mesh.transparency, maxf(clear, gone), lerpf(VEIL_SPEED, LENS_SPEED, gone) * delta)
 
 func inner_reach() -> float:
 	if rope_posts:
@@ -231,9 +235,11 @@ func _build_meshes() -> void:
 		var rope := mname.contains("rope")
 		if mname.ends_with("rope"):
 			_rope_mat = mat
+		elif mname.ends_with("rope_dark"):
+			_rope_dark = mat
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		st.set_material(mat)
+		st.set_material(_painted(mat))
 		var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
 		var norms: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
 		var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
@@ -268,27 +274,71 @@ func _rope_post(spot: Vector3, next: Vector3, ang: float, nang: float) -> Node3D
 		var on := a.lerp(b, t)
 		sag = minf(sag, (on.y - ROPE_CLEAR - _ground(on)) / (4.0 * t * (1.0 - t)))
 	sag = maxf(sag, 0.0)
+	var flat := Vector3(b.x - a.x, 0, b.z - a.z)
+	var level := flat.length()
 	var span := MeshInstance3D.new()
-	span.mesh = _rope_tube(part.global_transform.affine_inverse() * a, part.global_transform.affine_inverse() * b, sag)
 	part.add_child(span)
-	var hanging: Array[Node] = [span]
-	var flat := Vector3(b.x - a.x, 0, b.z - a.z).normalized()
-	var yaw := Basis(Vector3.UP, atan2(-flat.z, flat.x))
+	span.global_transform = Transform3D(Basis(Vector3.UP, atan2(-flat.z, flat.x)), a.lerp(b, 0.5))
+	var inside := span.global_transform.affine_inverse()
+	span.mesh = _rope_tube(inside * a, inside * b, sag, [_blown(_rope_mat, level), _blown(_rope_dark, level)])
+	var papers := MeshInstance3D.new()
+	span.add_child(papers)
+	var sheets := SurfaceTool.new()
 	var length := a.distance_to(b)
+	var longest := 0.1
 	for k in _strips.size():
 		var t := 0.5 + _strip_x[k] * PAPER_SCALE / length
 		var top := a.lerp(b, t) + Vector3.DOWN * sag * 4.0 * t * (1.0 - t)
 		var stretch := minf((top.y - 0.1 - _ground(top)) / (_strip_len[k] * PAPER_SCALE), 1.0)
 		if stretch < 0.55:
 			continue
-		var paper := MeshInstance3D.new()
-		paper.mesh = _strips[k]
-		part.add_child(paper)
-		paper.global_transform = Transform3D(yaw.scaled(Vector3(PAPER_SCALE, PAPER_SCALE * stretch, PAPER_SCALE)), top)
-		hanging.append(paper)
-	_add_veil(hanging)
+		sheets.append_from(_strips[k], 0, Transform3D(Basis.from_scale(Vector3(PAPER_SCALE, PAPER_SCALE * stretch, PAPER_SCALE)), inside * top))
+		longest = maxf(longest, _strip_len[k] * PAPER_SCALE * stretch)
+	papers.mesh = sheets.commit()
+	if papers.mesh.get_surface_count() > 0:
+		var look := _blown(_strips[0].surface_get_material(0), level)
+		look.set_shader_parameter(&"top", Vector3(-sag, (b.y - a.y) / level, 4.0 * sag / (level * level)))
+		look.set_shader_parameter(&"drop", longest)
+		look.set_shader_parameter(&"flap", 0.12)
+		papers.set_surface_override_material(0, look)
+	_add_veil([span, papers])
 	return part
 
+func _blown(source: Material, level: float) -> ShaderMaterial:
+	var look := ShaderMaterial.new()
+	look.shader = CLOTH_LOOK
+	look.render_priority = source.render_priority
+	look.set_shader_parameter(&"albedo", (source as BaseMaterial3D).albedo_color)
+	look.set_shader_parameter(&"flap", 0.0)
+	look.set_shader_parameter(&"rope_half", level * 0.5)
+	look.set_shader_parameter(&"rope_swing", 0.1)
+	var paint: ShaderMaterial = PAINTS.get(source.resource_name)
+	if paint != null:
+		for part: StringName in [&"albedo", &"picture", &"strokes", &"stroke_size"]:
+			look.set_shader_parameter(part, paint.get_shader_parameter(part))
+	return look
+
+func _painted(source: Material) -> Material:
+	var paint: ShaderMaterial = PAINTS.get(source.resource_name)
+	if paint == null:
+		return source
+	if source.resource_name.contains("stone_rope"):
+		return _blown(source, 0.0)
+	var look := paint.duplicate() as ShaderMaterial
+	look.shader = Shader.new()
+	look.shader.code = paint.shader.code.replace("shader_type spatial;", "shader_type spatial;\nrender_mode depth_draw_always;")
+	look.render_priority = source.render_priority
+	return look
+
+const CLOTH_LOOK := preload("res://assets/wind/cloth_veil.gdshader")
+const PAINTS: Dictionary[String, ShaderMaterial] = {
+	"rope_stone_stone": preload("res://assets/village/paint/village_stone.tres"),
+	"rope_stone_dark": preload("res://assets/village/paint/village_stone_dark.tres"),
+	"rope_stone_lichen": preload("res://assets/village/paint/village_stone.tres"),
+	"rope_stone_rope": preload("res://assets/wind/rope_stone_rope.tres"),
+	"rope_stone_rope_dark": preload("res://assets/wind/rope_stone_rope_dark.tres"),
+	"rope_stone_paper": preload("res://assets/wind/rope_stone_paper.tres"),
+}
 const PAPER_SCALE := 1.2
 const ROPE_CLEAR := 0.56
 
@@ -363,15 +413,15 @@ func _group_of(group: Array, x: int) -> int:
 		x = group[x]
 	return x
 
-func _rope_tube(a: Vector3, b: Vector3, sag: float) -> ArrayMesh:
+func _rope_tube(a: Vector3, b: Vector3, sag: float, looks: Array[Material]) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	var r := 0.13
 	for strand in 2:
 		var st := SurfaceTool.new()
 		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		st.set_material(_rope_mat)
-		var segs := 24
-		var sides := 8
+		st.set_material(looks[strand])
+		var segs := 40
+		var sides := 6
 		var centers: Array[Vector3] = []
 		var rings: Array[PackedVector3Array] = []
 		var dir := (b - a).normalized()
@@ -381,7 +431,7 @@ func _rope_tube(a: Vector3, b: Vector3, sag: float) -> ArrayMesh:
 		for k in segs + 1:
 			var t := float(k) / segs
 			var c := a.lerp(b, t) + Vector3.DOWN * sag * 4.0 * t * (1.0 - t)
-			var twist := t * length * 4.0 + strand * PI
+			var twist := t * length * 9.0 + strand * PI
 			c += (side * cos(twist) + up * sin(twist)) * r * 0.45
 			var ring := PackedVector3Array()
 			for j2 in sides:
@@ -484,6 +534,7 @@ func _build_mystic() -> void:
 	var img := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
 	var lit := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
 	for y in size:
+		Save.keep_drawing()
 		for x in size:
 			var d := Vector2(x + 0.5 - size * 0.5, y + 0.5 - size * 0.5).length() / (size * 0.5)
 			var col := g.sample(minf(d, 1.0))
@@ -619,6 +670,9 @@ func _build_mystic() -> void:
 	om.vertex_color_use_as_albedo = true
 	om.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	om.disable_fog = true
+	om.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	om.distance_fade_min_distance = 0.8
+	om.distance_fade_max_distance = 2.6
 	om.albedo_color = Color(glow.r * 0.6 + 0.4, 1.0, glow.b * 0.6 + 0.4) * 1.3
 	om.albedo_texture = _soft_dot()
 	orb.material = om
@@ -635,6 +689,7 @@ func _soft_dot() -> Texture2D:
 	var size := 64
 	var img := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
 	for y in size:
+		Save.keep_drawing()
 		for x in size:
 			var d := Vector2(x + 0.5 - size * 0.5, y + 0.5 - size * 0.5).length() / (size * 0.5)
 			var a := clampf(1.0 - d, 0.0, 1.0)
@@ -713,7 +768,7 @@ func _mystic_flash(up: bool) -> void:
 		_shader_tween(vt, _vein_mat, &"veins", 0.0, 1.0, 1.5)
 	else:
 		_pulse = 0.0
-		create_tween().tween_interval(1.0).finished.connect(func() -> void:
+		_tween().tween_interval(1.0).finished.connect(func() -> void:
 			if not _up:
 				for w in _wisps:
 					w.emitting = false

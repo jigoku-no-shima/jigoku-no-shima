@@ -3,12 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_on3bi"]
 [ext_resource type="Script" uid="uid://cvcoyqlipuytt" path="res://characters/enemies/onibi/onibi.gd" id="2_on3bi"]
 [ext_resource type="PackedScene" uid="uid://cymch40wkhtti" path="res://characters/enemies/onibi/fireball.tscn" id="3_on3bi"]
-[ext_resource type="AudioStream" uid="uid://d1cne3aelph6n" path="res://assets/sfx/sword-slash-4.mp3" id="4_on3bi"]
+[ext_resource type="AudioStream" uid="uid://dswppicxd8h7" path="res://assets/sfx/enemies/onibi_dies.wav" id="4_on3bi"]
 [ext_resource type="Resource" uid="uid://grf4ifjj8kc0" path="res://characters/enemies/onibi/onibi_stats.tres" id="4_ost5a"]
 [ext_resource type="Script" uid="uid://fmgq17l4u4ur" path="res://characters/enemies/onibi/onibi_chase_state.gd" id="5_on3bi"]
 [ext_resource type="Script" uid="uid://dnioit1npu24p" path="res://characters/enemies/onibi/onibi_shoot_state.gd" id="6_on3bi"]
 [ext_resource type="PackedScene" uid="uid://dlgjr16htc6dg" path="res://assets/cave/onibi.glb" id="7_4fqcf"]
-[ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="9_c8uvt"]
+[ext_resource type="AudioStream" uid="uid://c1r1bs5bfn3r" path="res://assets/sfx/enemies/onibi/notice.tres" id="8_gbtv3"]
+[ext_resource type="AudioStream" uid="uid://db1rdd810ebt" path="res://assets/sfx/enemies/onibi/hurt.tres" id="9_wrpcm"]
+[ext_resource type="AudioStream" uid="uid://diixlcyyrk1i" path="res://assets/sfx/enemies/onibi/stun.tres" id="10_qh1vp"]
+[ext_resource type="AudioStream" uid="uid://bocm5rs4yehd" path="res://assets/sfx/enemies/onibi/dash.tres" id="11_lqcmq"]
+[ext_resource type="AudioStream" uid="uid://c3wrpcmqh1vp" path="res://assets/sfx/enemies/onibi/warn.tres" id="12_jerl1"]
+[ext_resource type="AudioStream" uid="uid://cfht4brny1s3" path="res://assets/sfx/enemies/onibi/shot.tres" id="13_nrxi5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_on3bi"]
 radius = 0.35
@@ -23,10 +28,12 @@ script = ExtResource("2_on3bi")
 keep_min = 6.0
 keep_max = 10.0
 fireball_scene = ExtResource("3_on3bi")
-fireball_speed = 6.0
-aim_height = 1.0
-bob_height = 0.15
-bob_speed = 2.5
+aim_height = 0.7
+turn_gap = 0.9
+open_speed = 0.8
+prowl_range = 7.5
+prowl_speed = 2.2
+prowl_time = Vector2(1.2, 2.6)
 windup_grow = 0.5
 windup_glow = 3.0
 flicker_seconds = 0.3
@@ -40,6 +47,12 @@ death_pop_delay = 0.5
 coin_reward = 8
 drop_item_id = &"onibi_ember"
 drop_chance = 0.5
+notice_sound = ExtResource("8_gbtv3")
+hurt_sound = ExtResource("9_wrpcm")
+stun_sound = ExtResource("10_qh1vp")
+dash_sound = ExtResource("11_lqcmq")
+warn_sound = ExtResource("12_jerl1")
+shot_sound = ExtResource("13_nrxi5")
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false
@@ -73,8 +86,3 @@ omni_range = 4.0
 
 [node name="Model" parent="Flame" index="1" unique_id=253312644 instance=ExtResource("7_4fqcf")]
 transform = Transform3D(-1.3, 0, 1.1364961e-07, 0, 1.3, 0, -1.1364961e-07, 0, -1.3, 0, 0, 0)
-
-[node name="FlameSway" type="Node" parent="." index="8" unique_id=1801927546 node_paths=PackedStringArray("flame")]
-script = ExtResource("9_c8uvt")
-flame = NodePath("../Flame/Model")
-sway_degrees = 6.0

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://ddrsjrudtx3h"]
+
+[ext_resource type="Script" uid="uid://dmui5opnmpqh" path="res://characters/animals/frog.gd" id="1_2n0rm"]
+[ext_resource type="PackedScene" uid="uid://dkq33f5825pn" path="res://characters/animals/frog.glb" id="2_1lxxh"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7gbx4"]
+emission_shape = 1
+emission_sphere_radius = 0.08
+direction = Vector3(0, 1, 0)
+spread = 38.0
+initial_velocity_min = 0.9
+initial_velocity_max = 1.9
+gravity = Vector3(0, -6, 0)
+scale_min = 0.5
+scale_max = 1.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n3d23"]
+albedo_color = Color(0.82, 0.93, 0.95, 1)
+roughness = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_34556"]
+material = SubResource("StandardMaterial3D_n3d23")
+radius = 0.018
+height = 0.036
+radial_segments = 6
+rings = 3
+
+[sub_resource type="Gradient" id="Gradient_5xqxn"]
+offsets = PackedFloat32Array(0, 0.34, 0.42, 0.5, 0.68, 0.76, 0.84, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0.55, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0.8, 1, 1, 1, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gykh1"]
+gradient = SubResource("Gradient_5xqxn")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opbmw"]
+transparency = 1
+albedo_color = Color(0.86, 0.95, 0.97, 1)
+albedo_texture = SubResource("GradientTexture2D_gykh1")
+roughness = 1.0
+metallic_specular = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_eiire"]
+material = SubResource("StandardMaterial3D_opbmw")
+size = Vector2(1, 1)
+
+[node name="Frog" type="Node3D" unique_id=977047232]
+script = ExtResource("1_2n0rm")
+
+[node name="Model" parent="." unique_id=1660760684 instance=ExtResource("2_1lxxh")]
+
+[node name="Splash" type="GPUParticles3D" parent="." unique_id=279908752]
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 0.65
+one_shot = true
+explosiveness = 0.95
+visibility_aabb = AABB(-1, -1, -1, 2, 2, 2)
+process_material = SubResource("ParticleProcessMaterial_7gbx4")
+draw_pass_1 = SubResource("SphereMesh_34556")
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=1054115815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_eiire")

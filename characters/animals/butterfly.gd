@@ -53,8 +53,8 @@ func scare(from: Vector3, _motion: Vector3) -> void:
 		return
 	var away := global_position - from
 	away.y = 0.0
-	perch = null
 	_drift()
+	perch = null
 	_goal = global_position + away.normalized() * 2.5 + Vector3.UP * 0.8
 	_clock = 1.2
 	_hurry = 1.0

@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ktrg0h3w0m3a"]
+
+[ext_resource type="Texture2D" uid="uid://fyo4i3bk5pk0" path="res://assets/npcs/fisherman_paint.png" id="1_rrh02"]
+
+[resource]
+resource_name = "skin"
+albedo_texture = ExtResource("1_rrh02")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false
+metadata/lid_color = Color(0.769, 0.552, 0.386, 1)

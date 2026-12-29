@@ -3,17 +3,36 @@
 [ext_resource type="PackedScene" uid="uid://gt42o3rc6gnw" path="res://characters/enemies/enemy_1.tscn" id="1_enemy"]
 [ext_resource type="PackedScene" uid="uid://bdslf75eqpxin" path="res://characters/enemies/samishi/samishi.glb" id="2_model"]
 [ext_resource type="Resource" uid="uid://scss8vyilg8m" path="res://characters/enemies/samishi/samishi_stats.tres" id="3_stats"]
+[ext_resource type="Script" uid="uid://c8wug6j8ihp6r" path="res://characters/enemies/prowler.gd" id="4_3mnf3"]
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="5_2txk4"]
+[ext_resource type="Script" uid="uid://dp2voqcrcks1c" path="res://characters/enemies/states/prowl_state.gd" id="6_w4nx4"]
+[ext_resource type="Script" uid="uid://cr4anabc0pex4" path="res://characters/enemies/states/prowl_attack_state.gd" id="7_xe2m8"]
+[ext_resource type="Resource" uid="uid://bml15455rqny" path="res://characters/enemies/samishi/samishi_swipes.tres" id="8_uokh2"]
+[ext_resource type="Resource" uid="uid://b4u0x03mwm0y" path="res://characters/enemies/samishi/samishi_pounce.tres" id="9_dbvlc"]
+[ext_resource type="AudioStream" uid="uid://d5qs1hjci8cj" path="res://assets/sfx/enemies/samishi/notice.tres" id="10_hvhqb"]
+[ext_resource type="AudioStream" uid="uid://d1cnodo13ihk" path="res://assets/sfx/enemies/samishi/hurt.tres" id="11_8ioe7"]
+[ext_resource type="AudioStream" uid="uid://b2s1tkp5c252" path="res://assets/sfx/enemies/samishi/stun.tres" id="12_3t450"]
+[ext_resource type="AudioStream" uid="uid://ch43o3vfct3v" path="res://assets/sfx/enemies/samishi/dash.tres" id="13_ht5wp"]
 
 [node name="Samishi" unique_id=342421787 node_paths=PackedStringArray("anim_player") instance=ExtResource("1_enemy")]
-attack_duration = 0.92
-attack_cooldown = 0.9
+script = ExtResource("4_3mnf3")
+attacks = Array[ExtResource("5_2txk4")]([ExtResource("8_uokh2"), ExtResource("9_dbvlc")])
+aim_lead = 0.8
+turn_gap = 0.45
+open_time = 1.1
+open_speed = 1.5
+hurt_wait = Vector2(0.45, 0.8)
+prowl_range = 2.8
+prowl_speed = 2.4
+prowl_feet_speed = 2.4
+prowl_time = Vector2(1.1, 1.7)
+close_range = 1.6
+dash_speed = 4.6
+dash_anim_speed = 2.2
 hurt_duration = 0.35
 anim_player = NodePath("samishi/AnimationPlayer")
-attack_hit_start = 0.12
-attack_hit_end = 0.65
-run_anim_speed = 1.2
+run_anim_speed = 1.9
 stun_duration = 1.5
-attack_anim = &"attack_swing"
 death_pop_delay = 0.25
 coin_reward = 8
 drop_item_id = &"samishi_bone"
@@ -21,6 +40,10 @@ drop_chance = 0.5
 aggro_range = 16.0
 leash_distance = 24.0
 eye_height = 1.5
+notice_sound = ExtResource("10_hvhqb")
+hurt_sound = ExtResource("11_8ioe7")
+stun_sound = ExtResource("12_3t450")
+dash_sound = ExtResource("13_ht5wp")
 
 [node name="character2" parent="." index="0" unique_id=1185948977]
 visible = false
@@ -28,5 +51,11 @@ visible = false
 [node name="StatsComponent" parent="." index="2" unique_id=1682929582]
 base_stats = ExtResource("3_stats")
 
-[node name="samishi" parent="." index="7" instance=ExtResource("2_model")]
+[node name="Chase" parent="StateMachine" index="1" unique_id=2144682807]
+script = ExtResource("6_w4nx4")
+
+[node name="Attack" parent="StateMachine" index="2" unique_id=227016472]
+script = ExtResource("7_xe2m8")
+
+[node name="samishi" parent="." index="7" unique_id=428556583 instance=ExtResource("2_model")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

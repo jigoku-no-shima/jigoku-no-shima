@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://dpl71bpbdmx6"]
+
+[ext_resource type="PackedScene" uid="uid://cvijy4hwq7w8" path="res://assets/village/house_fisherman.glb" id="1_xhv4x"]
+[ext_resource type="Material" uid="uid://b33vc2h36er4" path="res://assets/village/lantern_timber.tres" id="2_2cddb"]
+[ext_resource type="Material" uid="uid://bs2wv3sfvh6n" path="res://assets/village/lantern_paper.tres" id="4_j7rcd"]
+[ext_resource type="Material" uid="uid://oh13ecyb5iuq" path="res://assets/paint/painted_noren.tres" id="5_xaief"]
+[ext_resource type="Material" uid="uid://b3c8dvnlsuxm" path="res://assets/paint/painted_noren_crest.tres" id="7_xaief"]
+[ext_resource type="PackedScene" uid="uid://bv1wrld7vent2" path="res://assets/vfx/vent_smoke.tscn" id="6_hhadg"]
+[ext_resource type="PackedScene" uid="uid://baa037q2bccl" path="res://assets/village/life/fisher_baskets.glb" id="20_e4cei"]
+[ext_resource type="PackedScene" uid="uid://bpl1sm0ket5rr" path="res://assets/village/smoke_turret.glb" id="21_ctrhr"]
+[ext_resource type="Material" uid="uid://q2ivd7fvpc3c" path="res://assets/village/paint/village_wood.tres" id="22_npcxg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a88br"]
+size = Vector3(4.9, 0.6, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tyvk8"]
+size = Vector3(4.6, 2.2, 3.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dv2ov"]
+size = Vector3(1.3, 0.2, 1.438)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xq2mu"]
+size = Vector3(5.6, 0.25, 2.624)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xtj15"]
+size = Vector3(5.6, 0.25, 2.624)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sk00g"]
+size = Vector3(4.37, 0.7, 1.27)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8j4kg"]
+height = 1.95
+radius = 0.1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a4cwg"]
+height = 1.95
+radius = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1s7us"]
+size = Vector3(0.46, 2.65, 5.16)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6cff7"]
+height = 0.3
+radius = 0.24
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rluss"]
+height = 0.42
+radius = 0.29
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0kmca"]
+size = Vector3(0.82, 1.14, 0.56)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr01"]
+size = Vector3(1.3, 0.1, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr02"]
+size = Vector3(1.3, 0.1, 0.29)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr03"]
+size = Vector3(1.3, 0.1, 0.16)
+
+[node name="HouseFisherman" type="StaticBody3D" unique_id=1239915270 groups=["wood_floor"]]
+
+[node name="Model" parent="." unique_id=285040487 instance=ExtResource("1_xhv4x")]
+
+[node name="lantern" parent="Model" index="1"]
+cast_shadow = 0
+surface_material_override/0 = ExtResource("2_2cddb")
+surface_material_override/1 = ExtResource("4_j7rcd")
+
+[node name="noren" parent="Model" index="2"]
+cast_shadow = 0
+surface_material_override/0 = ExtResource("5_xaief")
+surface_material_override/1 = ExtResource("7_xaief")
+
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=831858633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.3, 0.35)
+shape = SubResource("BoxShape3D_a88br")
+
+[node name="Walls" type="CollisionShape3D" parent="." unique_id=2129520181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.7, -0.3)
+shape = SubResource("BoxShape3D_tyvk8")
+
+[node name="StairsRamp" type="CollisionShape3D" parent="." unique_id=1686716816 groups=["stairs"]]
+transform = Transform3D(1, 0, 0, 0, 0.86952079, -0.49389634, 0, 0.49389634, 0.86952079, -0.95, 0.168, 3.326)
+shape = SubResource("BoxShape3D_dv2ov")
+
+[node name="RoofFront" type="CollisionShape3D" parent="." unique_id=1159257021]
+transform = Transform3D(1, 0, 0, 0, 0.85749074, -0.5144994, 0, 0.5144994, 0.85749074, -0.1, 3.138, 0.761)
+shape = SubResource("BoxShape3D_xq2mu")
+
+[node name="RoofBack" type="CollisionShape3D" parent="." unique_id=1487487053]
+transform = Transform3D(1, 0, 0, 0, 0.85749074, 0.5144994, 0, -0.5144994, 0.85749074, -0.1, 3.138, -1.361)
+shape = SubResource("BoxShape3D_xtj15")
+
+[node name="BoatRoof" type="CollisionShape3D" parent="." unique_id=242569912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.565, 2.95, 2.385)
+shape = SubResource("BoxShape3D_sk00g")
+
+[node name="PorchPostLeft" type="CollisionShape3D" parent="." unique_id=954798688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.575, 2.45)
+shape = SubResource("CylinderShape3D_8j4kg")
+
+[node name="PorchPostRight" type="CollisionShape3D" parent="." unique_id=2071369385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.575, 2.45)
+shape = SubResource("CylinderShape3D_a4cwg")
+
+[node name="Net" type="CollisionShape3D" parent="." unique_id=2068872038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.89, 1.025, 0.4)
+shape = SubResource("BoxShape3D_1s7us")
+
+[node name="BasketSmall" type="CollisionShape3D" parent="." unique_id=575636605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.75, 2.05)
+shape = SubResource("CylinderShape3D_6cff7")
+
+[node name="BasketBig" type="CollisionShape3D" parent="." unique_id=796301194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.81, 1.8)
+shape = SubResource("CylinderShape3D_rluss")
+
+[node name="Smoke1" parent="." unique_id=310791274 instance=ExtResource("6_hhadg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 4.3, -0.03)
+
+[node name="Smoke2" parent="." unique_id=648563996 instance=ExtResource("6_hhadg")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.2, 4.3, -0.57)
+amount_ratio = 0.5
+
+[node name="Lamp" type="OmniLight3D" parent="." unique_id=2130163303 groups=["night_lamp"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 2.0900001, 3.1)
+visible = false
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 5.5
+omni_attenuation = 1.2
+
+[node name="FishBaskets" parent="." unique_id=189645970 instance=ExtResource("20_e4cei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SmokeTurret" parent="." unique_id=530558949 instance=ExtResource("21_ctrhr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 4.12, -0.3)
+
+[node name="smoke_turret" parent="SmokeTurret" index="0"]
+surface_material_override/2 = ExtResource("22_npcxg")
+
+[node name="Turret" type="CollisionShape3D" parent="." unique_id=241201479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 4.22, -0.3)
+shape = SubResource("BoxShape3D_0kmca")
+
+[editable path="Model"]
+[editable path="SmokeTurret"]
+
+[node name="Treads" type="StaticBody3D" parent="." unique_id=7730013]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Tread1" type="CollisionShape3D" parent="Treads" unique_id=7730014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.1, 3.426)
+shape = SubResource("BoxShape3D_tr01")
+
+[node name="Tread2" type="CollisionShape3D" parent="Treads" unique_id=7730015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.25, 3.166)
+shape = SubResource("BoxShape3D_tr01")
+
+[node name="Tread3" type="CollisionShape3D" parent="Treads" unique_id=7730016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.4, 2.891)
+shape = SubResource("BoxShape3D_tr02")
+
+[node name="Tread4" type="CollisionShape3D" parent="Treads" unique_id=7730017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.5478, 2.666)
+shape = SubResource("BoxShape3D_tr03")

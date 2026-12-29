@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bcdt5mpk2whxe"]
+
+[ext_resource type="Shader" path="res://assets/forest/cedar_blossom.gdshader" id="1_cbl4m"]
+
+[resource]
+shader = ExtResource("1_cbl4m")

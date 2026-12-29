@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ebqyakjvsa08"]
+
+[ext_resource type="Texture2D" uid="uid://h5vdprcbdrcp" path="res://assets/npcs/farmer_paint.png" id="1_rkqav"]
+
+[resource]
+resource_name = "cloth"
+albedo_texture = ExtResource("1_rkqav")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false

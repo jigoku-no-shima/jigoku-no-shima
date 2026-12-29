@@ -2,13 +2,33 @@
 
 [ext_resource type="PackedScene" uid="uid://bnc7762jb7tg8" path="res://assets/cave/torch_wall.glb" id="1_x0olo"]
 [ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="2_0y6pl"]
+[ext_resource type="PackedScene" uid="uid://b8torchlive01" path="res://assets/cave/torch_live_fire.tscn" id="3_qynq5"]
+[ext_resource type="Shader" path="res://assets/village/hot_coals.gdshader" id="9_c4hyt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n5gwk"]
+render_priority = 0
+shader = ExtResource("9_c4hyt")
+shader_parameter/bottom = 0.33
+shader_parameter/height = 0.12
+shader_parameter/grain = 22.0
+shader_parameter/heat = 0.95
+shader_parameter/brightness = 1.3
 
 [node name="TorchWall" type="Node3D" unique_id=210628665]
 
 [node name="Model" parent="." unique_id=764990069 instance=ExtResource("1_x0olo")]
 
+[node name="torch_wall" parent="Model" index="1"]
+surface_material_override/3 = SubResource("ShaderMaterial_n5gwk")
+
+[node name="torch_flame" parent="Model" index="0" unique_id=537600615]
+visible = false
+
+[node name="Fire" parent="." unique_id=1317727449 instance=ExtResource("3_qynq5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.369, 0.297)
+
 [node name="Light" type="OmniLight3D" parent="." unique_id=407522185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.34)
 light_color = Color(1, 0.6, 0.3, 1)
 light_energy = 1.5
 distance_fade_enabled = true
@@ -17,8 +37,8 @@ distance_fade_length = 10.0
 omni_range = 6.0
 omni_attenuation = 1.5
 
-[node name="FlameSway" type="Node" parent="." unique_id=1367644506 node_paths=PackedStringArray("flame", "light")]
+[node name="FlameSway" type="Node" parent="." unique_id=1367644506 node_paths=PackedStringArray("light")]
 script = ExtResource("2_0y6pl")
-flame = NodePath("../Model/torch_flame")
 light = NodePath("../Light")
-sway_degrees = 6.0
+
+[editable path="Model"]

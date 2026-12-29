@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://i0wlwm4d1rhp"]
+
+[ext_resource type="Shader" uid="uid://pxspbc5tbedu" path="res://assets/paint/kit_two_sided.gdshader" id="1_h2yaj"]
+[ext_resource type="Texture2D" uid="uid://ket1rcsanqbc" path="res://assets/paint/kit_weave.png" id="2_h2yaj"]
+[ext_resource type="Texture2D" uid="uid://x81iqdifjnc8" path="res://assets/paint/kit_weave_normal.png" id="3_h2yaj"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_h2yaj"]
+
+[resource]
+resource_name = "village_cloth_red"
+render_priority = 0
+shader = ExtResource("1_h2yaj")
+shader_parameter/picture = ExtResource("2_h2yaj")
+shader_parameter/relief = ExtResource("3_h2yaj")
+shader_parameter/blots = ExtResource("4_h2yaj")
+shader_parameter/tint = Color(0.54, 0.19, 0.15, 1)
+shader_parameter/size = 0.6
+shader_parameter/relief_depth = 0.6
+shader_parameter/worn_light = 1.35
+shader_parameter/foot = 0.0
+shader_parameter/roughness = 0.96
+shader_parameter/vary = 0.08
+shader_parameter/wear = 0.45
+shader_parameter/edge_width = 0.01

@@ -35,11 +35,74 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"bld_coal": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_char.tres",
+"use_external/path": "uid://kx84u670newv"
+},
+"bld_iron": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_iron.tres",
+"use_external/path": "uid://q6uuf8gh01nu"
+},
+"bld_log": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_log.tres",
+"use_external/path": "uid://v1lxog2khvuk"
+},
+"bld_log_end": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_wood_cut.tres",
+"use_external/path": "uid://x2h2br6j7fmg"
+},
+"bld_plaster": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_plaster.tres",
+"use_external/path": "uid://si3bek7so4qu"
+},
+"bld_shingle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_shingle_dark.tres",
+"use_external/path": "uid://ny4mbwa51i0b"
+},
+"bld_shingle_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_wood_black.tres",
+"use_external/path": "uid://l0opoo21njdk"
+},
+"bld_soot": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_char.tres",
+"use_external/path": "uid://kx84u670newv"
+},
+"bld_stone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_stone.tres",
+"use_external/path": "uid://ff5qvlkhsqwf"
+},
+"bld_stone_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_stone_dark.tres",
+"use_external/path": "uid://u1jbs5kmyxcs"
+},
+"bld_timber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_timber.tres",
+"use_external/path": "uid://uk1djr7kuo81"
+},
+"bld_wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_wood.tres",
+"use_external/path": "uid://q2ivd7fvpc3c"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

@@ -1,15 +1,20 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://iv52nmsduw1l"]
 
-[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+[ext_resource type="Shader" uid="uid://m3h43j0n6pdi" path="res://assets/wind/leaves.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://n68gbom0c8lx" path="res://assets/wind/leaves_bamboo.png" id="2_flook"]
 
 [resource]
 resource_name = "bamboo_a_leaves"
 render_priority = 0
-shader = ExtResource("1_k3wqd")
-shader_parameter/albedo = Color(0.1254902, 0.3764706, 0.0941176, 1)
-shader_parameter/bend = 1.1
-shader_parameter/flutter = 0.05
+shader = ExtResource("1_flook")
+shader_parameter/bend = 1.54
+shader_parameter/dark = Color(0.0902, 0.1412, 0.0588, 1)
+shader_parameter/flutter = 0.07
 shader_parameter/full_height = 6.5
+shader_parameter/leaves = ExtResource("2_flook")
+shader_parameter/light = Color(0.4980, 0.5686, 0.2824, 1)
+shader_parameter/mid = Color(0.2549, 0.3529, 0.1490, 1)
+shader_parameter/mixed = 0.35
+shader_parameter/other = Color(0.5529, 0.5176, 0.2510, 1)
 shader_parameter/pace = 1.4
-shader_parameter/roughness = 0.85
 shader_parameter/still_height = 0.8

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bv1wrld7vent2"]
+
+[ext_resource type="QuadMesh" uid="uid://uk5ofc2golhk" path="res://assets/vfx/smoke_puff.tres" id="1_yvyce"]
+
+[sub_resource type="Curve" id="Curve_8wqds"]
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.12, 0.34), 0.0, 0.0, 0, 0, Vector2(0.45, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 1.5), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_hrwvx"]
+curve = SubResource("Curve_8wqds")
+
+[sub_resource type="Gradient" id="Gradient_13abe"]
+offsets = PackedFloat32Array(0, 0.03, 0.13, 0.4, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.12, 1, 1, 1, 0.26, 1, 1, 1, 0.15, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f0k2b"]
+gradient = SubResource("Gradient_13abe")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mbjim"]
+emission_shape = 3
+emission_box_extents = Vector3(0.22, 0.05, 0.01)
+angle_max = 360.0
+direction = Vector3(0, 0.12, 1)
+spread = 7.0
+initial_velocity_min = 0.42
+initial_velocity_max = 0.56
+gravity = Vector3(0.05, 0.24, 0.01)
+damping_min = 0.17
+damping_max = 0.17
+scale_min = 1.0
+scale_max = 1.6
+scale_curve = SubResource("CurveTexture_hrwvx")
+color = Color(0.88, 0.86, 0.84, 1)
+color_ramp = SubResource("GradientTexture1D_f0k2b")
+
+[node name="VentSmoke" type="GPUParticles3D" unique_id=731628071]
+cast_shadow = 0
+visibility_range_end = 110.0
+amount = 22
+process_material = SubResource("ParticleProcessMaterial_mbjim")
+draw_pass_1 = ExtResource("1_yvyce")
+lifetime = 7.0
+preprocess = 7.0
+visibility_aabb = AABB(-6, -2, -6, 12, 10, 12)

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://h5xcfl7x8wdh"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_ubwq4"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_ubwq4"]
+[ext_resource type="Texture2D" uid="uid://e2h8feyypaoj" path="res://assets/paint/painted_wood_normal.png" id="3_ubwq4"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_ubwq4"]
+
+[resource]
+resource_name = "village_box_timber"
+render_priority = 0
+shader = ExtResource("1_ubwq4")
+shader_parameter/picture = ExtResource("2_ubwq4")
+shader_parameter/relief = ExtResource("3_ubwq4")
+shader_parameter/blots = ExtResource("4_ubwq4")
+shader_parameter/tint = Color(0.3, 0.2, 0.14, 1)
+shader_parameter/size = 2.0
+shader_parameter/relief_depth = 0.6
+shader_parameter/worn_light = 1.9
+shader_parameter/foot = 0
+shader_parameter/roughness = 0.88
+shader_parameter/cut_light = 0.62
+shader_parameter/strength = 0.55

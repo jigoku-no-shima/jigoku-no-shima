@@ -4,10 +4,16 @@
 class_name GroundBurst
 extends Node3D
 
+const Debris := preload("res://systems/combat/debris.gd")
 const DUST_COLOR := Color(0.55, 0.47, 0.37)
 const EARTH_COLOR := Color(0.3, 0.21, 0.13)
 const DUST_LIFETIME := 1.4
+const PUFF_LIFT := 0.32
+const THINS_AT := 0.55
+const THIN := 0.1
 const EARTH_LIFETIME := 1.1
+const STONE_SIZE := Vector3(0.28, 0.17, 0.23)
+const CLOD_SIZE := Vector3(0.24, 0.19, 0.22)
 
 var radius: float = 0.6
 var inner_radius: float = 0.0
@@ -25,6 +31,20 @@ static func spawn(parent: Node, at: Vector3, burst_radius: float = 0.6, burst_in
 	burst.global_position = at
 	return burst
 
+func to_stone(dust_color: Color, stone_color: Color) -> GroundBurst:
+	((get_child(0) as GPUParticles3D).draw_pass_1.surface_get_material(0) as StandardMaterial3D).albedo_color = dust_color
+	var stones := get_child(1) as GPUParticles3D
+	stones.draw_pass_1 = Debris.pick(Debris.Kind.CHIP, STONE_SIZE)
+	stones.material_override = Debris.look(stone_color)
+	return self
+
+func thin_out(seconds: float) -> GroundBurst:
+	var dust := get_child(0) as GPUParticles3D
+	dust.lifetime = seconds
+	var fade := ((dust.process_material as ParticleProcessMaterial).color_ramp as GradientTexture1D).gradient
+	fade.add_point(THINS_AT, Color(DUST_COLOR, THIN))
+	return self
+
 func _ready() -> void:
 	_emit(_make_dust())
 	_emit(_make_earth())
@@ -33,6 +53,8 @@ func _emit(particles: GPUParticles3D) -> void:
 	particles.one_shot = true
 	particles.explosiveness = 0.9
 	particles.local_coords = false
+	var reach := radius + 5.0 * maxf(strength, 1.0)
+	particles.visibility_aabb = AABB(Vector3(-reach, -4.0, -reach), Vector3(reach * 2.0, reach * 2.0, reach * 2.0))
 	particles.emitting = false
 	particles.finished.connect(_on_finished)
 	add_child(particles)
@@ -57,10 +79,12 @@ func _shape(motion: ParticleProcessMaterial) -> void:
 
 func _make_dust() -> GPUParticles3D:
 	var dust := GPUParticles3D.new()
-	dust.amount = maxi(int(14 * strength * maxf(radius, 1.0)), 6)
+	var wide := clampf(sqrt(radius), 1.0, 2.2)
+	dust.amount = maxi(int(14 * strength * maxf(radius, 1.0) / wide), 6)
 	dust.lifetime = DUST_LIFETIME
 	var motion := ParticleProcessMaterial.new()
 	_shape(motion)
+	motion.emission_shape_offset = Vector3.UP * PUFF_LIFT * wide
 	motion.direction = Vector3.UP
 	motion.spread = 60.0
 	motion.initial_velocity_min = 0.6 * strength
@@ -77,22 +101,27 @@ func _make_dust() -> GPUParticles3D:
 	grow_texture.curve = grow
 	motion.scale_curve = grow_texture
 	var fade := Gradient.new()
-	fade.set_color(0, Color(DUST_COLOR, 0.55))
-	fade.set_color(1, Color(DUST_COLOR, 0.0))
+	fade.offsets = [0.0, 0.09, 1.0]
+	fade.colors = [Color(DUST_COLOR, 0.0), Color(DUST_COLOR, 0.55), Color(DUST_COLOR, 0.0)]
 	var fade_texture := GradientTexture1D.new()
 	fade_texture.gradient = fade
 	motion.color_ramp = fade_texture
 	dust.process_material = motion
 
 	var puff := QuadMesh.new()
-	puff.size = Vector2.ONE * 0.9
+	puff.size = Vector2.ONE * 0.9 * wide
 	var look := StandardMaterial3D.new()
 	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	look.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	look.vertex_color_use_as_albedo = true
-	look.albedo_texture = _soft_dot()
+	Debris.paint_puffs(look, motion)
 	look.disable_receive_shadows = true
+	look.proximity_fade_enabled = true
+	look.proximity_fade_distance = 0.18
+	look.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
+	look.distance_fade_min_distance = 0.6
+	look.distance_fade_max_distance = 2.0
 	puff.material = look
 	dust.draw_pass_1 = puff
 	dust.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -109,19 +138,11 @@ func _make_earth() -> GPUParticles3D:
 	motion.initial_velocity_min = 3.0 * strength
 	motion.initial_velocity_max = 6.0 * strength
 	motion.gravity = Vector3(0.0, -14.0, 0.0)
-	motion.angular_velocity_min = -360.0
-	motion.angular_velocity_max = 360.0
-	motion.scale_min = 0.5
-	motion.scale_max = 1.3
+	motion.scale_min = 0.25
+	motion.scale_max = 1.2 * clampf(sqrt(radius), 1.0, 1.7)
 	earth.process_material = motion
-
-	var chunk := BoxMesh.new()
-	chunk.size = Vector3.ONE * 0.12
-	var look := StandardMaterial3D.new()
-	look.albedo_color = EARTH_COLOR
-	look.roughness = 1.0
-	chunk.material = look
-	earth.draw_pass_1 = chunk
+	earth.draw_pass_1 = Debris.pick(Debris.Kind.CLOD, CLOD_SIZE)
+	earth.material_override = Debris.look(EARTH_COLOR)
 	return earth
 
 static func _soft_dot() -> Texture2D:

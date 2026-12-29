@@ -19,6 +19,7 @@ id = &"shin_guards"
 display_name = "Shin Guards"
 description = "Iron plates that protect your shins."
 category = 4
+sell_price = 25
 max_stack = 1
 icon = ExtResource("4_vavvp")
 model = ExtResource("1_euj5v")

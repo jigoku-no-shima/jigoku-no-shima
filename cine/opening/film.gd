@@ -1,9 +1,23 @@
 extends SubViewport
 
+const SKIN := preload("res://characters/player/skin.gdshader")
+const HANDS := preload("res://characters/player/hands.png")
+const SCARF := preload("res://characters/player/scarf.tscn")
+const HAIR := preload("res://characters/player/leaf_hair.tscn")
+const HeroPose := preload("res://cine/opening/hero_pose.gd")
 const SEA_LEVEL := 0.5431442
 const HARBOUR := Vector3(0.0, 1.75, 0.0)
 const KNEEL := Transform3D(Vector3(0.35836795, 0.0, 0.9335804), Vector3.UP, Vector3(-0.9335804, 0.0, 0.35836795), Vector3(-0.318, 0.0, 0.298))
 const AT_MAST := Vector3(0.0, 0.27, -0.684)
+const MAST_AHEAD := 0.216
+const MAST_THICK := 0.085
+const ROPE_THICK := 0.017
+const OPEN_HAND := 0.042
+const TAIL := 7
+const LOOP := 1
+const BIGHT := -10
+const POST_SIDE := Vector3(0.0, 0.5, 0.102)
+const TAIL_WAY := Vector3(-0.62, -0.12, -0.775)
 const LAMP := Vector3(0.0, 1.5, -0.685)
 const REEF := Vector3(60.0, -1.2, 700.0)
 const REEF_SIZE := 2.0
@@ -19,14 +33,15 @@ const STORM := 14.0
 const MAST := 16.6
 const ROCK := 18.9
 const CLOSING := 20.7
-const HIT := 21.72
-const DARK := 22.0
+const HIT := 21.3
+const STOP := 0.1
+const DARK := 22.2
 const UNDER := 22.7
 const LOWER := 25.4
 const PULL := 28.9
 const GONE := 30.4
 
-const STRIKES: Array[Vector2] = [Vector2(7.0, 1), Vector2(10.3, 2), Vector2(11.7, 3), Vector2(13.05, 4), Vector2(14.55, 5), Vector2(16.0, 6), Vector2(17.45, 7), Vector2(19.35, 8), Vector2(20.75, 9), Vector2(21.66, 9), Vector2(23.1, 10), Vector2(24.3, 11)]
+const STRIKES: Array[Vector2] = [Vector2(7.0, 1), Vector2(10.3, 2), Vector2(11.7, 3), Vector2(13.05, 4), Vector2(14.55, 5), Vector2(16.0, 6), Vector2(17.45, 7), Vector2(19.35, 8), Vector2(20.75, 9), Vector2(21.26, 9), Vector2(23.1, 10), Vector2(24.3, 11)]
 
 @export var clips: AnimationLibrary
 @export var skin: Texture2D
@@ -60,6 +75,7 @@ const STRIKES: Array[Vector2] = [Vector2(7.0, 1), Vector2(10.3, 2), Vector2(11.7
 
 var _dice: Array[Vector3] = []
 var _air: Environment
+var _hero: HeroPose
 
 
 func _ready() -> void:
@@ -76,10 +92,16 @@ func _ready() -> void:
 	scaling_3d_mode = root.scaling_3d_mode
 	scaling_3d_scale = root.scaling_3d_scale
 	($Man/Armature/Skeleton3D as Node3D).transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
-	var look := StandardMaterial3D.new()
-	look.albedo_texture = skin
+	var look := ShaderMaterial.new()
+	look.shader = SKIN
+	look.set_shader_parameter(&"skin", skin)
+	look.set_shader_parameter(&"hands", HANDS)
+	look.set_shader_parameter(&"glow", 0.0)
 	for part: MeshInstance3D in _man.find_children("*", "MeshInstance3D", true, false):
 		part.material_override = look
+	$Man/Armature/Skeleton3D.add_child(SCARF.instantiate())
+	$Man/Armature/Skeleton3D.add_child(HAIR.instantiate())
+	_hero = HeroPose.new($Man/Armature/Skeleton3D)
 	_moves.add_animation_library(&"cine", clips)
 	_motes.instance_count = MOTES
 	_bubbles.instance_count = BUBBLES
@@ -90,7 +112,6 @@ func _ready() -> void:
 	for index in _flames.size():
 		_flames[index].path = _flame_at.bind(index)
 		_flames[index].scale = Vector3.ONE * [0.42, 0.34, 0.38, 0.3, 0.35][index]
-		_flames[index].trail_width = 0.12
 		_flames[index].trail_seconds = 1.4
 		_flames[index].light_range = 5.0
 	seek(0.0)
@@ -101,7 +122,8 @@ func fit(wanted: Vector2i) -> void:
 		size = wanted
 
 
-func seek(t: float) -> void:
+func seek(at: float) -> void:
+	var t := _held(at) if at < DARK else at
 	var close := t < LEAVES
 	var boat_out := t < DARK
 	var below := t >= DARK
@@ -115,6 +137,7 @@ func seek(t: float) -> void:
 	_sea.visible = not deep
 	_sky.visible = not below
 	_camera.environment = deep_air if below else null
+	close_lens.exposure_multiplier = _sky._world.camera_attributes.exposure_multiplier
 	_camera.attributes = close_lens if close else null
 	_camera.h_offset = 0.0
 	_glow.strength = 0.12 if boat_out and not close else 0.0
@@ -138,7 +161,7 @@ func seek(t: float) -> void:
 	elif t < CLOSING:
 		_meet_rock(t)
 	elif t < DARK:
-		_strike_rock(t)
+		_strike_rock(t, at)
 	elif t < LOWER:
 		_go_under(t)
 	else:
@@ -162,14 +185,34 @@ func _untie(t: float) -> void:
 	var clip := clampf(t - 0.45, 0.0, 4.0)
 	_play(&"cine/untie", clip)
 	_man.global_transform = Transform3D(Basis.IDENTITY, HARBOUR) * KNEEL
-	_mooring.untied = _ramp(clip, [0.0, 0.3, 0.9, 1.3, 2.7, 2.98, 3.06, 3.12, 3.46, 3.7, 4.2], [0.0, 0.03, 0.06, 0.1, 0.12, 0.14, 0.33, 0.42, 0.61, 0.69, 0.72])
+	_mooring.untied = _ramp(t, [0.45, 0.9, 1.55, 1.85, 2.65, 2.9, 3.3, 3.42, 3.6, 3.9, 4.4], [0.0, 0.05, 0.1, 0.12, 0.36, 0.42, 0.42, 0.46, 0.6, 0.69, 0.72])
 	_mooring.seek(t)
+	_hold_rope(t)
 	var stride := minf(t, 3.3)
 	var stop := smoothstep(3.2, 3.6, t)
 	_walker.position = Vector3(-3.4 - stride * 0.88, 2.35 + absf(sin(stride * 4.4)) * 0.08 + stop * 0.35, -26.4 + stride * 0.45)
-	var from := HARBOUR + Vector3(0.5, 0.36, 1.1).lerp(Vector3(0.45, 0.35, 1.03), t / LEAVES)
-	_look(from, HARBOUR + Vector3(0.01, 0.33, 0.14), 22.0)
+	var from := HARBOUR + Vector3(0.5, 0.39, 1.1).lerp(Vector3(0.45, 0.38, 1.03), t / LEAVES)
+	_look(from, HARBOUR + Vector3(0.01, 0.365, 0.14), 22.0)
 	_light_from(HARBOUR + Vector3(1.6, 1.3, 0.9), HARBOUR + Vector3(-0.05, 0.35, 0.2), 1.5)
+
+
+func _hold_rope(t: float) -> void:
+	var home := ($Man/Armature/Skeleton3D as Node3D).global_transform.affine_inverse() * _mooring.global_transform
+	var lets_go := smoothstep(3.46, 3.7, t)
+	var right: Transform3D = _mooring.rope_at(TAIL).interpolate_with(Transform3D(Basis.IDENTITY, POST_SIDE), lets_go)
+	if lets_go > 0.0:
+		right.basis = Basis(Quaternion(Vector3.UP, TAIL_WAY.normalized().slerp(Vector3.UP, lets_go)))
+	_hero.arm("r", home * right, home.basis * Vector3(-0.2, -1.0, -0.6) if lets_go == 0.0 else Vector3.ZERO, Vector3(-1.0, -0.5, -0.4))
+	_hero.grip("r", lerpf(ROPE_THICK, OPEN_HAND, smoothstep(0.0, 0.5, lets_go)))
+	var moves := smoothstep(3.0, 3.24, t)
+	var bight: Transform3D = _mooring.rope_at(BIGHT)
+	var loop: Transform3D = _mooring.rope_at(LOOP)
+	var along := loop.basis.y * -signf(loop.basis.y.dot(bight.basis.y))
+	var left := Transform3D(Basis(Quaternion(Vector3.UP, bight.basis.y.slerp(along, moves))), bight.origin.lerp(loop.origin, moves))
+	left.origin += Vector3(-0.04, 0.02, 0.0) * sin(moves * PI)
+	_hero.arm("l", home * left, home.basis * Vector3(0.7, -0.3, -0.7), Vector3(1.0, -1.0, -0.3))
+	_hero.grip("l", lerpf(ROPE_THICK, OPEN_HAND, sin(moves * PI)))
+	_hero.close_hands()
 
 
 func _leave(t: float) -> void:
@@ -181,7 +224,7 @@ func _leave(t: float) -> void:
 	_boat.wind = 0.35
 	_whole()
 	_sail_at(Vector3(120.0, 0.0, 980.0), -1.0, 2.6, t - LEAVES, t)
-	_stand_by_mast(t * 0.45)
+	_stand_by_mast(t, 0.0)
 	var spot := Vector3(114.0, 2.1, 998.0)
 	_look(spot, Vector3(125.5, 3.6, 977.0).lerp(Vector3(127.5, 3.6, 976.0), u), 44.0)
 	_face.visible = false
@@ -195,7 +238,7 @@ func _alongside(t: float) -> void:
 	_boat.wind = 0.7
 	_whole()
 	_sail_at(Vector3(130.0, 0.0, 940.0), -0.5, 2.8, t - ALONGSIDE, t)
-	_stand_by_mast(t * 0.8)
+	_stand_by_mast(t, 0.25)
 	var ahead := _forward(-0.5)
 	var side := ahead.cross(Vector3.UP)
 	var focus := _boat.global_position + Vector3.UP * 1.35
@@ -216,7 +259,7 @@ func _see_island(t: float) -> void:
 	_boat.wind = 0.85
 	_whole()
 	_sail_at(Vector3(150.0, 0.0, 800.0), yaw, 2.6, t - SIGHT, t)
-	_stand_by_mast(t)
+	_stand_by_mast(t, 0.3)
 	var seen := maxf(_flash_now(t), 0.35 * smoothstep(11.7, 12.2, t))
 	_sky.haze_to = lerpf(1100.0, 4500.0, seen)
 	_sky.haze_from = lerpf(20.0, 200.0, seen)
@@ -242,7 +285,7 @@ func _waves(t: float) -> void:
 	_boat.sail_torn = smoothstep(15.2, 16.6, t) * 0.62
 	_sail_at(Vector3(60.0, 0.0, 800.0), 0.35, 2.0, t - STORM, t)
 	_toss(t, 0.16 + 0.3 * _hit(t, 15.35))
-	_stand_by_mast(t * 1.15)
+	_stand_by_mast(t, 1.0, _jolt(t, 15.35))
 	var focus := _boat.global_position + Vector3.UP * 1.7
 	var angle := lerpf(-0.15, 0.35, u)
 	var spot := _boat.global_position + Vector3(cos(angle), 0.0, sin(angle)) * lerpf(8.6, 6.6, u)
@@ -266,7 +309,7 @@ func _lose_mast(t: float) -> void:
 	_boat.mast_down = clampf((t - 17.5) / 1.7, 0.0, 1.0)
 	_sail_at(Vector3(56.0, 0.0, 790.0), 0.35, 2.0, t - MAST, t)
 	_toss(t, 0.16 + 0.22 * _hit(t, 17.5))
-	_stand_by_mast(t * 1.15)
+	_stand_by_mast(t, 1.0, _jolt(t, 17.5) + _jolt(t, 18.4), Vector2(0.0, 0.3 * smoothstep(17.4, 17.6, t)))
 	var body := _boat_body.global_transform
 	var steady := Transform3D(Basis(body.basis.get_rotation_quaternion().slerp(Quaternion(Vector3.UP, 0.35), 0.45)), body.origin)
 	_look(steady * Vector3(1.15, 1.0, 2.3).lerp(Vector3(1.0, 0.95, 1.9), u), steady * Vector3(-0.35, 2.1, -1.0).lerp(Vector3(-0.3, 1.6, -0.9), smoothstep(17.6, 18.5, t)), 66.0, -0.06, _shake(t, 0.06 + 0.12 * _hit(t, 17.5) + 0.1 * _hit(t, 18.4)))
@@ -284,7 +327,7 @@ func _meet_rock(t: float) -> void:
 	_place_rock()
 	_broken()
 	_drift(t)
-	_stand_by_mast(t * 1.15)
+	_stand_by_mast(t, 0.8, 0.0, Vector2(0.0, -0.35))
 	var ahead := _forward(_boat_yaw(t))
 	var side := ahead.cross(Vector3.UP)
 	var spot := _boat.global_position - ahead * lerpf(4.6, 4.0, u) + side * 1.1 + Vector3.UP * 2.5
@@ -295,18 +338,27 @@ func _meet_rock(t: float) -> void:
 	_rock_spray(2, 20.2)
 
 
-func _strike_rock(t: float) -> void:
+func _held(t: float) -> float:
+	var into := HIT + 0.03
+	return t if t < into else maxf(into, t - STOP)
+
+
+func _strike_rock(t: float, unheld: float) -> void:
 	_storm_sea(90.0)
 	_place_rock()
 	_broken()
 	_drift(t)
-	_boat.wrecked = clampf((t - HIT) / 2.2, 0.0, 1.0)
+	_boat.wrecked = clampf((t - HIT) / 1.7, 0.0, 1.0)
 	_boat.lantern = 0.5
-	_stand_by_mast(t * 1.15)
+	_stand_by_mast(t, 1.0)
+	if t > HIT:
+		_throw_out(t - HIT)
 	var focus := REEF + Vector3(0.6, 3.5, 5.6)
 	var spot := REEF + Vector3(10.0, 0.0, 14.5)
 	spot.y = maxf(_sea.height_at(spot.x, spot.z, t) + 1.2, 2.4)
-	_look(spot.lerp(focus, 0.3 * smoothstep(CLOSING, DARK, t)), focus, 42.0, -0.05, _shake(t, 0.12 + 0.8 * _hit(t, HIT)))
+	var since := maxf(unheld - HIT, 0.0)
+	var jolt := exp(-5.5 * since) * sin(since * 34.0)
+	_look(spot.lerp(focus, 0.3 * smoothstep(CLOSING, HIT, t) + 0.1 * smoothstep(0.0, 0.08, since)), focus, 42.0 - 4.0 * _hit(unheld, HIT), -0.05 + 0.1 * jolt, _shake(unheld, 0.12 + 1.1 * _hit(unheld, HIT)) + Vector3(-0.9, -0.7, 0.0) * jolt)
 	_light_from(spot + Vector3.UP * 4.0, focus, 2.2)
 	_rock_spray(0, 20.9)
 	_side_spray(1, HIT - 0.06, 2.0)
@@ -326,6 +378,7 @@ func _go_under(t: float) -> void:
 	_boat.lantern = 0.0
 	_boat.global_transform = Transform3D(Basis.from_euler(Vector3(0.35 + age * 0.05, 2.2, 0.5)), WRECK + Vector3(1.9, 2.6 - age * 0.2, -2.2))
 	_play(&"cine/sink", age * 0.8)
+	_let_hands_hang()
 	var body := WRECK + Vector3(-0.2, -0.4 - age * 0.42, 0.0)
 	_man.global_transform = Transform3D(Basis(Vector3.UP, 1.1), body)
 	var spot := WRECK + Vector3(0.75, -1.9 - age * 0.36, 1.35)
@@ -340,15 +393,16 @@ func _be_pulled(t: float) -> void:
 	var spot := _body_at(t)
 	var pulled := maxf(t - PULL, 0.0)
 	_play(&"cine/sink", 2.2 + (t - LOWER) * 1.15)
+	_let_hands_hang()
 	var lean := Basis(Vector3.UP, 1.75 + 0.12 * (t - LOWER)) * Basis(Vector3.RIGHT, -0.5 * smoothstep(0.0, 0.7, pulled))
 	_man.global_transform = Transform3D(lean, spot - lean * Vector3(0.0, 0.54, 0.0))
+	var from := DEEP + Vector3(0.5, -0.15, 3.9).lerp(Vector3(0.2, -0.1, 2.9), smoothstep(LOWER, PULL, t))
+	var to := DEEP + Vector3(0.0, 0.45 - (t - LOWER) * 0.13, 0.0)
+	_look(from, to.lerp(spot, 0.55 * smoothstep(0.1, 0.9, pulled)), 50.0, 0.0)
 	for index in _flames.size():
 		_flames[index].strength = smoothstep(LOWER + 0.1 + index * 0.16, LOWER + 1.0 + index * 0.16, t)
 		_flames[index].light_energy = 1.1
 		_flames[index].seek(t)
-	var from := DEEP + Vector3(0.5, -0.15, 3.9).lerp(Vector3(0.2, -0.1, 2.9), smoothstep(LOWER, PULL, t))
-	var to := DEEP + Vector3(0.0, 0.45 - (t - LOWER) * 0.13, 0.0)
-	_look(from, to.lerp(spot, 0.55 * smoothstep(0.1, 0.9, pulled)), 50.0, 0.0)
 	_light_from(DEEP + Vector3(-1.5, 5.0, 1.0), DEEP, 1.1 * (1.0 - 0.7 * smoothstep(LOWER + 1.0, PULL, t)))
 	_fill_deep(t, 0.7, smoothstep(LOWER + 0.3, LOWER + 2.0, t))
 
@@ -360,25 +414,43 @@ func _body_at(t: float) -> Vector3:
 
 
 func _flame_at(t: float, index: int) -> Vector3:
-	var born := LOWER + index * 0.16
-	var u := clampf((t - born) / 1.9, 0.0, 1.0)
-	var rise := 1.0 - pow(1.0 - u, 2.4)
-	var tight := smoothstep(PULL - 0.9, PULL + 0.1, t)
-	var angle := index * TAU / 5.0 + (t - LOWER) * lerpf(1.15, 1.5, tight) + 1.2 * tight * maxf(t - PULL + 0.6, 0.0)
-	var reach := lerpf(lerpf(2.6, 1.25, rise), 0.62, tight)
-	var height := lerpf(-6.0 - index * 0.5, -0.25 + 0.34 * sin(index * 2.1 + t * 1.3), rise)
-	var around := Vector3(cos(angle) * reach, height, sin(angle) * reach * 0.8)
-	return _body_at(t + 0.1 * tight) + around
+	var u := (t - LOWER - index * 0.16) / 1.9
+	var rise := 1.0 - pow(1.0 - clampf(u, 0.0, 1.0), 3.0) + minf(u, 0.0) * 3.0
+	var tight := _ease(PULL - 1.5, PULL + 0.3, t)
+	var angle := index * TAU / 5.0 + (t - LOWER) * 1.15 + 1.8 * _run_up(t - PULL + 1.4, 1.4)
+	var reach := lerpf(lerpf(2.6, 1.25, rise), 0.75, tight)
+	var below := _ease(PULL - 1.2, PULL + 0.1, t)
+	var height := lerpf(-6.0 - index * 0.5, lerpf(-0.25, -0.7, below) + lerpf(0.34, 0.1, below) * sin(index * 2.1 + t * 1.3), rise)
+	return _lead_at(t) + Vector3(cos(angle) * reach, height, sin(angle) * reach * 0.8)
+
+
+func _lead_at(t: float) -> Vector3:
+	var sunk := Vector3(0.0, 0.62 - (t - LOWER - _run_up(t - PULL, 0.5)) * 0.16, 0.0)
+	var pulled := maxf(t - PULL + 0.35, 0.0)
+	var gone := pow(pulled, 3.0) / 2.7 if pulled < 0.9 else pow(pulled - 0.45, 2.0) + 0.0675
+	return DEEP + sunk + Vector3(4.4, 1.7, -5.0) * gone
+
+
+func _run_up(since: float, ramp: float) -> float:
+	var k := clampf(since / ramp, 0.0, 1.0)
+	return ramp * k * k * k * (1.0 - k * 0.5) + maxf(since - ramp, 0.0)
+
+
+func _ease(from: float, to: float, t: float) -> float:
+	var k := clampf(inverse_lerp(from, to, t), 0.0, 1.0)
+	return k * k * k * (k * (k * 6.0 - 15.0) + 10.0)
 
 
 func _fill_deep(t: float, light: float, blue: float) -> void:
 	var eye := _camera.global_position
 	var struck := _flash_now(t)
+	var brightness: float = _sky._exposure()
+	_dome.set_shader_parameter(&"brightness", brightness)
 	_dome.set_shader_parameter(&"clock", t)
 	_dome.set_shader_parameter(&"light", light * (0.8 + struck * 1.4))
 	_dome.set_shader_parameter(&"blue", blue)
 	_shafts.set_shader_parameter(&"clock", t)
-	_shafts.set_shader_parameter(&"strength", light * (0.16 + 0.3 * struck))
+	_shafts.set_shader_parameter(&"strength", light * (0.16 + 0.3 * struck) * brightness)
 	var home := WRECK + Vector3(0.0, -2.5, 0.0) if t < LOWER else DEEP
 	($Deep/Shafts as Node3D).show()
 	($Deep/Shafts as Node3D).global_position = home
@@ -442,7 +514,7 @@ func _toss(t: float, amount: float) -> void:
 
 func _drift(t: float) -> void:
 	var left := maxf(HIT - t, 0.0)
-	var way := Vector3(0.6, 0.0, 5.6) * left if t >= CLOSING else Vector3(2.0, 0.0, 6.0) * left
+	var way := Vector3(0.6, 0.0, 7.0) * left if t >= CLOSING else Vector3(2.0, 0.0, 6.0) * left
 	var at := REEF + Vector3(1.2, 0.0, 5.3) + way
 	_boat.ride(_sea.height_at, at.x, at.z, _boat_yaw(t), t, 0.1)
 
@@ -455,15 +527,37 @@ func _place_rock() -> void:
 	_rock.global_transform = Transform3D(Basis.from_scale(Vector3.ONE * REEF_SIZE), REEF)
 
 
-func _stand_by_mast(clip: float) -> void:
-	_play(&"cine/hold_on", fposmod(clip, 2.0))
+func _stand_by_mast(t: float, low: float, jolt := 0.0, gaze := Vector2.ZERO) -> void:
+	_boat._set_body(clampf(_boat.wrecked, 0.0, 1.0))
+	_play(&"cine/hold_on", 0.0)
 	_man.global_transform = _boat_body.global_transform.orthonormalized() * Transform3D(Basis.IDENTITY, AT_MAST)
+	var skeleton := $Man/Armature/Skeleton3D as Node3D
+	var upright := skeleton.global_basis.orthonormalized().inverse() * Vector3.UP
+	var leans := Basis(Quaternion(Vector3.UP, Vector3.UP.lerp(upright, 0.5).normalized()))
+	var breath := sin(t * 2.6) * 0.004 + sin(t * 31.0) * 0.0012 * low
+	var hips := Vector3(-0.02, 0.345, -0.05).lerp(Vector3(-0.035, 0.212, -0.09), low) + Vector3(jolt * 0.07, breath, -absf(jolt) * 0.03)
+	hips.x += (leans * Vector3.UP).x * 0.1
+	_hero.body(hips, leans * Basis.from_euler(Vector3(lerpf(0.12, 0.4, low), lerpf(-0.2, -0.1, low), jolt * -0.25)))
+	_hero.head(Basis.from_euler(Vector3(gaze.y + 0.12 * low, gaze.x, jolt * 0.2)))
+	_hero.leg("l", Vector3(0.12, 0.043, 0.03).lerp(Vector3(0.14, 0.043, 0.04), low), Basis(Vector3.UP, 0.35), Vector3(0.45, 0.0, 1.0))
+	_hero.leg("r", Vector3(-0.115, 0.043, -0.1).lerp(Vector3(-0.085, 0.076, -0.215), low), Basis(Vector3.UP, -0.4 * (1.0 - low)) * Basis(Vector3.RIGHT, 1.05 * low), Vector3(-0.35, 0.0, 1.0).lerp(Vector3(-0.1, -0.7, 1.0), low))
+	_hold_mast("l", lerpf(0.8, 0.6, low), 1.45)
+	_hold_mast("r", lerpf(0.62, 0.45, low), -1.45)
+	_hero.close_hands()
+
+
+func _hold_mast(side: String, height: float, around: float) -> void:
+	var out := Vector3(sin(around), 0.0, cos(around))
+	var spot := Vector3(0.0, height, MAST_AHEAD) + out * MAST_THICK
+	_hero.arm(side, Transform3D(Basis.IDENTITY, spot), -out, Vector3(signf(around), -0.6, 0.0))
+	_hero.grip(side, OPEN_HAND)
 
 
 func _play(clip: StringName, at: float) -> void:
 	if _moves.assigned_animation != clip:
 		_moves.play(clip)
 	_moves.speed_scale = 0.0
+	_moves.pause()
 	_moves.seek(minf(at, _moves.get_animation(clip).length), true)
 
 
@@ -526,6 +620,23 @@ func _flash_now(t: float) -> float:
 
 func _bolt_foot(index: int) -> Vector3:
 	return [Vector3.ZERO, Vector3(420.0, 0.0, 300.0), Vector3(340.0, 0.0, 1220.0), Vector3(120.0, 0.0, 180.0), Vector3(313.0, 90.0, 73.0), Vector3(-320.0, 0.0, 760.0), Vector3(-260.0, 0.0, 860.0), Vector3(-90.0, 0.0, 560.0), Vector3(-40.0, 0.0, 420.0), Vector3(-60.0, 0.0, 480.0), Vector3.ZERO, Vector3.ZERO][index]
+
+
+func _jolt(t: float, at: float) -> float:
+	var since := maxf(t - at, 0.0)
+	return 2.2 * (exp(-3.0 * since) - exp(-14.0 * since))
+
+
+func _throw_out(since: float) -> void:
+	_play(&"cine/sink", 1.6)
+	_let_hands_hang()
+	_man.global_transform = _man.global_transform * Transform3D(Basis(Vector3.RIGHT, -3.0 * since), Vector3(0.6 * since, 4.4 * since - 4.9 * since * since, -4.5 * since))
+
+
+func _let_hands_hang() -> void:
+	_hero.shape("l", &"relaxed")
+	_hero.shape("r", &"relaxed")
+	_hero.close_hands()
 
 
 func _hit(t: float, at: float) -> float:

@@ -17,7 +17,6 @@ script = ExtResource("1_data")
 id = &"broken_twig"
 title = "Broken Twig"
 description = "I think I got a splinter defeating that tree branch. I need to tell Kazuo that Cedar is no longer harming the forest."
-start_text = "Cedar is defeated. Talk to Kazuo to let him know."
 steps = Array[ExtResource("2_step")]([SubResource("Resource_kazuo")])
 complete_text = "Kazuo knows the forest is safe now. He wants you to talk to Tetsu about the Thorn Wall."
 next_mission = &"splinter"

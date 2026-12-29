@@ -48,6 +48,9 @@ func find_target(step: MissionStep) -> Node3D:
 		return null
 	match step.kind:
 		MissionStep.Kind.TALK:
+			if not step.everyone.is_empty():
+				return _nearest(get_tree().get_nodes_in_group(NPC.GROUP).filter(func(node: Node) -> bool:
+					return node.npc_id in step.everyone and Missions.waits_for(node.npc_id) != &""))
 			var npc := _npc(step.target)
 			if npc != null:
 				return npc
@@ -65,7 +68,10 @@ func find_target(step: MissionStep) -> Node3D:
 			return get_tree().get_first_node_in_group(SafeZone.GROUP) as Node3D
 		MissionStep.Kind.PICK_UP:
 			var item := _carry_item(step.target)
-			return item if item != null else _enemy(&"drop_item_id", step.target)
+			if item != null:
+				return item
+			var dropper := _enemy(&"drop_item_id", step.target)
+			return dropper if dropper != null else _open_spot(step.target)
 	return null
 
 func _resolve() -> void:
@@ -145,7 +151,7 @@ func _place(camera: Camera3D, point: Vector3, metres: float) -> void:
 	_distance.text = "%d m" % roundi(metres)
 	_distance.modulate.a = _alpha
 	if _on_screen:
-		_distance.position = _spot + Vector2(0, LABEL_GAP) - _distance.size / 2.0
+		_distance.position = _spot + Vector2(0, -LABEL_GAP if _target is Enemy else LABEL_GAP) - _distance.size / 2.0
 		return
 	var local := camera.global_transform.affine_inverse() * point
 	var dir := Vector2(local.x, -local.y)

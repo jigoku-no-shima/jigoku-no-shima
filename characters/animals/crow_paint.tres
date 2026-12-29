@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://x72hdbdh630v"]
+
+[ext_resource type="Shader" uid="uid://mgs5halt2fa3" path="res://characters/enemies/painted_skin.gdshader" id="1_xea82"]
+[ext_resource type="Texture2D" uid="uid://rhv73jc5w588" path="res://characters/animals/crow_paint.png" id="2_06665"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xea82")
+shader_parameter/picture = ExtResource("2_06665")
+shader_parameter/bump = 1.4
+shader_parameter/dry_roughness = 0.7
+shader_parameter/wet_look = 0.5

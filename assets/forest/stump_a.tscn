@@ -4,7 +4,7 @@
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gyq3t"]
 height = 0.62
-radius = 0.47
+radius = 0.41
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1jsrj"]
 size = Vector3(0.63, 0.3, 0.26)
@@ -17,6 +17,12 @@ size = Vector3(0.65, 0.3, 0.26)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5iu75"]
 size = Vector3(0.45, 0.3, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8q0tt"]
+size = Vector3(0.164, 0.3, 0.656)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j06uc"]
+size = Vector3(0.284, 0.3, 0.4)
 
 [node name="StumpA" type="StaticBody3D" unique_id=921504619]
 
@@ -41,3 +47,11 @@ shape = SubResource("BoxShape3D_26bko")
 [node name="Root4" type="CollisionShape3D" parent="." unique_id=360571838]
 transform = Transform3D(0.5253672, 0.5575062, -0.64278775, -0.7277728, 0.6858183, 0, 0.44083562, 0.46780342, 0.7660443, 0.29, 0.06, 0.24)
 shape = SubResource("BoxShape3D_5iu75")
+
+[node name="Step1" type="CollisionShape3D" parent="." unique_id=1033483392]
+transform = Transform3D(-0.9396926, 0, 0.3420201, 0, 1, 0, -0.3420201, 0, -0.9396926, -0.1297, 0.45, -0.0472)
+shape = SubResource("BoxShape3D_8q0tt")
+
+[node name="Step2" type="CollisionShape3D" parent="." unique_id=856304362]
+transform = Transform3D(-0.9396926, 0, 0.3420201, 0, 1, 0, -0.3420201, 0, -0.9396926, -0.1861, 0.45, -0.0677)
+shape = SubResource("BoxShape3D_j06uc")

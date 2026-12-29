@@ -5,6 +5,7 @@ signal closed
 
 const Island := preload("res://ui/travel/island_painting.gd")
 const TravelMark := preload("res://ui/travel/travel_mark.gd")
+const INK_BACK := preload("res://ui/hud/ink_back.gd")
 const UNKNOWN_TEXT := "???"
 const PLACES := {
 	&"village": "The heart of the village, close to the well and the elder's house.",
@@ -19,8 +20,9 @@ const STEP_COLORS := {
 	StepMarker.State.AHEAD: Color(1, 1, 1, 0.25),
 }
 const MARKER_WIDTH := 15.0
-const OPEN_TIME := 0.3
-const OPEN_RISE := 14.0
+const OPEN_TIME := 0.85
+const MARKS_DELAY := 0.3
+const MARKS_TIME := 0.35
 const SWAP_TIME := 0.18
 const RUN_TIME := 0.4
 const TRIP_LEAD := 0.45
@@ -101,6 +103,7 @@ func open(from: Node3D, places: Array[Node], shrines: Array[Node], using_pad: bo
 	_mouse_mode_before = Input.get_mouse_mode()
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	get_tree().paused = true
+	Dialogue.shade_hud(true)
 	visible = true
 	_play_open()
 
@@ -111,6 +114,7 @@ func close() -> void:
 	get_viewport().gui_release_focus()
 	visible = false
 	Input.set_mouse_mode(_mouse_mode_before)
+	Dialogue.shade_hud(false)
 	get_tree().set_deferred(&"paused", false)
 	closed.emit()
 	queue_free()
@@ -178,7 +182,7 @@ func _select(mark: TravelMark, animate: bool = true) -> void:
 	_name.text = mark.shrine.place_name
 	_description.text = PLACES.get(mark.shrine.shrine_id, "")
 	_fill_route()
-	_run_fire(_canvas.spot(mark.shrine.global_position) + Island.GATE_MIDDLE, 0.0 if animate else OPEN_TIME * 0.6)
+	_run_fire(_canvas.spot(mark.shrine.global_position) + Island.GATE_MIDDLE, 0.0 if animate else MARKS_DELAY + MARKS_TIME)
 	if animate:
 		_play_swap()
 
@@ -202,9 +206,26 @@ func _fill_route() -> void:
 		var label := Label.new()
 		label.text = mark.text
 		label.add_theme_color_override(&"font_color", STEP_COLORS[marker.state])
+		if mark == _selected:
+			label.add_child(_route_ink(label))
 		row.add_child(marker)
 		row.add_child(label)
 		_route.add_child(row)
+
+
+## The chosen shrine burns, as the tracked mission does
+func _route_ink(label: Label) -> Control:
+	var ink := INK_BACK.new()
+	ink.words = label
+	ink.left = 11.0
+	ink.right = 14.0
+	ink.tall = 30.0
+	ink.fill = 1.0
+	ink.paint = OptionPicker.PAINT
+	ink.show_behind_parent = true
+	ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ink.set_instance_shader_parameter(&"fire", 1.0)
+	return ink
 
 
 func _step_state(mark: TravelMark) -> StepMarker.State:
@@ -233,9 +254,8 @@ func _travel(mark: TravelMark) -> void:
 	get_viewport().gui_release_focus()
 	var spot := _canvas.spot(mark.shrine.global_position) + Island.GATE_MIDDLE
 	var middle := _canvas.get_parent_control().get_global_transform().affine_inverse() * (_screen.size / 2.0)
-	for tween: Tween in [_open_tween, _swap_tween]:
-		if tween:
-			tween.kill()
+	if _swap_tween:
+		_swap_tween.kill()
 	var trip := create_tween().set_parallel()
 	for part: CanvasItem in [_detail, _hint, $Screen/Column/Title, $Screen/Column/Rule, $Screen/Column/Body/Divider]:
 		trip.tween_property(part, ^"modulate:a", 0.0, TRIP_LEAD * 0.6)
@@ -259,15 +279,12 @@ func _show_hint() -> void:
 
 
 func _play_open() -> void:
-	var top := _column.offset_top
-	var bottom := _column.offset_bottom
-	_screen.modulate.a = 0.0
-	_column.offset_top = top + OPEN_RISE
-	_column.offset_bottom = bottom + OPEN_RISE
-	_open_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_open_tween.tween_property(_screen, ^"modulate:a", 1.0, OPEN_TIME * 0.6)
-	_open_tween.tween_property(_column, ^"offset_top", top, OPEN_TIME)
-	_open_tween.tween_property(_column, ^"offset_bottom", bottom, OPEN_TIME)
+	_open_tween = MenuFocus.play_open(_open_tween, _screen, _column)
+	for part: CanvasItem in [_marks, $Screen/Column/Body/Map/Canvas/Fire]:
+		part.modulate.a = 0.0
+		_open_tween.tween_property(part, ^"modulate:a", 1.0, MARKS_TIME).set_delay(MARKS_DELAY)
+	_painting.set_shader_parameter(&"open", 0.0)
+	_open_tween.tween_property(_painting, ^"shader_parameter/open", 1.0, OPEN_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _play_swap() -> void:

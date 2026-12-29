@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dw6c5fwplqqf5"]
+
+[ext_resource type="Shader" uid="uid://b4lsqlj4jxny5" path="res://assets/cave/spirit_calm.gdshader" id="1_nl841"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nl841")
+shader_parameter/color = Color(0.82, 1, 1, 1)
+shader_parameter/edge = Color(0.6, 0.97, 1, 1)

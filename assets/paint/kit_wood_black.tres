@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://l0opoo21njdk"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_qblhn"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_qblhn"]
+[ext_resource type="Texture2D" uid="uid://e2h8feyypaoj" path="res://assets/paint/painted_wood_normal.png" id="3_qblhn"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_qblhn"]
+
+[resource]
+resource_name = "kit_wood_black"
+render_priority = 0
+shader = ExtResource("1_qblhn")
+shader_parameter/picture = ExtResource("2_qblhn")
+shader_parameter/relief = ExtResource("3_qblhn")
+shader_parameter/blots = ExtResource("4_qblhn")
+shader_parameter/tint = Color(0.1804, 0.1451, 0.1255, 1)
+shader_parameter/size = 1.3
+shader_parameter/relief_depth = 0.9
+shader_parameter/worn_light = 2.2
+shader_parameter/foot = 0.3
+shader_parameter/roughness = 0.88
+shader_parameter/cut_light = 0.62

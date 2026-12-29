@@ -4,6 +4,11 @@ extends Control
 signal closed
 
 const DATA: CreditsData = preload("res://menu/credits.tres")
+const INK_BACK := preload("res://ui/hud/ink_back.gd")
+const HEADING_SIZE := 21
+const HEADING_TALL := 44.0
+const HEADING_INK := 34.0
+const HEADING_ENDS := 26.0
 const AUTO_SPEED := 30.0
 const MANUAL_SPEED := 600.0
 const LICENSE_FILES := {
@@ -91,8 +96,18 @@ func _add_section(heading: String, entries: PackedStringArray) -> void:
 		var gap := Control.new()
 		gap.custom_minimum_size.y = 28
 		_list.add_child(gap)
-	var title := _label(heading, &"MenuSection")
-	title.uppercase = true
+	var title := _label(heading, &"MenuItemName")
+	title.add_theme_font_size_override(&"font_size", HEADING_SIZE)
+	title.custom_minimum_size.y = HEADING_TALL
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var ink := INK_BACK.new()
+	ink.words = title
+	ink.left = HEADING_ENDS
+	ink.right = HEADING_ENDS
+	ink.tall = HEADING_INK
+	ink.show_behind_parent = true
+	ink.mouse_filter = MOUSE_FILTER_IGNORE
+	title.add_child(ink)
 	_list.add_child(title)
 	for entry in entries:
 		var parts := entry.split(": ", true, 1)

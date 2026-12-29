@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://crp1xfxp7kkfy" path="res://menu/controls_menu.gd" id="1_k4mtq"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="2_p7xrw"]
+[ext_resource type="PackedScene" path="res://menu/ink_page.tscn" id="3_p4get"]
 
 [node name="ControlsMenu" type="Control" unique_id=1160425339]
 layout_mode = 3
@@ -11,6 +12,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k4mtq")
+
+[node name="Page" parent="." instance=ExtResource("3_p4get")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -486.0
+offset_top = 114.0
+offset_right = 486.0
+offset_bottom = 592.0
+grow_horizontal = 2
 
 [node name="Column" type="VBoxContainer" parent="." unique_id=581362695]
 layout_mode = 1

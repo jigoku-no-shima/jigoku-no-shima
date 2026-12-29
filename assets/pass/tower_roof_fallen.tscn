@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cgvemswmypcg1"]
+
+[ext_resource type="PackedScene" uid="uid://dlx6e4ug3gym7" path="res://assets/pass/tower_roof_fallen.glb" id="1_1v6lg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bnpy0"]
+size = Vector3(2.95, 0.44, 1.95)
+
+[node name="TowerRoofFallen" type="StaticBody3D" unique_id=1605809614]
+
+[node name="Model" parent="." unique_id=439864017 instance=ExtResource("1_1v6lg")]
+
+[node name="Roof" type="CollisionShape3D" parent="." unique_id=388515986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("BoxShape3D_bnpy0")

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bhen1s1vtwdht"]
+
+[ext_resource type="Shader" uid="uid://cwjq7ov24lu5p" path="res://assets/wind/candle_flame.gdshader" id="1_2fk1m"]
+
+[resource]
+resource_name = "candle_flame"
+render_priority = 0
+shader = ExtResource("1_2fk1m")

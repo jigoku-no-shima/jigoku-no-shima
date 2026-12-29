@@ -1,0 +1,10 @@
+[gd_resource type="SphereMesh" format=3 uid="uid://b4uliecgi1f81"]
+
+[ext_resource type="Material" uid="uid://bqumpmhs5pj7a" path="res://assets/summit/lava_splash.tres" id="1_m8tqc"]
+
+[resource]
+material = ExtResource("1_m8tqc")
+radius = 0.035
+height = 0.07
+radial_segments = 20
+rings = 14

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://uj1akk1mp88t"]
+
+[sub_resource type="Shader" id="Shader_cdey1"]
+code = "shader_type spatial;
+
+uniform float glow = 1.3;
+
+void fragment() {
+	ALBEDO = COLOR.rgb * 0.5;
+	EMISSION = COLOR.rgb * glow;
+	ROUGHNESS = 0.12;
+	SPECULAR = 0.5;
+}
+"
+
+[resource]
+shader = SubResource("Shader_cdey1")
+shader_parameter/glow = 0.95

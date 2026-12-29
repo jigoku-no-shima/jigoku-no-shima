@@ -1,11 +1,15 @@
-## Roots bursting up out of the ground in a ring around the Cedar Spirit as its stomp lands,
-## with dust and bits of earth flying, then sinking back and freeing themselves.
-## Visual only: the stomp's hit is CedarBoss.stomp().
+## Roots bursting up out of the ground in a ring, with dust and bits of earth flying,
+## then sinking back and freeing themselves. Visual only.
+## Cedar's own attacks grow their roots with RootField, which extends this.
 class_name RootBurst
 extends Node3D
 
 const BARK := preload("res://assets/forest/cedar_spirit_cedar_spirit_bark.png")
-const ROOT_TINT := Color(0.62, 0.5, 0.4)
+const Spot := preload("res://systems/audio/spot_sound.gd")
+const SOUND := preload("res://assets/sfx/enemies/roots_burst.wav")
+const RootShape := preload("res://characters/enemies/cedar/root_shape.gd")
+const WIDTH := 0.14
+const ROOT_TINT := Color(1.0, 0.82, 0.66)
 const GROUND_MASK := 1
 ## Metres above the ring the ground check starts, and how far down it looks
 const PROBE_UP := 4.0
@@ -27,14 +31,19 @@ static func spawn(parent: Node, at: Vector3, ring_radius: float, exclude: Array[
 	parent.add_child(burst)
 	burst.global_position = at
 	burst._grow()
+	Spot.play_at(parent, SOUND, at)
 	return burst
 
-func _grow() -> void:
+static func bark() -> StandardMaterial3D:
 	var look := StandardMaterial3D.new()
 	look.albedo_texture = BARK
 	look.albedo_color = ROOT_TINT
 	look.uv1_scale = Vector3(1.0, 2.0, 1.0)
 	look.roughness = 1.0
+	return look
+
+func _grow() -> void:
+	var look := bark()
 	var count := clampi(roundi(TAU * radius / SPACING), 8, 28)
 	var turn := randf() * TAU
 	for i in count:
@@ -46,7 +55,9 @@ func _grow() -> void:
 			_add_root(spot + out.rotated(Vector3.UP, PI / 2.0) * 0.35, out, look, randf_range(0.8, 1.3), randf_range(0.12, 0.18))
 		GroundBurst.spawn(get_parent(), spot, 0.5, 0.0, 0.8)
 	GroundBurst.spawn(get_parent(), global_position, radius * 0.35, radius * 0.25, 1.0)
+	_rise()
 
+func _rise() -> void:
 	var tween := create_tween()
 	tween.set_parallel(true)
 	for root in _roots:
@@ -73,16 +84,14 @@ func _add_root(spot: Vector3, out: Vector3, look: Material, height: float, thick
 	# Leans the tip outward, away from the spirit
 	pivot.global_basis = Basis(side, -deg_to_rad(randf_range(18.0, 38.0)))
 	var spike := MeshInstance3D.new()
-	var shape := CylinderMesh.new()
-	shape.top_radius = 0.02
-	shape.bottom_radius = thickness
-	shape.height = height
-	shape.radial_segments = 7
-	shape.rings = 2
-	spike.mesh = shape
+	spike.mesh = RootShape.pick()
+	spike.scale = Vector3(thickness / WIDTH, height, thickness / WIDTH)
 	spike.material_override = look
+	spike.visibility_range_begin = 2.2
+	spike.visibility_range_begin_margin = 0.5
+	spike.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	spike.position.y = -height / 2.0
-	spike.rotation.y = randf() * TAU
+	spike.rotation.y = randf_range(-0.6, 0.6)
 	spike.set_meta(&"height", height)
 	pivot.add_child(spike)
 	_roots.append(pivot)

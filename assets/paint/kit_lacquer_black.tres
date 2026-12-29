@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://m6mnq8q71f6n"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_ioasd"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_ioasd"]
+[ext_resource type="Texture2D" uid="uid://e2h8feyypaoj" path="res://assets/paint/painted_wood_normal.png" id="3_ioasd"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_ioasd"]
+
+[resource]
+resource_name = "kit_lacquer_black"
+render_priority = 0
+shader = ExtResource("1_ioasd")
+shader_parameter/picture = ExtResource("2_ioasd")
+shader_parameter/relief = ExtResource("3_ioasd")
+shader_parameter/blots = ExtResource("4_ioasd")
+shader_parameter/tint = Color(0.1451, 0.1294, 0.1216, 1)
+shader_parameter/size = 1.3
+shader_parameter/relief_depth = 0.4
+shader_parameter/worn_light = 2.4
+shader_parameter/foot = 0.3
+shader_parameter/roughness = 0.55
+shader_parameter/cut_light = 0.62
+shader_parameter/strength = 0.55

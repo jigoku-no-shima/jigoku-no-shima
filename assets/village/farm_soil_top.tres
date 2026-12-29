@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ittkkg0pksiw"]
+
+[ext_resource type="Shader" path="res://assets/terrain/painted_rock.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://cgo0ss8p7txki" path="res://assets/terrain/dirt.png" id="2_flook"]
+[ext_resource type="Texture2D" uid="uid://cgo0ss8p7txki" path="res://assets/terrain/dirt.png" id="3_flook"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_flook"]
+
+[resource]
+resource_name = "farm_soil_top"
+render_priority = 0
+shader = ExtResource("1_flook")
+shader_parameter/blots = ExtResource("4_flook")
+shader_parameter/side_paint = ExtResource("2_flook")
+shader_parameter/size = 2.2
+shader_parameter/tint = Color(0.6275, 0.5412, 0.4706, 1)
+shader_parameter/top_paint = ExtResource("3_flook")
+shader_parameter/wet_line = -50.0

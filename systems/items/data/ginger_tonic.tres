@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="TonicData" format=3 uid="uid://cjiqupfkgkc7"]
+
+[ext_resource type="Script" uid="uid://cd8nhvsy6ke6" path="res://systems/items/tonic_data.gd" id="1_yxjd6"]
+[ext_resource type="Texture2D" uid="uid://cajjd8241fcu" path="res://assets/icons/ginger_tonic.png" id="2_0tgkt"]
+[ext_resource type="PackedScene" uid="uid://b2sng1q54m4e" path="res://systems/items/models/ginger_tonic.tscn" id="3_yki4y"]
+[ext_resource type="AudioStream" uid="uid://b7ona4w6uj7a" path="res://assets/sfx/player/tonic_ginger.wav" id="4_2awxe"]
+
+[resource]
+script = ExtResource("1_yxjd6")
+stamina = 1000.0
+stamina_regen = 12.0
+seconds = 15.0
+color = Color(1, 0.72, 0.22, 1)
+sound = ExtResource("4_2awxe")
+id = &"ginger_tonic"
+display_name = "Ginger Tonic"
+description = "Hot ginger in an old gourd. It wakes up tired legs."
+category = 6
+sellable = false
+max_stack = 3
+icon = ExtResource("2_0tgkt")
+model = ExtResource("3_yki4y")
+metadata/_custom_type_script = "uid://cd8nhvsy6ke6"

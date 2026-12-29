@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_item"]
 [ext_resource type="PackedScene" path="res://systems/items/smithing_cube.tscn" id="2_model"]
+[ext_resource type="Texture2D" uid="uid://bw5r2scrcubex" path="res://assets/icons/smithing_cube.png" id="2_cub3"]
 
 [resource]
 script = ExtResource("1_item")
@@ -13,4 +14,5 @@ buyable = false
 sellable = false
 max_stack = 1
 model = ExtResource("2_model")
+icon = ExtResource("2_cub3")
 metadata/_custom_type_script = "uid://bdbsu88owstdd"

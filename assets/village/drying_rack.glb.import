@@ -35,11 +35,39 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"vprop_bamboo": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_bamboo.tres",
+"use_external/path": "uid://t6asecfq525w"
+},
+"vprop_cut": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_cut.tres",
+"use_external/path": "uid://eyxavyar73jq"
+},
+"vprop_fish": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/hanging_fish.tres",
+"use_external/path": "uid://dfca0ioupgwcj"
+},
+"vprop_rope": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_rope.tres",
+"use_external/path": "uid://olclahyvevlm"
+},
+"vprop_wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_timber.tres",
+"use_external/path": "uid://uk1djr7kuo81"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

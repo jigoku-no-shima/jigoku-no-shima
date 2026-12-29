@@ -1,0 +1,83 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bp1kn3ekxekd"
+path="res://.godot/imported/chief_gate.glb-1465ab727ab9a7abb15167c9287119a9.scn"
+
+[deps]
+
+source_file="res://assets/village/chief_gate.glb"
+dest_files=["res://.godot/imported/chief_gate.glb-1465ab727ab9a7abb15167c9287119a9.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path="res://assets/paint/draw_less.gd"
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"gold_thatch": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_gold.tres",
+"use_external/path": "uid://q35rn7gflbxg"
+},
+"gold_thatch_cut": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_gold.tres",
+"use_external/path": "uid://q35rn7gflbxg"
+},
+"ridge_red": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_chief_red.tres",
+"use_external/path": "uid://ncfnpls2cak7"
+},
+"stone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_stone.tres",
+"use_external/path": "uid://ff5qvlkhsqwf"
+},
+"timber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_timber.tres",
+"use_external/path": "uid://uk1djr7kuo81"
+},
+"window": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/window.tres",
+"use_external/path": "uid://byptdyxncxor"
+},
+"wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_wood.tres",
+"use_external/path": "uid://q2ivd7fvpc3c"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

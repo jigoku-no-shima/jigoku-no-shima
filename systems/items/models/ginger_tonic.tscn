@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b2sng1q54m4e"]
+
+[ext_resource type="PackedScene" uid="uid://bd1yxcwsha0b" path="res://assets/3dMesh/ginger_tonic_item.glb" id="1_i01m3"]
+[ext_resource type="Script" uid="uid://cvr18okti4wb" path="res://systems/items/models/bottle.gd" id="2_edh4i"]
+
+[node name="GingerTonic" type="Node3D" unique_id=621012003]
+script = ExtResource("2_edh4i")
+grip = 0.0312
+girth = 0.0425
+spout = 0.1252
+neck = 0.075
+
+[node name="ginger_tonic_item" parent="." unique_id=340279307 instance=ExtResource("1_i01m3")]
+transform = Transform3D(0.78, 0, 0, 0, 0.78, 0, 0, 0, 0.78, 0, 0, 0)

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b8firehearscn1"]
+
+[ext_resource type="Shader" path="res://assets/vfx/live_fire/live_fire.gdshader" id="1_paint"]
+[ext_resource type="Texture3D" path="res://assets/vfx/live_fire/hearth_far.png" id="2_far"]
+[ext_resource type="Script" path="res://assets/vfx/live_fire/live_fire.gd" id="3_live"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_paint"]
+render_priority = 0
+shader = ExtResource("1_paint")
+shader_parameter/recorded = ExtResource("2_far")
+shader_parameter/grid = Vector3(80, 64, 40)
+shader_parameter/cell = Vector3(40, 32, 20)
+shader_parameter/rise = 0.0814
+shader_parameter/clock = -1.0
+shader_parameter/turns = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_block"]
+material = SubResource("ShaderMaterial_paint")
+
+[sub_resource type="MultiMesh" id="MultiMesh_block"]
+transform_format = 1
+instance_count = 1
+mesh = SubResource("BoxMesh_block")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[node name="Flame" type="MultiMeshInstance3D"]
+cast_shadow = 0
+custom_aabb = AABB(-1.1, -1.1, -1.1, 2.2, 2.2, 2.2)
+multimesh = SubResource("MultiMesh_block")
+script = ExtResource("3_live")
+grid = Vector3i(80, 64, 40)
+bed_wide = 0.13
+bed_long = 0.26
+lumps = 8.0
+pace = 1.25
+windy = 0.2
+live_from = 10.0

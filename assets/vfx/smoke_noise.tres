@@ -1,0 +1,15 @@
+[gd_resource type="NoiseTexture3D" format=3 uid="uid://cv6sm0k3n01s"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v6smk"]
+noise_type = 3
+seed = 7
+frequency = 0.06
+fractal_octaves = 3
+
+[resource]
+width = 48
+height = 48
+depth = 48
+seamless = true
+seamless_blend_skirt = 0.3
+noise = SubResource("FastNoiseLite_v6smk")

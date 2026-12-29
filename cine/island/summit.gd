@@ -4,6 +4,7 @@ signal changed
 
 const PUFFS := 84
 const EMBERS := 40
+const LIGHT := 8.0
 
 @export_range(0.0, 1.0) var glow := 0.0:
 	set(value):
@@ -17,6 +18,7 @@ var _time := 0.0
 @onready var _smoke: MultiMeshInstance3D = $Smoke
 @onready var _embers: MultiMeshInstance3D = $Embers
 @onready var _halo: MeshInstance3D = $Halo
+@onready var _light: OmniLight3D = $Light
 @onready var _lava: Array[MeshInstance3D] = [$Moat, $Fissure]
 
 
@@ -48,6 +50,8 @@ func _apply() -> void:
 	_embers.visible = glow > 0.0
 	_embers.set_instance_shader_parameter(&"strength", now)
 	_embers.set_instance_shader_parameter(&"clock", _time)
+	_light.visible = glow > 0.0
+	_light.light_energy = LIGHT * now
 	for part: MeshInstance3D in _lava:
 		_burn(part.material_override, now)
 	_burn(_smoke.material_override, now)

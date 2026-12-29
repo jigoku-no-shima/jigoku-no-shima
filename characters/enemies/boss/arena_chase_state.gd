@@ -12,13 +12,20 @@ const TURN_RATE := 360.0
 const BACK_SPEED := 0.6
 const SHORTEST_STAND := 0.3
 const CUT_OFF_SPEED := 0.4
+const FASTEST_WALK := 1.5
+const TURNS_FROM := 50.0
+const TURNED := 12.0
+const SPOT_TURN := 240.0
 
 var _anim_speed: float = 0.0
+var _walking: bool = false
 var _wait: float = 0.0
 var _backing: bool = false
+var _turns: bool = false
 
 func enter(previous_state: State) -> void:
 	_anim_speed = 0.0
+	_turns = false
 	_wait = actor.space_wait() if previous_state != null and previous_state.name in [&"Attack", &"Charge"] else 0.0
 	_backing = _wait > 0.0
 	if not _backing:
@@ -40,17 +47,26 @@ func physics_update(delta: float) -> void:
 		return
 	if actor.space_time > 0.0 and distance <= actor.attack_range:
 		_stand(player, delta)
+	elif _turns_first(player):
+		_stand(player, delta, SPOT_TURN)
 	else:
 		var speed: float = actor.chase_speed(distance)
 		actor.move_toward_point(player.global_position, speed)
 		actor.move_and_slide()
 		_update_run_anim(speed)
+		if actor.touches_player():
+			actor.turn_toward(player.global_position, actor.touch_turn_rate, delta)
 
 	if actor.attack_reaches(distance):
 		actor.choose_melee_attack()
 		state_machine.change_state(&"Attack")
 	elif actor.wants_charge(distance):
 		state_machine.change_state(actor.gap_closer())
+
+## Far out of his way he turns round first and walks then. Beside a player he cannot walk into he turns on the spot too
+func _turns_first(player: Node3D) -> bool:
+	_turns = actor._angle_to(player.global_position) > (TURNED if _turns else TURNS_FROM)
+	return _turns or (actor.touch_turn_rate > 0.0 and actor.touches_player())
 
 func _give_room(player: Node3D, distance: float, delta: float) -> void:
 	var back: Vector3 = actor.global_basis.z
@@ -80,8 +96,8 @@ func _cut_off(delta: float) -> void:
 	if actor.is_aimed_at(point):
 		state_machine.change_state(actor.start_cut_off())
 
-func _stand(player: Node3D, delta: float) -> void:
-	actor.turn_toward(player.global_position, TURN_RATE, delta)
+func _stand(player: Node3D, delta: float, rate: float = TURN_RATE) -> void:
+	actor.turn_toward(player.global_position, rate, delta)
 	actor.stop_moving()
 	actor.move_and_slide()
 	_anim_speed = 0.0
@@ -89,7 +105,9 @@ func _stand(player: Node3D, delta: float) -> void:
 
 ## Keeps the feet matched to the ground speed
 func _update_run_anim(speed: float) -> void:
-	var wanted: float = speed / maxf(actor.run_feet_speed, 0.1)
-	if absf(wanted - _anim_speed) >= ANIM_SPEED_STEP:
+	var walking: bool = actor.walk_feet_speed > 0.0 and absf(speed) <= actor.walk_feet_speed * FASTEST_WALK
+	var wanted: float = speed / maxf(actor.walk_feet_speed if walking else actor.run_feet_speed, 0.1)
+	if walking != _walking or absf(wanted - _anim_speed) >= ANIM_SPEED_STEP:
+		_walking = walking
 		_anim_speed = wanted
-		actor.play_anim(&"run", 0.15, wanted)
+		actor.play_anim(&"walk" if walking else &"run", 0.15, wanted)

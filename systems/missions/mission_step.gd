@@ -19,6 +19,10 @@ enum Kind { TALK, GO_TO, PICK_UP, GIVE, ESCORT, DEFEAT }
 @export var reply: String = ""
 @export var text: String = ""
 @export var destination: StringName = &""
+@export var everyone: Array[StringName] = []
+@export var each_gives: StringName = &""
 
 func times() -> int:
+	if not everyone.is_empty():
+		return everyone.size()
 	return 1 if item != &"" else amount

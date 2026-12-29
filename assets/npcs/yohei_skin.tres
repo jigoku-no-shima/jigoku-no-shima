@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://i05hkmnye8qy"]
+
+[ext_resource type="Texture2D" uid="uid://irwk2opq7ub6" path="res://assets/npcs/yohei_paint.png" id="1_mgy4d"]
+
+[resource]
+resource_name = "skin"
+albedo_texture = ExtResource("1_mgy4d")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false
+metadata/lid_color = Color(0.800, 0.599, 0.440, 1)

@@ -5,12 +5,13 @@ const EYE_HOT := Color(2.2, 2.8, 3.0)
 const EYE_GLOW := Color(0.7, 1.1, 1.3)
 const FLAME_WIDTH := 0.42
 const WINDUP_WIDTH := 0.34
-const LEAN_PER_SPEED := 0.16
-const MAX_LEAN := 0.45
+const LEAN_PER_SPEED := 0.2
+const MAX_LEAN := 0.8
 const COOL_SECONDS := 0.35
 const FLASH_SECONDS := 0.08
 const DRIFTING := 0.2
 const FULL_TRAIL_SPEED := 2.0
+const HELPER_WIDTH := 0.26
 
 var model: Node3D
 var velocity := Vector3.ZERO
@@ -32,6 +33,7 @@ var _dying := false
 var _dying_heat := 0.0
 var _dying_rise := 1.0
 var _eye_open := 1.0
+var _helpers: Array[MultiMeshInstance3D] = []
 
 func _ready() -> void:
 	_body = Fx.body_material(-0.115, 0.555)
@@ -39,8 +41,8 @@ func _ready() -> void:
 	_eye.albedo_color = Color.BLACK
 	_split_model()
 	_flame = Fx.flame_material(FLAME_WIDTH, -0.38, 1.7)
-	add_child(Fx.cards(Fx.flame_quad(Vector2(2.3, 2.6), 0.65), _flame, [Transform3D.IDENTITY]))
-	_trail = Fx.wisps(28, 0.7, 0.36, 0.2)
+	add_child(Fx.cards(Fx.flame_box(FLAME_WIDTH, -0.38, 1.7), _flame, [Transform3D.IDENTITY]))
+	_trail = Fx.wisps(16, 0.8, 0.13, 0.22)
 	_trail.amount_ratio = DRIFTING
 	add_child(_trail)
 	_gather = Fx.wisps(16, 0.45, 0.16, 0.9)
@@ -54,6 +56,14 @@ func _ready() -> void:
 	pull.radial_accel_max = -6.5
 	add_child(_gather)
 	_gather.emitting = false
+	var small := Fx.flame_material(HELPER_WIDTH, -0.22, 1.0)
+	small.set_shader_parameter(&"hot", 1.0)
+	small.set_shader_parameter(&"halo_radius", 0.4)
+	for i in 2:
+		var helper := Fx.cards(Fx.flame_box(HELPER_WIDTH, -0.22, 1.0), small, [Transform3D.IDENTITY])
+		helper.visible = false
+		add_child(helper)
+		_helpers.append(helper)
 
 func _split_model() -> void:
 	var source := model.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
@@ -97,7 +107,7 @@ func _process(delta: float) -> void:
 	_body.set_shader_parameter(&"shade", _flare)
 	_body.set_shader_parameter(&"flash", 1.0 if _flash_left > 0.0 else 0.0)
 	_flame.set_shader_parameter(&"lean", _lean)
-	_flame.set_shader_parameter(&"heat", heat + _flash_left / FLASH_SECONDS)
+	_flame.set_shader_parameter(&"hot", heat + _flash_left / FLASH_SECONDS)
 	_flame.set_shader_parameter(&"rise", (1.0 + 0.12 * _flare) * _dying_rise)
 	_flame.set_shader_parameter(&"width", lerpf(FLAME_WIDTH, WINDUP_WIDTH, windup))
 	_light_eyes(smoothstep(0.2, 1.0, _flare))
@@ -109,6 +119,13 @@ func _light_eyes(amount: float) -> void:
 	var size := (1.0 + 0.3 * amount) * Vector3(1.0, _eye_open, 1.0)
 	_eyes.scale = size
 	_eyes.position = _eye_middle * (Vector3.ONE - size)
+
+func show_helpers(spots: Array[Vector3], amount: float) -> void:
+	for i in _helpers.size():
+		_helpers[i].visible = i < spots.size()
+		if i < spots.size():
+			_helpers[i].global_position = global_position + spots[i]
+			_helpers[i].scale = Vector3.ONE * maxf(smoothstep(0.0, 0.35, amount), 0.05)
 
 func hit() -> void:
 	_flash_left = FLASH_SECONDS

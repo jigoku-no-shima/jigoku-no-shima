@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bpcl8khqxyn3"]
+
+[ext_resource type="PackedScene" uid="uid://dejng8ldg4gh" path="res://assets/bathhouse/bay_whole.glb" id="1_55koy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lfeut"]
+size = Vector3(6.94, 6.55, 0.57)
+
+[node name="BayWhole" type="StaticBody3D" unique_id=1585206477 groups=["camera_ignore"]]
+collision_layer = 513
+
+[node name="Model" parent="." unique_id=512255198 instance=ExtResource("1_55koy")]
+
+[node name="Wall" type="CollisionShape3D" parent="." unique_id=1844711478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.975, -0.215)
+shape = SubResource("BoxShape3D_lfeut")

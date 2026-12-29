@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dfca0ioupgwcj"]
+
+[ext_resource type="Shader" path="res://assets/village/hanging_fish.gdshader" id="1_kwq4e"]
+[ext_resource type="Texture2D" uid="uid://cw3fsh8pnt1r" path="res://assets/village/fish.png" id="2_f5shp"]
+
+[resource]
+resource_name = "hanging_fish"
+render_priority = 0
+shader = ExtResource("1_kwq4e")
+shader_parameter/paint = ExtResource("2_f5shp")

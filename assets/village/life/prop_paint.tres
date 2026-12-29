@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b1kg44klyd4y"]
+
+[ext_resource type="Shader" uid="uid://d7bbujju1nx04" path="res://assets/wind/painted.gdshader" id="1_1ot2j"]
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="2_vkfds"]
+[ext_resource type="Texture2D" uid="uid://e2h8feyypaoj" path="res://assets/paint/painted_wood_normal.png" id="3_vkfds"]
+[ext_resource type="Texture2D" uid="uid://p3bw0wkeme24" path="res://assets/paint/painted_mineral.png" id="4_vkfds"]
+[ext_resource type="Texture2D" uid="uid://n6q72gi7xsf1" path="res://assets/paint/painted_mineral_normal.png" id="5_vkfds"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="6_vkfds"]
+[ext_resource type="Texture2D" uid="uid://xi6n5xtqaq3p" path="res://assets/paint/painted_fibre_normal.png" id="7_vkfds"]
+[ext_resource type="Texture2D" uid="uid://ket1rcsanqbc" path="res://assets/paint/kit_weave.png" id="8_vkfds"]
+[ext_resource type="Texture2D" uid="uid://x81iqdifjnc8" path="res://assets/paint/kit_weave_normal.png" id="9_vkfds"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="10_vkfds"]
+
+[resource]
+resource_name = "prop_paint"
+render_priority = 0
+shader = ExtResource("1_1ot2j")
+shader_parameter/wood_strokes = ExtResource("2_vkfds")
+shader_parameter/wood_relief = ExtResource("3_vkfds")
+shader_parameter/stone_strokes = ExtResource("4_vkfds")
+shader_parameter/stone_relief = ExtResource("5_vkfds")
+shader_parameter/straw_strokes = ExtResource("6_vkfds")
+shader_parameter/straw_relief = ExtResource("7_vkfds")
+shader_parameter/cloth_strokes = ExtResource("8_vkfds")
+shader_parameter/cloth_relief = ExtResource("9_vkfds")
+shader_parameter/stroke_blots = ExtResource("10_vkfds")
+shader_parameter/stroke_strength = 0.4
+shader_parameter/stroke_relief = 0.35
+shader_parameter/stroke_wear = 0.3

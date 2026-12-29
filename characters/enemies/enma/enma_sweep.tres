@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BossAttack" format=3 uid="uid://pmdyf8dtnfu0"]
+
+[ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+anim = &"sweep"
+duration = 2.4
+hit_start = 0.98
+hit_end = 1.26
+damage = 35.0
+turn_until = 0.45
+turn_rate = 150.0
+max_distance = 4.2
+area = 2
+radius = 3.9
+hit_height = 2.2
+metadata/_custom_type_script = "uid://doqcmsnmkax4c"

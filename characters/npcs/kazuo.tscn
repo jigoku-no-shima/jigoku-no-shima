@@ -12,6 +12,8 @@ height = 0.97
 display_name = "Kazuo"
 prompt = "Thank you so much. Seek the merchant if you want to buy anything for your journey."
 npc_id = &"kazuo"
+everyone_step_line = "We all made one, for the people we hurt. Take mine. Tonight we'll set them on the water together."
+everyone_step_reply = "I'll carry it"
 done_mission_lines = Dictionary[StringName, String]({
 &"the_truth": "Hisako and I envied our family and friends. They gave us love and care, and we answered it with hatred."
 })

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cvrgqdnjx3vi"]
+
+[ext_resource type="PackedScene" uid="uid://btiifrhtyvpt" path="res://assets/3dMesh/viper_tonic_item.glb" id="1_ffjab"]
+[ext_resource type="Script" uid="uid://cvr18okti4wb" path="res://systems/items/models/bottle.gd" id="2_sulok"]
+
+[node name="ViperTonic" type="Node3D" unique_id=705064282]
+script = ExtResource("2_sulok")
+grip = 0.0380
+girth = 0.0414
+spout = 0.1216
+neck = 0.1
+
+[node name="viper_tonic_item" parent="." unique_id=1005638683 instance=ExtResource("1_ffjab")]
+transform = Transform3D(0.76, 0, 0, 0, 0.76, 0, 0, 0, 0.76, 0, 0, 0)

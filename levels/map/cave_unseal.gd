@@ -2,8 +2,15 @@ extends Node3D
 
 const ROPE_LOOK := preload("res://levels/map/seal_rope.gdshader")
 const PAPER_LOOK := preload("res://levels/map/seal_paper.gdshader")
-const FLAME_LOOK := preload("res://levels/map/seal_flame.gdshader")
+const FLAME_LOOK := preload("res://assets/vfx/live_fire/small_fire.tres")
 const PULSE_LOOK := preload("res://levels/map/seal_pulse.gdshader")
+const Spot := preload("res://systems/audio/spot_sound.gd")
+const Fall := preload("res://levels/map/seal_fall.gd")
+const FIRE_SOUND := preload("res://assets/sfx/seal/fire.wav")
+const SNAP_SOUND := preload("res://assets/sfx/seal/snap.wav")
+const BIG_SNAP_SOUND := preload("res://assets/sfx/seal/snap_big.wav")
+const GUST_SOUND := preload("res://assets/sfx/seal/gust.wav")
+const HEAR := 80.0
 const FLAME := Color(1.0, 0.5, 0.12)
 const HOT := Color(1.0, 0.8, 0.4)
 const EMBER_END := Color(0.8, 0.15, 0.05, 0.0)
@@ -20,7 +27,7 @@ enum Rope { TOP, MID, LOW, CROSS }
 @export var wake_seconds: float = 0.7
 @export var fire_speed: float = 3.9
 @export var burn_length: float = 3.0
-@export var eat_speed: float = 2.9
+@export var eat_speed: float = 1.9
 @export var charm_seconds: float = 0.65
 @export var snap_seconds: Vector3 = Vector3(3.2, 2.55, 2.2)
 @export var flash_seconds: float = 0.6
@@ -40,7 +47,8 @@ var _ropes: Array[ShaderMaterial] = []
 var _charms: Array[Dictionary] = []
 var _points: Array[Dictionary] = []
 var _flames: GPUParticles3D
-var _curtain := SurfaceTool.new()
+var _fall: Fall
+var _blaze := MultiMeshInstance3D.new()
 
 func _ready() -> void:
 	set_process(false)
@@ -106,6 +114,12 @@ func _burn() -> float:
 		body.collision_layer = 0
 		body.collision_mask = 0
 	_place = seal.global_transform
+	var player := get_tree().get_first_node_in_group(&"player") as CollisionObject3D
+	var skip: Array[RID] = []
+	if player != null:
+		skip.append(player.get_rid())
+	_fall = Fall.new(_place, get_world_3d().direct_space_state, skip)
+	_sound(FIRE_SOUND)
 	_dress_ropes()
 	_dress_charms()
 	_plan_flames()
@@ -132,12 +146,15 @@ func _process(delta: float) -> void:
 	_clock += delta
 	var fire := maxf(_clock - wake_seconds, 0.0) * fire_speed
 	var strain := smoothstep(0.0, wake_seconds, _clock) * 0.35 + smoothstep(snap_seconds.x - 0.7, snap_seconds.x, _clock) * 0.65
+	_fall.tick(delta, (Vector3.ONE * _clock - snap_seconds) * eat_speed)
 	for look in _ropes:
+		look.set_shader_parameter(&"nodes", _fall.spots)
 		look.set_shader_parameter(&"fire", fire)
 		look.set_shader_parameter(&"strain", strain)
 		look.set_shader_parameter(&"snapped", Vector3.ONE * _clock - snap_seconds)
 	for charm in _charms:
 		_burn_charm(charm, fire, delta)
+	_place_blaze(fire)
 	_feed_flames(fire, delta)
 	var spread := clampf(fire / 7.8, 0.0, 1.0)
 	var flicker := 0.85 + 0.15 * sin(_clock * 23.0) * sin(_clock * 9.1)
@@ -165,9 +182,11 @@ func _dress_ropes() -> void:
 		tagged.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 		var look := ShaderMaterial.new()
 		look.shader = ROPE_LOOK
-		look.set_shader_parameter(&"base", (ropes.mesh.surface_get_material(surface) as BaseMaterial3D).albedo_color)
+		look.set_shader_parameter(&"base", _tint(ropes.mesh.surface_get_material(surface)))
 		look.set_shader_parameter(&"burn_length", burn_length)
 		look.set_shader_parameter(&"eat_speed", eat_speed)
+		look.set_shader_parameter(&"rope_half", HALF_SPAN)
+		look.set_shader_parameter(&"rope_swing", 0.07)
 		look.set_shader_parameter(&"snapped", -snap_seconds)
 		tagged.surface_set_material(surface, look)
 		_ropes.append(look)
@@ -211,6 +230,9 @@ func _rope_kind(bounds: AABB) -> int:
 		return Rope.TOP
 	return Rope.MID if middle.y > 0.85 else Rope.LOW
 
+func _tint(look: Material) -> Color:
+	return (look as ShaderMaterial).get_shader_parameter(&"albedo") if look is ShaderMaterial else (look as BaseMaterial3D).albedo_color
+
 func _dress_charms() -> void:
 	for charm in charms():
 		var at := _place.affine_inverse() * charm.global_position
@@ -219,8 +241,11 @@ func _dress_charms() -> void:
 		for surface in charm.mesh.get_surface_count():
 			var look := ShaderMaterial.new()
 			look.shader = PAPER_LOOK
-			look.set_shader_parameter(&"base", (charm.mesh.surface_get_material(surface) as BaseMaterial3D).albedo_color)
-			look.set_shader_parameter(&"drop", charm.mesh.get_aabb().size.y)
+			look.set_shader_parameter(&"base", _tint(charm.mesh.surface_get_material(surface)))
+			look.set_shader_parameter(&"drop", 0.8)
+			look.set_shader_parameter(&"size", charm.mesh.get_aabb().size.y)
+			look.set_shader_parameter(&"top", Vector3.ZERO)
+			look.set_shader_parameter(&"flap", 0.11)
 			look.set_shader_parameter(&"seed", at.x * 3.7 + at.y)
 			charm.set_surface_override_material(surface, look)
 			looks.append(look)
@@ -249,7 +274,6 @@ func _burn_charm(charm: Dictionary, fire: float, delta: float) -> void:
 		node.hide()
 
 func _plan_flames() -> void:
-	_curtain.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var lines := {Rope.TOP: [3.95, 0.5, -0.37], Rope.MID: [0.99, 0.12, -0.24], Rope.LOW: [0.54, 0.08, -0.51]}
 	for rope: int in lines:
 		var line := PackedVector3Array()
@@ -273,32 +297,39 @@ func _plan_flames() -> void:
 			down_burns.append(2.9 + fall.distance_to(KNOT))
 		_add_line(Rope.CROSS, up, up_burns)
 		_add_line(Rope.CROSS, down, down_burns)
-	var look := ShaderMaterial.new()
-	look.shader = FLAME_LOOK
-	look.set_shader_parameter(&"burn_length", burn_length)
-	look.set_shader_parameter(&"eat_speed", eat_speed)
-	look.set_shader_parameter(&"snapped", -snap_seconds)
-	_ropes.append(look)
-	var curtain := MeshInstance3D.new()
-	curtain.mesh = _curtain.commit()
-	curtain.material_override = look
-	curtain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(curtain)
-	curtain.global_transform = _place
+	var box := BoxMesh.new()
+	box.size = Vector3(1.7, 3.0, 1.7)
+	_blaze.multimesh = MultiMesh.new()
+	_blaze.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	_blaze.multimesh.mesh = box
+	_blaze.multimesh.instance_count = _points.size()
+	_blaze.material_override = FLAME_LOOK
+	_blaze.custom_aabb = AABB(Vector3(-7.0, -3.0, -5.0), Vector3(14.0, 11.0, 10.0))
+	_blaze.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_blaze)
+	_blaze.global_transform = _place
+	_place_blaze(0.0)
+
+func _place_blaze(fire: float) -> void:
+	for i in _blaze.multimesh.instance_count:
+		var point := _points[i]
+		var rope: int = point["rope"]
+		var at: Vector3 = point["at"]
+		var lit := fire - float(point["fuse"])
+		var grow := smoothstep(0.0, 0.45, lit) * (1.0 - 0.45 * smoothstep(0.8, 2.4, lit))
+		if rope == Rope.CROSS:
+			grow *= 1.0 - smoothstep(burn_length - 0.7, burn_length + 0.2, lit)
+		else:
+			var loose: float = _clock - snap_seconds[rope]
+			if loose > 0.0:
+				grow *= 1.3 * smoothstep(0.0, 0.35, absf(at.x) - loose * eat_speed)
+				at = _fall.spot(rope, at.x)
+		var size := maxf(grow * (1.5 if rope == Rope.TOP else 1.15) * (0.8 + 0.4 * fposmod(i * 0.618, 1.0)), 0.001)
+		_blaze.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * size), at + Vector3.DOWN * 0.1))
 
 func _add_line(rope: Rope, line: PackedVector3Array, burns: PackedFloat32Array) -> void:
-	var tall := Vector3.UP * (1.5 if rope == Rope.TOP else 1.15)
 	for i in line.size():
 		_points.append({"rope": rope, "at": line[i], "fuse": burns[i]})
-		if i == 0:
-			continue
-		for depth: float in [0.08, -0.08]:
-			for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)]:
-				var at := i - 1 + corner.x
-				_curtain.set_color(Color(tall.y * corner.y / 2.0, 0.0, 0.0))
-				_curtain.set_uv(Vector2(at * line[0].distance_to(line[1]) + depth * 40.0, 1.0 - corner.y))
-				_curtain.set_uv2(Vector2(burns[at], rope))
-				_curtain.add_vertex(line[at] + tall * corner.y + Vector3(0.0, -0.12, depth))
 
 func _feed_flames(fire: float, delta: float) -> void:
 	for point in _points:
@@ -316,23 +347,16 @@ func _feed_flames(fire: float, delta: float) -> void:
 			if loose > 0.0:
 				if absf(at.x) < loose * eat_speed:
 					continue
-				at = _swing(at, loose)
+				at = _fall.spot(int(point["rope"]), at.x)
 				rate = 30.0
 		if randf() < rate * delta:
 			var jitter := Vector3(randf_range(-0.1, 0.1), randf_range(-0.05, 0.05), randf_range(-0.05, 0.05))
 			_flames.emit_particle(Transform3D(Basis.IDENTITY, at + jitter), Vector3(randf_range(-0.2, 0.2), randf_range(0.7, 1.7), randf_range(0.0, 0.4)), Color.WHITE, Color.WHITE, GPUParticles3D.EMIT_FLAG_POSITION | GPUParticles3D.EMIT_FLAG_VELOCITY)
 
-func _swing(at: Vector3, loose: float) -> Vector3:
-	var t := maxf(loose - absf(at.x) * 0.05, 0.0)
-	var way := signf(at.x)
-	var anchor := Vector2(way * HALF_SPAN, at.y)
-	var reach := (HALF_SPAN - absf(at.x)) / HALF_SPAN
-	var angle := 1.57 * (1.0 - exp(-1.3 * t) * cos(2.6 * t)) + reach * 0.9 * sin(7.5 * t - reach * 2.5) * exp(-1.7 * t) * smoothstep(0.0, 0.2, t)
-	var spot := anchor + (Vector2(at.x, at.y) - anchor).rotated(angle * way)
-	return Vector3(spot.x, maxf(spot.y, -0.3), at.z + reach * 1.6 * sin(minf(loose * 2.2, PI)))
-
 func _snap(rope: Rope) -> void:
 	var big := rope == Rope.TOP
+	_fall.snap(rope, 0.3 * (1.0 if big else 0.35))
+	_sound(BIG_SNAP_SOUND if big else SNAP_SOUND)
 	_burst(Vector3(0.0, [3.95, 1.0, 0.55][rope], -0.3), 70 if big else 26, 0.3)
 	_shake(0.14 if big else 0.04, 0.9 if big else 0.3)
 
@@ -371,7 +395,11 @@ func _seep() -> void:
 	motion.initial_velocity_max = 1.0
 	_play_once(wisps, Vector3(0.0, 1.8, -1.6), 0.0)
 
+func _sound(sound: AudioStream) -> void:
+	Spot.play_at(get_parent(), sound, _place * rope_center, HEAR)
+
 func _breathe_out() -> void:
+	_sound(GUST_SOUND)
 	var gust := _particles(130, 1.5, 2.8, _ramp([Color(DARK, 0.0), Color(DARK, 0.75), Color(DARK, 0.45), Color(DARK, 0.0)]), false)
 	var motion := gust.process_material as ParticleProcessMaterial
 	motion.emission_box_extents = Vector3(3.4, 1.9, 0.8)

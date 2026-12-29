@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ix4ylibvfcfh"]
+
+[ext_resource type="PackedScene" uid="uid://csp5m1s2tf83a" path="res://assets/3dMesh/tanto_item.glb" id="1_disj7"]
+
+[node name="Tanto" type="Node3D" unique_id=723278255]
+
+[node name="tanto_item" parent="." unique_id=1291619065 instance=ExtResource("1_disj7")]
+
+[node name="Base" type="Marker3D" parent="." unique_id=1280866115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="Tip" type="Marker3D" parent="." unique_id=1433324988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)

@@ -35,26 +35,31 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"torii_paper": {
+"torii_dark": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/torii_paper.tres",
-"use_external/path": "uid://ve8ahch05uyx"
+"use_external/fallback_path": "res://assets/paint/kit_wood_dark.tres",
+"use_external/path": "uid://qwt15m7jeywu"
 },
-"torii_rope": {
+"torii_lacquer": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/torii_rope.tres",
-"use_external/path": "uid://ntpt6omxp45w"
+"use_external/fallback_path": "res://assets/paint/kit_lacquer_red.tres",
+"use_external/path": "uid://hs8huqe0ediq"
 },
-"torii_rope_dark": {
+"torii_stone": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/torii_rope_dark.tres",
-"use_external/path": "uid://hrgatwyaobv6"
+"use_external/fallback_path": "res://assets/paint/kit_stone.tres",
+"use_external/path": "uid://ff5qvlkhsqwf"
+},
+"torii_wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_wood.tres",
+"use_external/path": "uid://w532gu8uphsc"
 }
 }
 }

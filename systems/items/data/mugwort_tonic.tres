@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TonicData" format=3 uid="uid://b0p4hbxvrgca"]
+
+[ext_resource type="Script" uid="uid://cd8nhvsy6ke6" path="res://systems/items/tonic_data.gd" id="1_yxjd6"]
+[ext_resource type="Texture2D" uid="uid://c3tdlbj8kbsf" path="res://assets/icons/mugwort_tonic.png" id="2_sovc5"]
+[ext_resource type="PackedScene" uid="uid://cg477xse0yef" path="res://systems/items/models/mugwort_tonic.tscn" id="3_854qh"]
+[ext_resource type="AudioStream" uid="uid://cutkdt6kdonf" path="res://assets/sfx/player/tonic_mugwort.wav" id="4_81gb5"]
+
+[resource]
+script = ExtResource("1_yxjd6")
+heal_share = 0.6
+seconds = 6.0
+color = Color(0.42, 0.95, 0.45, 1)
+sound = ExtResource("4_81gb5")
+id = &"mugwort_tonic"
+display_name = "Mugwort Tonic"
+description = "Bitter green herbs in a sealed jar. The warmth lasts a while."
+category = 6
+sellable = false
+max_stack = 3
+icon = ExtResource("2_sovc5")
+model = ExtResource("3_854qh")
+metadata/_custom_type_script = "uid://cd8nhvsy6ke6"

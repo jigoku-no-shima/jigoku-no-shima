@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://eyw2thlgjj8s"]
+
+[ext_resource type="Texture2D" uid="uid://i02rw3lxyenx" path="res://assets/npcs/joen_paint.png" id="1_fh17c"]
+
+[resource]
+resource_name = "cloth"
+albedo_texture = ExtResource("1_fh17c")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false

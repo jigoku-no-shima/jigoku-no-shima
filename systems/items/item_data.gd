@@ -19,4 +19,5 @@ enum Category { UNSET, WEAPON, CROP, MISSION, TOOL, ENEMY_DROP, CONSUMABLE }
 ## One of a kind: the bag never holds more than one (the Halo)
 @export var unique: bool = false
 @export var icon: Texture2D
+@export var picture: Texture2D
 @export var model: PackedScene

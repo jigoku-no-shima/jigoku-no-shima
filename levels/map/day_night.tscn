@@ -1,42 +1,27 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://levels/map/day_night.gd" id="1_script"]
+[ext_resource type="Shader" uid="uid://dnyrm48lpd8br" path="res://levels/map/sky.gdshader" id="2_n4kqe"]
+[ext_resource type="Texture2D" uid="uid://bp6ev2ayp5wb3" path="res://levels/map/sky_clouds.png" id="3_x7bmc"]
+[ext_resource type="Texture2D" uid="uid://bptiw0pc18eli" path="res://levels/map/sky_moon.png" id="4_r2ypa"]
+[ext_resource type="Texture2D" uid="uid://thf752oym1ce" path="res://levels/map/sea_noise.png" id="5_j6fwt"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_gv5m4"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gv5m4"]
+shader = ExtResource("2_n4kqe")
+shader_parameter/clouds = ExtResource("3_x7bmc")
+shader_parameter/moon_face = ExtResource("4_r2ypa")
+shader_parameter/noise = ExtResource("5_j6fwt")
+shader_parameter/cloud_cover = 1.0
 
 [sub_resource type="Sky" id="Sky_f3sb7"]
-sky_material = SubResource("ProceduralSkyMaterial_gv5m4")
+sky_material = SubResource("ShaderMaterial_gv5m4")
+process_mode = 2
+radiance_size = 0
 
 [sub_resource type="Environment" id="Environment_fj7yv"]
 background_mode = 2
 sky = SubResource("Sky_f3sb7")
 glow_enabled = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0il2"]
-disable_fog = true
-albedo_color = Color(1, 0.63529414, 0.18039216, 0.972549)
-emission_enabled = true
-emission = Color(1, 0.63529414, 0.18039216, 0.972549)
-emission_energy_multiplier = 2.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_ostoq"]
-material = SubResource("StandardMaterial3D_h0il2")
-radial_segments = 10
-rings = 8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_loq3h"]
-disable_fog = true
-albedo_color = Color(0.29803923, 0.5529412, 1, 1)
-emission_enabled = true
-emission = Color(0.29803923, 0.5529412, 1, 1)
-emission_energy_multiplier = 2.0
-
-[sub_resource type="SphereMesh" id="SphereMesh_ajtct"]
-material = SubResource("StandardMaterial3D_loq3h")
-radial_segments = 10
-rings = 8
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sbly1"]
 emission_shape = 3
@@ -59,8 +44,63 @@ height = 0.06
 radial_segments = 6
 rings = 4
 
+[sub_resource type="Gradient" id="Gradient_c3mta"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40972, 0.44722, 0.48611, 0.76389, 0.80556, 0.84028, 0.88889, 0.95833, 1)
+colors = PackedColorArray(0.14, 0.4, 0.8, 1, 0.15, 0.4, 0.78, 1, 0.24, 0.4, 0.7, 1, 0.29, 0.3, 0.58, 1, 0.23, 0.21, 0.48, 1, 0.09, 0.13, 0.36, 1, 0.03, 0.05, 0.16, 1, 0.03, 0.05, 0.16, 1, 0.1, 0.13, 0.34, 1, 0.24, 0.29, 0.56, 1, 0.24, 0.41, 0.72, 1, 0.14, 0.4, 0.8, 1, 0.14, 0.4, 0.8, 1)
+
+[sub_resource type="Gradient" id="Gradient_k7wqb"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40972, 0.44722, 0.48611, 0.76389, 0.80556, 0.84028, 0.88889, 0.95833, 1)
+colors = PackedColorArray(0.66, 0.85, 0.95, 1, 0.72, 0.86, 0.92, 1, 0.93, 0.83, 0.68, 1, 0.97, 0.62, 0.4, 1, 0.9, 0.5, 0.36, 1, 0.42, 0.31, 0.44, 1, 0.09, 0.15, 0.31, 1, 0.09, 0.15, 0.31, 1, 0.5, 0.38, 0.52, 1, 0.95, 0.62, 0.52, 1, 0.97, 0.85, 0.74, 1, 0.66, 0.85, 0.95, 1, 0.66, 0.85, 0.95, 1)
+
+[sub_resource type="Gradient" id="Gradient_d2xnr"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40972, 0.44722, 0.48611, 0.77083, 0.80556, 0.84028, 0.88889, 0.95833, 1)
+colors = PackedColorArray(0.12, 0.1, 0.06, 1, 0.2, 0.14, 0.08, 1, 0.5, 0.32, 0.12, 1, 0.85, 0.4, 0.12, 1, 0.82, 0.36, 0.14, 1, 0.56, 0.27, 0.13, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.2, 0.16, 1, 0.9, 0.45, 0.2, 1, 0.5, 0.36, 0.2, 1, 0.12, 0.1, 0.06, 1, 0.12, 0.1, 0.06, 1)
+
+[sub_resource type="Gradient" id="Gradient_v8jpe"]
+offsets = PackedFloat32Array(0, 0.32639, 0.38194, 0.40972, 0.44722, 0.48611, 0.77778, 0.84028, 0.90278, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.12, 0.22, 1, 0.34, 0.16, 0.32, 1, 0.11, 0.07, 0.2, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.18, 0.3, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_t4gys"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40972, 0.45139, 0.48611, 0.77778, 0.8125, 0.84028, 0.88889, 0.95833, 1)
+colors = PackedColorArray(1, 0.96, 0.84, 1, 1, 0.93, 0.76, 1, 1, 0.84, 0.52, 1, 1, 0.62, 0.24, 1, 1, 0.4, 0.15, 1, 0.6, 0.15, 0.1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.2, 0.12, 1, 1, 0.48, 0.22, 1, 1, 0.8, 0.5, 1, 1, 0.96, 0.84, 1, 1, 0.96, 0.84, 1)
+
+[sub_resource type="Gradient" id="Gradient_m6hoc"]
+offsets = PackedFloat32Array(0, 0.375, 0.41667, 0.47917, 0.77083, 0.83333, 0.875, 0.88889, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.1, 0.1, 0.14, 1, 0.55, 0.6, 0.7, 1, 0.86, 0.92, 1, 1, 0.86, 0.92, 1, 1, 0.55, 0.6, 0.7, 1, 0.1, 0.1, 0.14, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_b5rkd"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40972, 0.44722, 0.48611, 0.76389, 0.80556, 0.84028, 0.88889, 0.95833, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.98, 0.94, 1, 1, 0.92, 0.78, 1, 1, 0.72, 0.48, 1, 0.95, 0.5, 0.42, 1, 0.42, 0.31, 0.48, 1, 0.24, 0.32, 0.52, 1, 0.24, 0.32, 0.52, 1, 0.56, 0.4, 0.54, 1, 1, 0.66, 0.56, 1, 1, 0.9, 0.8, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_w3fui"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40972, 0.44722, 0.48611, 0.76389, 0.80556, 0.84028, 0.88889, 0.95833, 1)
+colors = PackedColorArray(0.6, 0.73, 0.88, 1, 0.62, 0.72, 0.86, 1, 0.66, 0.66, 0.76, 1, 0.56, 0.42, 0.57, 1, 0.4, 0.28, 0.47, 1, 0.18, 0.15, 0.34, 1, 0.07, 0.1, 0.22, 1, 0.07, 0.1, 0.22, 1, 0.27, 0.24, 0.44, 1, 0.52, 0.43, 0.6, 1, 0.65, 0.68, 0.8, 1, 0.6, 0.73, 0.88, 1, 0.6, 0.73, 0.88, 1)
+
+[sub_resource type="Gradient" id="Gradient_n7yav"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40278, 0.40972, 0.41111, 0.47917, 0.76389, 0.83889, 0.84028, 0.85417, 0.89583, 0.95833, 1)
+colors = PackedColorArray(1, 0.95, 0.8, 1, 1, 0.93, 0.76, 1, 1, 0.82, 0.55, 0.95, 1, 0.62, 0.36, 0.7, 1, 0.5, 0.3, 0.25, 0.9, 0.5, 0.4, 0, 0.4, 0.56, 1, 0, 0.44, 0.58, 1, 0.42, 0.44, 0.58, 1, 0.42, 0.4, 0.56, 1, 0, 1, 0.6, 0.4, 0, 1, 0.62, 0.4, 0.4, 1, 0.8, 0.55, 0.8, 1, 0.95, 0.8, 1, 1, 0.95, 0.8, 1)
+
+[sub_resource type="Gradient" id="Gradient_q2sxl"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40972, 0.44722, 0.48611, 0.76389, 0.80556, 0.84028, 0.88889, 0.95833, 1)
+colors = PackedColorArray(0.385, 0.454, 0.55, 1, 0.385, 0.454, 0.55, 1, 0.42, 0.45, 0.54, 0.92, 0.46, 0.42, 0.54, 0.74, 0.42, 0.4, 0.56, 0.6, 0.36, 0.4, 0.58, 0.45, 0.34, 0.43, 0.6, 0.34, 0.34, 0.43, 0.6, 0.34, 0.38, 0.41, 0.58, 0.45, 0.45, 0.43, 0.56, 0.6, 0.42, 0.45, 0.55, 0.82, 0.385, 0.454, 0.55, 1, 0.385, 0.454, 0.55, 1)
+
+[sub_resource type="Gradient" id="Gradient_h8ept"]
+offsets = PackedFloat32Array(0, 0.25, 0.32639, 0.38194, 0.40972, 0.44722, 0.48611, 0.76389, 0.80556, 0.84028, 0.88889, 0.95833, 1)
+colors = PackedColorArray(0.662, 0.672, 0.687, 1, 0.662, 0.672, 0.687, 1, 0.7, 0.67, 0.64, 1, 0.76, 0.62, 0.58, 1, 0.72, 0.58, 0.62, 1, 0.58, 0.56, 0.7, 1, 0.52, 0.62, 0.78, 1, 0.52, 0.62, 0.78, 1, 0.6, 0.58, 0.7, 1, 0.74, 0.62, 0.62, 1, 0.72, 0.68, 0.66, 1, 0.662, 0.672, 0.687, 1, 0.662, 0.672, 0.687, 1)
+
 [node name="DayNight" type="Node3D"]
 script = ExtResource("1_script")
+air_top = SubResource("Gradient_c3mta")
+air_low = SubResource("Gradient_k7wqb")
+air_glow = SubResource("Gradient_d2xnr")
+air_across = SubResource("Gradient_v8jpe")
+sun_look = SubResource("Gradient_t4gys")
+moon_look = SubResource("Gradient_m6hoc")
+cloud_lit = SubResource("Gradient_b5rkd")
+cloud_dark = SubResource("Gradient_w3fui")
+light = SubResource("Gradient_n7yav")
+fill_top = SubResource("Gradient_q2sxl")
+fill_low = SubResource("Gradient_h8ept")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_fj7yv")
@@ -75,16 +115,6 @@ autostart = true
 
 [node name="SkyAnchor" type="Node3D" parent="."]
 top_level = true
-
-[node name="Sun" type="MeshInstance3D" parent="SkyAnchor"]
-transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -165.96718, 555.23696, 3.58096)
-mesh = SubResource("SphereMesh_ostoq")
-cast_shadow = 0
-
-[node name="Moon" type="MeshInstance3D" parent="SkyAnchor"]
-transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -602.25968, 542.29942, 1235.05042)
-mesh = SubResource("SphereMesh_ajtct")
-cast_shadow = 0
 
 [node name="Fireflies" type="GPUParticles3D" parent="SkyAnchor"]
 transform = Transform3D(3.581519, 0, 0, 0, 1, 0, 0, 0, 3.475452, 0, 3.333898, 0)

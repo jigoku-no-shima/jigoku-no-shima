@@ -46,20 +46,10 @@ _subresources={
 "use_external/fallback_path": "res://assets/wind/black_pine_bark.tres",
 "use_external/path": "uid://e0kwdb6npwom"
 },
-"black_pine_bark_dark": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/black_pine_bark_dark.tres",
-"use_external/path": "uid://slj5sxy3a3wv"
-},
 "black_pine_needles": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/wind/black_pine_needles.tres",
 "use_external/path": "uid://nlore183w6jg"
-},
-"black_pine_needles_top": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/black_pine_needles_top.tres",
-"use_external/path": "uid://j287jqa4f53v"
 }
 }
 }

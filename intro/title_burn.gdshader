@@ -47,8 +47,14 @@ void fragment() {
 		float curl = noise(vec2(p.x * 0.13 + 3.0, p.y * 0.1 + clock * 3.7)) - 0.5;
 		for (int i = 0; i < TAPS; i++) {
 			float up = float(i) / float(TAPS - 1);
+			if (heat >= 1.0 - up * 0.92) {
+				break;
+			}
 			vec2 q = p + vec2((sway * 26.0 + curl * 11.0) * up, up * tall + 0.5);
 			vec3 low = sheet(q);
+			if (low.x <= -3.4) {
+				continue;
+			}
 			float lit = smoothstep(-3.4, 1.0, low.x) * smoothstep(0.0, 0.05, wet(low));
 			heat = max(heat, lit * (1.0 - up * 0.92));
 		}

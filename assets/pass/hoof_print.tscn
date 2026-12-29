@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dt7cmxcqkop2d"]
+
+[ext_resource type="Texture2D" uid="uid://blgmrkhg3152" path="res://assets/pass/hoof_print.png" id="1_pxfdg"]
+[ext_resource type="Texture2D" uid="uid://c5m5hebprmoy" path="res://assets/pass/hoof_print_n.png" id="2_nrmal"]
+
+[node name="HoofPrint" type="Decal" unique_id=485473501]
+size = Vector3(0.56, 0.8, 0.56)
+texture_albedo = ExtResource("1_pxfdg")
+texture_normal = ExtResource("2_nrmal")
+upper_fade = 0.01
+lower_fade = 0.01
+cull_mask = 1048573
+distance_fade_enabled = true
+distance_fade_begin = 35.0

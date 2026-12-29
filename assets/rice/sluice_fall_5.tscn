@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bo5cuitd7df0"]
+
+[ext_resource type="PackedScene" uid="uid://bd3d0s0uxmoo" path="res://assets/rice/sluice_fall.tscn" id="1_p5sxs"]
+[ext_resource type="ArrayMesh" uid="uid://bowda2qenxp7" path="res://assets/rice/sluice_fall_5.res" id="2_c6i4c"]
+
+[node name="Water" instance=ExtResource("1_p5sxs")]
+mesh = ExtResource("2_c6i4c")
+
+[node name="Drops" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.53, 0.86)
+
+[node name="Mist" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49, 0.88)

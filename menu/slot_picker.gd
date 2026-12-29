@@ -42,9 +42,9 @@ func open(mode: Mode) -> void:
 	_title.text = "New Game" if mode == Mode.NEW else "Load Game"
 	for slot in range(1, Save.SLOT_COUNT + 1):
 		var saved_at := Save.slot_saved_at(slot)
-		var occupied := saved_at != 0
+		var occupied := Save.slot_exists(slot)
 		var button := _slot_button(slot)
-		_date_label(slot).text = _saved_at_text(saved_at)
+		_date_label(slot).text = "Damaged" if occupied and saved_at == 0 else _saved_at_text(saved_at)
 		MenuFocus.set_enabled(button, mode == Mode.NEW or occupied) # Load mode cannot open an empty slot
 		_tint_date(slot)
 		var delete := _delete_button(slot)

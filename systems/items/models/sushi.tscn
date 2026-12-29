@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://csu5hr0llm36"]
+
+[ext_resource type="PackedScene" uid="uid://dsu5hr0llm42" path="res://assets/3dMesh/sushi_item.glb" id="1_su5hr"]
+
+[node name="Sushi" type="Node3D" unique_id=1183764311]
+
+[node name="sushi_item" parent="." unique_id=1865824417 instance=ExtResource("1_su5hr")]
+transform = Transform3D(-0.7692251, 0, -0.219756, -0.219756, 0, 0.769225, 0, 0.8, 0, -0.006172587, 0.02620301, 0.0065654)

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://tr354051cvtq"]
+
+[ext_resource type="Script" path="res://characters/enemies/enma/enma_wood.gd" id="1_es3bk"]
+[ext_resource type="PackedScene" uid="uid://ujtdlit748pt" path="res://assets/summit/enma_seat.glb" id="2_es3bk"]
+
+[node name="EnmaSeat" type="Node3D" unique_id=1530551401]
+script = ExtResource("1_es3bk")
+
+[node name="Model" parent="." unique_id=1530551402 instance=ExtResource("2_es3bk")]

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://why1rdvah81o"]
 
 [ext_resource type="Script" uid="uid://cemvg0y0d0sko" path="res://ui/opening/opening.gd" id="1_ah5ko"]
-[ext_resource type="AudioStream" uid="uid://fipfthlco5ci" path="res://assets/sfx/world/ocean1.wav" id="3_mn6ns"]
+[ext_resource type="AudioStream" uid="uid://cmlrqma3owe4" path="res://assets/sfx/world/ocean.ogg" id="3_mn6ns"]
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="4_t8vuq"]
+[ext_resource type="AudioStream" uid="uid://cb6lm7ylvuhf" path="res://assets/sfx/films/opening.wav" id="4_gxd7n"]
 
 [node name="Opening" type="CanvasLayer" unique_id=847457308]
 process_mode = 3
@@ -60,5 +61,9 @@ mouse_filter = 2
 
 [node name="Sea" type="AudioStreamPlayer" parent="." unique_id=555915812]
 stream = ExtResource("3_mn6ns")
-volume_db = -6.0
+volume_db = -13.0
+bus = &"SFX"
+
+[node name="Sounds" type="AudioStreamPlayer" parent="." unique_id=871203345]
+stream = ExtResource("4_gxd7n")
 bus = &"SFX"

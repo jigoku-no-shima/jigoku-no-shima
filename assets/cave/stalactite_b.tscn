@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://sdcjhslvg3ce"]
+
+[ext_resource type="PackedScene" uid="uid://wcrhcfrm0r4d" path="res://assets/cave/stalactite_b.glb" id="1_qnpoi"]
+
+[node name="StalactiteB" type="Node3D" unique_id=1026788198]
+
+[node name="Model" parent="." unique_id=162044627 instance=ExtResource("1_qnpoi")]
+
+[node name="stalactite_b" parent="Model" index="0" unique_id=1058265630]
+cast_shadow = 0
+
+[editable path="Model"]

@@ -1,11 +1,13 @@
-## Braced charge. Shows the lane on the ground, cut short before anything in the way, and keeps
-## turning it a step ahead of the player during the brace (shorter when enraged).
+## Braced charge. Shows the lane on the ground at once where the player is heading, cut short before anything
+## in the way. During the brace the lane only creeps after the player (LANE_TURN) while the boss turns into it.
 ## Then the lane locks in time for the player to step out of it, and the boss runs straight
 ## down it with its hitbox on until hit_end, stopping early at the lane's end, a drop, or a
 ## little past the player once it is where it meant to meet them.
 ## Running into a wall anyway stuns it for charge_wall_stun.
 ## It can be blocked or parried only within charge_parry_reach of its start; past that it is unblockable
 extends State
+
+const LANE_TURN := 22.0
 
 var _elapsed: float = 0.0
 var _hit_active: bool = false
@@ -20,6 +22,7 @@ var _shown: float = 0.0
 var _meet: float = 0.0
 var _turn_until: float = 0.0
 var _locked: bool = false
+var _yaw: float = 0.0
 
 func enter(_previous_state: State) -> void:
 	_elapsed = 0.0
@@ -33,20 +36,26 @@ func enter(_previous_state: State) -> void:
 	actor.hitbox.unblockable = false
 	_start = actor.global_position
 	actor.start_charge_cooldown()
+	_yaw = _yaw_to(actor.charge_lane_aim(_brace))
 	_measure_lane()
 	_shown = _travel
 	actor.velocity.x = 0.0
 	actor.velocity.z = 0.0
 	actor.restart_anim(&"attackRun", 0.0)
 	actor.marker.show_strip(_attack.width, 0.0, actor.charge_lane_length(_travel), _brace, _brace + actor.charge_run_time())
+	actor.marker.pin()
+	actor.marker.global_rotation.y = _yaw
 
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	if not _locked:
 		_aim_lane(delta)
+	if _elapsed < _brace:
+		_turn_into_lane(delta)
 	if _elapsed >= _brace and _elapsed < _run_end:
 		if not _running:
 			_running = true
+			actor.rotation.y = _yaw
 			actor.restart_anim(&"attackRun", actor.charge_anim_speed)
 		if actor.horizontal_distance_to(_start) >= _meet and actor.charge_passed_player(_direction):
 			_end_run()
@@ -73,6 +82,7 @@ func physics_update(delta: float) -> void:
 	if not _hit_active and _running and _elapsed >= _brace and _elapsed < _run_end:
 		_hit_active = true
 		actor.hitbox.activate()
+		actor.play_strike()
 	elif _hit_active and _elapsed >= _run_end:
 		_hit_active = false
 		actor.hitbox.deactivate()
@@ -80,19 +90,29 @@ func physics_update(delta: float) -> void:
 	if _elapsed >= _run_end + actor.charge_recovery:
 		state_machine.change_state(&"Chase")
 
+func can_break_off() -> bool:
+	return not _running
+
 func _aim_lane(delta: float) -> void:
-	var aim: Vector3 = actor.charge_aim(_brace - _elapsed)
+	var aim: Vector3 = actor.charge_lane_aim(_brace - _elapsed)
 	_meet = actor.horizontal_distance_to(aim)
 	if _elapsed >= _turn_until or actor.charge_must_lock(_brace - _elapsed):
 		_locked = true
-		actor.marker.pin(_travel - _shown)
 		return
-	actor.turn_toward(aim, _attack.turn_rate, delta)
+	_yaw = rotate_toward(_yaw, _yaw_to(aim), deg_to_rad(LANE_TURN) * delta)
+	actor.marker.global_rotation.y = _yaw
 	_measure_lane()
 	actor.marker.set_step(_travel - _shown)
 
+func _yaw_to(point: Vector3) -> float:
+	var toward: Vector3 = point - actor.global_position
+	return atan2(-toward.x, -toward.z)
+
+func _turn_into_lane(delta: float) -> void:
+	actor.turn_toward(actor.global_position + _direction, _attack.turn_rate, delta)
+
 func _measure_lane() -> void:
-	_direction = -actor.global_basis.z
+	_direction = Vector3.FORWARD.rotated(Vector3.UP, _yaw)
 	_travel = actor.charge_clear_travel(_direction)
 	_run_end = _brace + minf(actor.charge_run_time(), _travel / actor.charge_speed)
 

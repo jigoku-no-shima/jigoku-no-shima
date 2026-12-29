@@ -15,7 +15,8 @@ const BETTER := Color(0.56, 0.84, 0.5)
 const WORSE := Color(0.94, 0.47, 0.42)
 const SOFT_ALPHA := 0.62
 const DESCRIPTION_ALPHA := 0.6
-const KINDS := {&"right_hand": "Main hand", &"left_hand": "Off hand", &"both_hands": "Two hands · Weak block", &"head": "Head", &"chest": "Chest", &"legs": "Legs", &"feet": "Feet", &"waist_right": "Waist"}
+const PICTURE_SIZE := Vector2(304, 228)
+const KINDS := {&"right_hand": "Weapon", &"left_hand": "Shield", &"both_hands": "Two hands · Weak block", &"head": "Hat", &"chest": "Armor", &"legs": "Legs", &"feet": "Feet", &"waist_right": "Belt"}
 const STATS := {&"attack_power": "Attack", &"max_health": "Max Health", &"max_stamina": "Max Stamina", &"move_speed": "Move Speed", &"jump_velocity": "Jump"}
 const PARRY := "Parry window"
 const HANDS: Array[StringName] = [&"right_hand", &"left_hand"]
@@ -99,6 +100,8 @@ func _fill(item: ItemData) -> void:
 		_add_subheader(changes["title"])
 		for row: Array in changes["rows"]:
 			_add_pair(row[0], row[1], row[2])
+	if item.picture != null:
+		_add_picture(item.picture)
 	if item.description != "":
 		_add_rule()
 		var text := _add_label(item.description, DESCRIPTION_SIZE, REGULAR, Color(1, 1, 1, DESCRIPTION_ALPHA))
@@ -110,6 +113,8 @@ func _fill(item: ItemData) -> void:
 
 
 static func kind(item: ItemData) -> String:
+	if item is TonicData:
+		return "Tonic"
 	if item is FoodData:
 		return "Food"
 	if item is EquipmentData:
@@ -121,8 +126,13 @@ static func kind(item: ItemData) -> String:
 
 static func bonuses(item: ItemData) -> Array:
 	var rows := []
+	if item is TonicData:
+		return (item as TonicData).rows()
 	if item is FoodData:
-		rows.append([number((item as FoodData).heal), "Heals", true])
+		var food := item as FoodData
+		rows.append([number(food.heal), "Heals", true])
+		if food.stamina > 0.0:
+			rows.append(["+" + number(food.stamina), "Stamina"])
 		return rows
 	var gear := item as EquipmentData
 	if gear == null:
@@ -135,7 +145,7 @@ static func bonuses(item: ItemData) -> Array:
 			if not is_zero_approx(total):
 				rows.append([_signed(total, type), STATS[stat]])
 	if gear.parry_window > 0.0:
-		rows.append([number(gear.parry_window) + " s", PARRY])
+		rows.append(["%.2f s" % gear.parry_window, PARRY])
 	return rows
 
 
@@ -165,7 +175,7 @@ static func change(item: ItemData, player: Player) -> Dictionary:
 	for worn in replaced:
 		parry -= worn.parry_window
 	if not is_zero_approx(parry):
-		rows.append([_signed(parry, StatModifier.ModifierType.FLAT) + " s", PARRY, BETTER if parry > 0.0 else WORSE])
+		rows.append(["%+.2f s" % parry, PARRY, BETTER if parry > 0.0 else WORSE])
 	if rows.is_empty():
 		rows.append(["No change", "", Color(1, 1, 1, SOFT_ALPHA)])
 	var names := PackedStringArray()
@@ -212,6 +222,17 @@ func _add_label(text: String, font_size: int, font: Font, color: Color) -> Label
 	label.add_theme_color_override(&"font_color", color)
 	_box.add_child(label)
 	return label
+
+
+func _add_picture(picture: Texture2D) -> void:
+	var frame := TextureRect.new()
+	frame.texture = picture
+	frame.mouse_filter = MOUSE_FILTER_IGNORE
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	frame.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	frame.custom_minimum_size = PICTURE_SIZE
+	_box.add_child(frame)
 
 
 func _add_subheader(text: String) -> void:

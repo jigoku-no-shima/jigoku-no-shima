@@ -2,9 +2,11 @@ extends CanvasLayer
 
 const HOLD := 6.0
 const FADE := 0.3
-const TEXT_WIDTH := 330.0
 const HALO := &"halo"
 const HALO_GAP := 45.0
+const GRABBED := &"grabbed"
+const BOSS_LOCK := &"boss_lock_on"
+const MENUS := &"menus"
 const SHRINE := preload("res://levels/map/shrine_checkpoint.gd")
 const NOTICE_STATES: Array[StringName] = [&"Alert", &"Chase"]
 const KNOWN_AFTER := {
@@ -15,23 +17,27 @@ const DONE_ACTIONS := {
 	&"move": [&"run"],
 	&"attack": [&"attack", &"block"],
 	&"lock_on": [&"lock_on"],
-	&"hotbar": [&"hotbar_1", &"hotbar_2", &"hotbar_3", &"hotbar_4", &"hotbar_5", &"equip_toggle"],
+	BOSS_LOCK: [&"lock_on"],
+	&"hotbar": [&"hotbar_1", &"hotbar_2", &"hotbar_3", &"hotbar_4", &"hotbar_5", &"hotbar_prev", &"hotbar_next", &"equip_toggle"],
 	&"food": [],
 	&"shrine": [&"interact"],
-	&"menus": [&"inventory", &"island_map", &"missions"],
+	MENUS: [&"inventory", &"island_map", &"missions"],
 	HALO: [],
+	GRABBED: [],
 }
 
 @onready var _panel: PanelContainer = $Panel
-@onready var _text: Label = $Panel/Text
+@onready var _text: KeyWords = $Panel/Text
 
 var _player: Player
+var _boss: Boss
 var _shown: Array[StringName] = []
 var _queue: Array[StringName] = []
 var _current: StringName = &""
 var _left := 0.0
 var _halo_wait := 0.0
 var _using_pad := false
+var _keys: Array[String] = []
 
 func _ready() -> void:
 	_panel.modulate.a = 0.0
@@ -45,6 +51,7 @@ func _ready() -> void:
 		if enemy is Enemy:
 			_watch(enemy.state_machine)
 	get_tree().node_added.connect(_on_node_added)
+	Settings.bindings_changed.connect(_refresh)
 	Inventory.changed.connect(_on_bag_changed)
 	Missions.changed.connect(_on_missions_changed)
 	Missions.tracked_changed.connect(_on_missions_changed)
@@ -72,12 +79,18 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_halo_wait = maxf(_halo_wait - delta, 0.0)
+	if _current == MENUS and _panel.modulate.a > 0.0 and DONE_ACTIONS[MENUS].any(Input.is_action_just_pressed):
+		_left = 0.0
+	if is_instance_valid(_boss) and _boss.is_introduced() and _boss.holds_player() and _boss in _player.lock_on._lockable_in_range():
+		show_hint(BOSS_LOCK)
+		_boss = null
 	var can_show := _can_show()
 	if _current == &"" and can_show and not _queue.is_empty() and _panel.modulate.a == 0.0:
 		_current = _queue.pop_front()
 		_shown.append(_current)
 		_left = HOLD
 		_refresh()
+		_text.play()
 	if _current != &"" and can_show:
 		_left -= delta
 		if _left <= 0.0:
@@ -91,9 +104,8 @@ func _can_show() -> bool:
 
 func _refresh() -> void:
 	if _current != &"":
-		_text.text = _hint_text(_current)
-		var width := _text.get_theme_font(&"font").get_string_size(_text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _text.get_theme_font_size(&"font_size")).x
-		_text.custom_minimum_size.x = minf(ceilf(width) + 1.0, TEXT_WIDTH)
+		_keys.clear()
+		_text.show_words(_hint_text(_current), _keys)
 
 func _hint_text(id: StringName) -> String:
 	match id:
@@ -103,6 +115,12 @@ func _hint_text(id: StringName) -> String:
 			return "%s to attack, hold %s to block" % [_name(&"attack"), _name(&"block")]
 		&"lock_on":
 			return "%s to lock on to an enemy" % _name(&"lock_on")
+		BOSS_LOCK:
+			var button := _name(&"lock_on")
+			if button == ControlsMenu.MOUSE_BUTTONS[MOUSE_BUTTON_MIDDLE]:
+				button = "Middle mouse button"
+				_keys.assign([button])
+			return "%s: lock on" % button
 		&"hotbar":
 			if _using_pad:
 				return "%s or %s to pick a hotbar slot, %s to hold its item" % [_name(&"hotbar_prev"), _name(&"hotbar_next"), _name(&"equip_toggle")]
@@ -112,13 +130,16 @@ func _hint_text(id: StringName) -> String:
 		&"shrine":
 			return "Pray at shrines to heal, set where you return, and travel between them"
 		&"menus":
-			return "%s:\u00a0bag    %s:\u00a0map    %s:\u00a0missions" % [_name(&"inventory"), _name(&"island_map"), _name(&"missions")]
+			return "%s:\u00a0inventory  %s:\u00a0map  %s:\u00a0missions" % [_name(&"inventory"), _name(&"island_map"), _name(&"missions")]
 		HALO:
 			return "Take off the Halo to fight"
+		GRABBED:
+			return "%s away from a Gaki to break its grip" % _move_name()
 	return ""
 
 func _name(action: StringName) -> String:
-	return ControlsMenu.button_name(action, _using_pad)
+	_keys.append(ControlsMenu.button_name(action, _using_pad))
+	return _keys[-1]
 
 func _move_name() -> String:
 	var names := PackedStringArray()
@@ -126,10 +147,12 @@ func _move_name() -> String:
 		var text := _name(action)
 		if text not in names:
 			names.append(text)
+	var whole := "".join(names)
 	for text in names:
 		if text.length() > 1:
-			return "/".join(names)
-	return "".join(names)
+			whole = "/".join(names)
+	_keys.assign([whole])
+	return whole
 
 func _watch(machine: StateMachine) -> void:
 	if not machine.state_changed.is_connected(_on_state_changed):
@@ -143,7 +166,14 @@ func _on_state_changed(_from: State, to: State) -> void:
 	var enemy := to.actor as Enemy
 	if enemy != null and to.name in NOTICE_STATES and enemy.get_target() == _player:
 		show_hint(&"attack")
-		show_hint(&"lock_on")
+		if not enemy is Boss:
+			show_hint(&"lock_on")
+		elif BOSS_LOCK not in _shown:
+			_boss = enemy
+	if enemy != null and to.name == &"Feed" and GRABBED not in _shown and _current != GRABBED:
+		_queue.erase(GRABBED)
+		_queue.push_front(GRABBED)
+		_left = 0.0
 
 func _on_hit_withheld() -> void:
 	if _halo_wait > 0.0 or HALO in _queue or _current == HALO:

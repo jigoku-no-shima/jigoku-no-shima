@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://j0uiif5pf2pr"]
+
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_2u44g"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_mjkex"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_y5jqh"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_rkspc"]
+[ext_resource type="PackedScene" uid="uid://k4pkcmbof0xt" path="res://systems/items/models/naginata.tscn" id="5_5cwxu"]
+[ext_resource type="Texture2D" uid="uid://dagaoxb3nx720" path="res://assets/icons/naginata.png" id="6_db45j"]
+[ext_resource type="AudioStream" uid="uid://cb728m67221e3" path="res://assets/sfx/combat/naginata_swing.wav" id="7_2ra4d"]
+[ext_resource type="AudioStream" uid="uid://c4ueyt1aatxe6" path="res://assets/sfx/combat/naginata_hit.wav" id="8_31kcc"]
+
+[sub_resource type="Resource" id="Resource_hus4p"]
+script = ExtResource("4_rkspc")
+value = 32.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[sub_resource type="Resource" id="Resource_kcmbo"]
+script = ExtResource("2_mjkex")
+anim = &"naginata_1"
+duration = 0.5481
+hit_start = 0.185
+hit_end = 0.306
+chain_at = 0.3981
+
+[sub_resource type="Resource" id="Resource_f0xtl"]
+script = ExtResource("2_mjkex")
+anim = &"naginata_2"
+duration = 0.52
+hit_start = 0.155
+hit_end = 0.25
+chain_at = 0.37
+thrust = true
+
+[sub_resource type="Resource" id="Resource_4xse4"]
+script = ExtResource("2_mjkex")
+anim = &"naginata_3"
+duration = 0.6768
+hit_start = 0.277
+hit_end = 0.42
+chain_at = 0.5268
+weight = 1.3
+
+[sub_resource type="Resource" id="Resource_kplnc"]
+script = ExtResource("3_y5jqh")
+reach = 1.12
+width = 0.4
+ring = 1.7
+core_color = Color(1, 1, 1, 0.95)
+body_color = Color(0.68, 0.5, 0.82, 0.6)
+fill = 0.9
+torn = 0.3
+linger = 0.24
+glow = 1.5
+spark_color = Color(1, 0.9, 0.8, 1)
+sparks = 14
+flash_size = 1.38
+hit_stop = 0.05
+kick = 1
+
+[resource]
+script = ExtResource("1_2u44g")
+slot = &"both_hands"
+modifiers = Array[ExtResource("4_rkspc")]([SubResource("Resource_hus4p")])
+attack_stamina_cost = 15.0
+hold_anim = &"hold_naginata"
+block_anim = &"block_naginata"
+swing_sound = ExtResource("7_2ra4d")
+swing_sound_peak = 0.128
+hit_sound = ExtResource("8_31kcc")
+combo = Array[ExtResource("2_mjkex")]([SubResource("Resource_kcmbo"), SubResource("Resource_f0xtl"), SubResource("Resource_4xse4")])
+slash = SubResource("Resource_kplnc")
+id = &"naginata"
+display_name = "Naginata"
+description = "A curved blade on a long pole. It keeps trouble at a distance."
+category = 1
+sell_price = 60
+max_stack = 1
+icon = ExtResource("6_db45j")
+model = ExtResource("5_5cwxu")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

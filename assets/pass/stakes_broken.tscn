@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://di2peki0bgxjh"]
+
+[ext_resource type="PackedScene" uid="uid://bnmwf145tun1u" path="res://assets/pass/stakes_broken.glb" id="1_1kms2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hh43k"]
+size = Vector3(1.85, 1.5, 1.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d0fee"]
+size = Vector3(1.8635987, 0.19, 0.19)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8jq2k"]
+size = Vector3(1.6673932, 0.15, 0.15)
+
+[node name="StakesBroken" type="StaticBody3D" unique_id=287761463]
+
+[node name="Model" parent="." unique_id=843010197 instance=ExtResource("1_1kms2")]
+
+[node name="Stakes" type="CollisionShape3D" parent="." unique_id=637002298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.63, 0.12)
+shape = SubResource("BoxShape3D_hh43k")
+
+[node name="FallenStake" type="CollisionShape3D" parent="." unique_id=1544616448]
+transform = Transform3D(0.7512347, -0.0040312, 0.6600229, 0.005366, 0.9999856, -0, -0.6600133, 0.0035417, 0.7512455, 1.2, 0.095, 0.415)
+shape = SubResource("BoxShape3D_d0fee")
+
+[node name="FallenRail" type="CollisionShape3D" parent="." unique_id=992892323]
+transform = Transform3D(0.9895686, -0.0059349, -0.1439398, 0.0059974, 0.999982, 0, 0.1439373, -0.0008633, 0.9895864, 1.625, 0.085, -0.61)
+shape = SubResource("BoxShape3D_8jq2k")

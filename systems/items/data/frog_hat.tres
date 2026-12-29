@@ -19,6 +19,7 @@ id = &"frog_hat"
 display_name = "Frog Hat"
 description = "A floppy frog hat. Wearing it puts a real spring in your step."
 category = 4
+sell_price = 45
 max_stack = 1
 icon = ExtResource("4_icon")
 model = ExtResource("1_model")

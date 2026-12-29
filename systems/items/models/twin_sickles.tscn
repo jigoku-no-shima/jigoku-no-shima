@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://kxge1uyasib3"]
+
+[ext_resource type="PackedScene" uid="uid://32cpaguxolxt" path="res://assets/3dMesh/twin_sickles_item.glb" id="1_sxge1"]
+
+[node name="TwinSickles" type="Node3D" unique_id=1752396219]
+
+[node name="twin_sickles_item" parent="." unique_id=774158423 instance=ExtResource("1_sxge1")]
+
+[node name="Base" type="Marker3D" parent="." unique_id=915752576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.31, 0)
+
+[node name="Tip" type="Marker3D" parent="." unique_id=1715588885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.262, 0.128, 0)

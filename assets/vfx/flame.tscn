@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7wq3n5xk2mfe"]
+
+[ext_resource type="Shader" path="res://assets/vfx/flame.gdshader" id="1_q4xfm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h2vkd"]
+render_priority = 0
+shader = ExtResource("1_q4xfm")
+
+[sub_resource type="QuadMesh" id="QuadMesh_w8rjc"]
+material = SubResource("ShaderMaterial_h2vkd")
+subdivide_depth = 5
+
+[sub_resource type="MultiMesh" id="MultiMesh_t6dbn"]
+transform_format = 1
+instance_count = 10
+mesh = SubResource("QuadMesh_w8rjc")
+buffer = PackedFloat32Array(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)
+
+[node name="Flame" type="MultiMeshInstance3D"]
+cast_shadow = 0
+custom_aabb = AABB(-0.9, -0.5, -0.9, 1.8, 1.9, 1.8)
+multimesh = SubResource("MultiMesh_t6dbn")

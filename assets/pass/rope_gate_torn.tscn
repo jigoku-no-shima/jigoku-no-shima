@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dxphwek0fgpkv"]
+
+[ext_resource type="PackedScene" uid="uid://dntud6qrmdqlv" path="res://assets/pass/rope_gate_torn.glb" id="1_ud7wd"]
+[ext_resource type="PackedScene" uid="uid://bw4clprnd3e5" path="res://assets/pass/rope_end.glb" id="2_r8ndf"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6m8fu"]
+height = 4.9
+radius = 0.23
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_px68w"]
+height = 0.56
+radius = 0.42
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_olboh"]
+height = 0.5558
+radius = 0.3699
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_w8r66"]
+height = 0.4244
+radius = 0.2628
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_11yfn"]
+height = 0.4244
+radius = 0.262
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6tw1w"]
+height = 0.5558
+radius = 0.37
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kor58"]
+radius = 0.145
+height = 2.7492
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7u853"]
+radius = 0.14
+height = 1.0493
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_et1t8"]
+points = PackedVector3Array(-0.05, -0.4337, 0.135, 0.05, -0.4337, 0.135, -0.806, -0.4337, -0.5, 0.806, -0.4337, -0.5, -0.05, 0.4337, 0.135, 0.05, 0.4337, 0.135, -0.806, 0.4337, -0.5, 0.806, 0.4337, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d2rup"]
+points = PackedVector3Array(-0.05, -0.5785, 0.135, 0.05, -0.5785, 0.135, -0.806, -0.5785, -0.5, 0.806, -0.5785, -0.5, -0.05, 0.5785, 0.135, 0.05, 0.5785, 0.135, -0.806, 0.5785, -0.5, 0.806, 0.5785, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dusne"]
+points = PackedVector3Array(-0.05, -0.2525, 0.11, 0.05, -0.2525, 0.11, -0.7762, -0.2525, -0.5, 0.7762, -0.2525, -0.5, -0.05, 0.2525, 0.11, 0.05, 0.2525, 0.11, -0.7762, 0.2525, -0.5, 0.7762, 0.2525, -0.5)
+
+[node name="RopeGateTorn" type="StaticBody3D" unique_id=108136311]
+
+[node name="Model" parent="." unique_id=298090050 instance=ExtResource("1_ud7wd")]
+
+[node name="End" parent="." unique_id=73761121 instance=ExtResource("2_r8ndf")]
+
+[node name="Post1" type="CollisionShape3D" parent="." unique_id=1013538610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.37, 2.05, 0)
+shape = SubResource("CylinderShape3D_6m8fu")
+
+[node name="Foot1" type="CollisionShape3D" parent="." unique_id=1985252244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, -0.02, -0.05)
+shape = SubResource("CylinderShape3D_px68w")
+
+[node name="Post2" type="CollisionShape3D" parent="." unique_id=760293621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.37, 2.05, 0)
+shape = SubResource("CylinderShape3D_6m8fu")
+
+[node name="Foot2" type="CollisionShape3D" parent="." unique_id=1030982133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, -0.02, -0.05)
+shape = SubResource("CylinderShape3D_px68w")
+
+[node name="Rock1" type="CollisionShape3D" parent="." unique_id=1188768500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6409544, 0.06062499, -0.29912181)
+shape = SubResource("CylinderShape3D_olboh")
+
+[node name="Rock2" type="CollisionShape3D" parent="." unique_id=117906469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5148664, 0.01574999, 0.42614813)
+shape = SubResource("CylinderShape3D_w8r66")
+
+[node name="Rock3" type="CollisionShape3D" parent="." unique_id=555806977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2774162, 0.01574999, 0.42586373)
+shape = SubResource("CylinderShape3D_11yfn")
+
+[node name="Rock4" type="CollisionShape3D" parent="." unique_id=347638698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.639486, 0.06062499, -0.29777378)
+shape = SubResource("CylinderShape3D_6tw1w")
+
+[node name="RopeHang" type="CollisionShape3D" parent="." unique_id=500532660]
+transform = Transform3D(0.9963472, -0.0853948, 0, 0.0853884, 0.9962725, 0.012244, -0.0010456, -0.0121993, 0.999925, -2.835, 2.175, 0.275)
+shape = SubResource("CapsuleShape3D_kor58")
+
+[node name="RopeBend" type="CollisionShape3D" parent="." unique_id=706029690]
+transform = Transform3D(0.9262242, 0.3769732, 0, 0.3756343, -0.9229345, -0.0842069, -0.0317437, 0.0779945, -0.9964483, -2.585, 0.595, 0.32)
+shape = SubResource("CapsuleShape3D_7u853")
+
+[node name="RopeLow1" type="CollisionShape3D" parent="." unique_id=1165367853]
+transform = Transform3D(-0.3144264, 0.9373452, 0.1500669, 0.0477254, -0.1422756, 0.9886758, 0.9480814, 0.3180278, 0, -2.16, 0.1575, 0.445)
+shape = SubResource("ConvexPolygonShape3D_et1t8")
+
+[node name="RopeLow2" type="CollisionShape3D" parent="." unique_id=351808149]
+transform = Transform3D(-0.1240188, 0.9922148, -0.0113629, -0.0014093, 0.0112752, 0.9999354, 0.9922789, 0.1240269, 0, -1.44, 0.12, 0.595)
+shape = SubResource("ConvexPolygonShape3D_d2rup")
+
+[node name="RopeFray" type="CollisionShape3D" parent="." unique_id=1710224344]
+transform = Transform3D(-0.174912, 0.9820029, 0.071247, 0.0124937, -0.0701431, 0.9974587, 0.9845048, 0.1753577, 0, -0.86, 0.09, 0.675)
+shape = SubResource("ConvexPolygonShape3D_dusne")

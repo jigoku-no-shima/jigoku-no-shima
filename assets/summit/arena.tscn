@@ -7,16 +7,60 @@ height = 0.7
 radius = 15.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf554"]
-size = Vector3(6, 0.2, 1.14)
+size = Vector3(6, 0.2, 1.8553975)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k3w7e"]
+albedo_color = Color(0.05, 0.036, 0.038, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c5ore"]
+material = SubResource("StandardMaterial3D_k3w7e")
+top_radius = 14.71
+bottom_radius = 14.71
+height = 1.6
+radial_segments = 96
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr01"]
+size = Vector3(6, 0.1, 0.49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr02"]
+size = Vector3(6, 0.1, 0.69)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tr03"]
+size = Vector3(6, 0.1, 0.07)
 
 [node name="Arena" type="StaticBody3D" unique_id=1693281652]
 
 [node name="Model" parent="." unique_id=1500600236 instance=ExtResource("1_dv2ie")]
 
+[node name="Core" type="MeshInstance3D" parent="." unique_id=1693281660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_c5ore")
+
 [node name="Floor" type="CollisionShape3D" parent="." unique_id=895733021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
 shape = SubResource("CylinderShape3D_yxe2d")
 
-[node name="Ramp" type="CollisionShape3D" parent="." unique_id=828690485]
-transform = Transform3D(1, 0, 0, 0, 0.9645574, -0.26387304, 0, 0.26387304, 0.9645574, 0, 0.054, 15.474)
+[node name="Ramp" type="CollisionShape3D" parent="." unique_id=828690485 groups=["stairs"]]
+transform = Transform3D(1, 0, 0, 0, 0.9701425, -0.2425356, 0, 0.2425356, 0.9701425, 0, -0.0220142, 15.7757464)
 shape = SubResource("BoxShape3D_yf554")
+
+[node name="Treads" type="StaticBody3D" parent="." unique_id=7730072]
+collision_layer = 8192
+collision_mask = 0
+
+[node name="Tread1" type="CollisionShape3D" parent="Treads" unique_id=7730073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 15.75)
+shape = SubResource("BoxShape3D_tr01")
+
+[node name="Tread2" type="CollisionShape3D" parent="Treads" unique_id=7730074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 15.16)
+shape = SubResource("BoxShape3D_tr02")
+
+[node name="Tread3" type="CollisionShape3D" parent="Treads" unique_id=7730075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2336, 14.78)
+shape = SubResource("BoxShape3D_tr03")

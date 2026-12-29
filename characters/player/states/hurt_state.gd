@@ -15,12 +15,14 @@ func enter(_previous_state: State) -> void:
 	if actor.is_on_floor():
 		actor.velocity.y = actor.knockback_lift
 
+func handle_input(event: InputEvent) -> void:
+	actor.remember(event)
+
 func physics_update(delta: float) -> void:
 	actor.apply_gravity(delta)
 	var keep := exp(-actor.knockback_friction * delta)
 	actor.velocity.x *= keep
 	actor.velocity.z *= keep
-	actor.update_run_blend()
 	actor.move_and_slide()
 	_time_left -= delta
 

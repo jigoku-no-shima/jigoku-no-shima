@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://olclahyvevlm"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_ym2lr"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="2_ym2lr"]
+[ext_resource type="Texture2D" uid="uid://xi6n5xtqaq3p" path="res://assets/paint/painted_fibre_normal.png" id="3_ym2lr"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_ym2lr"]
+
+[resource]
+resource_name = "village_rope"
+render_priority = 0
+shader = ExtResource("1_ym2lr")
+shader_parameter/picture = ExtResource("2_ym2lr")
+shader_parameter/relief = ExtResource("3_ym2lr")
+shader_parameter/blots = ExtResource("4_ym2lr")
+shader_parameter/tint = Color(0.6, 0.47, 0.28, 1)
+shader_parameter/size = 0.45
+shader_parameter/relief_depth = 0.9
+shader_parameter/worn_light = 1.35
+shader_parameter/foot = 0
+shader_parameter/roughness = 0.95
+shader_parameter/wear = 0.3
+shader_parameter/cut_light = 0.75
+shader_parameter/strength = 0.6

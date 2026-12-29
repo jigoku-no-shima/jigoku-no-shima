@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bd8biwfcjoj61"]
+
+[ext_resource type="PackedScene" uid="uid://cv0fr8ttdi0mg" path="res://assets/pass/travel_bundle.glb" id="1_h1rh6"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mk48d"]
+height = 0.48
+radius = 0.27
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxfqn"]
+size = Vector3(0.22, 0.52, 0.56)
+
+[node name="TravelBundle" type="StaticBody3D" unique_id=813662608]
+
+[node name="Model" parent="." unique_id=1435766907 instance=ExtResource("1_h1rh6")]
+
+[node name="Bundle" type="CollisionShape3D" parent="." unique_id=1054913550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+shape = SubResource("CylinderShape3D_mk48d")
+
+[node name="Hat" type="CollisionShape3D" parent="." unique_id=697370696]
+transform = Transform3D(0.9396926, -0.3420201, 0, 0.3420201, 0.9396926, 0, 0, 0, 1, 0.44, 0.26, 0.1)
+shape = SubResource("BoxShape3D_oxfqn")

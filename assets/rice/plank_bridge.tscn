@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cij227fsd2cj"]
+
+[ext_resource type="PackedScene" uid="uid://ddwt4idble5s" path="res://assets/rice/plank_bridge.glb" id="1_8j0vu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vmph1"]
+size = Vector3(3.4, 0.215, 1.48)
+
+[node name="PlankBridge" type="StaticBody3D" unique_id=294281700 groups=["wood_floor"]]
+
+[node name="Model" parent="." unique_id=536965190 instance=ExtResource("1_8j0vu")]
+
+[node name="plank_bridge" parent="Model" index="0"]
+cast_shadow = 0
+visibility_range_end = 75.0
+
+[node name="Planks" type="CollisionShape3D" parent="." unique_id=396685563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0925, 0)
+shape = SubResource("BoxShape3D_vmph1")
+
+[editable path="Model"]

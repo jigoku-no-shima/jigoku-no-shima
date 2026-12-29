@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cdc37815rh71"]
+
+[ext_resource type="PackedScene" uid="uid://bgb1os1ygpno" path="res://assets/rice/rice_green.glb" id="1_upw0y"]
+
+[node name="RiceGreen" type="Node3D" unique_id=201803007]
+
+[node name="Model" parent="." unique_id=1046055322 instance=ExtResource("1_upw0y")]
+
+[node name="rice_green" parent="Model" index="0"]
+cast_shadow = 0
+
+[editable path="Model"]

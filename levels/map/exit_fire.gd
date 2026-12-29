@@ -1,5 +1,8 @@
 extends Node3D
 
+const Spot := preload("res://systems/audio/spot_sound.gd")
+const RingFire := preload("res://systems/combat/ring_fire.gd")
+const OUT_SOUND := preload("res://assets/sfx/world/fire_out.wav")
 const BEHIND := AABB(Vector3(-20.0, -6.0, -40.5), Vector3(40.0, 20.0, 40.0))
 const SUMMIT := AABB(Vector3(0.0, 50.0, 0.0), Vector3(512.0, 150.0, 148.0))
 
@@ -41,10 +44,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_clock += delta
 	var breath := sin(_clock * 1.7)
-	for fire: MeshInstance3D in _fires.get_children():
-		var look := fire.material_override as ShaderMaterial
-		look.set_shader_parameter(&"rise", _rise * (1.0 + 0.06 * breath))
-		look.set_shader_parameter(&"strength", _heat)
+	for fire: RingFire in _fires.get_children():
+		fire.rise = _rise * (1.0 + 0.06 * breath)
+		fire.heat(_heat)
 	_glow.emission_energy = _heat * (1.0 + 0.15 * breath)
 	for i in _light_energy.size():
 		var flicker := 0.85 + 0.15 * sin(_clock * 6.1 + i * 2.0) * sin(_clock * 2.3 + i)
@@ -81,6 +83,7 @@ func _cutscene() -> Cutscene:
 func _burn_out() -> float:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_shape.disabled = true
+	Spot.play_at(get_parent(), OUT_SOUND, global_position + Vector3.UP * 1.5, 60.0)
 	var cutscene := _cutscene()
 	if cutscene != null:
 		cutscene.shake(shake_strength, flare_seconds + die_seconds * 0.5)
@@ -96,6 +99,8 @@ func _burn_out() -> float:
 	return flare_seconds + die_seconds + settle_seconds
 
 func _let_go() -> void:
+	for fire: RingFire in _fires.get_children():
+		fire.fed = false
 	_sparks.emitting = false
 	_haze.emitting = false
 	_embers.show()

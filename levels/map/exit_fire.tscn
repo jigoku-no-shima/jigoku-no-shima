@@ -1,73 +1,10 @@
 [gd_scene format=3 uid="uid://bbftylgf1cnt"]
 
 [ext_resource type="Script" path="res://levels/map/exit_fire.gd" id="1_xnkkx"]
-[ext_resource type="Shader" uid="uid://bm0gq0ew5up8k" path="res://systems/combat/fire_barrier.gdshader" id="2_7bc14"]
+[ext_resource type="Script" path="res://systems/combat/ring_fire.gd" id="2_7bc14"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n0l6s"]
 size = Vector3(11, 9, 1)
-
-[sub_resource type="QuadMesh" id="QuadMesh_xlcln"]
-size = Vector2(10, 9)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_j8b50"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("2_7bc14")
-shader_parameter/color = Color(0.15, 0.45, 1, 1)
-shader_parameter/hot = Color(0.4, 0.7, 1, 1)
-shader_parameter/height = 9.5
-shader_parameter/rise = 1.0
-shader_parameter/strength = 1.0
-shader_parameter/period = 6.0
-shader_parameter/near_start = 1.0
-shader_parameter/near_end = 3.0
-shader_parameter/seed = 0.0
-shader_parameter/speed = 0.8
-shader_parameter/layer = 0.42
-shader_parameter/mesh_h = 9.0
-shader_parameter/flare_a = Vector4(0, 0, 0, 0)
-shader_parameter/flare_s = Vector4(0, 0, 0, 0)
-shader_parameter/flare_w = 0.03
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dtqhl"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("2_7bc14")
-shader_parameter/color = Color(0.15, 0.45, 1, 1)
-shader_parameter/hot = Color(0.4, 0.7, 1, 1)
-shader_parameter/height = 8.0
-shader_parameter/rise = 1.0
-shader_parameter/strength = 1.0
-shader_parameter/period = 6.0
-shader_parameter/near_start = 1.0
-shader_parameter/near_end = 3.0
-shader_parameter/seed = 17.0
-shader_parameter/speed = 1.0
-shader_parameter/layer = 0.34
-shader_parameter/mesh_h = 9.0
-shader_parameter/flare_a = Vector4(0, 0, 0, 0)
-shader_parameter/flare_s = Vector4(0, 0, 0, 0)
-shader_parameter/flare_w = 0.03
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ctng1"]
-resource_local_to_scene = true
-render_priority = 0
-shader = ExtResource("2_7bc14")
-shader_parameter/color = Color(0.15, 0.45, 1, 1)
-shader_parameter/hot = Color(0.7, 0.9, 1, 1)
-shader_parameter/height = 4.5
-shader_parameter/rise = 1.0
-shader_parameter/strength = 1.0
-shader_parameter/period = 6.0
-shader_parameter/near_start = 1.0
-shader_parameter/near_end = 3.0
-shader_parameter/seed = 41.0
-shader_parameter/speed = 1.25
-shader_parameter/layer = 0.2
-shader_parameter/mesh_h = 9.0
-shader_parameter/flare_a = Vector4(0, 0, 0, 0)
-shader_parameter/flare_s = Vector4(0, 0, 0, 0)
-shader_parameter/flare_w = 0.03
 
 [sub_resource type="Gradient" id="Gradient_qqxaw"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -98,6 +35,9 @@ particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
 disable_fog = true
+distance_fade_mode = 1
+distance_fade_min_distance = 0.8
+distance_fade_max_distance = 2.6
 
 [sub_resource type="QuadMesh" id="QuadMesh_ub1a1"]
 material = SubResource("StandardMaterial3D_ql71p")
@@ -179,22 +119,16 @@ disabled = true
 [node name="Fires" type="Node3D" parent="."]
 
 [node name="Fire1" type="MeshInstance3D" parent="Fires"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -0.3)
-material_override = SubResource("ShaderMaterial_j8b50")
-cast_shadow = 0
-mesh = SubResource("QuadMesh_xlcln")
-
-[node name="Fire2" type="MeshInstance3D" parent="Fires"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
-material_override = SubResource("ShaderMaterial_dtqhl")
-cast_shadow = 0
-mesh = SubResource("QuadMesh_xlcln")
-
-[node name="Fire3" type="MeshInstance3D" parent="Fires"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0.3)
-material_override = SubResource("ShaderMaterial_ctng1")
-cast_shadow = 0
-mesh = SubResource("QuadMesh_xlcln")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+script = ExtResource("2_7bc14")
+long = 10.4
+tall = 6.6
+thick = 2.2
+color = Color(0.15, 0.45, 1, 1)
+hot = Color(0.5, 0.8, 1, 1)
+heart = 0.42
+clear = Vector2(1, 3)
+clear_outside = Vector2(1, 3)
 
 [node name="Sparks" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)

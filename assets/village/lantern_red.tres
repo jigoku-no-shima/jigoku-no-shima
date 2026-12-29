@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4ryjdn3rt46"]
+
+[ext_resource type="Shader" path="res://assets/village/lamp.gdshader" id="1_j15b0"]
+[ext_resource type="Texture2D" uid="uid://p3bw0wkeme24" path="res://assets/paint/painted_mineral.png" id="2_f8yow"]
+
+[resource]
+resource_name = "lantern_red"
+render_priority = 0
+shader = ExtResource("1_j15b0")
+shader_parameter/albedo = Color(0.66, 0.23, 0.16, 1)
+shader_parameter/glow = Color(1, 0.395881, 0.220916, 1)
+shader_parameter/strength = 1.3
+shader_parameter/lit = 0.0
+shader_parameter/swing = 0.34
+shader_parameter/paper = ExtResource("2_f8yow")
+shader_parameter/paper_depth = 0.8
+shader_parameter/face = 1.0

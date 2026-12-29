@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://n52ql6yl6t5w"]
+
+[ext_resource type="PackedScene" uid="uid://xlkb0oqgmxyq" path="res://assets/cave/crystal_giant_a.glb" id="1_tc76w"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_y070b"]
+height = 1.1
+radius = 0.55
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tgsjf"]
+height = 2.3
+radius = 0.24
+
+[node name="CrystalGiantA" type="StaticBody3D" unique_id=242886024]
+
+[node name="Model" parent="." unique_id=946934784 instance=ExtResource("1_tc76w")]
+
+[node name="crystal_giant_a" parent="Model" index="0" unique_id=594021714]
+cast_shadow = 0
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=193323987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+light_color = Color(0.62, 0.45, 1, 1)
+light_energy = 1
+distance_fade_enabled = true
+distance_fade_begin = 20.0
+distance_fade_length = 10.0
+omni_range = 5
+
+[node name="Low" type="CollisionShape3D" parent="." unique_id=565023569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.5, 0)
+shape = SubResource("CylinderShape3D_y070b")
+
+[node name="Tip" type="CollisionShape3D" parent="." unique_id=94868721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("CylinderShape3D_tgsjf")
+
+[editable path="Model"]

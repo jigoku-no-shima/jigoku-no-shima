@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://lirn7lion0vf"]
+
+[ext_resource type="Shader" uid="uid://yfc7b6a340je" path="res://levels/map/sea_spray.gdshader" id="1_w7kpt"]
+[ext_resource type="Texture2D" uid="uid://v5urgebaca7h" path="res://levels/map/sea_shore.exr" id="2_h3xne"]
+[ext_resource type="Texture2D" uid="uid://thf752oym1ce" path="res://levels/map/sea_noise.png" id="3_b8vqs"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p4dyc"]
+shader = ExtResource("1_w7kpt")
+shader_parameter/shore_map = ExtResource("2_h3xne")
+shader_parameter/sea_noise = ExtResource("3_b8vqs")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2mfj"]
+albedo_color = Color(0.95, 0.98, 1, 1)
+roughness = 0.9
+backlight_enabled = true
+backlight = Color(0.8, 0.85, 0.9, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_t6rwa"]
+material = SubResource("StandardMaterial3D_k2mfj")
+radius = 0.032
+height = 0.15
+radial_segments = 5
+rings = 2
+
+[node name="Spray" type="GPUParticles3D"]
+cast_shadow = 0
+visibility_range_end = 110.0
+amount = 220
+lifetime = 1.1
+fixed_fps = 60
+visibility_aabb = AABB(-6, -2, -6, 12, 8, 12)
+process_material = SubResource("ShaderMaterial_p4dyc")
+draw_pass_1 = SubResource("SphereMesh_t6rwa")

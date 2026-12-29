@@ -172,6 +172,9 @@ void fragment() {
 		if (fires[i].w > 0.0) {
 			vec3 way = fires[i].xyz - world_pos;
 			float away = length(way);
+			if (away >= 40.0) {
+				continue;
+			}
 			way /= away;
 			float pool = pow(1.0 - smoothstep(0.0, 8.5, away), 2.0) * (0.12 + 0.88 * pow(clamp(dot(facet_world, way), 0.0, 1.0), 2.0));
 			float ripple = noise(vec2(p.x * 0.8 + p.y * 0.5 + clock * 0.5, p.y * 2.3 - p.x * 1.1 - clock * 0.9)) * 0.6 + noise(p * 3.1 + vec2(clock * 0.8, -clock * 0.6)) * 0.4;

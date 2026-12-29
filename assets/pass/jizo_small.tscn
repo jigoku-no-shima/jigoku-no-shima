@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cmimcdcyh1s6q"]
+
+[ext_resource type="PackedScene" uid="uid://bh2xufd378kx8" path="res://assets/pass/jizo_small.glb" id="1_18t53"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ukbox"]
+height = 0.24
+radius = 0.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jblt2"]
+height = 0.38
+radius = 0.17
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xhxw4"]
+height = 0.26
+radius = 0.13
+
+[node name="JizoSmall" type="StaticBody3D" unique_id=1040587756]
+
+[node name="Model" parent="." unique_id=1105584673 instance=ExtResource("1_18t53")]
+
+[node name="Base" type="CollisionShape3D" parent="." unique_id=1162745843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("CylinderShape3D_ukbox")
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=504999812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0)
+shape = SubResource("CylinderShape3D_jblt2")
+
+[node name="Head" type="CollisionShape3D" parent="." unique_id=1945688710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("CylinderShape3D_xhxw4")

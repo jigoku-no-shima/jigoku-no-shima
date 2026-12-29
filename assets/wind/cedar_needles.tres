@@ -1,15 +1,20 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://wtseagwbhik6"]
 
-[ext_resource type="Shader" path="res://assets/wind/plant.gdshader" id="1_k3wqd"]
+[ext_resource type="Shader" uid="uid://m3h43j0n6pdi" path="res://assets/wind/leaves.gdshader" id="1_flook"]
+[ext_resource type="Texture2D" uid="uid://g18o5x3hpvaj" path="res://assets/wind/leaves_cedar.png" id="2_flook"]
 
 [resource]
 resource_name = "cedar_needles"
 render_priority = 0
-shader = ExtResource("1_k3wqd")
-shader_parameter/albedo = Color(0.0901961, 0.2823529, 0.1647059, 1)
-shader_parameter/bend = 0.9
-shader_parameter/flutter = 0.05
+shader = ExtResource("1_flook")
+shader_parameter/bend = 1.305
+shader_parameter/dark = Color(0.0627, 0.1137, 0.0745, 1)
+shader_parameter/flutter = 0.065
 shader_parameter/full_height = 11.0
+shader_parameter/leaves = ExtResource("2_flook")
+shader_parameter/light = Color(0.3333, 0.4784, 0.2902, 1)
+shader_parameter/mid = Color(0.1569, 0.2863, 0.1765, 1)
+shader_parameter/mixed = 0.3
+shader_parameter/other = Color(0.3725, 0.3882, 0.2196, 1)
 shader_parameter/pace = 1.1
-shader_parameter/roughness = 0.85
 shader_parameter/still_height = 3.0

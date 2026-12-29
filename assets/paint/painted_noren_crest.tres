@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b3c8dvnlsuxm"]
+
+[ext_resource type="Shader" uid="uid://y0drjm5ojr65" path="res://assets/paint/painted_cloth.gdshader" id="1_ev0g0"]
+[ext_resource type="Texture2D" uid="uid://ltn55dlcf356" path="res://assets/paint/painted_fibre.png" id="2_ev0g0"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="3_ev0g0"]
+
+[resource]
+resource_name = "painted_noren_crest"
+render_priority = 0
+shader = ExtResource("1_ev0g0")
+shader_parameter/picture = ExtResource("2_ev0g0")
+shader_parameter/blots = ExtResource("3_ev0g0")
+shader_parameter/color = Color(0.55, 0.5, 0.42, 1)
+shader_parameter/drop = 0.57
+shader_parameter/sway = 0.05

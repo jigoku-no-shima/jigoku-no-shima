@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b180lsoa8ppi"]
+
+[ext_resource type="Script" path="res://characters/enemies/cedar/sapling.gd" id="1_s4pde"]
+[ext_resource type="PackedScene" uid="uid://b1qwq1q2b2r1" path="res://assets/forest/sapling.glb" id="2_m7dwe"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_stm3k"]
+height = 0.5
+radius = 0.05
+
+[node name="Sapling" type="StaticBody3D" unique_id=418820377]
+collision_layer = 0
+script = ExtResource("1_s4pde")
+
+[node name="Model" parent="." unique_id=902217745 instance=ExtResource("2_m7dwe")]
+
+[node name="Stem" type="CollisionShape3D" parent="." unique_id=1377028851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+shape = SubResource("CylinderShape3D_stm3k")

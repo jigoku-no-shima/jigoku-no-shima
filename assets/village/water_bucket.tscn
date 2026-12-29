@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://qk5vtw2hmc8r"]
+
+[ext_resource type="PackedScene" uid="uid://cvwwgehd2s2ge" path="res://assets/village/water_bucket.glb" id="1_rb6lm"]
+[ext_resource type="Material" uid="uid://cupqpaypl828" path="res://assets/village/bucket_water.tres" id="2_qmwf4"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ylvuh"]
+height = 0.35
+radius = 0.16
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_hj0tl"]
+material = ExtResource("2_qmwf4")
+size = Vector2(0.3, 0.3)
+
+[node name="WaterBucket" type="StaticBody3D" unique_id=1189450433]
+
+[node name="Model" parent="." unique_id=1894638472 instance=ExtResource("1_rb6lm")]
+
+[node name="Bucket" type="CollisionShape3D" parent="." unique_id=287222683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+shape = SubResource("CylinderShape3D_ylvuh")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=106577002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_hj0tl")
+visibility_range_end = 40.0

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyAttack" format=3 uid="uid://bml15455rqny"]
+
+[ext_resource type="Script" uid="uid://ihir35shxn52" path="res://characters/enemies/enemy_attack.gd" id="1_7oo0g"]
+[ext_resource type="AudioStream" uid="uid://d46qi64025hy" path="res://assets/sfx/enemies/samishi/swipes_warn.tres" id="2_7vcht"]
+[ext_resource type="AudioStream" uid="uid://bqc3go3p7quw" path="res://assets/sfx/enemies/samishi/swipes.tres" id="3_1pq3g"]
+
+[resource]
+script = ExtResource("1_7oo0g")
+anim = &"attack_swing"
+duration = 0.92
+hit_start = 0.12
+hit_end = 0.65
+warning = 0.5
+damage = 22.0
+turn_until = 0.06
+turn_rate = 240.0
+max_distance = 1.6
+area = 0
+width = 0.9
+near_edge = 0.2
+length = 1.3
+unshaken = true
+leap = 0.7
+leap_start = 0.1
+leap_end = 0.3
+warn_sound = ExtResource("2_7vcht")
+strike_sound = ExtResource("3_1pq3g")

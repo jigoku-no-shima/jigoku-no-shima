@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cc1uppm8rvkf"]
+
+[ext_resource type="Texture2D" uid="uid://xjwc5o4yb6rv" path="res://assets/forest/cedar_spirit_paint.png" id="1_cdp4t"]
+[ext_resource type="Texture2D" uid="uid://mis550nmogln" path="res://assets/forest/cedar_spirit_glow.png" id="2_cdg7w"]
+[ext_resource type="Shader" path="res://characters/enemies/cedar/cedar_skin.gdshader" id="3_cdq2k"]
+
+[resource]
+shader = ExtResource("3_cdq2k")
+shader_parameter/paint = ExtResource("1_cdp4t")
+shader_parameter/glow = ExtResource("2_cdg7w")
+shader_parameter/tint = Vector3(1.22, 1.2, 1.18)
+shader_parameter/glow_energy = 1.6
+shader_parameter/dry_light = Color(0.72, 0.42, 0.17, 1)
+shader_parameter/dry_dark = Color(0.2, 0.1, 0.05, 1)

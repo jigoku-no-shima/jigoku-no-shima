@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cvt02jw33n7o"]
+
+[ext_resource type="PackedScene" uid="uid://di0kvbybwvwd" path="res://assets/bathhouse/hall_post.glb" id="1_6pxou"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b06dx"]
+size = Vector3(0.9, 0.68, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15f2r"]
+size = Vector3(0.46, 6.12, 0.46)
+
+[node name="HallPost" type="StaticBody3D" unique_id=628096740]
+
+[node name="Model" parent="." unique_id=1512749111 instance=ExtResource("1_6pxou")]
+
+[node name="hall_post" parent="Model" index="0"]
+cast_shadow = 0
+
+[node name="Foot" type="CollisionShape3D" parent="." unique_id=743562558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("BoxShape3D_b06dx")
+
+[node name="Post" type="CollisionShape3D" parent="." unique_id=604625935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, 0)
+shape = SubResource("BoxShape3D_15f2r")
+
+[editable path="Model"]

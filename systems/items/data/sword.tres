@@ -1,23 +1,75 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://cxir4htosjexb"]
 
-[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="1_napam"]
-[ext_resource type="PackedScene" uid="uid://1gex7mpvlrbw" path="res://systems/items/models/sword.tscn" id="1_o0rl7"]
-[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="2_o0rl7"]
-[ext_resource type="Texture2D" uid="uid://da6e036qfqiu7" path="res://assets/icons/sword.png" id="4_sabqu"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_vetwt"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_5ul55"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_ldqbw"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_0b1xy"]
+[ext_resource type="PackedScene" uid="uid://1gex7mpvlrbw" path="res://systems/items/models/sword.tscn" id="5_a3clm"]
+[ext_resource type="Texture2D" uid="uid://da6e036qfqiu7" path="res://assets/icons/sword.png" id="6_hp4w7"]
+[ext_resource type="AudioStream" uid="uid://mrslmehcrrnh" path="res://assets/sfx/combat/sword_swing.wav" id="7_5kdf0"]
+[ext_resource type="AudioStream" uid="uid://t85wjgquxem7" path="res://assets/sfx/combat/sword_hit.wav" id="8_cpwq4"]
 
-[sub_resource type="Resource" id="Resource_5on06"]
-script = ExtResource("1_napam")
-value = 10.0
+[sub_resource type="Resource" id="Resource_w8q4g"]
+script = ExtResource("4_0b1xy")
+value = 12.0
 metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
+[sub_resource type="Resource" id="Resource_xsc2f"]
+script = ExtResource("2_5ul55")
+anim = &"sword_1"
+duration = 0.4556
+hit_start = 0.139
+hit_end = 0.231
+chain_at = 0.3056
+
+[sub_resource type="Resource" id="Resource_nv7xj"]
+script = ExtResource("2_5ul55")
+anim = &"sword_2"
+duration = 0.4556
+hit_start = 0.111
+hit_end = 0.204
+chain_at = 0.3056
+
+[sub_resource type="Resource" id="Resource_vrftu"]
+script = ExtResource("2_5ul55")
+anim = &"sword_3"
+duration = 0.5696
+hit_start = 0.187
+hit_end = 0.286
+chain_at = 0.4196
+weight = 1.5
+
+[sub_resource type="Resource" id="Resource_tlfjt"]
+script = ExtResource("3_ldqbw")
+glow = 1.6
+reach = 1.25
+width = 0.38
+core_color = Color(1, 1, 1, 0.95)
+body_color = Color(0.66, 0.8, 0.95, 0.7)
+fill = 1
+torn = 0.3
+linger = 0.2
+spark_color = Color(1, 0.86, 0.55, 1)
+sparks = 12
+flash_size = 1.09
+hit_stop = 0.045
+kick = 0.8
+
 [resource]
-script = ExtResource("2_o0rl7")
-modifiers = Array[ExtResource("1_napam")]([SubResource("Resource_5on06")])
+script = ExtResource("1_vetwt")
+modifiers = Array[ExtResource("4_0b1xy")]([SubResource("Resource_w8q4g")])
+attack_stamina_cost = 11.0
+swing_sound = ExtResource("7_5kdf0")
+swing_sound_peak = 0.072
+hit_sound = ExtResource("8_cpwq4")
+combo = Array[ExtResource("2_5ul55")]([SubResource("Resource_xsc2f"), SubResource("Resource_nv7xj"), SubResource("Resource_vrftu")])
+slash = SubResource("Resource_tlfjt")
 id = &"sword"
 display_name = "Sword"
 description = "A plain sword that does the job."
 category = 1
+sell_price = 20
 max_stack = 1
-icon = ExtResource("4_sabqu")
-model = ExtResource("1_o0rl7")
+icon = ExtResource("6_hp4w7")
+model = ExtResource("5_a3clm")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

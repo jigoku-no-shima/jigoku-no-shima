@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ctr0ghwtr5m2"]
+
+[ext_resource type="Shader" uid="uid://bq7trw4trsh1" path="res://assets/village/trough_water.gdshader" id="1_trwsh"]
+[ext_resource type="Texture2D" uid="uid://thf752oym1ce" path="res://levels/map/sea_noise.png" id="2_trwns"]
+
+[resource]
+resource_name = "trough_water"
+render_priority = 0
+shader = ExtResource("1_trwsh")
+shader_parameter/sea_noise = ExtResource("2_trwns")

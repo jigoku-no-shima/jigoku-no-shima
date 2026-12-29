@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c4p7ink2wmh6t"]
+
+[ext_resource type="Script" path="res://menu/ink_page.gd" id="1_p4gsc"]
+[ext_resource type="Shader" path="res://systems/missions/mission_page.gdshader" id="2_p4gsh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p4gma"]
+resource_local_to_scene = true
+shader = ExtResource("2_p4gsh")
+shader_parameter/open = 1.0
+
+[node name="InkPage" type="ColorRect"]
+material = SubResource("ShaderMaterial_p4gma")
+mouse_filter = 2
+script = ExtResource("1_p4gsc")

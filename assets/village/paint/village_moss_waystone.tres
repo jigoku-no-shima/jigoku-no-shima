@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://hal8evcmov5c"]
+
+[ext_resource type="Shader" uid="uid://fjhw8bilpp6j" path="res://assets/village/paint/village_moss.gdshader" id="1_fy58k"]
+[ext_resource type="Texture2D" uid="uid://p3bw0wkeme24" path="res://assets/paint/painted_mineral.png" id="2_fy58k"]
+[ext_resource type="Texture2D" uid="uid://n6q72gi7xsf1" path="res://assets/paint/painted_mineral_normal.png" id="3_fy58k"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_fy58k"]
+
+[resource]
+resource_name = "village_moss_waystone"
+render_priority = 0
+shader = ExtResource("1_fy58k")
+shader_parameter/picture = ExtResource("2_fy58k")
+shader_parameter/relief = ExtResource("3_fy58k")
+shader_parameter/blots = ExtResource("4_fy58k")
+shader_parameter/tint = Color(0.46, 0.45, 0.41, 1)
+shader_parameter/size = 2.2
+shader_parameter/relief_depth = 0.6
+shader_parameter/worn_light = 1.4
+shader_parameter/foot = 0.3
+shader_parameter/roughness = 0.88
+shader_parameter/vary = 0.14
+shader_parameter/strength = 0.6
+shader_parameter/patches = PackedVector4Array(-0.785, 0.838, 0.150, 0.300, -2.705, 0.733, 1.050, 0.190, 2.007, 0.663, 0.140, 0.300)
+shader_parameter/lobe = 0.055
+shader_parameter/reach = 0.25
+shader_parameter/rise = 0.07
+shader_parameter/inner = 0.0

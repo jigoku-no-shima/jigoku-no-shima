@@ -35,11 +35,34 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"mossy_moss": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/terrain/rock_mossy_cap.tres",
+"use_external/path": "uid://c4oxb8uokutw0"
+},
+"mossy_moss_top": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/terrain/rock_mossy_cap.tres",
+"use_external/path": "uid://c4oxb8uokutw0"
+},
+"mossy_stone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/terrain/rock_mossy.tres",
+"use_external/path": "uid://cgk76ibx71oxp"
+},
+"mossy_stone_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/terrain/rock_mossy_dark.tres",
+"use_external/path": "uid://byvua0ovxdnna"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

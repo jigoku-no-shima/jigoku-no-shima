@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://div8iqr77ceok"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_u7dlq"]
+[ext_resource type="Texture2D" uid="uid://c0jvg5y5g00xs" path="res://assets/icons/painting_cart.png" id="2_lshjf"]
+[ext_resource type="Texture2D" uid="uid://cuj5ri03v41c4" path="res://assets/secrets/painting_cart.png" id="3_4j0dw"]
+
+[resource]
+script = ExtResource("1_u7dlq")
+id = &"painting_cart"
+display_name = "Cart Painting"
+description = "Found in a bottle on the beach. A small red ring marks one spot."
+category = 4
+buyable = false
+sellable = false
+max_stack = 1
+unique = true
+icon = ExtResource("2_lshjf")
+picture = ExtResource("3_4j0dw")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

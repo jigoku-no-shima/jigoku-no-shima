@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://b1buqxis5twv6" path="res://ui/death_screen/death_screen.gd" id="1_k3d7r"]
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_m6e2x"]
 [ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_r4u8n"]
+[ext_resource type="Shader" path="res://ui/death_screen/death_ink.gdshader" id="4_d1nks"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d1nkm"]
+shader = ExtResource("4_d1nks")
 
 [node name="DeathScreen" type="CanvasLayer" unique_id=127732239 groups=["death_screen"]]
 process_mode = 3
@@ -20,11 +24,11 @@ mouse_filter = 2
 theme = ExtResource("2_m6e2x")
 
 [node name="Dark" type="ColorRect" parent="Screen" unique_id=1425855477]
+material = SubResource("ShaderMaterial_d1nkm")
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.09, 0.01, 0.01, 1)
 
 [node name="Column" type="VBoxContainer" parent="Screen" unique_id=303143105]
 layout_mode = 0

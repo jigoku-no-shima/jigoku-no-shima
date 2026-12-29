@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://80mjcwm0dukf"]
+
+[ext_resource type="PackedScene" uid="uid://2t26pyrnu8i3" path="res://assets/cave/cave_crack.glb" id="1_cr4ck"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1ght"]
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.06, 0.11, 0.22, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_sk1nb"]
+material = SubResource("StandardMaterial3D_n1ght")
+size = Vector2(4.4, 2.2)
+
+[node name="CaveCrack" type="Node3D" unique_id=156935645]
+
+[node name="Model" parent="." unique_id=34824639 instance=ExtResource("1_cr4ck")]
+
+[node name="cave_crack" parent="Model" index="0"]
+cast_shadow = 0
+
+[node name="NightSky" type="MeshInstance3D" parent="." unique_id=89164430]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.04, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sk1nb")
+
+[editable path="Model"]

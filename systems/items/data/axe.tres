@@ -1,33 +1,72 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://clmofsvm56103"]
 
-[ext_resource type="PackedScene" uid="uid://ct1jqcretcu70" path="res://systems/items/models/axe.tscn" id="1_5e672"]
-[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_4q261"]
-[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_obf61"]
-[ext_resource type="Texture2D" uid="uid://ccj36qjvpbf3r" path="res://assets/icons/axe.png" id="4_0orm1"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_5yykq"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_t6q1b"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_ut6sj"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_5bh3p"]
+[ext_resource type="PackedScene" uid="uid://ct1jqcretcu70" path="res://systems/items/models/axe.tscn" id="5_sci0a"]
+[ext_resource type="Texture2D" uid="uid://ccj36qjvpbf3r" path="res://assets/icons/axe.png" id="6_5rp5c"]
+[ext_resource type="AudioStream" uid="uid://dap4jr720nvbi" path="res://assets/sfx/combat/axe_swing.wav" id="7_xicaq"]
+[ext_resource type="AudioStream" uid="uid://cqsejcmgs1k4s" path="res://assets/sfx/combat/axe_hit.wav" id="8_4gma2"]
 
-[sub_resource type="Resource" id="Resource_5on06"]
-script = ExtResource("2_4q261")
-value = 15.0
+[sub_resource type="Resource" id="Resource_p6rjs"]
+script = ExtResource("4_5bh3p")
+value = 24.0
 metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
+[sub_resource type="Resource" id="Resource_s658h"]
+script = ExtResource("2_t6q1b")
+anim = &"axe_1"
+duration = 0.5773
+hit_start = 0.245
+hit_end = 0.345
+chain_at = 0.4273
+contact = 0.8
+
+[sub_resource type="Resource" id="Resource_bitsv"]
+script = ExtResource("2_t6q1b")
+anim = &"axe_2"
+duration = 0.5773
+hit_start = 0.227
+hit_end = 0.336
+chain_at = 0.4273
+weight = 1.15
+
+[sub_resource type="Resource" id="Resource_s8b4w"]
+script = ExtResource("3_ut6sj")
+glow = 1.5
+reach = 1.25
+width = 0.45
+core_color = Color(1, 1, 0.95, 0.95)
+body_color = Color(1, 0.74, 0.28, 0.7)
+fill = 1
+torn = 0.35
+linger = 0.2
+spark_color = Color(1, 0.75, 0.4, 1)
+sparks = 12
+dust = 2
+flash_size = 1.23
+hit_stop = 0.06
+kick = 1.3
+
 [resource]
-script = ExtResource("3_obf61")
+script = ExtResource("1_5yykq")
 slot = &"both_hands"
-modifiers = Array[ExtResource("2_4q261")]([SubResource("Resource_5on06")])
-attack_anim = &"dual_attack_over_head_swing"
-attack_duration = 0.46
-attack_hit_start = 0.27
-attack_hit_end = 0.4
-hold_anim = &"dual_hand"
-grip_offset = Vector3(-0.03, 0.052, -0.001)
-grip_rotation = Vector3(0.2, 1.4, 2.2)
-swing_offset = Vector3(-0.028, 0.052, -0.02)
-swing_rotation = Vector3(-20.2, 104.7, -57.8)
+modifiers = Array[ExtResource("4_5bh3p")]([SubResource("Resource_p6rjs")])
+attack_stamina_cost = 15.0
+hold_anim = &"hold_axe"
+block_anim = &"block_axe"
+swing_sound = ExtResource("7_xicaq")
+swing_sound_peak = 0.07
+hit_sound = ExtResource("8_4gma2")
+combo = Array[ExtResource("2_t6q1b")]([SubResource("Resource_s658h"), SubResource("Resource_bitsv")])
+slash = SubResource("Resource_s8b4w")
 id = &"axe"
 display_name = "Axe"
 description = "A woodcutter's axe, now used for fighting."
 category = 1
+sell_price = 35
 max_stack = 1
-icon = ExtResource("4_0orm1")
-model = ExtResource("1_5e672")
+icon = ExtResource("6_5rp5c")
+model = ExtResource("5_sci0a")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

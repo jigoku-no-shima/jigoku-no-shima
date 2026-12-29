@@ -35,11 +35,24 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"pass_paint": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/pass/paint/camp_paint.tres",
+"use_external/path": "uid://ojqknooyhdww"
+},
+"stump_bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/forest/stump_bark.tres",
+"use_external/path": "uid://bt83titbk4ami"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

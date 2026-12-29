@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://ejcmh304iwm8"]
+
+[ext_resource type="PackedScene" uid="uid://tfe4x281f1pu" path="res://assets/cave/beast_bones.glb" id="1_be2nx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f40mh"]
+size = Vector3(2.5, 1.1, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dhq7b"]
+size = Vector3(0.6, 0.6, 0.7)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a6svu"]
+radius = 0.07
+height = 0.6086
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ivgvy"]
+radius = 0.07
+height = 0.6086
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3rmf8"]
+height = 0.3
+radius = 0.12
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iqgl1"]
+radius = 0.07
+height = 0.3833
+
+[node name="BeastBones" type="StaticBody3D" unique_id=2135386890]
+
+[node name="Model" parent="." unique_id=1188870504 instance=ExtResource("1_be2nx")]
+
+[node name="beast_bones" parent="Model" index="0" unique_id=1594614197]
+cast_shadow = 0
+
+[node name="Ribs" type="CollisionShape3D" parent="." unique_id=490844616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.5, 0)
+shape = SubResource("BoxShape3D_f40mh")
+
+[node name="Skull" type="CollisionShape3D" parent="." unique_id=1896171042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0.28, 0)
+shape = SubResource("BoxShape3D_dhq7b")
+
+[node name="Horn1" type="CollisionShape3D" parent="." unique_id=1226982774]
+transform = Transform3D(1, 0, 0, 0, 0.6401844, 0.7682213, 0, -0.7682213, 0.6401844, -1.94, 0.57, -0.48)
+shape = SubResource("CapsuleShape3D_a6svu")
+
+[node name="Horn2" type="CollisionShape3D" parent="." unique_id=1164549713]
+transform = Transform3D(1, 0, 0, 0, 0.6401844, -0.7682213, 0, 0.7682213, 0.6401844, -1.94, 0.57, 0.48)
+shape = SubResource("CapsuleShape3D_ivgvy")
+
+[node name="Muzzle" type="CollisionShape3D" parent="." unique_id=536149578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.24, 0.04)
+shape = SubResource("CylinderShape3D_3rmf8")
+
+[node name="Tail" type="CollisionShape3D" parent="." unique_id=1237368552]
+transform = Transform3D(0, 0.9863939, 0.164399, 0, -0.164399, 0.9863939, 1, 0, 0, 1.22, 0.1, 0)
+shape = SubResource("CapsuleShape3D_iqgl1")
+
+[editable path="Model"]

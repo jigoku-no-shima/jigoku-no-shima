@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bbrhq0pvp3jf1"]
+
+[ext_resource type="Shader" uid="uid://b4lsqlj4jxny5" path="res://assets/cave/spirit_calm.gdshader" id="1_5xq0w"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_5xq0w")

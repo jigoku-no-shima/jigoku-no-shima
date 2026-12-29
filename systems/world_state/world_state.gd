@@ -3,9 +3,12 @@ extends Node
 var _npcs: Dictionary[String, NPC] = {}
 var _items: Dictionary[String, CarryItem] = {}
 var _gone: Array[String] = []
+var _handing: Dictionary[String, Node3D] = {}
 var _bosses: Dictionary[String, ArenaBoss] = {}
 ## Bosses beaten so far, by node path, kept gone after loading
 var _beaten: Array[String] = []
+## What a boss dropped while the bag was full. Goes into the bag as soon as there is room
+var _owed: Array[String] = []
 
 func _ready() -> void:
 	var game := get_parent()
@@ -24,6 +27,8 @@ func _ready() -> void:
 			var key := String(game.get_path_to(item))
 			_items[key] = item
 			item.delivered.connect(_on_delivered.bind(key))
+	add_to_group(&"world_state")
+	Inventory.changed.connect(_pay_owed)
 	Save.register("world", self)
 
 func save_state() -> Dictionary:
@@ -40,9 +45,33 @@ func save_state() -> Dictionary:
 			"rotation": [turn.x, turn.y, turn.z],
 			"held": item.is_held,
 		}
-	return {"npcs": npcs, "items": items, "gone": _gone, "beaten": _beaten}
+	var gone := _gone.duplicate()
+	for key in _handing:
+		if is_instance_valid(_handing[key]) and (_handing[key] as NPC).is_thanking():
+			gone.erase(key)
+			var at := (_handing[key] as NPC).global_position
+			items[key] = {"position": [at.x, at.y, at.z], "rotation": [0.0, 0.0, 0.0], "held": true}
+	return {"npcs": npcs, "items": items, "gone": gone, "beaten": _beaten, "owed": _owed}
+
+func owe(id: StringName) -> void:
+	_owed.append(String(id))
+
+func _pay_owed() -> void:
+	for id in _owed.duplicate():
+		if not _owed.has(id) or not Inventory.can_add(StringName(id), 1):
+			continue
+		_owed.erase(id)
+		Inventory.add(StringName(id), 1)
+		var hud := get_tree().get_first_node_in_group(&"hud")
+		if hud != null:
+			hud.show_reward(0, StringName(id), true)
 
 func load_state(data: Dictionary) -> void:
+	_owed.clear()
+	for id in _part(data, "owed", []):
+		if Items.exists(StringName(str(id))):
+			_owed.append(str(id))
+	_pay_owed.call_deferred()
 	var npcs: Dictionary = _part(data, "npcs", {})
 	_report_unknown(npcs, _npcs, "NPC")
 	for key in _npcs:
@@ -70,7 +99,9 @@ func load_state(data: Dictionary) -> void:
 		if items.has(key):
 			_place(_items[key], _part(items, key, {}), player)
 
-func _on_delivered(_receiver: Node3D, key: String) -> void:
+func _on_delivered(receiver: Node3D, key: String) -> void:
+	if receiver is NPC:
+		_handing[key] = receiver
 	_items.erase(key)
 	_gone.append(key)
 

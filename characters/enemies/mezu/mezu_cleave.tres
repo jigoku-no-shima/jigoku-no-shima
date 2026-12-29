@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BossAttack" format=3 uid="uid://g6c4jjsexgwh"]
+
+[ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+anim = &"cleave"
+duration = 1.42
+hit_start = 0.7
+hit_end = 0.82
+damage = 32.0
+turn_until = 0.36
+unblockable = true
+lunge = 0.9
+max_distance = 3.4
+area = 0
+width = 1.0
+near_edge = 0.35
+length = 2.4
+hit_bottom = 0.0
+hit_height = 1.6
+metadata/_custom_type_script = "uid://doqcmsnmkax4c"

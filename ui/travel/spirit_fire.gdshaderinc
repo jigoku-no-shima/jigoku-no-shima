@@ -15,6 +15,10 @@ float noise(vec2 p) {
 	return mix(mix(hash(cell), hash(cell + ivec2(1, 0)), f.x), mix(hash(cell + ivec2(0, 1)), hash(cell + ivec2(1, 1)), f.x), f.y);
 }
 
+vec3 fire_ramp(float heat, vec3 hot, vec3 middle, vec3 edge) {
+	return edge * smoothstep(0.0, 0.35, heat) + middle * smoothstep(0.15, 0.6, heat) + hot * smoothstep(0.68, 1.0, heat) * 0.8;
+}
+
 vec3 spirit_fire(float heat) {
-	return fringe * smoothstep(0.0, 0.35, heat) + flame * smoothstep(0.15, 0.6, heat) + core * smoothstep(0.68, 1.0, heat) * 0.8;
+	return fire_ramp(heat, core, flame, fringe);
 }

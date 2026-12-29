@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hlwrs0sqjkv2"]
+
+[ext_resource type="Texture2D" uid="uid://irwk2opq7ub6" path="res://assets/npcs/yohei_paint.png" id="1_0j73o"]
+
+[resource]
+resource_name = "cloth"
+albedo_texture = ExtResource("1_0j73o")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false

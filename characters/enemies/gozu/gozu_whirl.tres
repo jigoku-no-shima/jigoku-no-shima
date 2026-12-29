@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BossAttack" format=3 uid="uid://eqpdwoltmbh2"]
+
+[ext_resource type="Script" uid="uid://doqcmsnmkax4c" path="res://systems/combat/boss_attack.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+anim = &"whirl"
+duration = 3.0
+hit_start = 1.15
+hit_end = 2.0
+damage = 40.0
+turn_until = 0.0
+max_distance = 3.6
+flank_bonus = 2.0
+area = 1
+center_ahead = 0.0
+radius = 3.8
+hit_bottom = 0.3
+hit_height = 1.4
+metadata/_custom_type_script = "uid://doqcmsnmkax4c"

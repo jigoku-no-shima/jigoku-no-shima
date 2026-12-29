@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://lrho16314qu0"]
+
+[ext_resource type="Texture2D" uid="uid://ejo0ecpyoofc" path="res://assets/npcs/genzo_paint.png" id="1_blw4e"]
+
+[resource]
+resource_name = "skin"
+albedo_texture = ExtResource("1_blw4e")
+metallic_specular = 0.25
+roughness = 0.9
+texture_repeat = false
+metadata/lid_color = Color(0.358, 0.445, 0.278, 1)

@@ -2,13 +2,22 @@
 
 [ext_resource type="Script" uid="uid://bofd7enncx2ww" path="res://systems/dialogue.gd" id="1_dialogue"]
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_menu"]
-[ext_resource type="PackedScene" uid="uid://crgt648h14c4r" path="res://menu/menu_rule.tscn" id="3_rule"]
+[ext_resource type="Shader" path="res://ui/quest_moment/quest_stroke.gdshader" id="3_str0k"]
+[ext_resource type="Script" path="res://ui/hints/key_words.gd" id="4_k3yws"]
 [ext_resource type="Script" path="res://menu/menu_sounds.gd" id="6_k3hwd"]
 [ext_resource type="Script" path="res://menu/menu_ink.gd" id="7_t4mxa"]
 [ext_resource type="Shader" path="res://menu/gold_glow.gdshader" id="8_e6wgd"]
+[ext_resource type="AudioStream" uid="uid://bpunujps7a4f" path="res://assets/sfx/ui/move.wav" id="7_2nhdd"]
+[ext_resource type="AudioStream" uid="uid://daq5b7sj3nkj" path="res://assets/sfx/ui/confirm.wav" id="8_dkjc6"]
+[ext_resource type="AudioStream" uid="uid://chvg0cbxo8hh" path="res://assets/sfx/ui/back.wav" id="9_puch8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q2vyn"]
 shader = ExtResource("8_e6wgd")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n4mek"]
+shader = ExtResource("3_str0k")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pr0mp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
 content_margin_left = 40.0
@@ -33,15 +42,18 @@ script = ExtResource("7_t4mxa")
 [node name="MenuSounds" type="AudioStreamPlayer" parent="." unique_id=1482906357]
 bus = &"SFX"
 script = ExtResource("6_k3hwd")
+move_sound = ExtResource("7_2nhdd")
+confirm_sound = ExtResource("8_dkjc6")
+back_sound = ExtResource("9_puch8")
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=1893923047]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -310.0
-offset_top = 28.0
+offset_top = 42.0
 offset_right = 310.0
-offset_bottom = 28.0
+offset_bottom = 42.0
 grow_horizontal = 2
 theme = ExtResource("2_menu")
 theme_override_styles/panel = SubResource("StyleBoxFlat_box")
@@ -52,15 +64,31 @@ layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="Speaker" type="Label" parent="Panel/VBox" unique_id=1333958332]
+custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
-theme_type_variation = &"MenuSection"
+theme_type_variation = &"MenuItemName"
+theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
-uppercase = true
+vertical_alignment = 1
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -16)
 
-[node name="Rule" parent="Panel/VBox" unique_id=618914200 instance=ExtResource("3_rule")]
-layout_mode = 2
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_bottom = 12
+[node name="Ink" type="ColorRect" parent="Panel/VBox/Speaker"]
+material = SubResource("ShaderMaterial_n4mek")
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -164.0
+offset_top = -84.0
+offset_right = 164.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Heading" type="Label" parent="Panel/VBox" unique_id=1406639261]
 visible = false
@@ -189,14 +217,17 @@ offset_top = -196.0
 offset_bottom = -196.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 theme = ExtResource("2_menu")
-theme_type_variation = &"MenuPrompt"
+theme_override_styles/panel = SubResource("StyleBoxEmpty_pr0mp")
 
 [node name="Prompt" type="Label" parent="PromptPanel" unique_id=235593377]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.9)
 theme_override_constants/line_spacing = 4
 theme_override_font_sizes/font_size = 17
-text = "Press T to talk"
+text = "Press E to talk"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("4_k3yws")
+key_fire = 0.55

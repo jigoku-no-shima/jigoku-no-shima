@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://e02b8jcqfgqa"]
+
+[ext_resource type="PackedScene" uid="uid://h6sofmmxicbm" path="res://assets/village/life/baskets.glb" id="1_61niw"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_oyfjy"]
+height = 0.34
+radius = 0.25
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yvqxd"]
+height = 0.34
+radius = 0.26
+
+[node name="Baskets" type="StaticBody3D" unique_id=209380892]
+
+[node name="Model" parent="." unique_id=127299278 instance=ExtResource("1_61niw")]
+
+[node name="baskets" parent="Model" index="0"]
+visibility_range_end = 100.0
+
+[node name="BasketLeft" type="CollisionShape3D" parent="." unique_id=173111263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.17, 0)
+shape = SubResource("CylinderShape3D_oyfjy")
+
+[node name="BasketRight" type="CollisionShape3D" parent="." unique_id=169633050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.325, 0.17, 0.04)
+shape = SubResource("CylinderShape3D_yvqxd")
+
+[editable path="Model"]

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c1s5vy4qh3g4"]
+
+[ext_resource type="Shader" uid="uid://c3qg41funey2" path="res://assets/rice/sluice_fall.gdshader" id="1_23hru"]
+[ext_resource type="Texture2D" uid="uid://thf752oym1ce" path="res://levels/map/sea_noise.png" id="2_4pmqn"]
+
+[resource]
+resource_name = "sluice_fall"
+render_priority = 1
+shader = ExtResource("1_23hru")
+shader_parameter/sea_noise = ExtResource("2_4pmqn")

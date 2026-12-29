@@ -51,25 +51,10 @@ _subresources={
 "use_external/fallback_path": "res://assets/wind/maple_b_leaves_late.tres",
 "use_external/path": "uid://wdt1bf1co55c"
 },
-"maple_b_leaves_late_top": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/maple_b_leaves_late_top.tres",
-"use_external/path": "uid://fe6a3n8e1ekj"
-},
-"maple_b_leaves_top": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/maple_b_leaves_top.tres",
-"use_external/path": "uid://sygdkgpwy0s1"
-},
 "maple_bark": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/wind/maple_bark.tres",
 "use_external/path": "uid://ecmv54ukvo3h"
-},
-"maple_bark_dark": {
-"use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/maple_bark_dark.tres",
-"use_external/path": "uid://r1i5nvbqrupc"
 }
 }
 }

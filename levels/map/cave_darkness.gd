@@ -23,6 +23,7 @@ var _light_fade: Tween
 var _next_drip := 0.0
 var _looked := false
 var _glare_transparency := -1.0
+var _daylight: Dictionary[Light3D, float] = {}
 
 
 func _ready() -> void:
@@ -30,12 +31,20 @@ func _ready() -> void:
 		if child is AudioStreamPlayer and child != drips:
 			_sounds.append(child)
 			_volumes.append(child.volume_db)
+	if glare != null:
+		for child in glare.get_children():
+			var light := child as Light3D
+			if light != null:
+				_daylight[light] = light.light_energy
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	_find_environment.call_deferred()
 
 
 func _process(delta: float) -> void:
 	_update_glare()
+	if _inside != null:
+		_inside.background_energy_multiplier = _outside.background_energy_multiplier
 	if not _dark or drips == null:
 		return
 	_next_drip -= delta
@@ -91,7 +100,6 @@ func _fade_light(inside: bool) -> void:
 	_light_fade.tween_property(_inside, "ambient_light_sky_contribution", target.ambient_light_sky_contribution, fade_time)
 	_light_fade.tween_property(_inside, "ambient_light_color", target.ambient_light_color, fade_time)
 	_light_fade.tween_property(_inside, "ambient_light_energy", target.ambient_light_energy, fade_time)
-	_light_fade.tween_property(_inside, "background_energy_multiplier", target.background_energy_multiplier, fade_time)
 	if not inside:
 		_light_fade.chain().tween_callback(_restore_environment)
 
@@ -114,6 +122,9 @@ func _update_glare() -> void:
 	for quad in glare.get_children():
 		if quad is GeometryInstance3D:
 			quad.transparency = _glare_transparency
+			quad.set_instance_shader_parameter(&"day", daylight)
+	for light in _daylight:
+		light.light_energy = _daylight[light] * daylight
 
 
 func _restore_environment() -> void:

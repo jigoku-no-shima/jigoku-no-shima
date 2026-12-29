@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://pnmrmt8wpxwp"]
+
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_asib3"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_jbd2r"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_gyiue"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_tkiq6"]
+[ext_resource type="PackedScene" uid="uid://kxge1uyasib3" path="res://systems/items/models/twin_sickles.tscn" id="5_usceb"]
+[ext_resource type="Texture2D" uid="uid://c20mix6s5ao5f" path="res://assets/icons/twin_sickles.png" id="6_bhdiw"]
+[ext_resource type="AudioStream" uid="uid://c72gmn6jsrwvh" path="res://assets/sfx/combat/twin_sickles_swing.wav" id="7_3o42k"]
+[ext_resource type="AudioStream" uid="uid://crw4fhwlxc43p" path="res://assets/sfx/combat/twin_sickles_hit.wav" id="8_3dk56"]
+
+[sub_resource type="Resource" id="Resource_2qbo8"]
+script = ExtResource("4_tkiq6")
+value = 10.0
+metadata/_custom_type_script = "uid://rwws6cou3ekf"
+
+[sub_resource type="Resource" id="Resource_2ixmv"]
+script = ExtResource("2_jbd2r")
+anim = &"sickles_1"
+duration = 0.4
+hit_start = 0.1
+hit_end = 0.185
+chain_at = 0.25
+
+[sub_resource type="Resource" id="Resource_wakkg"]
+script = ExtResource("2_jbd2r")
+anim = &"sickles_2"
+duration = 0.4
+hit_start = 0.095
+hit_end = 0.18
+chain_at = 0.25
+hand = "left"
+
+[sub_resource type="Resource" id="Resource_r8kj3"]
+script = ExtResource("2_jbd2r")
+anim = &"sickles_3"
+duration = 0.56
+hit_start = 0.225
+hit_end = 0.33
+chain_at = 0.41
+hand = "both"
+weight = 1.5
+
+[sub_resource type="Resource" id="Resource_22hvu"]
+script = ExtResource("3_gyiue")
+reach = 1.25
+width = 0.3
+core_color = Color(1, 1, 1, 0.95)
+body_color = Color(0.45, 0.85, 0.4, 0.7)
+fill = 1
+torn = 0.3
+linger = 0.17
+glow = 1.5
+spark_color = Color(1, 0.95, 0.75, 1)
+sparks = 10
+flash_size = 1
+hit_stop = 0.035
+kick = 0.6
+
+[resource]
+script = ExtResource("1_asib3")
+slot = &"both_hands"
+modifiers = Array[ExtResource("4_tkiq6")]([SubResource("Resource_2qbo8")])
+attack_stamina_cost = 8.5
+hold_anim = &"hold_sickles"
+block_anim = &"block_sickles"
+swing_sound = ExtResource("7_3o42k")
+swing_sound_peak = 0.065
+hit_sound = ExtResource("8_3dk56")
+combo = Array[ExtResource("2_jbd2r")]([SubResource("Resource_2ixmv"), SubResource("Resource_wakkg"), SubResource("Resource_r8kj3")])
+slash = SubResource("Resource_22hvu")
+pair = true
+id = &"twin_sickles"
+display_name = "Twin Sickles"
+description = "Two farm sickles, one for each hand."
+category = 1
+sell_price = 30
+max_stack = 1
+icon = ExtResource("6_bhdiw")
+model = ExtResource("5_usceb")
+metadata/_custom_type_script = "uid://l3tlg43uy3q5"

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bkw7r2mxe5tfq"]
+
+[ext_resource type="Texture2D" uid="uid://d1tjuamuv843" path="res://assets/paint/painted_wood.png" id="1_rf4wq"]
+
+[resource]
+resource_name = "lantern_raft"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.72, 0.66, 0.62, 1)
+albedo_texture = ExtResource("1_rf4wq")
+roughness = 0.95

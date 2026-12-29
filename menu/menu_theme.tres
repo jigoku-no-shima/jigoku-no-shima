@@ -44,15 +44,13 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yovyt"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yovyt"]
 content_margin_top = 1.0
 content_margin_bottom = 1.0
-bg_color = Color(1, 1, 1, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c1lpd"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c1lpd"]
 content_margin_top = 1.0
 content_margin_bottom = 1.0
-bg_color = Color(1, 1, 1, 0.25)
 
 [sub_resource type="FontVariation" id="FontVariation_h4wcu"]
 base_font = ExtResource("2_ivn6l")
@@ -104,9 +102,9 @@ Button/styles/pressed = SubResource("StyleBoxFlat_44c3f")
 HSlider/constants/center_grabber = 1
 HSlider/icons/grabber = ExtResource("4_ya8xk")
 HSlider/icons/grabber_highlight = ExtResource("5_b7r7g")
-HSlider/styles/grabber_area = SubResource("StyleBoxFlat_yovyt")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_yovyt")
-HSlider/styles/slider = SubResource("StyleBoxFlat_c1lpd")
+HSlider/styles/grabber_area = SubResource("StyleBoxEmpty_yovyt")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxEmpty_yovyt")
+HSlider/styles/slider = SubResource("StyleBoxEmpty_c1lpd")
 Label/colors/font_color = Color(1, 1, 1, 1)
 MenuHeading/base_type = &"Label"
 MenuHeading/font_sizes/font_size = 26

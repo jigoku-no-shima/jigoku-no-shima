@@ -18,6 +18,7 @@ id = &"oni_mask"
 display_name = "Oni Mask"
 description = "A demon's face. Wearing it makes you hit harder."
 category = 4
+sell_price = 60
 max_stack = 1
 icon = ExtResource("4_pd23l")
 model = ExtResource("1_yx6wk")

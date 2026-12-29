@@ -18,6 +18,7 @@ const POP_TIME := 0.22
 
 @onready var _tray: PanelContainer = $Tray
 @onready var _row: HBoxContainer = $Tray/Row
+@onready var _slot_sound: AudioStreamPlayer = $SlotSound
 
 # Node, not Player, so a test stand-in works too
 var _player: Node
@@ -61,6 +62,9 @@ func _ready() -> void:
 		_player.equipped_changed.connect(_on_equipped_changed)
 	if _player.has_signal(&"eat_refused"):
 		_player.eat_refused.connect(say)
+	if _player.has_signal(&"tonic_waits"):
+		_player.tonic_waits.connect(_cover_tonics)
+		_player.tonic_refused.connect(_on_tonic_refused)
 	_player.held_item_changed.connect(_on_held_item_changed)
 	Inventory.changed.connect(_on_inventory_changed)
 	_on_held_item_changed(null)
@@ -75,15 +79,34 @@ func say(text: String) -> void:
 	_note_tween.tween_interval(NOTE_HOLD)
 	_note_tween.tween_property(_note, "modulate:a", 0.0, NOTE_FADE)
 
+func _cover_tonics() -> void:
+	if not is_instance_valid(_player) or not _player.has_method(&"tonic_wait"):
+		return
+	for slot in _slots:
+		var entry := Inventory.slot(slot.index)
+		var wait: Vector2 = Vector2.ZERO if entry.is_empty() else _player.tonic_wait(entry["id"])
+		slot.show_wait(wait.x, wait.y)
+
+func _on_tonic_refused() -> void:
+	var at := _slot_of(_equipped.get(&"right_hand", &""))
+	for slot in _slots:
+		if at != -1 and slot != _slots[at]:
+			continue
+		var shake := slot.create_tween()
+		for side: float in [-5.0, 5.0, -3.0, 0.0]:
+			shake.tween_property(slot, ^"offset_transform_position", Vector2(side, 0.0), 0.04)
+
 func note_text() -> String:
 	return _note.text if _note.modulate.a > 0.0 else ""
 
 ## Number key equips its slot. Scroll and D-pad move highlight, equip key toggles it
 func _unhandled_input(event: InputEvent) -> void:
-	if _player == null or Dialogue.active or _player.is_holding():
+	if _player == null or Dialogue.active or _player.is_talking or _player.is_holding():
 		return
 	for i in Inventory.hotbar_size():
 		if event.is_action_pressed(KEY_ACTIONS[i]):
+			if i != _highlight:
+				_slot_sound.play()
 			_highlight = i
 			_toggle(i)
 			get_viewport().set_input_as_handled()
@@ -114,6 +137,7 @@ func _toggle(i: int) -> void:
 
 ## Step highlight, wrap at either end
 func _move_highlight(step: int) -> void:
+	_slot_sound.play()
 	_highlight = posmod(_highlight + step, Inventory.hotbar_size())
 	_redraw()
 
@@ -133,6 +157,7 @@ func _on_inventory_changed() -> void:
 	for id in _equipped.values():
 		if Inventory.count(id) == 0:
 			_player.unequip_item(id)
+	_cover_tonics()
 	_redraw()
 
 func _add_note() -> void:

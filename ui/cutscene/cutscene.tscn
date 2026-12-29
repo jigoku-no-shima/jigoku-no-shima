@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccrru7aay830g"]
 
 [ext_resource type="Script" uid="uid://cdgtkgvmhcka8" path="res://ui/cutscene/cutscene.gd" id="1_x2dku"]
+[ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_v5tqk"]
 
 [node name="Cutscene" type="Node" unique_id=1065953932]
 process_mode = 3
@@ -10,6 +11,16 @@ script = ExtResource("1_x2dku")
 
 [node name="Bars" type="CanvasLayer" parent="." unique_id=802937733]
 layer = 90
+
+[node name="Old" type="TextureRect" parent="Bars" unique_id=1590374826]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
 
 [node name="Top" type="ColorRect" parent="Bars" unique_id=989689039]
 anchors_preset = 10
@@ -32,3 +43,35 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Skip" type="Label" parent="Bars"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -232.0
+offset_top = -45.0
+offset_right = -64.0
+offset_bottom = -19.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2_v5tqk")
+theme_type_variation = &"MenuNote"
+text = "Hold Enter or Escape to skip"
+horizontal_alignment = 2
+
+[node name="Ring" type="Control" parent="Bars/Skip"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2

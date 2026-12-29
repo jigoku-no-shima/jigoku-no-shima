@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4windstrek1q"]
+
+[ext_resource type="Shader" path="res://assets/wind/pass_streak.gdshader" id="1_w7stk"]
+
+[resource]
+resource_name = "pass_streak"
+render_priority = 1
+shader = ExtResource("1_w7stk")
+shader_parameter/color = Color(0.86, 0.8, 0.68, 1)
+shader_parameter/near = Vector2(5, 10)
+shader_parameter/ground_area = Vector4(0, 0, 1, 1)

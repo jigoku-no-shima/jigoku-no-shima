@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://dl1lwhvqami2m"]
 
 [ext_resource type="Script" uid="uid://ffv4wueew0fx" path="res://systems/combat/fire_barrier.gd" id="1_56tq0"]
+[ext_resource type="AudioStream" uid="uid://drumrx4y6lfk" path="res://assets/sfx/walls/fire_rise.wav" id="2_s1m5m"]
+[ext_resource type="AudioStream" uid="uid://d0e7go6cgdp2" path="res://assets/sfx/walls/fire_lower.wav" id="3_p316c"]
+[ext_resource type="AudioStream" uid="uid://b06i1mmw7s26" path="res://assets/sfx/walls/fire_loop.wav" id="4_o13p2"]
 
 [node name="FireBarrier" type="Node3D" unique_id=910084573]
 script = ExtResource("1_56tq0")
+rise_sound = ExtResource("2_s1m5m")
+lower_sound = ExtResource("3_p316c")
+loop_sound = ExtResource("4_o13p2")

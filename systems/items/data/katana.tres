@@ -1,32 +1,79 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b4ysrgjpydgli"]
 
-[ext_resource type="PackedScene" uid="uid://b4lnof6krgvk0" path="res://systems/items/models/katana.tscn" id="1_wqsof"]
-[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_f3kdr"]
-[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_ltk0j"]
-[ext_resource type="Texture2D" uid="uid://b4rmtr85yfhjw" path="res://assets/icons/katana.png" id="4_kp3qr"]
+[ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="1_f1k81"]
+[ext_resource type="Script" uid="uid://db2hyuhdncsgs" path="res://systems/items/attack_step.gd" id="2_trbmk"]
+[ext_resource type="Script" uid="uid://dacbbvvn2p1sa" path="res://systems/combat/slash_style.gd" id="3_3lolc"]
+[ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="4_5okdi"]
+[ext_resource type="PackedScene" uid="uid://b4lnof6krgvk0" path="res://systems/items/models/katana.tscn" id="5_hul5m"]
+[ext_resource type="Texture2D" uid="uid://b4rmtr85yfhjw" path="res://assets/icons/katana.png" id="6_c14wy"]
+[ext_resource type="AudioStream" uid="uid://ck5p72lec056m" path="res://assets/sfx/combat/katana_swing.wav" id="7_ky5mi"]
+[ext_resource type="AudioStream" uid="uid://diqj6x0bvse0h" path="res://assets/sfx/combat/katana_hit.wav" id="8_fwayg"]
 
-[sub_resource type="Resource" id="Resource_yyf65"]
-script = ExtResource("2_f3kdr")
-value = 40.0
+[sub_resource type="Resource" id="Resource_enpxa"]
+script = ExtResource("4_5okdi")
+value = 50.0
 metadata/_custom_type_script = "uid://rwws6cou3ekf"
 
+[sub_resource type="Resource" id="Resource_w0r1h"]
+script = ExtResource("2_trbmk")
+anim = &"katana_1"
+duration = 0.5391
+hit_start = 0.137
+hit_end = 0.241
+chain_at = 0.3491
+draw_time = 0.08
+
+[sub_resource type="Resource" id="Resource_xctgs"]
+script = ExtResource("2_trbmk")
+anim = &"katana_2"
+duration = 0.5391
+hit_start = 0.132
+hit_end = 0.236
+chain_at = 0.3491
+
+[sub_resource type="Resource" id="Resource_7vswi"]
+script = ExtResource("2_trbmk")
+anim = &"katana_3"
+duration = 0.6536
+hit_start = 0.2
+hit_end = 0.3
+chain_at = 0.4636
+weight = 1.5
+
+[sub_resource type="Resource" id="Resource_11x4j"]
+script = ExtResource("3_3lolc")
+reach = 1.25
+width = 0.3
+core_color = Color(1, 1, 1, 1)
+body_color = Color(0.92, 0.16, 0.2, 0.75)
+fill = 0.6
+torn = 0.2
+linger = 0.18
+glow = 1.6
+spark_color = Color(1, 0.95, 0.88, 1)
+sparks = 14
+flash_size = 1.52
+hit_stop = 0.045
+kick = 0.9
+
 [resource]
-script = ExtResource("3_ltk0j")
+script = ExtResource("1_f1k81")
 slot = &"both_hands"
 attach_point = &"waist_left"
-modifiers = Array[ExtResource("2_f3kdr")]([SubResource("Resource_yyf65")])
-attack_anim = &"attack_hip_swing"
-attack_duration = 0.46
-attack_hit_start = 0.23
-attack_hit_end = 0.36
-attack_stamina_cost = 16.0
-draw_time = 0.17
-slash_roll = 90.0
+modifiers = Array[ExtResource("4_5okdi")]([SubResource("Resource_enpxa")])
+attack_stamina_cost = 21.0
+block_anim = &"block_katana"
+swing_sound = ExtResource("7_ky5mi")
+swing_sound_peak = 0.086
+hit_sound = ExtResource("8_fwayg")
+combo = Array[ExtResource("2_trbmk")]([SubResource("Resource_w0r1h"), SubResource("Resource_xctgs"), SubResource("Resource_7vswi")])
+slash = SubResource("Resource_11x4j")
 id = &"katana"
 display_name = "Katana"
 description = "A curved blade, sharper than it looks."
 category = 1
+sell_price = 200
 max_stack = 1
-icon = ExtResource("4_kp3qr")
-model = ExtResource("1_wqsof")
+icon = ExtResource("6_c14wy")
+model = ExtResource("5_hul5m")
 metadata/_custom_type_script = "uid://l3tlg43uy3q5"

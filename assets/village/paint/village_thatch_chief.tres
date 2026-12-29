@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bavooiblpuj7"]
+
+[ext_resource type="Shader" uid="uid://i3oqiuu60yuw" path="res://assets/paint/kit.gdshader" id="1_a7spe"]
+[ext_resource type="Texture2D" uid="uid://rd2ww713d6km" path="res://assets/paint/kit_thatch.png" id="2_a7spe"]
+[ext_resource type="Texture2D" uid="uid://s1hccyrgmpym" path="res://assets/paint/kit_thatch_normal.png" id="3_a7spe"]
+[ext_resource type="Texture2D" uid="uid://kdvjnwqdo86j" path="res://assets/cave/cave_rock_top.png" id="4_a7spe"]
+
+[resource]
+resource_name = "village_thatch_chief"
+render_priority = 0
+shader = ExtResource("1_a7spe")
+shader_parameter/picture = ExtResource("2_a7spe")
+shader_parameter/relief = ExtResource("3_a7spe")
+shader_parameter/blots = ExtResource("4_a7spe")
+shader_parameter/tint = Color(0.6, 0.46, 0.22, 1)
+shader_parameter/size = 1.7
+shader_parameter/relief_depth = 1.1
+shader_parameter/worn_light = 1.3
+shader_parameter/foot = 0.0
+shader_parameter/roughness = 0.96
+shader_parameter/roof = true
+shader_parameter/vary = 0.08
+shader_parameter/wear = 0.25
+shader_parameter/edge_width = 0.03
+shader_parameter/moss = 0.36

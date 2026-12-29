@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bg256c3fq6tuw"]
 
-[ext_resource type="PackedScene" uid="uid://x37kimekv1vy" path="res://assets/3dMesh/samurai_armor_item.glb" id="1_203p8"]
+[ext_resource type="PackedScene" uid="uid://sq5nomefm3eg" path="res://systems/items/models/samurai_armor.tscn" id="1_203p8"]
 [ext_resource type="Script" uid="uid://rwws6cou3ekf" path="res://systems/stats/stat_modifier.gd" id="2_84ukr"]
 [ext_resource type="Script" uid="uid://l3tlg43uy3q5" path="res://systems/items/equipment_data.gd" id="3_lpnno"]
 [ext_resource type="Texture2D" uid="uid://da4vsnkghanf1" path="res://assets/icons/samurai_armor.png" id="4_v6sv2"]
@@ -19,6 +19,7 @@ id = &"samurai_armor"
 display_name = "Samurai Armor"
 description = "Black samurai armor tied with gold cord."
 category = 4
+sell_price = 100
 max_stack = 1
 icon = ExtResource("4_v6sv2")
 model = ExtResource("1_203p8")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dstxon15mc71x"]
+
+[ext_resource type="Script" uid="uid://bdbsu88owstdd" path="res://systems/items/item_data.gd" id="1_ibe2x"]
+[ext_resource type="Texture2D" uid="uid://dbxp0bc2ym7mq" path="res://assets/icons/painting_gate.png" id="2_xqu7x"]
+[ext_resource type="Texture2D" uid="uid://bnygm8mo85f26" path="res://assets/secrets/painting_gate.png" id="3_g86hk"]
+
+[resource]
+script = ExtResource("1_ibe2x")
+id = &"painting_gate"
+display_name = "Gate Painting"
+description = "Found in a bottle on the beach. A small red ring marks one spot."
+category = 4
+buyable = false
+sellable = false
+max_stack = 1
+unique = true
+icon = ExtResource("2_xqu7x")
+picture = ExtResource("3_g86hk")
+metadata/_custom_type_script = "uid://bdbsu88owstdd"

@@ -35,16 +35,76 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://assets/paint/draw_less.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={
 "materials": {
-"shrine_paper": {
+"bib_red": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://assets/wind/shrine_paper.tres",
-"use_external/path": "uid://lpwq3iokql4r"
+"use_external/fallback_path": "res://assets/paint/kit_lacquer_red.tres",
+"use_external/path": "uid://hs8huqe0ediq"
+},
+"lantern_glow": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/shrine_candle.tres",
+"use_external/path": "uid://d4w3hwfopt0o"
+},
+"lantern_paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/lantern_paper.tres",
+"use_external/path": "uid://bs2wv3sfvh6n"
+},
+"lantern_timber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/lantern_timber.tres",
+"use_external/path": "uid://b33vc2h36er4"
+},
+"lantern_wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/lantern_wood.tres",
+"use_external/path": "uid://cq1723dj8750"
+},
+"pale_stone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_stone_pale.tres",
+"use_external/path": "uid://cq6dymx8gl5q"
+},
+"paper": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_paper.tres",
+"use_external/path": "uid://rlmg3prq70fv"
+},
+"rope": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_rope.tres",
+"use_external/path": "uid://s1bfpmecd08k"
+},
+"shingle": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_shingle_dark.tres",
+"use_external/path": "uid://ny4mbwa51i0b"
+},
+"shingle_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_wood_black.tres",
+"use_external/path": "uid://l0opoo21njdk"
+},
+"stone": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/paint/kit_stone.tres",
+"use_external/path": "uid://ff5qvlkhsqwf"
+},
+"timber": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_timber.tres",
+"use_external/path": "uid://uk1djr7kuo81"
+},
+"wood": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/village/paint/village_wood.tres",
+"use_external/path": "uid://q2ivd7fvpc3c"
 }
 }
 }

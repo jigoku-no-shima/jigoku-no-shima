@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://8fhhils8cwdu"]
+
+[ext_resource type="Script" uid="uid://dkrsmexwsya3u" path="res://characters/player/scarf.gd" id="1_scf4k"]
+[ext_resource type="PackedScene" uid="uid://cnr4ow5r58svx" path="res://characters/player/scarf_tails.glb" id="2_tl7qm"]
+[ext_resource type="Shader" uid="uid://cck3dboliu1br" path="res://characters/player/scarf.gdshader" id="3_shd2v"]
+[ext_resource type="Texture2D" uid="uid://oj3ouc8xxwqd" path="res://characters/player/character1_Uv.png" id="4_uvx6p"]
+[ext_resource type="Texture2D" uid="uid://dhndpnt4b1oqx" path="res://characters/player/hands.png" id="5_hndp7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lng5t"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_shd2v")
+shader_parameter/skin = ExtResource("4_uvx6p")
+shader_parameter/reach = 0.3801
+shader_parameter/phase = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_srt3w"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_shd2v")
+shader_parameter/skin = ExtResource("4_uvx6p")
+shader_parameter/reach = 0.3000
+shader_parameter/phase = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wst6c"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_shd2v")
+shader_parameter/skin = ExtResource("5_hndp7")
+shader_parameter/reach = 0.1979
+shader_parameter/phase = 0.63
+
+[node name="Scarf" type="BoneAttachment3D"]
+process_mode = 3
+bone_name = "body"
+bone_idx = 0
+script = ExtResource("1_scf4k")
+
+[node name="Tails" parent="." instance=ExtResource("2_tl7qm")]
+
+[node name="tail_long" parent="Tails" index="0"]
+material_override = SubResource("ShaderMaterial_lng5t")
+custom_aabb = AABB(-0.4, -0.3, -0.5, 0.8, 1, 1)
+
+[node name="tail_short" parent="Tails" index="1"]
+material_override = SubResource("ShaderMaterial_srt3w")
+custom_aabb = AABB(-0.4, -0.3, -0.5, 0.8, 1, 1)
+
+[node name="waist_cloth" parent="Tails" index="2"]
+material_override = SubResource("ShaderMaterial_wst6c")
+custom_aabb = AABB(-0.4, -0.4, -0.5, 0.8, 1, 1)
+
+[editable path="Tails"]

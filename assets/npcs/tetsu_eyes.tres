@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ryanj4xc2mih"]
+
+[ext_resource type="Texture2D" uid="uid://wyt5diarcut5" path="res://assets/npcs/tetsu_paint.png" id="1_5t6s1"]
+
+[resource]
+resource_name = "eyes"
+albedo_texture = ExtResource("1_5t6s1")
+metallic_specular = 0.5
+roughness = 0.9
+texture_repeat = false

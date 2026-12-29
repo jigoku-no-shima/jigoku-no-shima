@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://csyg5xfg701s5" path="res://ui/hints/hints.gd" id="1_hntsc"]
 [ext_resource type="Theme" uid="uid://o5i576xv5bvx" path="res://menu/menu_theme.tres" id="2_hntth"]
+[ext_resource type="Script" path="res://ui/hints/key_words.gd" id="3_k3yws"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h1nts"]
 
 [node name="Hints" type="CanvasLayer" unique_id=1370826323]
 process_mode = 3
@@ -12,16 +15,17 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = -24.0
+offset_top = -82.0
 offset_right = 24.0
-offset_bottom = -24.0
+offset_bottom = -82.0
 grow_vertical = 0
 mouse_filter = 2
 theme = ExtResource("2_hntth")
-theme_type_variation = &"MenuPrompt"
+theme_override_styles/panel = SubResource("StyleBoxEmpty_h1nts")
 
 [node name="Text" type="Label" parent="Panel" unique_id=939240534]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.9)
 vertical_alignment = 1
-autowrap_mode = 3
+script = ExtResource("3_k3yws")
+widest = 370.0

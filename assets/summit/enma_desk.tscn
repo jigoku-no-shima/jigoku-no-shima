@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://olldxqm6d6hf"]
+
+[ext_resource type="Script" path="res://characters/enemies/enma/enma_wood.gd" id="1_ed4sk"]
+[ext_resource type="PackedScene" uid="uid://iyryf66xqx1t" path="res://assets/summit/enma_desk.glb" id="2_ed4sk"]
+[ext_resource type="PackedScene" uid="uid://ckngvj1dqddts" path="res://assets/pass/candle_one.glb" id="3_ln2cd"]
+[ext_resource type="Script" uid="uid://derf6drdgn2d3" path="res://assets/pass/candle.gd" id="4_kw7fe"]
+[ext_resource type="Material" uid="uid://drdo7ulv4r6rt" path="res://assets/wind/candle_glow.tres" id="5_gm3vb"]
+[ext_resource type="PackedScene" path="res://assets/vfx/live_fire/candle_fire.tscn" id="9_flame"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_c4nle"]
+material = ExtResource("5_gm3vb")
+size = Vector2(1.9, 1.9)
+
+[sub_resource type="QuadMesh" id="QuadMesh_e5mbr"]
+material = ExtResource("5_gm3vb")
+size = Vector2(3, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0ldy"]
+albedo_color = Color(0.13, 0.07, 0.07, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0tsy"]
+shading_mode = 0
+albedo_color = Color(1, 0.36, 0.08, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_c1ldy"]
+material = SubResource("StandardMaterial3D_c0ldy")
+radius = 0.5
+height = 0.9
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_h1tsy"]
+material = SubResource("StandardMaterial3D_h0tsy")
+radius = 0.5
+height = 0.9
+radial_segments = 6
+rings = 3
+
+[sub_resource type="MultiMesh" id="MultiMesh_c2ldy"]
+transform_format = 1
+instance_count = 13
+mesh = SubResource("SphereMesh_c1ldy")
+buffer = PackedFloat32Array(0.268539, 0, -0.0895018, -1.04849, 0, 0.1865, 0, 0.0512874, 0.102491, 0, 0.234506, 2.52254, -0.199064, 0, -0.171943, -0.934613, 0, 0.205153, 0, 0.0564172, 0.269143, 0, -0.127173, 2.43969, -0.200237, 0, -0.0953878, -0.710976, 0, 0.197613, 0, 0.0543436, 0.0998959, 0, -0.191201, 2.37397, 0.191084, 0, 0.200003, -0.554178, 0, 0.22559, 0, 0.0620374, -0.299117, 0, 0.127767, 2.5749, 0.157563, 0, -0.144156, -0.341378, 0, 0.184017, 0, 0.0506049, 0.165765, 0, 0.137022, 2.33801, 0.306762, 0, -0.0673767, -0.125712, 0, 0.221389, 0, 0.0608819, 0.076731, 0, 0.269364, 2.56172, 0.417362, 0, -0.0617178, -0.0313388, 0, 0.262346, 0, 0.0721449, 0.090338, 0, 0.285138, 2.58229, 0.2459, 0, 0.100977, 0.162188, 0, 0.207039, 0, 0.0569356, -0.106606, 0, 0.232917, 2.34979, -0.123869, 0, 0.233765, 0.301128, 0, 0.212913, 0, 0.058551, -0.314006, 0, -0.0922158, 2.50338, 0.352173, 0, 0.0793975, 0.511215, 0, 0.224685, 0, 0.0617882, -0.131742, 0, 0.212246, 2.44437, 0.0496772, 0, -0.19004, 0.734209, 0, 0.16056, 0, 0.0441538, 0.207847, 0, 0.045421, 2.55346, 0.195518, 0, -0.0594247, 0.832502, 0, 0.16488, 0, 0.0453418, 0.0572088, 0, 0.203091, 2.31402, -0.135173, 0, 0.159195, 1.10715, 0, 0.155785, 0, 0.0428408, -0.175141, 0, -0.122866, 2.58261)
+
+[sub_resource type="MultiMesh" id="MultiMesh_h2tsy"]
+transform_format = 1
+instance_count = 11
+mesh = SubResource("SphereMesh_h1tsy")
+buffer = PackedFloat32Array(0.082539, 0, -0.119106, -0.904256, 0, 0.113672, 0, 0.0312598, 0.100724, 0, 0.0976022, 2.58452, 0.132218, 0, -0.0770176, -0.733278, 0, 0.115594, 0, 0.0317883, 0.0752819, 0, 0.135266, 2.46222, 0.0581819, 0, 0.107076, -0.513503, 0, 0.11297, 0, 0.0310666, -0.118552, 0, 0.0525498, 2.45374, 0.182285, 0, 0.0409801, -0.325849, 0, 0.113749, 0, 0.0312809, -0.0573691, 0, 0.13021, 2.65902, 0.092998, 0, -0.150971, -0.182481, 0, 0.146714, 0, 0.0403464, 0.18006, 0, 0.077974, 2.4312, -0.189621, 0, 0.0052366, -0.0460449, 0, 0.118869, 0, 0.032689, -0.00797056, 0, -0.124579, 2.63482, 0.0410805, 0, -0.167423, 0.196736, 0, 0.148079, 0, 0.0407215, 0.170593, 0, 0.0403171, 2.64494, -0.197211, 0, 0.0470031, 0.309104, 0, 0.122199, 0, 0.0336049, -0.0600936, 0, -0.154251, 2.61342, -0.0216884, 0, -0.130832, 0.567514, 0, 0.11898, 0, 0.0327194, 0.164489, 0, -0.0172507, 2.49606, 0.178122, 0, -0.0100768, 0.680938, 0, 0.107297, 0, 0.0295068, 0.0135832, 0, 0.132141, 2.40395, -0.0184579, 0, 0.11148, 0.863566, 0, 0.0849415, 0, 0.0233589, -0.131636, 0, -0.0156317, 2.46154)
+
+[node name="EnmaDesk" type="Node3D" unique_id=1530551301 node_paths=PackedStringArray("lights")]
+script = ExtResource("1_ed4sk")
+lights = NodePath("Lights")
+
+[node name="Model" parent="." unique_id=1530551302 instance=ExtResource("2_ed4sk")]
+
+[node name="Lights" type="Node3D" parent="." unique_id=1530551303]
+visible = false
+
+[node name="Lamp" type="Node3D" parent="Lights" unique_id=1530551304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.68, 1.84, 1.47)
+script = ExtResource("4_kw7fe")
+day_energy = 0.0
+night_energy = 2.2
+
+[node name="Model" parent="Lights/Lamp" unique_id=1530551305 instance=ExtResource("3_ln2cd")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0.09, 0)
+
+[node name="candle_one_flame" parent="Lights/Lamp/Model" index="1"]
+visible = false
+
+[node name="Light" type="OmniLight3D" parent="Lights/Lamp" unique_id=1530551306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.25)
+light_color = Color(1, 0.64, 0.3, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 6.5
+
+[node name="Glow" type="MeshInstance3D" parent="Lights/Lamp" unique_id=1530551307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_c4nle")
+
+[node name="Flame1" parent="Lights/Lamp" instance=ExtResource("9_flame")]
+transform = Transform3D(0.36, 0, 0, 0, 0.36, 0, 0, 0, 0.36, 0, 0.486, 0)
+
+[node name="Embers" type="Node3D" parent="Lights" unique_id=1530551308]
+script = ExtResource("4_kw7fe")
+day_energy = 0.0
+night_energy = 1.8
+
+[node name="Coals" type="MultiMeshInstance3D" parent="Lights/Embers" unique_id=1530551309]
+multimesh = SubResource("MultiMesh_c2ldy")
+
+[node name="HotCoals" type="MultiMeshInstance3D" parent="Lights/Embers" unique_id=1530551310]
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_h2tsy")
+
+[node name="Light" type="OmniLight3D" parent="Lights/Embers" unique_id=1530551311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 3.1)
+light_color = Color(1, 0.42, 0.16, 1)
+light_energy = 0.0
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 45.0
+distance_fade_length = 15.0
+omni_range = 4.0
+
+[node name="Glow" type="MeshInstance3D" parent="Lights/Embers" unique_id=1530551312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 2.6)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_e5mbr")
+
+[editable path="Lights/Lamp/Model"]

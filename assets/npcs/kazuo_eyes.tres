@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://g6iqkt0yukk4"]
+
+[ext_resource type="Texture2D" uid="uid://evr636qohe81" path="res://assets/npcs/kazuo_paint.png" id="1_t4koe"]
+
+[resource]
+resource_name = "eyes"
+albedo_texture = ExtResource("1_t4koe")
+metallic_specular = 0.5
+roughness = 0.9
+texture_repeat = false

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://x4vpucuwthex"]
+
+[ext_resource type="PackedScene" uid="uid://n8lg2mln556m" path="res://assets/summit/trail/chain_swag.glb" id="1_oq7ag"]
+
+[node name="ChainSwag" type="Node3D" unique_id=782376237]
+
+[node name="Model" parent="." unique_id=529043698 instance=ExtResource("1_oq7ag")]

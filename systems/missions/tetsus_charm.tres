@@ -25,7 +25,6 @@ script = ExtResource("1_85yl8")
 id = &"tetsus_charm"
 title = "Tetsu's Charm"
 description = "Mezu guards the pass, and plain steel won't scare him. Tetsu can forge a charm from three Samishi bones."
-start_text = "Bring Tetsu three Samishi bones from the pass."
 steps = Array[ExtResource("2_6a3hk")]([SubResource("Resource_7hifv"), SubResource("Resource_pv0ue")])
 complete_text = "Tetsu forged a charm from the bones. Mezu will not ignore you now."
 reward_item = &"bone_charm"

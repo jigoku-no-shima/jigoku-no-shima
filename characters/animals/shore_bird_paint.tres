@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://hcr4cav0pagk"]
+
+[ext_resource type="Shader" uid="uid://mgs5halt2fa3" path="res://characters/enemies/painted_skin.gdshader" id="1_d1c1e"]
+[ext_resource type="Texture2D" uid="uid://vlpcxebcd736" path="res://characters/animals/shore_bird_paint.png" id="2_6e600"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_d1c1e")
+shader_parameter/picture = ExtResource("2_6e600")
+shader_parameter/bump = 1.2
+shader_parameter/wet_look = 0.4

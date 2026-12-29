@@ -2,21 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c4dl0yw80hgx0" path="res://assets/3dMesh/torch_item.glb" id="1_854gf"]
 [ext_resource type="QuadMesh" uid="uid://qmf8n58jygkv" path="res://assets/vfx/ember.tres" id="2_c7b6a"]
-[ext_resource type="Shader" path="res://assets/vfx/toon_fire.gdshader" id="3_340je"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_y3yfm"]
-render_priority = 0
-shader = ExtResource("3_340je")
-shader_parameter/speed = 1.25
-
-[sub_resource type="QuadMesh" id="QuadMesh_a2fly"]
-material = SubResource("ShaderMaterial_y3yfm")
-
-[sub_resource type="MultiMesh" id="MultiMesh_nauir"]
-transform_format = 1
-instance_count = 1
-mesh = SubResource("QuadMesh_a2fly")
-buffer = PackedFloat32Array(0.22, 0, 0, 0, 0, 0.22, 0, 0.054, 0, 0, 0.22, 0)
+[ext_resource type="PackedScene" path="res://assets/vfx/live_fire/torch_fire.tscn" id="3_340je"]
 
 [sub_resource type="Gradient" id="Gradient_n7lio"]
 offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
@@ -75,11 +61,8 @@ light_energy = 2.2
 omni_range = 10.0
 omni_attenuation = 0.9
 
-[node name="Flame" type="MultiMeshInstance3D" parent="." unique_id=1487299524]
-transform = Transform3D(-0.6660439, -0.6278661, -0.4027029, 0.7458996, -0.5574456, -0.3645382, 0.0043962, -0.5431744, 0.8396084, 0.0002198, 0.0149938, -0.2350779)
-cast_shadow = 0
-custom_aabb = AABB(-1, -1, -1, 2, 2, 2)
-multimesh = SubResource("MultiMesh_nauir")
+[node name="Flame" parent="." instance=ExtResource("3_340je")]
+transform = Transform3D(0.41, 0, 0, 0, 0.41, 0, 0, 0, 0.41, 0.0002198, 0.0149938, -0.2350779)
 
 [node name="Embers" type="GPUParticles3D" parent="." unique_id=624285959]
 transform = Transform3D(-0.6660439, -0.6278661, -0.4027029, 0.7458996, -0.5574456, -0.3645382, 0.0043962, -0.5431744, 0.8396084, -0.0311735, -0.0128785, -0.2622366)

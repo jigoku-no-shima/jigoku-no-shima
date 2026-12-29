@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ck7wn4xhe2vfp"]
+
+[ext_resource type="Shader" path="res://ui/hud/ink_slot.gdshader" id="1_s7wtk"]
+
+[resource]
+shader = ExtResource("1_s7wtk")

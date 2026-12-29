@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d4w3hwfopt0o"]
+
+[ext_resource type="Shader" path="res://assets/village/lamp.gdshader" id="1_j15b0"]
+
+[resource]
+resource_name = "shrine_candle"
+render_priority = 0
+shader = ExtResource("1_j15b0")
+shader_parameter/albedo = Color(0.973148, 0.901306, 0.62621, 1)
+shader_parameter/glow = Color(1, 0.767376, 0.436627, 1)
+shader_parameter/strength = 1.3
+shader_parameter/lit = 0.0
+shader_parameter/swing = 0.0
