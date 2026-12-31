@@ -93,3 +93,24 @@ func test_sky_follows_the_player() -> void:
 	_sky.set_process(true)
 	await wait_process_frames(2)
 	assert_eq(_sky.sky_anchor.global_position, player.global_position)
+
+
+func test_shadows_hold_still_until_the_view_moves() -> void:
+	var camera := Camera3D.new()
+	add_child_autofree(camera)
+	camera.make_current()
+	_go(90.0)
+	_sky._stepped = 1.0
+	_sky.refresh()
+	var held: Basis = _sky.sun_light.global_basis
+	for tenth in 80:
+		_go(90.0 + tenth / 10.0)
+	assert_eq(_sky.sun_light.global_basis, held, "nothing turns while he stands and looks")
+	for step in 60:
+		camera.position.x += 0.1
+		_sky._stepped = 1.0
+		_go(98.0)
+	assert_lt(rad_to_deg(_sky.sun_light.global_basis.z.angle_to(_way(&"sun_way"))), 0.4, "caught up")
+	for second in 60:
+		_go(98.0 + second)
+	assert_lt(rad_to_deg(_sky.sun_light.global_basis.z.angle_to(_way(&"sun_way"))), 6.5, "never far behind")

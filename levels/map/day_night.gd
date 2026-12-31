@@ -8,6 +8,13 @@ const SUN_SETS := 295.0 / 720.0
 const PATH_TILT := 78.0
 const PATH_SOUTH := 34.0
 const LOWEST_LIGHT := 0.14
+const LAG_LEAST := deg_to_rad(0.35)
+const LAG_MOST := deg_to_rad(6.0)
+const LAG_JUMP := deg_to_rad(20.0)
+const LAG_STEP := deg_to_rad(0.7)
+const STEP_SECONDS := 0.15
+const VIEW_MOVES := 0.25
+const VIEW_TURNS := deg_to_rad(1.5)
 const CLOUD_TURNS := 2.5
 const FILL_GROUND := Color(0.2, 0.169, 0.133)
 const PAINTS: Array[StringName] = [&"air_top", &"air_low", &"air_glow", &"air_across", &"sun_look", &"moon_look", &"cloud_lit", &"cloud_dark"]
@@ -35,6 +42,9 @@ const PAINTS: Array[StringName] = [&"air_top", &"air_low", &"air_glow", &"air_ac
 var phase := 0
 var _days := 0
 var _look: ShaderMaterial
+var _light_way := Vector3.ZERO
+var _view := Transform3D.IDENTITY
+var _stepped := 0.0
 
 func _ready() -> void:
 	var sky := environment.sky.duplicate() as Sky
@@ -46,7 +56,8 @@ func _ready() -> void:
 	timer.timeout.connect(_on_day_night_timer_timeout)
 	set_day()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_stepped += delta
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if player != null:
 		sky_anchor.global_position = player.global_position
@@ -96,8 +107,33 @@ func refresh() -> void:
 	if from.y < 0.0:
 		from = _look.get_shader_parameter(&"moon_way")
 	from.y = maxf(from.y, LOWEST_LIGHT)
-	sun_light.global_basis = Basis.looking_at(-from.normalized())
+	_turn_light(from.normalized())
 	_look.set_shader_parameter(&"cloud_drift", (_days + now) * CLOUD_TURNS)
+
+func snap_light() -> void:
+	_light_way = Vector3.ZERO
+	refresh()
+
+func _turn_light(way: Vector3) -> void:
+	var lag := _light_way.angle_to(way) if _light_way != Vector3.ZERO else INF
+	if lag > LAG_JUMP:
+		_light_way = way
+	elif lag > LAG_MOST or (lag > LAG_LEAST and _stepped >= STEP_SECONDS and _view_moved()):
+		_light_way = _light_way.slerp(way, minf(LAG_STEP / lag, 1.0)).normalized()
+	else:
+		return
+	_stepped = 0.0
+	var camera := get_viewport().get_camera_3d()
+	if camera != null:
+		_view = camera.global_transform
+	sun_light.global_basis = Basis.looking_at(-_light_way)
+
+func _view_moved() -> bool:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return true
+	var now := camera.global_transform
+	return now.origin.distance_to(_view.origin) > VIEW_MOVES or now.basis.z.angle_to(_view.basis.z) > VIEW_TURNS
 
 func paint(look: ShaderMaterial, now: float, energy: float) -> void:
 	now = fposmod(now, 1.0)

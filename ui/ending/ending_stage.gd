@@ -168,6 +168,7 @@ func finish() -> void:
 		_day_night.phase = 0
 		_day_night.set_day()
 		_day_night.timer.start()
+		_day_night.snap_light()
 	if _sea != null:
 		_sea.material_override = _rest_sea
 	_player.camera.current = true
