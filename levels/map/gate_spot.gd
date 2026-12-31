@@ -2,7 +2,6 @@ extends StaticBody3D
 
 const WaterFx := preload("res://systems/combat/water_fx.gd")
 const FloodRide := preload("res://levels/map/flood_ride.gd")
-const PIECES := preload("res://assets/bathhouse/water_gate_pieces.glb")
 const MalletSpot := preload("res://levels/map/mallet_spot.gd")
 const DROP := preload("res://levels/map/water_drop.tres")
 const MISSION := &"foul_water"
@@ -35,7 +34,7 @@ const GATE_FOV := 42.0
 const CHASE_FOV := 64.0
 const FIELD_FOV := 60.0
 const CAMERA_SMOOTH := 3.0
-const WATCH_SECONDS := 0.4
+const WATCH_SECONDS := 0.8
 const TURN_AWAY_SECONDS := 1.7
 const CHASE_FROM := 15.0
 const CHASE_BEHIND := 3.6
@@ -54,9 +53,6 @@ const FOAM_ACROSS: Array[float] = [-1.35, -0.7, 0.0, 0.7, 1.35]
 const BEND_TURN := 0.32
 const BEND_GAP := 7.0
 const RUSH_AGAIN := 9.0
-const LENS_PIECES: Array[String] = ["Top2", "Stave2", "Splinter4"]
-const LENS_SECONDS := 0.62
-const LENS_MISS := 0.42
 const JET_SECONDS := 9.0
 const CALM_SECONDS := 16.0
 const LEAKS: Array[Vector3] = [Vector3(-0.65, 0.5, 0.12), Vector3(0.22, 0.85, 0.12), Vector3(0.64, 0.25, 0.12)]
@@ -71,8 +67,15 @@ const MIST_BY_DAY := Color(1.0, 1.0, 1.0, 0.45)
 const MIST_WIDER := 1.35
 const DUST_BY_DAY := Color(0.66, 0.56, 0.46)
 const DUST_AT_NIGHT := Color(0.12, 0.13, 0.17)
-const FLOAT_SECONDS := 5.0
-const FLOAT_SPEED := 1.5
+const THROWN: Dictionary[NodePath, Array] = {
+	^"Broken/Log": [Vector3(-0.1, 1.05, 0.45), Vector3(0.35, 0.3, 0.9), 0.8, 1.3],
+	^"Broken/Plank2": [Vector3(-0.5, 1.25, 0.2), Vector3(0.9, 0.2, -0.3), 1.25, 1.2],
+	^"Broken/Plank": [Vector3(0.6, 0.95, 0.4), Vector3(0.8, 0.5, 0.2), 0.9, 0.9],
+}
+const WEDGE_THROW: Array = [Vector3(-1.3, 0.98, 0.52), Vector3(0.7, 0.2, 0.7), 1.2, 0.75]
+const HOP := 0.06
+const HOP_SECONDS := 0.24
+const ROCK := 0.12
 const SHAKE := 0.07
 const BRIDGE_SHEET := 1.3
 
@@ -121,7 +124,8 @@ var _burst_at := 0.0
 var _broken := false
 var _staged := false
 var _eye_fov := 75.0
-var _pieces: Array[Node3D] = []
+var _throws: Array[Tween] = []
+var _rests: Dictionary[Node3D, Transform3D] = {}
 var _bursts: Array[GPUParticles3D] = []
 var _churn: GPUParticles3D
 
@@ -138,7 +142,6 @@ func warm_up(warmup: Node3D) -> void:
 	warmup.show_hidden(fields)
 	for course: Path3D in fields.courses:
 		warmup.show_hidden(course)
-	warmup.add_child(PIECES.instantiate())
 	var ride := FloodRide.new()
 	warmup.add_child(ride)
 	ride.set_process(false)
@@ -571,11 +574,15 @@ func _finish_now() -> void:
 		_broken = true
 		Missions.talked_to(spot_id)
 	var things: Array = [_churn, _ride, _rush]
-	for more: Array in [_pieces, _bursts, _leaks, _foam, _mists, _sheets]:
+	for more: Array in [_bursts, _leaks, _foam, _mists, _sheets]:
 		things.append_array(more)
 	for thing: Variant in things:
 		if is_instance_valid(thing):
 			(thing as Node).queue_free()
+	for throw in _throws:
+		throw.kill()
+	for piece in _rests:
+		piece.transform = _rests[piece]
 	_foam.clear()
 	_mists.clear()
 	_leaks.clear()
@@ -633,13 +640,10 @@ func _wedge() -> Node3D:
 
 func _knock_out() -> void:
 	var wedge := _wedge()
-	var loose := wedge.duplicate() as Node3D
-	loose.process_mode = Node.PROCESS_MODE_ALWAYS
-	fields.water_gate.add_child(loose)
-	loose.global_transform = wedge.global_transform
-	_pieces.append(loose)
 	wedge.hide()
-	_throw(loose, fields.water_gate.global_basis * Vector3(0.9, 3.4, 2.6), Vector3(6.0, 2.0, -5.0))
+	var rest := fields.water_gate.get_node(^"WedgeRest") as MeshInstance3D
+	rest.show()
+	_throw(rest, WEDGE_THROW)
 	_puff(wedge.global_position, 0.8)
 
 
@@ -667,7 +671,6 @@ func _break() -> void:
 	_bend(0.0)
 	_broken = true
 	_burst_at = _shot_time
-	_fly([], 1.0)
 	_burst(_spray(SPRAY, 460, 1.3, ahead + Vector3.UP * 0.7, 36.0, Vector2(2.0, 9.0), 0.6, 0.75), global_position + ahead * 0.2)
 	_burst(_mist(1.5, 16), global_position + ahead * 0.7)
 	_puff(global_position, 1.3)
@@ -675,6 +678,8 @@ func _break() -> void:
 	_play(break_sound)
 	_start_rush()
 	fields.release()
+	for path in THROWN:
+		_throw(fields.water_gate.get_node(path), THROWN[path])
 	Missions.talked_to(spot_id)
 	var cutscene := get_tree().get_first_node_in_group(Cutscene.GROUP) as Cutscene
 	if cutscene == null:
@@ -757,80 +762,32 @@ func _power(power: float, jet: Node3D) -> void:
 		sheet.set_instance_shader_parameter(&"power", power)
 
 
-func _fly(names: Array, strength: float) -> void:
-	var gate: Node3D = fields.water_gate
-	var pieces := PIECES.instantiate() as Node3D
-	pieces.process_mode = Node.PROCESS_MODE_ALWAYS
-	gate.add_child(pieces)
-	_pieces = _pieces.filter(is_instance_valid)
-	_pieces.append(pieces)
-	var last := pieces.create_tween()
-	last.tween_interval(FLOAT_SECONDS + 4.0)
-	last.tween_callback(pieces.queue_free)
-	for piece: Node3D in pieces.get_children():
-		if not names.is_empty() and not String(piece.name) in names:
-			piece.hide()
-			continue
-		var at := piece.position
-		var high := clampf(at.y, 0.0, 1.4)
-		var light := 1.0 if String(piece.name).begins_with("Splinter") else 0.72
-		var speed := gate.global_basis * Vector3(at.x * randf_range(1.0, 2.6) + randf_range(-0.6, 0.6), randf_range(1.8, 3.4) + high * 1.2, randf_range(2.6, 5.6)) * light * strength
-		if at.x < -0.4:
-			speed = gate.global_basis * Vector3(randf_range(0.1, 0.8), randf_range(2.4, 3.8) + high, randf_range(3.6, 6.0)) * light
-		if String(piece.name) in LENS_PIECES and _filming:
-			speed = _toward_lens(piece.global_position, LENS_PIECES.find(String(piece.name)))
-		_throw(piece, speed, Vector3(randf_range(-7.0, 7.0), randf_range(-4.0, 4.0), randf_range(-5.0, 5.0)) * light)
+func _throw(piece: MeshInstance3D, plan: Array) -> void:
+	var rest := piece.transform
+	_rests[piece] = rest
+	var axis := (plan[1] as Vector3).normalized()
+	var seconds: float = plan[3]
+	var fall := create_tween()
+	_throws.append(fall)
+	fall.tween_method(_soar.bind(piece, rest, plan[0], axis, float(plan[2]) * TAU, seconds), 0.0, 1.0, seconds)
+	fall.tween_callback(func() -> void: _puff(piece.global_transform * piece.get_aabb().get_center(), 0.5))
+	fall.tween_method(_hop.bind(piece, rest, axis), 0.0, 1.0, HOP_SECONDS)
+	_soar(0.0, piece, rest, plan[0], axis, float(plan[2]) * TAU, seconds)
 
 
-func _toward_lens(from: Vector3, index: int) -> Vector3:
-	var lens := gate_shot.global_transform
-	var past: Vector3 = lens.origin + lens.basis.z * 0.3 + lens.basis.x * LENS_MISS * [-1.6, 1.0, -0.6][index] + lens.basis.y * LENS_MISS * [0.6, 0.9, -0.8][index]
-	var seconds: float = LENS_SECONDS * [1.0, 1.25, 0.8][index]
-	return (past - from) / seconds + Vector3.UP * WaterFx.GRAVITY * seconds * 0.5
+func _soar(part: float, piece: MeshInstance3D, rest: Transform3D, from: Vector3, axis: Vector3, turn: float, seconds: float) -> void:
+	var lies := rest * piece.get_aabb().get_center()
+	var at := from.lerp(lies, part) + Vector3.UP * WaterFx.GRAVITY * seconds * seconds * 0.5 * part * (1.0 - part)
+	_turn_about(piece, rest, at, Basis(axis, turn * (1.0 - part)))
 
 
-func _throw(piece: Node3D, speed: Vector3, spin: Vector3) -> void:
-	var from := piece.global_position
-	var fresh := get_tree().get_first_node_in_group(&"fresh_water")
-	var air := 0.5
-	var level := from.y - 0.6
-	for i in 3:
-		air = (speed.y + sqrt(maxf(speed.y * speed.y + 2.0 * WaterFx.GRAVITY * (from.y - level), 0.04))) / WaterFx.GRAVITY
-		var spot := from + speed * air
-		var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(spot.x, from.y + 1.2, spot.z), Vector3(spot.x, from.y - 4.0, spot.z), 1))
-		level = (hit["position"] as Vector3).y + 0.05 if not hit.is_empty() else level
-		if fresh != null:
-			level = maxf(level, fresh.level_at(spot))
-	var wet: bool = fresh != null and level <= fresh.level_at(from + speed * air) + 0.001
-	var turn := piece.global_basis.orthonormalized()
-	var fall := piece.create_tween()
-	fall.tween_method(_soar.bind(piece, from, speed, turn, spin), 0.0, air, air)
-	if wet:
-		fall.tween_callback(_dip.bind(piece))
-		fall.tween_method(_drift.bind(piece, from + speed * air, turn * Basis.from_euler(spin * air)), 0.0, FLOAT_SECONDS, FLOAT_SECONDS)
-	else:
-		fall.tween_interval(FLOAT_SECONDS)
-	fall.tween_property(piece, ^"global_position:y", -0.6, 1.0).as_relative()
+func _hop(part: float, piece: MeshInstance3D, rest: Transform3D, axis: Vector3) -> void:
+	var lies := rest * piece.get_aabb().get_center()
+	_turn_about(piece, rest, lies + Vector3.UP * HOP * sin(PI * part), Basis(axis, -ROCK * sin(PI * part) * (1.0 - part)))
 
 
-func _soar(t: float, piece: Node3D, from: Vector3, speed: Vector3, turn: Basis, spin: Vector3) -> void:
-	piece.global_position = from + speed * t + Vector3.DOWN * WaterFx.GRAVITY * t * t / 2.0
-	piece.global_basis = turn * Basis.from_euler(spin * t)
-
-
-func _dip(piece: Node3D) -> void:
-	_burst(_spray(SPRAY, 14, 0.7, Vector3.UP, 40.0, Vector2(1.2, 3.0), 0.15), piece.global_position)
-
-
-func _drift(t: float, piece: Node3D, from: Vector3, turn: Basis) -> void:
-	var flat := Basis(Vector3.UP, turn.get_euler().y + t * 0.4) * Basis(Vector3.RIGHT, PI * 0.5 + 0.12 * sin(t * 3.0 + from.x * 5.0))
-	piece.global_basis = Basis(turn.get_rotation_quaternion().slerp(flat.get_rotation_quaternion(), smoothstep(0.0, 0.7, t)))
-	var fresh := get_tree().get_first_node_in_group(&"fresh_water")
-	var spot := piece.global_position + _downstream() * FLOAT_SPEED * smoothstep(0.0, 1.0, t) * get_process_delta_time()
-	var level: float = fresh.level_at(spot)
-	if level == -INF:
-		return
-	piece.global_position = Vector3(spot.x, level + 0.03 * sin(t * 5.0 + from.z * 3.0) - 0.12 * exp(-t * 4.0), spot.z)
+func _turn_about(piece: MeshInstance3D, rest: Transform3D, at: Vector3, turn: Basis) -> void:
+	piece.transform = Transform3D(turn, at) * Transform3D(Basis.IDENTITY, -(rest * piece.get_aabb().get_center())) * rest
 
 
 func _fill() -> void:
