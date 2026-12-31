@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://dn183wy5u5ybr"]
 
 [ext_resource type="PackedScene" uid="uid://bxfmeyvtwicvi" path="res://assets/pass/stakes_whole.glb" id="1_gcwit"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_67eyy"]
-size = Vector3(3.35, 1.6, 1.25)
+[ext_resource type="ConcavePolygonShape3D" uid="uid://n4k2pv8mdfqr" path="res://assets/pass/stakes_whole_shape.tres" id="2_e4av6"]
 
 [node name="StakesWhole" type="StaticBody3D" unique_id=1909238343]
 
 [node name="Model" parent="." unique_id=1465510329 instance=ExtResource("1_gcwit")]
 
-[node name="Stakes" type="CollisionShape3D" parent="." unique_id=846234317]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.12)
-shape = SubResource("BoxShape3D_67eyy")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=846234317]
+shape = ExtResource("2_e4av6")

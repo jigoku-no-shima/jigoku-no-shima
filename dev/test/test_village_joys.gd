@@ -294,16 +294,16 @@ func test_the_chiefs_rope_gives_way_and_stops_a_jump() -> void:
 	camera.make_current()
 	await wait_physics_frames(3)
 	var rope: Object = push._cloths.filter(func(cloth: Object) -> bool: return cloth.half > 0.0)[0]
-	_player.global_position = Vector3(-0.3, 1.5, 2.55)
+	_player.global_position = Vector3(-0.3, 1.5, 3.49)
 	await wait_physics_frames(ClothPush.LOOK_EVERY + 1)
 	var most := 0.0
 	for i in 20:
-		_player.global_position = Vector3(-0.3, 1.5, 2.55)
-		_player.velocity = Vector3(0.0, 0.0, 4.0)
+		_player.global_position = Vector3(-0.3, 1.5, 3.49)
+		_player.velocity = Vector3(0.0, 0.0, -4.0)
 		_player.move_and_slide()
 		await wait_physics_frames(1)
-		most = maxf(most, rope.bow.x)
-	assert_lt(_player.global_position.z, 2.8, "he does not go through it")
+		most = maxf(most, absf(rope.bow.x))
+	assert_gt(_player.global_position.z, 3.24, "he does not go through it")
 	assert_gt(most, 0.08, "it gives way")
 	_player.global_position = Vector3(0.0, 0.7, 5.5)
 	assert_true(await wait_until(func() -> bool: return rope.bow.length() < 0.01, 4.0), "and hangs straight again")

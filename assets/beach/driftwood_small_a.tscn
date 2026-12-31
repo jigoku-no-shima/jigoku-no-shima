@@ -1,23 +1,11 @@
 [gd_scene format=3 uid="uid://kfxgqoggatkb"]
 
 [ext_resource type="PackedScene" uid="uid://btcr7gh1k1ape" path="res://assets/beach/driftwood_small_a.glb" id="1_dvauy"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_368du"]
-radius = 0.05
-height = 0.6371
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ddr04"]
-radius = 0.05
-height = 0.7396
+[ext_resource type="ConcavePolygonShape3D" uid="uid://wr2dv5nyeq72" path="res://assets/beach/driftwood_small_a_shape.tres" id="2_cswsm"]
 
 [node name="DriftwoodSmallA" type="StaticBody3D" unique_id=779105135 groups=["wood_floor"]]
 
 [node name="Model" parent="." unique_id=1889169300 instance=ExtResource("1_dvauy")]
 
-[node name="Left" type="CollisionShape3D" parent="." unique_id=230261820]
-transform = Transform3D(0.484061385, 0.875034042, 0, -0, 0, 1, 0.875034042, -0.484061385, 0, -0.285, 0.04, 0.01)
-shape = SubResource("CapsuleShape3D_368du")
-
-[node name="Right" type="CollisionShape3D" parent="." unique_id=864829737]
-transform = Transform3D(-0.453457244, 0.891169093, 0.0139347269, 0, -0.0156345455, 0.999877773, 0.891278031, 0.453401819, 0.0070895979, 0.235, 0.035, 0.025)
-shape = SubResource("CapsuleShape3D_ddr04")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=230261820]
+shape = ExtResource("2_cswsm")

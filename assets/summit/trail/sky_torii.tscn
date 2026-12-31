@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://wbs4d0tu3j4r"]
 
 [ext_resource type="PackedScene" uid="uid://spqap4wuacb2" path="res://assets/summit/trail/sky_torii.glb" id="1_scl5n"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://35m6pptsr2fa" path="res://assets/summit/trail/sky_torii_shape.tres" id="2_kx23e"]
 
 [node name="SkyTorii" type="Node3D" unique_id=1089929624]
 
@@ -11,3 +12,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 5.2, 2.9)
 light_color = Color(1, 0.45, 0.16, 1)
 light_energy = 3.0
 omni_range = 13.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Solid" type="CollisionShape3D" parent="Body"]
+shape = ExtResource("2_kx23e")

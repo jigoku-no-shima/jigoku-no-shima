@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dntud6qrmdqlv" path="res://assets/pass/rope_gate_torn.glb" id="1_ud7wd"]
 [ext_resource type="PackedScene" uid="uid://bw4clprnd3e5" path="res://assets/pass/rope_end.glb" id="2_r8ndf"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://eb71egb6g3qg" path="res://assets/pass/rope_gate_torn_shape.tres" id="3_2root"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_6m8fu"]
 height = 4.9
@@ -101,3 +102,6 @@ shape = SubResource("ConvexPolygonShape3D_d2rup")
 [node name="RopeFray" type="CollisionShape3D" parent="." unique_id=1710224344]
 transform = Transform3D(-0.174912, 0.9820029, 0.071247, 0.0124937, -0.0701431, 0.9974587, 0.9845048, 0.1753577, 0, -0.86, 0.09, 0.675)
 shape = SubResource("ConvexPolygonShape3D_dusne")
+
+[node name="Solid" type="CollisionShape3D" parent="."]
+shape = ExtResource("3_2root")

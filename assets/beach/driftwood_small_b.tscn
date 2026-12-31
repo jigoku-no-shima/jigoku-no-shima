@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://ng5dn78kah5n"]
 
 [ext_resource type="PackedScene" uid="uid://bb52cgc5s2vns" path="res://assets/beach/driftwood_small_b.glb" id="1_mx6wg"]
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bgb63"]
-radius = 0.07
-height = 0.68
+[ext_resource type="ConcavePolygonShape3D" uid="uid://2qab8nnum5re" path="res://assets/beach/driftwood_small_b_shape.tres" id="2_3f4d4"]
 
 [node name="DriftwoodSmallB" type="StaticBody3D" unique_id=301983782 groups=["wood_floor"]]
 
 [node name="Model" parent="." unique_id=261748539 instance=ExtResource("1_mx6wg")]
 
-[node name="Log" type="CollisionShape3D" parent="." unique_id=122587033]
-transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0.035, 0)
-shape = SubResource("CapsuleShape3D_bgb63")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=122587033]
+shape = ExtResource("2_3f4d4")

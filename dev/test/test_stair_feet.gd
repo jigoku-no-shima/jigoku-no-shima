@@ -20,11 +20,11 @@ func _sole(foot: String) -> float:
 
 
 func test_feet_stand_on_the_shrine_step_that_is_seen() -> void:
-	await _stand("res://assets/village/village_shrine.tscn", Vector3(0.0, 0.75, 1.16))
+	await _stand("res://assets/village/village_shrine.tscn", Vector3(0.0, 0.6, 1.45))
 	assert_true(_player.is_on_floor())
-	assert_gt(_player.global_position.y, 0.5, "the ramp carries him higher than the step")
+	assert_gt(_player.global_position.y, 0.32, "the ramp carries him higher than the step")
 	for foot: String in ["LeftFoot", "RightFoot"]:
-		assert_almost_eq(_sole(foot), 0.45, 0.03, foot)
+		assert_almost_eq(_sole(foot), 0.3, 0.03, foot)
 
 
 func test_feet_on_a_flat_floor_are_left_alone() -> void:

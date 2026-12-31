@@ -3,12 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c70hd67lm647c" path="res://assets/pass/watchtower.glb" id="1_4il5h"]
 [ext_resource type="PackedScene" uid="uid://2f27mknh3j6t" path="res://assets/pass/tower_bell.tscn" id="2_t0wrb"]
 [ext_resource type="ArrayMesh" uid="uid://b4tr3adwt0w3r" path="res://assets/pass/watchtower_tread.tres" id="3_tr3ad"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_cfh77"]
-size = Vector3(5.2, 0.3, 4.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bsexp"]
-size = Vector3(3.8, 0.3, 0.5)
+[ext_resource type="ConcavePolygonShape3D" uid="uid://5xa2vpmcs44a" path="res://assets/pass/watchtower_shape.tres" id="4_kxpy1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xr8u1"]
 size = Vector3(6.8767472, 0.2, 1.15)
@@ -21,21 +16,6 @@ size = Vector3(4.3297437, 0.2, 1.15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dbscc"]
 size = Vector3(1, 0.3, 1.3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_yujmd"]
-size = Vector3(1.02, 1.2, 1.02)
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_1bxo7"]
-height = 7.68
-radius = 0.24
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_3l1xn"]
-height = 5.41
-radius = 0.24
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_x1dnd"]
-height = 6.99
-radius = 0.24
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sfpcl"]
 size = Vector3(4.4, 2.7, 0.2)
@@ -66,12 +46,6 @@ size = Vector3(0.2, 4.67, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2b65j"]
 size = Vector3(0.2, 4.59, 0.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_1itev"]
-size = Vector3(5.65, 0.24, 3.5568807)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_42nmh"]
-size = Vector3(1.7, 0.24, 2.8571664)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bpxej"]
 size = Vector3(0.12, 1.05, 1.72)
@@ -118,14 +92,6 @@ mesh = ExtResource("3_tr3ad")
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.951, 4.2985, -0.07)
 mesh = ExtResource("3_tr3ad")
 
-[node name="Floor" type="CollisionShape3D" parent="." unique_id=1520157000]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.85, -0.25)
-shape = SubResource("BoxShape3D_cfh77")
-
-[node name="FloorFront" type="CollisionShape3D" parent="." unique_id=635858677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 4.85, 2.25)
-shape = SubResource("BoxShape3D_bsexp")
-
 [node name="Stairs1" type="CollisionShape3D" parent="." unique_id=389309982 groups=["stairs"]]
 transform = Transform3D(0.8070676, -0.590459, 0, 0.590459, 0.8070676, 0, 0, 0, 1, -0.7159541, 0.3990745, 3.47)
 shape = SubResource("BoxShape3D_xr8u1")
@@ -141,46 +107,6 @@ shape = SubResource("BoxShape3D_51okb")
 [node name="Landing2" type="CollisionShape3D" parent="." unique_id=1717280499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.06, 4.85, -1.65)
 shape = SubResource("BoxShape3D_dbscc")
-
-[node name="Footing1" type="CollisionShape3D" parent="." unique_id=208400140]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, -0.68, 2.35)
-shape = SubResource("BoxShape3D_yujmd")
-
-[node name="Leg1" type="CollisionShape3D" parent="." unique_id=1821372152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.275, 3.76, 2.275)
-shape = SubResource("CylinderShape3D_1bxo7")
-
-[node name="Footing2" type="CollisionShape3D" parent="." unique_id=1162023570]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, -0.21, 2.35)
-shape = SubResource("BoxShape3D_yujmd")
-
-[node name="Leg2" type="CollisionShape3D" parent="." unique_id=1075495553]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.275, 3.095, 2.275)
-shape = SubResource("CylinderShape3D_3l1xn")
-
-[node name="Footing3" type="CollisionShape3D" parent="." unique_id=207513066]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0.01, -2.35)
-shape = SubResource("BoxShape3D_yujmd")
-
-[node name="Leg3" type="CollisionShape3D" parent="." unique_id=992759194]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.275, 4.105, -2.275)
-shape = SubResource("CylinderShape3D_x1dnd")
-
-[node name="Footing4" type="CollisionShape3D" parent="." unique_id=1406186987]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35, -0.68, -2.35)
-shape = SubResource("BoxShape3D_yujmd")
-
-[node name="Leg4" type="CollisionShape3D" parent="." unique_id=1001905744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.275, 3.76, -2.275)
-shape = SubResource("CylinderShape3D_1bxo7")
-
-[node name="RoofBack" type="CollisionShape3D" parent="." unique_id=1343832689]
-transform = Transform3D(1, 0, 0, 0, 0.8574929, 0.5144958, 0, -0.5144958, 0.8574929, -0.02, 8.085, -1.525)
-shape = SubResource("BoxShape3D_1itev")
-
-[node name="RoofFront" type="CollisionShape3D" parent="." unique_id=1647011692]
-transform = Transform3D(1, 0, 0, 0, 0.8574929, -0.5144958, 0, 0.5144958, 0.8574929, -1.95, 8.265, 1.225)
-shape = SubResource("BoxShape3D_42nmh")
 
 [node name="Bell" parent="." unique_id=36617392 instance=ExtResource("2_t0wrb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 8.1, -1.2)
@@ -342,3 +268,6 @@ shape = SubResource("BoxShape3D_bd870")
 [node name="LandingPost5" type="CollisionShape3D" parent="Rails" unique_id=1553948331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.505, -2.17)
 shape = SubResource("BoxShape3D_2b65j")
+
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=1520157000]
+shape = ExtResource("4_kxpy1")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qxbcjqr2x0qr"]
 
 [ext_resource type="PackedScene" uid="uid://g4jxcnoymbgp" path="res://assets/cave/stalactite_a.glb" id="1_twk04"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://havdvjm6gy0h" path="res://assets/cave/stalactite_a_shape.tres" id="2_ny2sj"]
 
 [node name="StalactiteA" type="Node3D" unique_id=1168068308]
 
@@ -8,5 +9,10 @@
 
 [node name="stalactite_a" parent="Model" index="0" unique_id=1436142019]
 cast_shadow = 0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Solid" type="CollisionShape3D" parent="Body"]
+shape = ExtResource("2_ny2sj")
 
 [editable path="Model"]

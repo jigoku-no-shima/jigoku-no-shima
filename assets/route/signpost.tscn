@@ -3,19 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://bd4nabnpaxmgl" path="res://assets/route/signpost.glb" id="1_6sghy"]
 [ext_resource type="Script" uid="uid://cytd4cmvqw50p" path="res://assets/route/signpost.gd" id="2_k4wqe"]
 [ext_resource type="FontFile" uid="uid://c6smksnugaqc6" path="res://menu/fonts/ReggaeOne-Regular.ttf" id="3_r5dke"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_50g8o"]
-height = 1.5
-radius = 0.125
+[ext_resource type="ConcavePolygonShape3D" uid="uid://rlgtnxwjhtvi" path="res://assets/route/signpost_shape.tres" id="4_kb47h"]
 
 [node name="Signpost" type="StaticBody3D" unique_id=1672169448]
 script = ExtResource("2_k4wqe")
 
 [node name="Model" parent="." unique_id=376934546 instance=ExtResource("1_6sghy")]
-
-[node name="Post" type="CollisionShape3D" parent="." unique_id=525991836]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-shape = SubResource("CylinderShape3D_50g8o")
 
 [node name="Text" type="Label3D" parent="." unique_id=1390574821]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.219, 0.118)
@@ -29,3 +22,6 @@ font_size = 91
 outline_size = 0
 line_spacing = -22.0
 autowrap_trim_flags = 0
+
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=525991836]
+shape = ExtResource("4_kb47h")

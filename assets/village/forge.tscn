@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://c3bldcrt7ey4k" path="res://assets/village/blade_crate.glb" id="15_bcr8t"]
 [ext_resource type="PackedScene" uid="uid://1gex7mpvlrbw" path="res://systems/items/models/sword.tscn" id="16_csw3d"]
 [ext_resource type="PackedScene" uid="uid://ix4ylibvfcfh" path="res://systems/items/models/tanto.tscn" id="17_ctn4t"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://tb473lhoib8s" path="res://assets/village/forge_shape.tres" id="19_wfiok"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ny60u"]
 size = Vector3(0.24, 2.53, 0.24)
@@ -30,49 +31,6 @@ size = Vector3(0.24, 2.53, 0.24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ln7ae"]
 size = Vector3(0.24, 2.53, 0.24)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8pwb6"]
-size = Vector3(1.35, 1.06, 0.85)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ehkc0"]
-size = Vector3(0.65, 0.3, 0.7)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hmvlp"]
-size = Vector3(0.55, 2.85, 0.53)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_oh6xa"]
-size = Vector3(0.5, 0.7, 0.45)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_hsdbq"]
-size = Vector3(0.7, 0.9, 1.3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8wo4d"]
-size = Vector3(0.3, 0.51, 0.3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4icib"]
-size = Vector3(5.6, 0.15, 2.65)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_uo4cd"]
-size = Vector3(5.6, 0.15, 2.65)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_rip2n"]
-size = Vector3(2.6, 1.905, 0.16)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bkk2a"]
-size = Vector3(1.17, 0.61, 0.52)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3uikv"]
-size = Vector3(0.94, 0.39, 0.44)
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_ity5j"]
-height = 0.28
-radius = 0.2
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bc4rt"]
-size = Vector3(1.1, 0.41, 0.38)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_wr6bk"]
-size = Vector3(0.28, 1.02, 0.78)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7nix3"]
 render_priority = 0
@@ -208,14 +166,8 @@ _data = {
 &"burn": SubResource("Animation_v3xac")
 }
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_v6erk"]
-size = Vector3(5, 0.3, 4)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_h74uk"]
 size = Vector3(0.36, 0.1, 4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_76lf2"]
-size = Vector3(0.46, 0.36, 0.28)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tr01"]
 size = Vector3(0.17, 0.1, 4)
@@ -242,65 +194,9 @@ surface_material_override/0 = ExtResource("7_rs1qw")
 surface_material_override/1 = ExtResource("8_2ck08")
 surface_material_override/2 = ExtResource("9_td3k6")
 
-[node name="Hearth" type="CollisionShape3D" parent="." unique_id=560844242]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.62, -1.175)
-shape = SubResource("BoxShape3D_8pwb6")
-
-[node name="HearthHood" type="CollisionShape3D" parent="." unique_id=1095841143]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 1.3, -1.1)
-shape = SubResource("BoxShape3D_ehkc0")
-
-[node name="Chimney" type="CollisionShape3D" parent="." unique_id=912021750]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 2.875, -1.185)
-shape = SubResource("BoxShape3D_hmvlp")
-
-[node name="Anvil" type="CollisionShape3D" parent="." unique_id=781819330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.44, 0.7)
-shape = SubResource("BoxShape3D_oh6xa")
-
-[node name="WoodRack" type="CollisionShape3D" parent="." unique_id=152778698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0.55, -0.2)
-shape = SubResource("BoxShape3D_hsdbq")
-
-[node name="ToolBox" type="CollisionShape3D" parent="." unique_id=1602839390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.345, -0.35)
-shape = SubResource("BoxShape3D_8wo4d")
-
-[node name="RoofFront" type="CollisionShape3D" parent="." unique_id=189980639]
-transform = Transform3D(1, 0, 0, 0, 0.8480481, -0.52991927, 0, 0.52991927, 0.8480481, 0, 3.15, 1.09)
-shape = SubResource("BoxShape3D_4icib")
-
-[node name="RoofBack" type="CollisionShape3D" parent="." unique_id=438503507]
-transform = Transform3D(1, 0, 0, 0, 0.8480481, 0.52991927, 0, -0.52991927, 0.8480481, 0, 3.15, -1.09)
-shape = SubResource("BoxShape3D_uo4cd")
-
-[node name="BackWall" type="CollisionShape3D" parent="." unique_id=1540536926]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74, 1.048, -1.62)
-shape = SubResource("BoxShape3D_rip2n")
-
-[node name="Bellows" type="CollisionShape3D" parent="." unique_id=1681572818]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085, 0.4, -1.21)
-shape = SubResource("BoxShape3D_bkk2a")
-
-[node name="Trough" type="CollisionShape3D" parent="." unique_id=2098162378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.29, 1.3)
-shape = SubResource("BoxShape3D_3uikv")
-
-[node name="CoalBasket" type="CollisionShape3D" parent="." unique_id=338391201]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 0.235, -0.42)
-shape = SubResource("CylinderShape3D_ity5j")
-
-[node name="Floor" type="CollisionShape3D" parent="." unique_id=1531998517]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.052, 0)
-shape = SubResource("BoxShape3D_v6erk")
-
 [node name="FloorEdge" type="CollisionShape3D" parent="." unique_id=960241584 groups=["stairs"]]
 transform = Transform3D(0.9612617, 0.2756374, 0, -0.2756374, 0.9612617, 0, 0, 0, 1, 2.6446, 0.0031, 0)
 shape = SubResource("BoxShape3D_h74uk")
-
-[node name="BellowsHandle" type="CollisionShape3D" parent="." unique_id=1168720739]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.26, -1.21)
-shape = SubResource("BoxShape3D_76lf2")
 
 [node name="Flame" parent="." instance=ExtResource("5_1keuu")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 1.175, 0.53, -1.04)
@@ -384,16 +280,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0, 1.3)
 [node name="WeaponRack" parent="." instance=ExtResource("14_wrk5m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.09, 0.1, 0.39)
 
-[node name="Rack" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0.61, 0.68)
-shape = SubResource("BoxShape3D_wr6bk")
-
 [node name="BladeCrate" parent="." instance=ExtResource("15_bcr8t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.098, -0.74)
-
-[node name="Crate" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.303, -0.74)
-shape = SubResource("BoxShape3D_bc4rt")
 
 [node name="CrateSword" parent="." instance=ExtResource("16_csw3d")]
 transform = Transform3D(0.0486357, -0.960675, 0.273384, 0.0138228, -0.273034, -0.961905, 0.998721, 0.0505618, -1.73472e-18, 0.24, 0.468, -0.835)
@@ -404,6 +292,9 @@ transform = Transform3D(-0.0455627, 0.905037, 0.422885, 0.0212626, -0.422351, 0.
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=548329174]
 libraries/ = SubResource("AnimationLibrary_p1vbx")
 autoplay = &"burn"
+
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=560844242]
+shape = ExtResource("19_wfiok")
 
 [editable path="Model"]
 
