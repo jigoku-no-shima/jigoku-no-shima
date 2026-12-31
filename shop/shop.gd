@@ -247,14 +247,15 @@ func _sellable_now() -> Array[Dictionary]:
 		rows.append_array(_old_gear(_items_of(rows)))
 	return rows
 
-## Weapons and armor in the bag that aren't in listed yet. None a running mission needs
+## Weapons and armor in the bag or worn that aren't in listed yet. None a running mission needs
 func _old_gear(listed: Array) -> Array[Dictionary]:
 	var gear: Array[Dictionary] = []
-	for i in Inventory.capacity():
-		var entry := Inventory.slot(i)
-		if entry.is_empty() or entry["id"] in listed:
+	var held := range(Inventory.capacity()).map(func(i: int) -> StringName: return Inventory.slot(i).get("id", &""))
+	held.append_array(Inventory.GEAR_PLACES.map(Inventory.gear))
+	for id: StringName in held:
+		if id == &"" or id in listed:
 			continue
-		var item := Items.get_item(entry["id"])
+		var item := Items.get_item(id)
 		if _is_one_time(item) and item.sellable and item.sell_price > 0 and not _is_needed(item.id):
 			listed.append(item.id)
 			gear.append({"item": item, "price": item.sell_price, "limit": 0})
@@ -537,7 +538,7 @@ func _most_to_sell(entry: Dictionary) -> int:
 
 ## Copies the player isn't wearing or holding
 func _spare(item: ItemData) -> int:
-	var worn := _player != null and item is EquipmentData and _player.equipment.is_equipped(item)
+	var worn := Inventory.is_worn(item.id) or _player != null and item is EquipmentData and _player.equipment.is_equipped(item)
 	return maxi(Inventory.count(item.id) - int(worn), 0)
 
 func _is_all_worn(item: ItemData) -> bool:
