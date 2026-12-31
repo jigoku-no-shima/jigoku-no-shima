@@ -167,14 +167,6 @@ shape = SubResource("BoxShape3D_jwwd7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.51, 2.06)
 shape = SubResource("CylinderShape3D_gex1h")
 
-[node name="PostLeft" type="CollisionShape3D" parent="." unique_id=15246195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 1.145, 2.15)
-shape = SubResource("CylinderShape3D_iguy7")
-
-[node name="PostRight" type="CollisionShape3D" parent="." unique_id=1595527304]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 1.145, 2.15)
-shape = SubResource("CylinderShape3D_hcuyf")
-
 [node name="SkirtFront" type="CollisionShape3D" parent="." unique_id=826087231]
 transform = Transform3D(1, 0, 0, 0, 0.9428742, -0.3331489, 0, 0.3331489, 0.9428742, 0, 2.4013, 1.7634)
 shape = SubResource("BoxShape3D_avenh")
@@ -252,3 +244,13 @@ shape = SubResource("BoxShape3D_tr01")
 [node name="Tread2" type="CollisionShape3D" parent="Treads" unique_id=7730045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.17, 2.365)
 shape = SubResource("BoxShape3D_tr02")
+
+[node name="Porch" type="StaticBody3D" parent="." unique_id=7730087 groups=["camera_ignore", "wood_floor"]]
+
+[node name="PostLeft" type="CollisionShape3D" parent="Porch" unique_id=15246195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 1.145, 2.15)
+shape = SubResource("CylinderShape3D_iguy7")
+
+[node name="PostRight" type="CollisionShape3D" parent="Porch" unique_id=1595527304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 1.145, 2.15)
+shape = SubResource("CylinderShape3D_hcuyf")
