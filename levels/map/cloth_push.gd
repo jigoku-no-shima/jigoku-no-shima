@@ -3,7 +3,7 @@ extends Node
 
 const SOUND := preload("res://assets/sfx/life/cloth.tres")
 const Spot := preload("res://systems/audio/spot_sound.gd")
-const LOOKS: Array[String] = ["painted_cloth.gdshader", "cloth.gdshader"]
+const LOOKS: Array[String] = ["painted_cloth.gdshader", "cloth.gdshader", "kit_hanging.gdshader"]
 const LOOSE: Array[String] = ["laundry_white", "laundry_maroon", "rope_stone_paper", "rope_seal_paper", "rope_seal_ink_red", "rope_seal_ink_black"]
 const FLAGS: Array[String] = ["banner_red", "banner_blue", "banner_torn", "banner_snapped", "banner_burnt"]
 const LEAST_LOOSE := 0.01
@@ -23,6 +23,14 @@ const BLOW_GAP_MSEC := 350
 const QUIET_MSEC := 700
 const HEAR := 14.0
 const LOOK_EVERY := 6
+const ROPE := Vector2(-0.26, 0.01)
+const ROPE_NEAR := 0.52
+const ROPE_UNDER := 0.3
+const ROPE_GIVES := Vector2(0.17, 0.05)
+const ROPE_SWAYS := 0.04
+const ROPE_PULL := 160.0
+const ROPE_CALM := 7.0
+const HERO_ONLY := 1 << 10
 
 @export var view: float = 26.0
 
@@ -33,6 +41,9 @@ class Cloth:
 	var swing := 0.0
 	var speed := 0.0
 	var way := 0.0
+	var half := 0.0
+	var bow := Vector2.ZERO
+	var bow_speed := Vector2.ZERO
 	var hit_at := -10000
 	var heard_at := -10000
 
@@ -59,6 +70,9 @@ func _collect() -> void:
 		var cloth := Cloth.new()
 		cloth.meshes.append(mesh)
 		cloth.box = box
+		var look := mesh.get_active_material(0) as ShaderMaterial
+		if look != null and look.get_shader_parameter(&"rope_half") != null:
+			cloth.half = look.get_shader_parameter(&"rope_half")
 		_cloths.append(cloth)
 
 
@@ -138,8 +152,29 @@ func _move(cloth: Cloth, walkers: Array[CharacterBody3D], delta: float) -> bool:
 		cloth.swing = 0.0
 		cloth.speed = 0.0
 		cloth.way = 0.0
+	if cloth.half > 0.0:
+		_bend_rope(cloth, walkers, delta)
 	_send(cloth)
-	return close or cloth.swing != 0.0
+	return close or cloth.swing != 0.0 or cloth.bow != Vector2.ZERO
+
+
+func _bend_rope(cloth: Cloth, walkers: Array[CharacterBody3D], delta: float) -> void:
+	var wanted := Vector2(cloth.swing * ROPE_SWAYS, 0.0)
+	for walker in walkers:
+		if walker is Player:
+			walker.collision_mask |= HERO_ONLY
+		var here := cloth.meshes[0].global_transform.affine_inverse() * walker.global_position
+		if absf(here.x) > cloth.half or here.y > ROPE.y or here.y + _size_of(walker).y < ROPE.x or absf(here.z) > ROPE_NEAR:
+			continue
+		if absf(here.z) < ROPE_UNDER:
+			wanted.y = ROPE_GIVES.y
+		else:
+			wanted.x = -signf(here.z) * minf(ROPE_NEAR - absf(here.z), ROPE_GIVES.x)
+	cloth.bow_speed += ((wanted - cloth.bow) * ROPE_PULL - cloth.bow_speed * ROPE_CALM) * delta
+	cloth.bow += cloth.bow_speed * delta
+	if wanted == Vector2.ZERO and cloth.bow.length() < 0.001 and cloth.bow_speed.length() < 0.01:
+		cloth.bow = Vector2.ZERO
+		cloth.bow_speed = Vector2.ZERO
 
 
 func _swing_back(cloth: Cloth, delta: float) -> void:
@@ -223,6 +258,8 @@ func _send(cloth: Cloth) -> void:
 	for mesh in cloth.meshes:
 		if is_instance_valid(mesh):
 			mesh.set_instance_shader_parameter(&"shove", Vector4(cloth.spot.x, cloth.spot.y, cloth.spot.z, cloth.swing))
+			if cloth.half > 0.0:
+				mesh.set_instance_shader_parameter(&"bow", cloth.bow)
 
 
 func _walkers() -> Array[CharacterBody3D]:

@@ -70,6 +70,9 @@ void vertex() {
 	shade = 1.0 + (chance - 0.5) * 2.0 * vary + (fract(chance * 17.0) - 0.5) * 0.4 * vary * vec3(1.0, 0.0, -1.0);
 	high = VERTEX.y;
 	up = normalize(MODEL_NORMAL_MATRIX * NORMAL).y;
+#ifdef KIT_HANGS
+	VERTEX += shoved(VERTEX, MODEL_MATRIX, max(hangs_from - VERTEX.y, 0.0), 1.0);
+#endif
 }
 
 void paint_side(vec2 at, vec2 dx, vec2 dy, float share, vec3 u, vec3 v, inout vec3 paint, inout vec3 bump, inout float blot) {

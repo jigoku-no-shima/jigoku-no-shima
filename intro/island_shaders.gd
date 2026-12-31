@@ -23,6 +23,7 @@ const PATHS: Array[String] = [
 	"res://assets/forest/cedar_blossom.gdshader",
 	"res://assets/npcs/broom_bristles.gdshader",
 	"res://assets/paint/kit.gdshader",
+	"res://assets/paint/kit_hanging.gdshader",
 	"res://assets/paint/kit_two_sided.gdshader",
 	"res://assets/paint/painted.gdshader",
 	"res://assets/paint/painted_cloth.gdshader",
