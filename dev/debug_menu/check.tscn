@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dbck6r2vh4ym"]
+
+[ext_resource type="Script" path="res://dev/debug_menu/check.gd" id="1_chk7p"]
+
+[node name="Check" type="Node"]
+process_mode = 3
+script = ExtResource("1_chk7p")
