@@ -43,6 +43,7 @@ func _init() -> void:
 	_look.set_shader_parameter(&"bent", true)
 	_look.set_shader_parameter(&"start", START)
 	_look.set_shader_parameter(&"foot", 0.09)
+	_look.set_shader_parameter(&"finest", 1.6)
 	_look.set_shader_parameter(&"solid", 38.0)
 	material_override = _look
 
