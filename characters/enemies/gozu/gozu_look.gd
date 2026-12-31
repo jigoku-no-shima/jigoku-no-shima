@@ -12,6 +12,10 @@ const SMALL := 0.12
 const KINDLED := 0.22
 const SHRINK := 0.4
 const FLARE := 1.7
+const FLICKERS := 3.5
+const DIPS := 0.55
+const OUT_BY := 0.72
+const HIDES := 0.8
 
 var burning := false
 var fire_edge := 0.0
@@ -81,6 +85,7 @@ func _fade_with_him(delta: float) -> void:
 func _process(delta: float) -> void:
 	_light_edge(delta)
 	_fade_with_him(delta)
+	_clear_view()
 	var cutscene := get_tree().get_first_node_in_group(Cutscene.GROUP) as Cutscene
 	var on_show := cutscene != null and cutscene.is_playing()
 	if gozu.waits_for_scene() and (on_show or not get_tree().paused):
@@ -93,6 +98,14 @@ func _process(delta: float) -> void:
 	if burning:
 		_flicker += delta
 		_light.light_energy = _heat * (0.9 + 0.2 * sin(_flicker * 11.0) * sin(_flicker * 6.3))
+
+func _clear_view() -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or (gozu.is_alive() and not gozu.is_blown()):
+		return
+	for pillar: GozuBoss.Pillar in gozu.pillars:
+		if not pillar.broken and gozu.sight.off_way(camera.global_position, gozu.global_position, pillar.global_position) < HIDES:
+			pillar.clear_view()
 
 func kindle(seconds: float) -> void:
 	burning = true
@@ -128,6 +141,9 @@ func set_horns_alight() -> void:
 		fire.scale = full * KINDLED
 		_tween.tween_property(fire, ^"scale", full, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
+func horns() -> Array[Node3D]:
+	return [_fires[0], _fires[1]]
+
 func put_out(seconds: float) -> void:
 	if not burning:
 		return
@@ -136,13 +152,17 @@ func put_out(seconds: float) -> void:
 	if seconds <= 0.0:
 		_end_fire()
 		return
-	_tween = create_tween().set_parallel()
-	_tween.tween_method(func(amount: float) -> void: _heat = amount, 1.0, 0.0, seconds)
+	_tween = create_tween()
+	_tween.tween_method(_burn_low.bind(_heat, _horns.strength if _horns != null else 0.0, _fires[0].scale.x / (_fires[0].get_meta(&"full") as Vector3).x), 0.0, 1.0, seconds)
+	_tween.tween_callback(_end_fire)
+
+func _burn_low(gone: float, heat: float, strength: float, size: float) -> void:
+	var left := (1.0 - smoothstep(0.0, OUT_BY, gone)) * (1.0 - DIPS * pow(sin(gone * PI * FLICKERS), 2.0))
+	_heat = heat * left
 	if _horns != null:
-		_tween.tween_property(_horns, ^"strength", 0.0, seconds)
+		_horns.strength = strength * left
 	for fire in _fires:
-		_tween.tween_property(fire, ^"scale", (fire.get_meta(&"full") as Vector3) * 0.02, seconds)
-	_tween.chain().tween_callback(_end_fire)
+		fire.scale = (fire.get_meta(&"full") as Vector3) * maxf(size * left, 0.02)
 
 func _end_fire() -> void:
 	burning = false

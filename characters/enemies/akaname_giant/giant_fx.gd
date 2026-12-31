@@ -9,6 +9,10 @@ const STRING_LIFE := 1.0
 const IRON := Color(0.2, 0.21, 0.24)
 const SPARK := Color(1.0, 0.86, 0.55)
 const GRAVITY := 9.0
+const FEET := 0.3
+const KNEE := 1.0
+const NUDGE := 0.14
+const HOOP := 0.78
 const DUST := Color(0.58, 0.57, 0.52)
 const STONE := Color(0.44, 0.45, 0.43)
 const WOOD := preload("res://assets/paint/kit_wood.tres")
@@ -54,13 +58,28 @@ static func planks(parent: Node, at: Vector3, push: Vector3, count: int, size: f
 		var air := (speed.y + sqrt(speed.y * speed.y + 2.0 * GRAVITY * maxf(from.y - floor_y - 0.05, 0.05))) / GRAVITY
 		var fly := plank.create_tween()
 		fly.tween_method(_fly.bind(plank, from, speed, turn, air), 0.0, air, air)
-		fly.tween_interval(randf_range(1.6, 2.6))
+		var lies := randf_range(1.6, 2.6)
+		fly.tween_method(_lie.bind(plank), 0.0, lies, lies)
 		fly.tween_property(plank, ^"scale", Vector3.ONE * 0.01, 0.4)
 		fly.tween_callback(plank.queue_free)
 
 static func _fly(t: float, plank: Node3D, from: Vector3, speed: Vector3, turn: Vector3, air: float) -> void:
 	plank.global_position = from + speed * t + Vector3.DOWN * GRAVITY * t * t / 2.0
 	plank.rotation = Vector3(turn.x * t / air, turn.y + t * 2.0, 0.0)
+
+static func _feet_from(piece: Node3D) -> Vector3:
+	var player := piece.get_tree().get_first_node_in_group(&"player") as Node3D
+	if player == null or absf(player.global_position.y - piece.global_position.y) > KNEE:
+		return Vector3.INF
+	return (player.global_position - piece.global_position) * Vector3(1.0, 0.0, 1.0)
+
+static func _lie(_t: float, plank: Node3D) -> void:
+	var feet := _feet_from(plank)
+	if feet == Vector3.INF:
+		return
+	var half := plank.global_basis.y * Vector3(0.45, 0.0, 0.45)
+	var off := half * clampf(feet.dot(half) / maxf(half.length_squared(), 0.0001), -1.0, 1.0) - feet
+	plank.global_position += off.normalized() * clampf(FEET - off.length(), 0.0, NUDGE)
 
 static func hoop(parent: Node, at: Vector3, way: Vector3, floor_y: float) -> void:
 	var ring := MeshInstance3D.new()
@@ -79,7 +98,8 @@ static func hoop(parent: Node, at: Vector3, way: Vector3, floor_y: float) -> voi
 	ring.global_position = at
 	var roll := ring.create_tween()
 	roll.tween_method(_roll.bind(ring, at, way, floor_y), 0.0, 1.0, 2.6)
-	roll.tween_property(ring, ^"scale", Vector3.ONE * 0.01, 0.4).set_delay(0.7)
+	roll.tween_method(_push_hoop.bind(ring, way), 1.0, 1.0, 0.7)
+	roll.tween_property(ring, ^"scale", Vector3.ONE * 0.01, 0.4)
 	roll.tween_callback(ring.queue_free)
 
 static func _roll(k: float, ring: Node3D, from: Vector3, way: Vector3, floor_y: float) -> void:
@@ -90,10 +110,22 @@ static func _roll(k: float, ring: Node3D, from: Vector3, way: Vector3, floor_y: 
 	var up := maxf(from.y - floor_y - GRAVITY * t * t / 2.0, high) if t < drop else high + 0.5 * absf(sin((t - drop) * 5.0)) * exp(-(t - drop) * 3.0)
 	var lie := smoothstep(0.72, 1.0, k)
 	up = lerpf(up, 0.06, lie)
-	ring.global_position = Vector3(from.x, floor_y + up, from.z) + way * went
+	ring.global_position = Vector3(from.x, floor_y + up, from.z) + way * went + ring.get_meta(&"aside", Vector3.ZERO)
 	var side := way.cross(Vector3.UP)
 	var upright := Basis(Quaternion(Vector3.UP, side.lerp(Vector3.UP, lie).normalized()))
+	_push_hoop(lie, ring, side)
 	ring.global_basis = upright * Basis(Vector3.UP, -went / 0.82 * (1.0 if side.length() > 0.0 else 0.0))
+
+static func _push_hoop(lie: float, ring: Node3D, side: Vector3) -> void:
+	var feet := _feet_from(ring)
+	if feet == Vector3.INF or feet.length() > HOOP + FEET:
+		return
+	var way := feet.normalized() if lie > 0.5 else side
+	var gap := feet.dot(way) - (HOOP if lie > 0.5 else 0.0)
+	if absf(gap) < FEET:
+		var push := way * clampf(gap - FEET * (1.0 if gap >= 0.0 else -1.0), -NUDGE, NUDGE)
+		ring.set_meta(&"aside", ring.get_meta(&"aside", Vector3.ZERO) + push)
+		ring.global_position += push
 
 static func wave(parent: Node, at: Vector3, reach: float) -> void:
 	var ring := MeshInstance3D.new()

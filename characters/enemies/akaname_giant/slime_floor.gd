@@ -5,31 +5,30 @@ const SHADER := preload("res://characters/enemies/akaname_giant/slime_floor.gdsh
 const MOST := 14
 const LIFT := 0.03
 const CELLS := 90
-const TAIL := 0.55
+const FIRST := 0.55
+const APPEARS := 0.1
+const GROWS := 1.85
 const DRAIN := 1.6
-const RUN_SPEED := 6.5
 const DRY_LOOK := 3.6
+const DRY_RATE := 1.2
+const WOBBLES := 0.36
+const MELT := 0.7
+const BITS := 0xFFFFFFFF
 
 class Pool:
-	var from: Vector2
-	var to: Vector2
+	var at: Vector2
 	var size: float
-	var run: float
 	var age: float = 0.0
 	var life: float
+	var dry: float = 0.0
 
-	func ends() -> Vector4:
-		var head := from.lerp(to, ease(clampf(age / run, 0.0, 1.0), 0.6))
-		var tail := from.lerp(to, smoothstep(0.0, 1.0, clampf((age - run * 0.8) / 1.8, 0.0, 1.0)))
-		return Vector4(tail.x, tail.y, head.x, head.y)
+	func reach() -> float:
+		var wide := lerpf(FIRST, size, smoothstep(0.0, GROWS, age))
+		return lerpf(-WOBBLES, wide, minf(age / APPEARS, 1.0) * smoothstep(0.0, DRAIN, life - age))
 
-	func sizes() -> Vector2:
-		var left := smoothstep(0.0, DRAIN, life - age)
-		var spread := lerpf(TAIL, size, smoothstep(run * 0.55, run + 0.9, age)) * minf(age / 0.2, 1.0)
-		return Vector2(lerpf(TAIL * 0.8, spread, smoothstep(run * 0.8, run + 1.8, age)) * minf(age / 0.2, 1.0), spread) * left
-
-	func dryness() -> float:
-		return 1.0 - smoothstep(0.0, DRY_LOOK, life - age)
+	func grow(delta: float) -> void:
+		age += delta
+		dry = move_toward(dry, 1.0 - smoothstep(0.0, DRY_LOOK, life - age), delta * DRY_RATE)
 
 var _pools: Array[Pool] = []
 var _leftover: Array[Pool] = []
@@ -43,19 +42,18 @@ func _init(reach: float) -> void:
 	sheet.subdivide_depth = CELLS
 	mesh = sheet
 	_look.shader = SHADER
+	_look.set_shader_parameter(&"melt", MELT)
 	material_override = _look
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	extra_cull_margin = 0.5
 	visible = false
 
-func pour(from: Vector3, to: Vector3, size: float, life: float) -> void:
+func pour(_from: Vector3, to: Vector3, size: float, life: float) -> void:
 	if _pools.size() >= MOST:
 		_pools.pop_front()
 	var pool := Pool.new()
-	pool.from = Vector2(from.x, from.z)
-	pool.to = Vector2(to.x, to.z)
+	pool.at = Vector2(to.x, to.z)
 	pool.size = size
-	pool.run = maxf(pool.from.distance_to(pool.to) / RUN_SPEED, 0.05)
 	pool.life = life
 	_pools.append(pool)
 	_show()
@@ -74,25 +72,38 @@ func is_dry() -> bool:
 	return _pools.is_empty()
 
 func holds(point: Vector3) -> bool:
-	return depth(Vector2(point.x, point.z)) > 0.0
+	var at := Vector2(point.x, point.z)
+	return depth(at) > 0.0 and _noise(at * 1.9 + Vector2.ONE * 60.0) >= smoothstep(0.55, 1.0, _field(at).y) * 0.42
 
 func depth(at: Vector2) -> float:
-	var most := -INF
+	return -_field(at).x - (_noise(at * 1.1 + Vector2.ONE * 40.0) - 0.5) * 0.5 - (_noise(at * 2.6 + Vector2.ONE * 90.0) - 0.5) * 0.18
+
+func _field(at: Vector2) -> Vector2:
+	var near := 99.0
+	var dryness := 0.0
 	for pool in _pools:
-		var ends := pool.ends()
-		var sizes := pool.sizes()
-		var tail := Vector2(ends.x, ends.y)
-		var along := Vector2(ends.z, ends.w) - tail
-		var h := clampf((at - tail).dot(along) / maxf(along.length_squared(), 0.0001), 0.0, 1.0)
-		most = maxf(most, lerpf(sizes.x, sizes.y, h) - (at - tail - along * h).length())
-	return most
+		var off := at.distance_to(pool.at) - pool.reach()
+		var k := clampf(0.5 + 0.5 * (near - off) / MELT, 0.0, 1.0)
+		near = lerpf(near, off, k) - MELT * k * (1.0 - k)
+		dryness = lerpf(dryness, pool.dry, k)
+	return Vector2(near, dryness)
+
+func _hash(x: int, y: int) -> float:
+	var n := ((x * 1597334673 ^ y * 3812015801) & BITS) * 1597334673 & BITS
+	return (n >> 8) / 16777215.0
+
+func _noise(at: Vector2) -> float:
+	var x := floori(at.x)
+	var y := floori(at.y)
+	var u := smoothstep(0.0, 1.0, at.x - x)
+	return lerpf(lerpf(_hash(x, y), _hash(x + 1, y), u), lerpf(_hash(x, y + 1), _hash(x + 1, y + 1), u), smoothstep(0.0, 1.0, at.y - y))
 
 func _physics_process(delta: float) -> void:
 	if not visible:
 		return
 	for pools: Array[Pool] in [_pools, _leftover]:
 		for pool in pools.duplicate() as Array[Pool]:
-			pool.age += delta
+			pool.grow(delta)
 			if pool.age >= pool.life:
 				pools.erase(pool)
 	_show()
@@ -100,14 +111,8 @@ func _physics_process(delta: float) -> void:
 func _show() -> void:
 	var seen: Array[Pool] = (_leftover + _pools).slice(-MOST)
 	visible = not seen.is_empty()
-	var dryness: PackedFloat32Array = []
-	var ends: PackedVector4Array = []
-	var sizes: PackedVector2Array = []
+	var drawn: PackedVector4Array = []
 	for i in MOST:
-		ends.append(seen[i].ends() if i < seen.size() else Vector4.ZERO)
-		sizes.append(seen[i].sizes() if i < seen.size() else Vector2.ZERO)
-		dryness.append(seen[i].dryness() if i < seen.size() else 0.0)
-	_look.set_shader_parameter(&"ends", ends)
-	_look.set_shader_parameter(&"sizes", sizes)
-	_look.set_shader_parameter(&"dryness", dryness)
+		drawn.append(Vector4(seen[i].at.x, seen[i].at.y, seen[i].reach(), seen[i].dry) if i < seen.size() else Vector4.ZERO)
+	_look.set_shader_parameter(&"pools", drawn)
 	_look.set_shader_parameter(&"count", seen.size())

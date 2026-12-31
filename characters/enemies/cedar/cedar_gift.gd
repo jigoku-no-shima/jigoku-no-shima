@@ -1,8 +1,9 @@
-## The hero hands Cedar the sap: Cedar looks up, bows low and lays his open hand before him, the hero sets the jar down on it,
+## The hero hands Cedar the sap: he holds it out, Cedar looks up, bows low and lays his open hand before him, the hero sets the jar down on it,
 ## Cedar bites into it, chews, stops, shudders, spits it out and glares.
-## Runs between his two lines, then keeps his face in view until the fight's own scene takes over
+## Starts before his first line and waits for the answer with the jar held out, then keeps his face in view until the fight's own scene takes over
 extends Node3D
 
+signal held_out
 signal given
 
 const Hands := preload("res://characters/npcs/lantern_hands.gd")
@@ -23,7 +24,11 @@ const CREAK := preload("res://assets/sfx/ambience/creak_2.ogg")
 const SAP := &"tree_sap"
 const LENGTH := 10.6
 const BLEND := 0.4
-const FLY := 1.0
+const OFFERS := 1.9
+const SPEAKS := -0.85
+const WAITS := -0.1
+const SPARED := 0.2
+const CUT_TO_CEDAR := 0.35
 const FOLLOWS := 0.12
 const CUT_TO_BOTH := 1.8
 const RAISED := 3.0
@@ -45,10 +50,13 @@ const HERO_SIDE := Vector3(0.2235, 0.0, -0.9747)
 const OVER := 0.15
 const APART := 0.42
 const CHEST := Vector3(0.0, 0.44, -0.24)
+const HELD_OUT := Vector3(0.0, 0.58, -0.37)
 const DRAWN := Vector3(0.17, 0.82, -0.15)
 const DRAWS_BACK := Vector2(3.95, 4.5)
 const JAR_HALF := 0.075
 const GRIP := Vector3(0.0, 0.05, 0.0)
+const HOLDS := Vector3(0.0, -0.02, 0.0)
+const HANDS := ^"Armature/Skeleton3D/Hands"
 const FREED := Vector3(0.09, 0.14, 0.1)
 const HEAD := &"mixamorig_Head"
 const MOUTH := Vector3(0.0778, -0.3201, -0.4546)
@@ -69,6 +77,7 @@ const FACES: Array[Vector4] = [Vector4(1.95, 0.02, 0.5, -0.2), Vector4(2.7, -0.3
 const EATS_BEFORE := 0.62
 const FACE_LENS := 40.0
 const SHOTS: Array[Array] = [
+	[Vector3(-0.4, 0.55, -4.0), Vector3(0.75, 1.25, -1.6), 58.0],
 	[Vector3(0.6, 1.3, -4.4), Vector3(0.2, 1.75, -1.2), 52.0],
 	[Vector3(-1.1, 1.05, -3.6), Vector3(0.75, 0.75, -1.9), 46.0],
 ]
@@ -77,7 +86,6 @@ var _cedar: CedarBoss
 var _player: Player
 var _camera := Camera3D.new()
 var _from: Transform3D
-var _lens := 0.0
 var _shift := 0.0
 var _stood := Vector3.ZERO
 var _landed := false
@@ -85,10 +93,12 @@ var _moon := OmniLight3D.new()
 var _pose := Hands.new()
 var _watch := Watch.new()
 var _jar: Node3D
-var _time := 0.0
+var _time := -OFFERS
 var _placed := false
 var _taken := false
 var _given := false
+var _spoken := false
+var _answered := false
 var _waited := 0.0
 var _face := -1
 var _head := Vector3.ZERO
@@ -115,16 +125,10 @@ func begin(cedar: CedarBoss, player: Player) -> void:
 	process_priority = 900
 	physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_OFF
 	cedar.state_machine.process_mode = Node.PROCESS_MODE_DISABLED
-	cedar.anim_player.play(&"take", BLEND)
 	_camera.top_level = true
 	add_child(_camera)
-	var seen := get_viewport().get_camera_3d()
 	_follow_player_view()
-	_from = _camera.global_transform
-	_lens = _camera.fov
-	if seen != null and seen != player.camera:
-		_from = seen.global_transform.translated_local(Vector3(-_camera.h_offset, -_camera.v_offset, 0.0))
-		_lens = seen.fov
+	_move_camera()
 	_camera.make_current()
 	_moon.light_cull_mask = CedarBoss.BODY_LAYER
 	_moon.light_color = MOONLIGHT
@@ -138,9 +142,10 @@ func begin(cedar: CedarBoss, player: Player) -> void:
 			layer.hide()
 			_hidden.append(layer)
 	_marks = [
+		[-OFFERS, _place_hero],
+		[0.1 - OFFERS, _play.bind(CLOTH, -7.0)],
+		[0.0, cedar.anim_player.play.bind(&"take", BLEND)],
 		[0.1, _play.bind(CREAK, -6.0)],
-		[CUT_TO_BOTH, _place_hero],
-		[CUT_TO_BOTH + 0.1, _play.bind(CLOTH, -7.0)],
 		[TAKEN, _hand_over],
 		[CUT_TO_FACE, _show_gear.bind(true)],
 		[CLOSES.x, _play.bind(CREAK, -8.0)],
@@ -155,11 +160,15 @@ func begin(cedar: CedarBoss, player: Player) -> void:
 	_marks.sort_custom(func(one: Array, other: Array) -> bool: return one[0] < other[0])
 
 
+func go_on() -> void:
+	_answered = true
+
+
 func _take_key(event: InputEvent) -> void:
-	if _given:
+	if _given or Dialogue.active:
 		return
 	get_viewport().set_input_as_handled()
-	if event.is_action_pressed(&"ui_cancel"):
+	if _answered and event.is_action_pressed(&"ui_cancel"):
 		_cedar.anim_player.play(&"take")
 		_cedar.anim_player.seek(LENGTH - 0.01, true)
 		_time = LENGTH
@@ -176,12 +185,18 @@ func _process(delta: float) -> void:
 	_shine()
 	if _placed:
 		_watch.goal = _mouth()
-		_watch.share = smoothstep(TAKEN, TAKEN + LOOKS_UP, _time)
+		_watch.share = smoothstep(-OFFERS, LOOKS_UP - OFFERS, _time) - smoothstep(CUT_TO_BOTH, RAISED, _time) + smoothstep(TAKEN, TAKEN + LOOKS_UP, _time)
 	if _given:
 		_wait_for_fight(delta)
 		return
 	Dialogue.hide_prompt()
+	_player.hurtbox.spare(SPARED)
 	_time += delta
+	if not _answered:
+		_time = minf(_time, WAITS)
+		if not _spoken and _time >= SPEAKS:
+			_spoken = true
+			held_out.emit()
 	while not _marks.is_empty() and _time >= _marks[0][0]:
 		(_marks.pop_front()[1] as Callable).call()
 	if _placed:
@@ -202,20 +217,24 @@ func _shine() -> void:
 	var air := get_world_3d().environment
 	var dark := smoothstep(DUSK.x, DUSK.y, air.ambient_light_energy) if air != null else 0.0
 	var goes := smoothstep(MOON_GOES.x, MOON_GOES.y, _cedar.anim_player.current_animation_position) if _landed else 0.0
-	_moon.light_energy = MOON_POWER * dark * smoothstep(0.0, FLY, _time) * (1.0 - goes)
+	_moon.light_energy = MOON_POWER * dark * (1.0 - goes)
 
 
 func _move_camera() -> void:
-	if _time < CUT_TO_BOTH:
-		var part := smoothstep(0.0, FLY, _time)
-		_camera.global_transform = _from.interpolate_with(_shot(0), part)
-		_camera.fov = lerpf(_lens, SHOTS[0][2], part)
+	if _time < CUT_TO_CEDAR:
+		_show_shot(0, -OFFERS, CUT_TO_CEDAR)
+	elif _time < CUT_TO_BOTH:
+		_show_shot(1, CUT_TO_CEDAR, CUT_TO_BOTH)
 	elif _time < CUT_TO_FACE:
-		_camera.global_transform = _shot(1).translated_local(Vector3.FORWARD * 0.35 * smoothstep(CUT_TO_BOTH, CUT_TO_FACE, _time))
-		_camera.fov = SHOTS[1][2]
+		_show_shot(2, CUT_TO_BOTH, CUT_TO_FACE)
 	else:
 		_look_at_face(0 if _time < GLARES else 1, _time - (CUT_TO_FACE if _time < GLARES else GLARES))
 		_camera.fov = FACE_LENS
+
+
+func _show_shot(which: int, from: float, to: float) -> void:
+	_camera.global_transform = _shot(which).translated_local(Vector3.FORWARD * 0.35 * smoothstep(from, to, _time))
+	_camera.fov = SHOTS[which][2]
 
 
 func _look_at_face(which: int, since: float) -> void:
@@ -255,6 +274,7 @@ func _place_hero() -> void:
 	for child in _cedar.get_children():
 		if child is TalkScene:
 			child.let_go()
+	_player.lock_on.release()
 	_player.velocity = Vector3.ZERO
 	_player.global_position = hero_place()
 	_player.reset_physics_interpolation()
@@ -271,6 +291,7 @@ func _place_hero() -> void:
 	skeleton.process_mode = Node.PROCESS_MODE_ALWAYS
 	skeleton.add_child(_pose)
 	skeleton.add_child(_watch)
+	_player.get_node(HANDS).set(&"doing", &"give")
 	_jar = HeldThing.make(SAP)
 	_jar.top_level = true
 	add_child(_jar)
@@ -280,14 +301,15 @@ func _move_hero() -> void:
 	var gone := smoothstep(TAKEN, TAKEN + LET_GO, _time)
 	var home := Transform3D(Basis(Vector3.UP, _player.armature.global_rotation.y), _player.global_position)
 	var laid := _cedar.global_transform * JAR_AT
-	var spot := (home * CHEST).lerp(laid + Vector3.UP * OVER, smoothstep(CUT_TO_BOTH + 0.3, RAISED, _time)).lerp(laid, smoothstep(LOWERS, TAKEN, _time))
-	_pose.time = minf(_time - CUT_TO_BOTH, 0.5) + gone * 0.4
+	var spot := (home * CHEST).lerp(home * HELD_OUT, smoothstep(0.3 - OFFERS, 1.0 - OFFERS, _time)).lerp(laid + Vector3.UP * OVER, smoothstep(CUT_TO_BOTH + 0.3, RAISED, _time)).lerp(laid, smoothstep(LOWERS, TAKEN, _time))
+	_pose.time = minf(_time + OFFERS, 0.5) + gone * 0.4
 	var back := smoothstep(DRAWS_BACK.x, DRAWS_BACK.y, _time)
 	_pose.reach = 1.0 - smoothstep(DRAWS_BACK.y - 0.1, CUT_TO_FACE, _time)
 	_pose.influence = _pose.reach
 	var side := home.basis.x * (JAR_HALF + FREED.x * gone)
+	var grip := HOLDS.lerp(GRIP, smoothstep(RAISED, TAKEN, _time))
 	var away := Vector3.UP * FREED.y * gone + home.basis.z * FREED.z * gone
-	_pose.goals = [(spot - side + GRIP + away).lerp(home * (DRAWN * Vector3(-1.0, 1.0, 1.0)), back), (spot + side + GRIP + away).lerp(home * DRAWN, back)]
+	_pose.goals = [(spot - side + grip + away).lerp(home * (DRAWN * Vector3(-1.0, 1.0, 1.0)), back), (spot + side + grip + away).lerp(home * DRAWN, back)]
 	if not _taken:
 		_jar.global_position = spot
 
@@ -299,6 +321,7 @@ func _hand_over() -> void:
 	_cedar.look.take_sap(0.0)
 	if is_instance_valid(_jar):
 		_jar.queue_free()
+		_player.get_node(HANDS).set(&"doing", &"")
 	_play(GRAB, -4.0)
 
 
@@ -419,4 +442,5 @@ func _exit_tree() -> void:
 			part.queue_free()
 	if is_instance_valid(_player) and _placed:
 		_player.get_node(^"Armature/Skeleton3D").process_mode = Node.PROCESS_MODE_INHERIT
+		_player.get_node(HANDS).set(&"doing", &"")
 		_show_gear(true)

@@ -216,6 +216,7 @@ var _regen_wait: float = 0.0
 var _talk_pages: Array = []
 var _talk_page: int = 0
 var _talk_player: Player
+var _gift: Gift
 var _talk_wakes: bool = false
 # Visits so far before the offering, to pick the next dormant line
 var _dormant_talks: int = 0
@@ -366,7 +367,14 @@ func start_dialogue(player: Player) -> void:
 		_talk_pages = [[_next_dormant_line(), "Goodbye"]]
 	_talk_page = 0
 	player.enter_dialogue()
-	_show_talk_page()
+	if _talk_wakes:
+		_gift = Gift.new()
+		add_child(_gift)
+		_gift.held_out.connect(_show_talk_page, CONNECT_ONE_SHOT)
+		_gift.given.connect(_show_talk_page, CONNECT_ONE_SHOT)
+		_gift.begin(self, player)
+	else:
+		_show_talk_page()
 
 func _show_talk_page() -> void:
 	var page: Array = _talk_pages[_talk_page]
@@ -378,10 +386,7 @@ func _on_talk_choice(_index: int) -> void:
 	_talk_page += 1
 	if _talk_page < _talk_pages.size():
 		if _talk_wakes:
-			var gift := Gift.new()
-			add_child(gift)
-			gift.given.connect(_show_talk_page, CONNECT_ONE_SHOT)
-			gift.begin(self, _talk_player)
+			_gift.go_on()
 		else:
 			_show_talk_page()
 		return

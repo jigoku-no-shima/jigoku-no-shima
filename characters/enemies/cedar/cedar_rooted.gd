@@ -15,6 +15,8 @@ const ARMS: Array[Array] = [
 ]
 const POSTS: Array[StringName] = [&"mixamorig_LeftHandMiddle1", &"mixamorig_RightHandMiddle1"]
 const POST := Vector2(0.24, 1.7)
+const KNEES: Array[StringName] = [&"mixamorig_LeftLeg", &"mixamorig_RightLeg"]
+const KNEE := 0.4
 ## The room between his hands and his belly is closed, so they never shut round the hero
 const BELLY := 0.5
 const ROOT_LENGTH := 0.78
@@ -54,10 +56,10 @@ func _ready() -> void:
 		cedar.add_collision_exception_with(body)
 	for part in ARMS:
 		_add_shape(_arms, part[2])
-	for post in POSTS:
+	for post in POSTS + KNEES:
 		var shape := CollisionShape3D.new()
 		var pillar := CylinderShape3D.new()
-		pillar.radius = POST.x
+		pillar.radius = KNEE if post in KNEES else POST.x
 		pillar.height = POST.y
 		shape.shape = pillar
 		_arms.add_child(shape)
@@ -199,9 +201,9 @@ func _physics_process(_delta: float) -> void:
 		return
 	for i in ARMS.size():
 		_lay(_arms.get_child(i), cedar.look.bone_place(ARMS[i][0]), cedar.look.bone_place(ARMS[i][1]))
-	for i in POSTS.size():
-		var hand := cedar.look.bone_place(POSTS[i])
-		(_arms.get_child(ARMS.size() + i) as CollisionShape3D).global_position = Vector3(hand.x, cedar.global_position.y + POST.y * 0.5, hand.z)
+	for i in POSTS.size() + KNEES.size():
+		var bone := cedar.look.bone_place((POSTS + KNEES)[i])
+		(_arms.get_child(ARMS.size() + i) as CollisionShape3D).global_position = Vector3(bone.x, cedar.global_position.y + POST.y * 0.5, bone.z)
 	_close_between()
 	var k := 0
 	for side in ROOTS:

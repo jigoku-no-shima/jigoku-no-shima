@@ -24,12 +24,15 @@ const Sight := preload("res://characters/enemies/gozu/gozu_sight.gd")
 const Gaze := preload("res://characters/enemies/gozu/gozu_gaze.gd")
 const Life := preload("res://characters/enemies/boss/boss_life.gd")
 const Pillar := preload("res://characters/enemies/gozu/gozu_pillar.gd")
+const Ram := preload("res://characters/enemies/boss/boss_ram.gd")
 const Stage := preload("res://characters/enemies/gozu/gozu_stage.gd")
 const FireLine := preload("res://characters/enemies/gozu/gozu_fire_line.gd")
 const QUAKE := preload("res://characters/enemies/gozu/gozu_quake.tres")
 const CAGE_QUAKE := preload("res://characters/enemies/gozu/gozu_cage_quake.tres")
 const RAGES := preload("res://characters/enemies/gozu/gozu_rages.res")
 const Ending := preload("res://characters/enemies/gozu/gozu_ending.gd")
+const Farewell := preload("res://characters/enemies/gozu/gozu_farewell.gd")
+const Flame := preload("res://characters/enemies/gozu/fire/gozu_flame.gd")
 const CAGE_MODEL := preload("res://assets/cave/gozu_cage.glb")
 const CAGE_ATTACKS: Array[StringName] = [&"cast", &"whirl", &"heave"]
 const CLUB_ATTACKS: Array[StringName] = [&"attackScratch", &"attackUpperpunch", &"sweep"]
@@ -174,6 +177,7 @@ const GRIPS_FOR := 1.5
 
 var phase: int = 1
 var look: Look
+var torches: Node3D
 var flail: Flail
 var _met := true
 var _first_attacks: Array[BossAttack] = []
@@ -197,6 +201,7 @@ var _hooked: Node3D
 var _seen_from: Transform3D
 var _cage_time := -1.0
 var _in_scene := false
+var _leaving := false
 var _line: Line
 var _gaze: Gaze
 var _life: Life
@@ -263,6 +268,8 @@ func _ready() -> void:
 	_skeleton.add_child(_gaze)
 	Life.Steps.on(self, _skeleton).stepped.connect(func(_side: int, _place: Vector3) -> void: _put_hoof_down(GAITS[&"walk"]))
 	_life = Life.on(self, _skeleton)
+	add_child(Ram.new(self))
+	add_to_group(&"warm_up")
 	_line = Line.new(self)
 	add_child(_line)
 	_line.string_up.call_deferred()
@@ -1227,7 +1234,7 @@ func _on_died() -> void:
 			(burn as Burn).go_out()
 	_burns.clear()
 	_clear_fight()
-	look.put_out(2.2)
+	look.put_out(3.2)
 	super._on_died()
 
 func _exit_tree() -> void:
@@ -1417,3 +1424,29 @@ func _no_walls() -> Array[RID]:
 ## His knees go and the Gate Seal flies to the hero
 func make_ending() -> BossEnding:
 	return Ending.new()
+
+func fade_away() -> void:
+	if _leaving:
+		return
+	_leaving = true
+	if is_instance_valid(torches):
+		torches.light_all()
+	Farewell.new().begin(self)
+
+func warm_up(warmup: Node3D) -> void:
+	var flame := MeshInstance3D.new()
+	var burns := ShaderMaterial.new()
+	burns.shader = Flame.LOOK
+	flame.mesh = QuadMesh.new()
+	flame.material_override = burns
+	warmup.add_child(flame)
+	var farewell := Farewell.new()
+	for mesh: MeshInstance3D in $Model.find_children("*", "MeshInstance3D", true, false):
+		var copy := mesh.duplicate() as MeshInstance3D
+		for child in copy.get_children():
+			child.free()
+		copy.show()
+		farewell.add_child(copy)
+		farewell._make_faint(copy)
+	farewell._show(0.5)
+	warmup.add_child(farewell)

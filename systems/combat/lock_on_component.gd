@@ -262,7 +262,7 @@ func _has_line_of_sight(node: Node3D, point: Vector3) -> bool:
 		if hit.is_empty():
 			return true
 		var collider: Object = hit.collider
-		if collider is Node and (collider as Node).is_in_group(GROUP):
+		if collider is Node and ((collider as Node).is_in_group(GROUP) or node.is_ancestor_of(collider as Node)):
 			exclude.append(hit.rid)
 			continue
 		return false

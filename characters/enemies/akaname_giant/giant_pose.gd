@@ -38,6 +38,10 @@ const HAIR_THICK := 0.12
 const HAIR_TIP := Vector3(0.05, 0.56, 0.05)
 const DROP_RATE := 14.0
 const FADE := 0.12
+const PIECES := 6
+const PIECE_WIDE := 0.8
+const PIECE_LOW := 0.7
+const NUDGE := 0.14
 
 var inside := 0.0
 var open := 0.0
@@ -57,6 +61,7 @@ var _clock := 0.0
 var _rattle := 0.0
 @onready var _player: AnimationPlayer = owner.get_node(^"Model/AnimationPlayer")
 var _lifts: Array[float] = [0.0, 0.0]
+var _aside: Array[Vector3] = []
 var _ray := PhysicsRayQueryParameters3D.new()
 
 func _ready() -> void:
@@ -108,6 +113,10 @@ func _process_modification_with_delta(delta: float) -> void:
 		_spit(skeleton)
 	if _rattle > 0.02 and inside < 1.0:
 		_turn(skeleton, &"tub", Vector3(0.09 * _rattle * sin(_clock * 55.0), 0.0, 0.0))
+	if _player.current_animation == &"tub_break" and (owner as AkanameGiant).broken:
+		_push_pieces(skeleton, world)
+	else:
+		_aside.clear()
 	if inside < 1.0:
 		_move_fingers(skeleton)
 		_stay_above(skeleton, world, delta)
@@ -124,6 +133,21 @@ func _process_modification_with_delta(delta: float) -> void:
 	tub_now = world * skeleton.get_bone_global_pose(_ids[&"tub"])
 	for side in 2:
 		hands_now[side] = world * skeleton.get_bone_global_pose(_ids[&"finger2" + SIDES[side]])
+
+func _push_pieces(skeleton: Skeleton3D, world: Transform3D) -> void:
+	var hero := (owner as AkanameGiant).get_player()
+	if hero == null:
+		return
+	_aside.resize(PIECES)
+	for i in PIECES:
+		var bone := _ids[StringName("tub_bone_%d" % (i + 1))]
+		var pose := skeleton.get_bone_global_pose(bone)
+		var off := world * pose.origin + _aside[i] - hero.global_position
+		if absf(off.y) < PIECE_LOW:
+			off.y = 0.0
+			_aside[i] += off.normalized() * clampf(PIECE_WIDE - off.length(), 0.0, NUDGE)
+		pose.origin += world.basis.inverse() * _aside[i]
+		skeleton.set_bone_global_pose(bone, pose)
 
 func _turn(skeleton: Skeleton3D, bone: StringName, by: Vector3, size := 1.0) -> void:
 	var pose := skeleton.get_bone_pose(_ids[bone])

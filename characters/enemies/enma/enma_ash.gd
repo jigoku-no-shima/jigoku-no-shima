@@ -15,6 +15,7 @@ const BURN := Vector2(1.35, 4.1)
 const CRUMBLE := Vector2(4.35, 6.15)
 const CROWN_FALLS := 4.72
 const CROWN_GOES := Vector2(7.7, 8.7)
+const HEAP_GOES := 2.8
 const HEAP_LASTS := 13.0
 const GRAVITY := 11.0
 const HEAP := preload("res://characters/enemies/enma/enma_heap.gdshader")
@@ -130,7 +131,8 @@ func _crumble() -> void:
 	_heap.position.y = -0.4
 	var tween := create_tween()
 	tween.tween_property(_heap, ^"position:y", -0.02, CRUMBLE.y - CRUMBLE.x).set_trans(Tween.TRANS_SINE)
-	tween.tween_property(_heap, ^"position:y", -0.45, 5.0).set_delay(1.0).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(_heap, ^"scale:y", 0.02, HEAP_GOES).set_delay(0.4).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(_heap.hide)
 
 
 func _drift(on: bool) -> void:

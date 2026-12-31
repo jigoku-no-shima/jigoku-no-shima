@@ -1,5 +1,5 @@
 ## The giant's last scene: he staggers back two steps, rears up and topples flat on his belly,
-## his tongue pops out, flies up curling and slaps into the hero's hands
+## his tongue pops out, flies up curling and slaps into the hero's hands, then he melts into his slime
 extends BossEnding
 
 const Fx := preload("res://characters/enemies/akaname_giant/giant_fx.gd")
@@ -33,6 +33,9 @@ const THICK := 1.9
 const HALF_THICK := 0.013
 const SPEED_UP := 0.25
 const CLEAR_OF_FACE := 0.5
+const MELTS_FROM := 4.45
+const SEEN_FROM := 5.05
+const SLUMPS := 5.45
 
 
 class TongueEnd extends SkeletonModifier3D:
@@ -62,10 +65,12 @@ var _bones: Skeleton3D
 var _from := Vector3.ZERO
 var _peel: Array[Quaternion] = []
 var _long := 0.0
+var _pool := Vector3.ZERO
+var _melt_side := 1.0
 
 
 func _init() -> void:
-	length = 6.0
+	length = 8.0
 	stand = 4.4
 	rip_at = 2.6
 	cut_at = 3.25
@@ -89,6 +94,12 @@ func _prepare() -> void:
 	at(1.0, lower_wall)
 	at(DOWN, _hit_ground)
 	at(rip_at, _pop)
+	at(MELTS_FROM, _melt)
+	at(SLUMPS, _slump)
+	var drool: GPUParticles3D = giant.get_node(^"Mouth/Drool")
+	drool.emitting = false
+	drool.process_mode = Node.PROCESS_MODE_ALWAYS
+	giant.slime.process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _show(moment: float) -> void:
@@ -119,6 +130,21 @@ func _pop() -> void:
 	sound(POP, _item_start(), 2.0, 1.2)
 	sound(WET, _item_start(), 0.0, 1.2)
 	_tongue_end.gone = true
+
+
+func _melt() -> void:
+	var puddle := (boss as AkanameGiant).melt()
+	puddle.process_mode = Node.PROCESS_MODE_ALWAYS
+	_pool = puddle.global_position
+	_melt_side = _free_side(func(side: float) -> Array:
+		_melt_side = side
+		return [_pool + Vector3.UP * 0.8, _melt_view(SEEN_FROM).origin, _melt_view(length).origin])
+
+
+func _slump() -> void:
+	sound(FALL, _pool, -6.0, 0.6)
+	sound(WET, _pool, 0.0, 0.6)
+	cutscene.shake(0.05, 0.6)
 
 
 func _take_line() -> void:
@@ -283,6 +309,18 @@ func _boss_view(moment: float) -> Transform3D:
 	return Transform3D(Basis.IDENTITY, eye).looking_at(aim)
 
 
+func _hero_view(moment: float) -> Transform3D:
+	return super(moment) if time < SEEN_FROM else _melt_view(moment)
+
+
+func _melt_view(moment: float) -> Transform3D:
+	var near := smoothstep(SEEN_FROM, length - HOME, moment)
+	var out := way.rotated(Vector3.UP, _melt_side * 1.6)
+	var eye := _pool + out * lerpf(5.4, 3.8, near) + Vector3.UP * lerpf(1.5, 1.3, near)
+	var aim := _pool + way * lerpf(0.2, 0.8, near) + Vector3.UP * lerpf(0.55, 0.1, near)
+	return Transform3D(Basis.IDENTITY, eye).looking_at(aim)
+
+
 func _boss_lens(moment: float) -> float:
 	return lerpf(54.0, 38.0, smoothstep(DOWN, cut_at, moment))
 
@@ -296,4 +334,7 @@ func _end_pose() -> void:
 
 
 func _let_go() -> void:
-	(boss as AkanameGiant).keep_moving(false)
+	var giant := boss as AkanameGiant
+	giant.keep_moving(false)
+	giant.slime.process_mode = Node.PROCESS_MODE_INHERIT
+	giant.melt().process_mode = Node.PROCESS_MODE_INHERIT

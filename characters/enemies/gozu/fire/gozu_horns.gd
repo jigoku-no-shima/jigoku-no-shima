@@ -17,6 +17,7 @@ const BELOW := 0.3
 const BEHIND := 0.38
 const DRAG := 0.3
 const JUMP := 1.5
+const SMALL := 0.2
 
 ## 0 out, 1 burning
 var strength := 0.0
@@ -107,7 +108,7 @@ func _now(count: int) -> PackedFloat32Array:
 	for i in 6:
 		var at := _to_cells(_head.global_transform * _points[i])
 		lowest = minf(lowest, at.y)
-		horns.append_array([at.x, at.y, at.z, WIDE[i % 3] * lerpf(0.55, 1.0, strength)])
+		horns.append_array([at.x, at.y, at.z, WIDE[i % 3] * lerpf(0.55, 1.0, strength) * smoothstep(0.0, SMALL, strength)])
 	lowest = clampf(lowest - 3.0, 0.0, GRID.y * 0.4)
 	_look.set_shader_parameter(&"base", lowest / GRID.y)
 	var data := PackedFloat32Array([GRID.x, GRID.y, GRID.z, 0.0, 0.0, 0.0, 0.0, 0.0, strength, 0.0, LUMPS, 0.0, LOW_FUEL, 1.0, lerpf(3.5, 1.0, minf(strength, 1.0)), 0.0])
