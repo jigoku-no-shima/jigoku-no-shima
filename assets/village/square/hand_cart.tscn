@@ -1,15 +1,7 @@
 [gd_scene format=3 uid="uid://b0xcpdny2i1q"]
 
 [ext_resource type="PackedScene" uid="uid://ndm7obfkn4q4" path="res://assets/village/square/hand_cart.glb" id="1_4v2b6"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4pfn0"]
-size = Vector3(1.8, 0.84, 1.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_14ngh"]
-size = Vector3(0.95, 0.4, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mbfuv"]
-size = Vector3(0.9, 0.3, 0.8)
+[ext_resource type="ConcavePolygonShape3D" uid="uid://1gyecs0n5qf2" path="res://assets/village/square/hand_cart_shape.tres" id="2_tt3yj"]
 
 [node name="HandCart" type="StaticBody3D" unique_id=260328331]
 
@@ -18,16 +10,7 @@ size = Vector3(0.9, 0.3, 0.8)
 [node name="hand_cart" parent="Model" index="0"]
 visibility_range_end = 140.0
 
-[node name="Bed" type="CollisionShape3D" parent="." unique_id=215340974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.42, 0)
-shape = SubResource("BoxShape3D_4pfn0")
-
-[node name="Load" type="CollisionShape3D" parent="." unique_id=76754091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1, 0)
-shape = SubResource("BoxShape3D_14ngh")
-
-[node name="Shafts" type="CollisionShape3D" parent="." unique_id=189546549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.28, 0.4, 0)
-shape = SubResource("BoxShape3D_mbfuv")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=215340974]
+shape = ExtResource("2_tt3yj")
 
 [editable path="Model"]

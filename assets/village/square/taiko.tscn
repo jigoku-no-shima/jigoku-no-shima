@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://eoq5h7m8tpkb"]
 
 [ext_resource type="PackedScene" uid="uid://kahkpsadpr78" path="res://assets/village/square/taiko.glb" id="1_6qx4h"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_i8n4n"]
-size = Vector3(1.5, 0.2, 0.9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_041nc"]
-size = Vector3(1.2, 1.5, 0.92)
+[ext_resource type="ConcavePolygonShape3D" uid="uid://kc1x83th415o" path="res://assets/village/square/taiko_shape.tres" id="2_ivg8q"]
 
 [node name="Taiko" type="StaticBody3D" unique_id=210598722]
 
@@ -15,12 +10,7 @@ size = Vector3(1.2, 1.5, 0.92)
 [node name="taiko" parent="Model" index="0"]
 visibility_range_end = 140.0
 
-[node name="Stand" type="CollisionShape3D" parent="." unique_id=177357932]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-shape = SubResource("BoxShape3D_i8n4n")
-
-[node name="Drum" type="CollisionShape3D" parent="." unique_id=101532621]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("BoxShape3D_041nc")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=177357932]
+shape = ExtResource("2_ivg8q")
 
 [editable path="Model"]

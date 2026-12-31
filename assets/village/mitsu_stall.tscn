@@ -37,6 +37,7 @@
 [ext_resource type="PackedScene" uid="uid://qlubmsgchdv4" path="res://assets/3dMesh/frog_hat.glb" id="46_gjvn8"]
 [ext_resource type="Script" uid="uid://bh1v8rob3m1c" path="res://shop/stall_goods.gd" id="47_2w8yo"]
 [ext_resource type="Resource" uid="uid://4tcafh62t862" path="res://shop/stocks/island_merchants.tres" id="48_sovmv"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://64vl0hw6k11i" path="res://assets/village/mitsu_stall_shape.tres" id="38_xbb2h"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_34ngj"]
 size = Vector3(3.04, 2.31, 0.59)
@@ -369,5 +370,8 @@ process_material = SubResource("ParticleProcessMaterial_aqekn")
 draw_pass_1 = ExtResource("2_xs8p5")
 lifetime = 2.6
 visibility_aabb = AABB(-1, -0.5, -1, 2, 2.5, 2)
+
+[node name="Solid" type="CollisionShape3D" parent="."]
+shape = ExtResource("38_xbb2h")
 
 [editable path="Model"]

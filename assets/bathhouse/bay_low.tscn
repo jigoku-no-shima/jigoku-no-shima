@@ -1,24 +1,7 @@
 [gd_scene format=3 uid="uid://dk5nbb3jty6p"]
 
 [ext_resource type="PackedScene" uid="uid://b4crklj4nhnj" path="res://assets/bathhouse/bay_low.glb" id="1_jifkm"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_cmgdg"]
-size = Vector3(1.9, 1.18, 0.57)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_g1p1s"]
-size = Vector3(1.8, 1.02, 0.57)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lufu7"]
-size = Vector3(0.28, 1.3, 0.42)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_usin7"]
-size = Vector3(0.28, 0.8, 0.42)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lgx2l"]
-size = Vector3(0.8, 0.6, 0.55)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0snwd"]
-size = Vector3(0.62, 0.5, 0.5)
+[ext_resource type="ConcavePolygonShape3D" uid="uid://ly3b3j2hqdtd" path="res://assets/bathhouse/bay_low_shape.tres" id="2_s2jdk"]
 
 [node name="BayLow" type="StaticBody3D" unique_id=1072621725]
 
@@ -27,28 +10,7 @@ size = Vector3(0.62, 0.5, 0.5)
 [node name="bay_low" parent="Model" index="0"]
 cast_shadow = 0
 
-[node name="BaseLeft" type="CollisionShape3D" parent="." unique_id=679557961]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.29, -0.215)
-shape = SubResource("BoxShape3D_cmgdg")
-
-[node name="BaseRight" type="CollisionShape3D" parent="." unique_id=395837843]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.21, -0.215)
-shape = SubResource("BoxShape3D_g1p1s")
-
-[node name="Stud1" type="CollisionShape3D" parent="." unique_id=1125778999]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22, 1.45, -0.19)
-shape = SubResource("BoxShape3D_lufu7")
-
-[node name="Stud2" type="CollisionShape3D" parent="." unique_id=1576538241]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.1, -0.19)
-shape = SubResource("BoxShape3D_usin7")
-
-[node name="Stone1" type="CollisionShape3D" parent="." unique_id=1069152532]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2.1, 0.02, -1)
-shape = SubResource("BoxShape3D_lgx2l")
-
-[node name="Stone2" type="CollisionShape3D" parent="." unique_id=480101442]
-transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, 2.3, 0, -1.05)
-shape = SubResource("BoxShape3D_0snwd")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=679557961]
+shape = ExtResource("2_s2jdk")
 
 [editable path="Model"]

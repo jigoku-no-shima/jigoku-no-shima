@@ -1,14 +1,11 @@
 [gd_scene format=3 uid="uid://bxteh6aej2b2"]
 
 [ext_resource type="PackedScene" uid="uid://cfv0idpsi2id" path="res://assets/village/chief_fence.glb" id="1_2xy3s"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_etvbg"]
-size = Vector3(2.68, 1, 0.18)
+[ext_resource type="ConcavePolygonShape3D" uid="uid://d65g5k0bjc4l" path="res://assets/village/chief_fence_shape.tres" id="2_o4wc5"]
 
 [node name="ChiefFence" type="StaticBody3D" unique_id=1102863088]
 
 [node name="Model" parent="." unique_id=1433685838 instance=ExtResource("1_2xy3s")]
 
-[node name="Box" type="CollisionShape3D" parent="." unique_id=1215812262]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_etvbg")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=1215812262]
+shape = ExtResource("2_o4wc5")

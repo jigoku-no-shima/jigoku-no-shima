@@ -4,10 +4,7 @@
 [ext_resource type="Script" uid="uid://derf6drdgn2d3" path="res://assets/pass/candle.gd" id="2_1ger4"]
 [ext_resource type="Material" uid="uid://drdo7ulv4r6rt" path="res://assets/wind/candle_glow.tres" id="3_ikrlv"]
 [ext_resource type="PackedScene" path="res://assets/vfx/live_fire/candle_fire.tscn" id="9_flame"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_6t2oc"]
-height = 0.6
-radius = 0.24
+[ext_resource type="ConcavePolygonShape3D" uid="uid://4l1ktkfb1y4h" path="res://assets/pass/candle_three_shape.tres" id="5_vei2m"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_lko4v"]
 material = ExtResource("3_ikrlv")
@@ -20,10 +17,6 @@ script = ExtResource("2_1ger4")
 
 [node name="candle_three_flame" parent="Model" index="1"]
 visible = false
-
-[node name="Stone" type="CollisionShape3D" parent="." unique_id=201622619]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-shape = SubResource("CylinderShape3D_6t2oc")
 
 [node name="Light" type="OmniLight3D" parent="." unique_id=746585491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -49,5 +42,8 @@ transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.05, 0.28, 0.07)
 
 [node name="Flame3" parent="." instance=ExtResource("9_flame")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.14, 0.41, -0.1)
+
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=201622619]
+shape = ExtResource("5_vei2m")
 
 [editable path="Model"]

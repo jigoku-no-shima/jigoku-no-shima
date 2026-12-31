@@ -40,6 +40,7 @@
 [ext_resource type="PackedScene" uid="uid://bd4nabnpaxmgl" path="res://assets/route/signpost.glb" id="49_clsd"]
 [ext_resource type="FontFile" uid="uid://c6smksnugaqc6" path="res://menu/fonts/ReggaeOne-Regular.ttf" id="50_clsd"]
 [ext_resource type="Material" uid="uid://s1bfpmecd08k" path="res://assets/paint/kit_rope.tres" id="51_clsd"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://vkdpc6fr7ua1" path="res://assets/village/yohei_stall_shape.tres" id="41_bu01u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_34ngj"]
 size = Vector3(3.04, 2.31, 0.59)
@@ -401,6 +402,9 @@ text = "Closed"
 font = ExtResource("50_clsd")
 font_size = 150
 outline_size = 0
+
+[node name="Solid" type="CollisionShape3D" parent="."]
+shape = ExtResource("41_bu01u")
 
 [editable path="Model"]
 [editable path="ClosedSign/Board"]

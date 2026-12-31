@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://d6v4nyhmq0y65"]
 
 [ext_resource type="PackedScene" uid="uid://c6gpm4kmposqm" path="res://assets/pass/stone_stack_b.glb" id="1_pcl52"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_kdbbl"]
-height = 0.42
-radius = 0.19
+[ext_resource type="ConcavePolygonShape3D" uid="uid://1xqmgce2b1nv" path="res://assets/pass/stone_stack_b_shape.tres" id="2_is4jx"]
 
 [node name="StoneStackB" type="StaticBody3D" unique_id=1596982831]
 
 [node name="Model" parent="." unique_id=918465444 instance=ExtResource("1_pcl52")]
 
-[node name="Stones" type="CollisionShape3D" parent="." unique_id=398518754]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
-shape = SubResource("CylinderShape3D_kdbbl")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=398518754]
+shape = ExtResource("2_is4jx")

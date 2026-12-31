@@ -4,10 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://im6wssixcg86" path="res://assets/village/life/paper_lantern.tscn" id="2_jpudx"]
 [ext_resource type="Script" uid="uid://d2u1ljwa0afnr" path="res://assets/village/lantern_flicker.gd" id="3_gdwgj"]
 [ext_resource type="Material" uid="uid://s1bfpmecd08k" path="res://assets/paint/kit_rope.tres" id="4_y5bdn"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_u6vej"]
-height = 0.42
-radius = 1.4
+[ext_resource type="ConcavePolygonShape3D" uid="uid://1go6onfho4m4" path="res://assets/village/square/tree_ring_shape.tres" id="5_73stx"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_2svs4"]
 material = ExtResource("4_y5bdn")
@@ -30,10 +27,6 @@ ring_segments = 6
 
 [node name="tree_ring" parent="Model" index="0"]
 visibility_range_end = 140.0
-
-[node name="Seat" type="CollisionShape3D" parent="." unique_id=164001735]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
-shape = SubResource("CylinderShape3D_u6vej")
 
 [node name="Lantern1" parent="." unique_id=27184116 instance=ExtResource("2_jpudx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 3.12, 0.83)
@@ -77,5 +70,8 @@ distance_fade_length = 10.0
 omni_range = 8.0
 omni_attenuation = 1.0
 script = ExtResource("3_gdwgj")
+
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=164001735]
+shape = ExtResource("5_73stx")
 
 [editable path="Model"]

@@ -13,24 +13,16 @@
 [ext_resource type="PackedScene" uid="uid://btyb5cmfklsh" path="res://assets/village/life/pot_fern.glb" id="22_t18yd"]
 [ext_resource type="PackedScene" uid="uid://bwh1ajhdpsib" path="res://assets/village/life/porch_red.glb" id="20_53t4v"]
 [ext_resource type="PackedScene" uid="uid://bpl1sm0kev3nt" path="res://assets/village/smoke_vent.glb" id="23_8x7ny"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://icenufohvm6e" path="res://assets/village/house_long_b_shape.tres" id="14_jxmjb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d051f"]
 size = Vector3(7.3, 0.42, 4.45)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_11ijb"]
-size = Vector3(7.1, 2.28, 3.2)
+size = Vector3(6.94, 2.23, 3.04)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hr8s0"]
 size = Vector3(1.4, 0.2, 1.155)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lu4t3"]
-size = Vector3(8.1, 0.25, 1.749)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_lhpgs"]
-size = Vector3(7.9, 0.25, 2.216)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_a5ntx"]
-size = Vector3(7.9, 0.25, 2.785)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vyhex"]
 size = Vector3(0.16, 1.78, 0.16)
@@ -46,9 +38,6 @@ size = Vector3(0.16, 1.78, 0.16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_msw3y"]
 size = Vector3(1.59, 0.55, 0.15)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_d2wwe"]
-size = Vector3(1.14, 0.5, 0.34)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_30c1o"]
 render_priority = 0
@@ -73,24 +62,6 @@ shader_parameter/picture = ExtResource("7_1kbrj")
 shader_parameter/blots = ExtResource("8_1kbrj")
 shader_parameter/sway = 0.05
 shader_parameter/color = Color(0.2, 0.45, 0.46, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_rv8yl"]
-size = Vector3(0.3829, 0.2714, 0.2854)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_w8aqr"]
-size = Vector3(8, 0.4, 0.32)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_6sbjv"]
-size = Vector3(7, 0.85, 0.94)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_7ifbh"]
-size = Vector3(0.9, 0.92, 0.64)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mfhc4"]
-size = Vector3(1.26, 0.1, 0.693)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0alms"]
-size = Vector3(1.26, 0.1, 0.693)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tr01"]
 size = Vector3(1.4, 0.1, 0.54)
@@ -135,22 +106,6 @@ shape = SubResource("BoxShape3D_11ijb")
 transform = Transform3D(1, 0, 0, 0, 0.90947572, -0.41575704, 0, 0.41575704, 0.90947572, 0, 0.099, 2.733)
 shape = SubResource("BoxShape3D_hr8s0")
 
-[node name="PorchRoof" type="CollisionShape3D" parent="." unique_id=715645295]
-transform = Transform3D(1, 0, 0, 0, 0.94341381, -0.33161782, 0, 0.33161782, 0.94341381, 0, 2.482, 1.784)
-shape = SubResource("BoxShape3D_lu4t3")
-
-[node name="RoofFront" type="CollisionShape3D" parent="." unique_id=855659452]
-transform = Transform3D(1, 0, 0, 0, 0.78959843, -0.61362392, 0, 0.61362392, 0.78959843, 0, 3.391, 0.148)
-shape = SubResource("BoxShape3D_lhpgs")
-
-[node name="RoofBack" type="CollisionShape3D" parent="." unique_id=1725740030]
-transform = Transform3D(1, 0, 0, 0, 0.75390749, 0.65698059, 0, -0.65698059, 0.75390749, 0, 3.161, -1.618)
-shape = SubResource("BoxShape3D_a5ntx")
-
-[node name="FlowerPots" type="CollisionShape3D" parent="." unique_id=1692019284]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.81, 0.67, 1.85)
-shape = SubResource("BoxShape3D_d2wwe")
-
 [node name="Smoke1" parent="." unique_id=337929934 instance=ExtResource("6_5ntn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 4.28, -0.31)
 
@@ -182,35 +137,14 @@ transform = Transform3D(-0.93969262, 0, -0.34202014, 0, 1, 0, 0.34202014, 0, -0.
 [node name="PorchThings" parent="." unique_id=153167848 instance=ExtResource("20_53t4v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
-[node name="PorchPot" type="CollisionShape3D" parent="." unique_id=1722315472]
-transform = Transform3D(0, 1, 0, -0.94056677, 0, 0.33960882, 0.33960882, 0, 0.94056677, -3.4057, 0.60000937, 1.4250043)
-shape = SubResource("BoxShape3D_rv8yl")
-
-[node name="Ridge" type="CollisionShape3D" parent="." unique_id=208732507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.15, -0.65)
-shape = SubResource("BoxShape3D_w8aqr")
-
-[node name="Gable" type="CollisionShape3D" parent="." unique_id=1656408471]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.125, -0.65)
-shape = SubResource("BoxShape3D_6sbjv")
-
-[node name="Vent" type="CollisionShape3D" parent="." unique_id=578189195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 4.16, -0.65)
-shape = SubResource("BoxShape3D_7ifbh")
-
-[node name="VentFront" type="CollisionShape3D" parent="." unique_id=794805716]
-transform = Transform3D(1, 0, 0, 0, 0.8944272, -0.4472136, 0, 0.4472136, 0.8944272, -1.45, 4.7003, -0.3624)
-shape = SubResource("BoxShape3D_mfhc4")
-
-[node name="VentBack" type="CollisionShape3D" parent="." unique_id=1658434968]
-transform = Transform3D(-1, 0, 0, 0, 0.8944272, -0.4472136, 0, -0.4472136, -0.8944272, -1.45, 4.7003, -0.9376)
-shape = SubResource("BoxShape3D_0alms")
-
 [node name="SmokeVent1" parent="." unique_id=631003469 instance=ExtResource("23_8x7ny")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 4.3, -0.33)
 
 [node name="SmokeVent2" parent="." unique_id=415031703 instance=ExtResource("23_8x7ny")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.45, 4.3, -0.97)
+
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=1490900653]
+shape = ExtResource("14_jxmjb")
 
 [editable path="Model"]
 

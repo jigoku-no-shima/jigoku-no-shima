@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://b4nw1sqgdbtf" path="res://assets/sfx/player/equip.wav" id="7_tk3qp"]
 [ext_resource type="AudioStream" uid="uid://bk8ssdtut8bu" path="res://assets/sfx/secrets/chest_settle.wav" id="8_ch5wd"]
 [ext_resource type="AudioStream" uid="uid://bgrtdx4wbcww" path="res://assets/sfx/secrets/rock_tug_2.wav" id="9_rt2mk"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://y8q8e2uf4q50" path="res://assets/summit/enma_gate_shape.tres" id="10_twong"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_n7b3e"]
 size = Vector3(7.02, 11.94, 0.76)
@@ -141,3 +142,6 @@ transform = Transform3D(0.99414446, -0.018409728, -0.10647943, -0, 0.98538067, -
 
 [node name="SealShot" type="Marker3D" parent="."]
 transform = Transform3D(0.683157, -0.176921, 0.708516, 0.000000, 0.970210, 0.242267, -0.730271, -0.165506, 0.662806, 1.217, 1.253, 2.385)
+
+[node name="Solid" type="CollisionShape3D" parent="Frame"]
+shape = ExtResource("10_twong")

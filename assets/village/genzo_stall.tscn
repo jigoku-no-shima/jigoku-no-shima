@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dsu5hr0llm42" path="res://assets/3dMesh/sushi_item.glb" id="27_osi0h"]
 [ext_resource type="Script" uid="uid://bh1v8rob3m1c" path="res://shop/stall_goods.gd" id="28_3bocu"]
 [ext_resource type="Resource" uid="uid://k01k7jnhpbap" path="res://shop/stocks/genzo.tres" id="29_qm44q"]
+[ext_resource type="ConcavePolygonShape3D" uid="uid://mfj36po1l74l" path="res://assets/village/genzo_stall_shape.tres" id="18_f2id5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_34ngj"]
 size = Vector3(3.04, 2.31, 0.59)
@@ -281,5 +282,8 @@ transform = Transform3D(0.9998477, 0, -0.017452406, 0, 1, 0, 0.017452406, 0, 0.9
 
 [node name="Sushi9" parent="Goods/Sushi" unique_id=166514167 instance=ExtResource("27_osi0h")]
 transform = Transform3D(0.99862953, 0, 0.052335956, 0, 1, 0, -0.052335956, 0, 0.99862953, -0.485, 0.8765, 0.71)
+
+[node name="Solid" type="CollisionShape3D" parent="."]
+shape = ExtResource("18_f2id5")
 
 [editable path="Model"]

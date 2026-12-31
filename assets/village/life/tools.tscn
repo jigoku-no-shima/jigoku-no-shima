@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://p63o8qhfueb7"]
 
 [ext_resource type="PackedScene" uid="uid://tn4xrlp3kx3l" path="res://assets/village/life/tools.glb" id="1_ypfsv"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_50iya"]
-size = Vector3(0.98, 0.33, 0.22)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_d6cw2"]
-size = Vector3(0.6, 1.72, 0.16)
+[ext_resource type="ConcavePolygonShape3D" uid="uid://2xi66nvlrauc" path="res://assets/village/life/tools_shape.tres" id="2_2xi8w"]
 
 [node name="Tools" type="StaticBody3D" unique_id=261962172]
 
@@ -15,12 +10,7 @@ size = Vector3(0.6, 1.72, 0.16)
 [node name="tools" parent="Model" index="0"]
 visibility_range_end = 100.0
 
-[node name="Low" type="CollisionShape3D" parent="." unique_id=175370203]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.165, 0.24)
-shape = SubResource("BoxShape3D_50iya")
-
-[node name="Tall" type="CollisionShape3D" parent="." unique_id=353183373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.2)
-shape = SubResource("BoxShape3D_d6cw2")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=175370203]
+shape = ExtResource("2_2xi8w")
 
 [editable path="Model"]

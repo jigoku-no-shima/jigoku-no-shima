@@ -7,18 +7,7 @@
 [ext_resource type="PackedScene" path="res://assets/vfx/live_fire/bowl_fire.tscn" id="5_u2hfc"]
 [ext_resource type="QuadMesh" uid="uid://qmf8n58jygkv" path="res://assets/vfx/ember.tres" id="6_b7pwe"]
 [ext_resource type="Shader" path="res://assets/village/hot_coals.gdshader" id="9_c4hyt"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_qumpm"]
-height = 0.25
-radius = 0.5
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_hs5pj"]
-height = 0.6
-radius = 0.34
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_7arb6"]
-height = 0.36
-radius = 0.39
+[ext_resource type="ConcavePolygonShape3D" uid="uid://i05qakai7cxu" path="res://assets/summit/brazier_shape.tres" id="8_60haj"]
 
 [sub_resource type="Gradient" id="Gradient_n7lio"]
 offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
@@ -90,18 +79,6 @@ light = NodePath("../Light")
 flicker = 0.3
 speed = 2.2
 
-[node name="Base" type="CollisionShape3D" parent="." unique_id=1766425270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.075, 0.015)
-shape = SubResource("CylinderShape3D_qumpm")
-
-[node name="Legs" type="CollisionShape3D" parent="." unique_id=1193766473]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.03)
-shape = SubResource("CylinderShape3D_hs5pj")
-
-[node name="Bowl" type="CollisionShape3D" parent="." unique_id=370827151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-shape = SubResource("CylinderShape3D_7arb6")
-
 [node name="Crackle" type="AudioStreamPlayer3D" parent="." unique_id=1593655021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 stream = ExtResource("3_0cdv7")
@@ -109,5 +86,8 @@ unit_size = 3.0
 max_distance = 14.0
 bus = &"SFX"
 script = ExtResource("4_osk3d")
+
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=1766425270]
+shape = ExtResource("8_60haj")
 
 [editable path="Model"]

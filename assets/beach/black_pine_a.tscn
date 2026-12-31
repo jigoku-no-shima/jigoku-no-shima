@@ -1,41 +1,19 @@
 [gd_scene format=3 uid="uid://725mvagwishv"]
 
 [ext_resource type="PackedScene" uid="uid://cs5ffea755flw" path="res://assets/beach/black_pine_a.glb" id="1_b4k2m"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_obxli"]
-height = 0.65
-radius = 0.635
+[ext_resource type="ConcavePolygonShape3D" uid="uid://twylffmlkce1" path="res://assets/beach/black_pine_a_shape.tres" id="2_mjyxq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s4tuc"]
-radius = 0.525
+radius = 0.405
 height = 4.05
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xvewv"]
-radius = 0.36
+radius = 0.24
 height = 3.28
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_37p6b"]
-size = Vector3(2.548, 0.4439, 0.3088)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gsd1p"]
-radius = 0.248
-height = 1.139
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u47kg"]
-radius = 0.26
-height = 0.7742
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_stfbj"]
-radius = 0.259
-height = 0.8424
 
 [node name="BlackPineA" type="StaticBody3D" unique_id=1801721987]
 
 [node name="Model" parent="." unique_id=209664448 instance=ExtResource("1_b4k2m")]
-
-[node name="Base" type="CollisionShape3D" parent="." unique_id=1422102623]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0233, 0.075, -0.0259)
-shape = SubResource("CylinderShape3D_obxli")
 
 [node name="Trunk1" type="CollisionShape3D" parent="." unique_id=36349786]
 transform = Transform3D(0.98798054, 0.1496635, -0.0386512, -0.15448168, 0.9474279, -0.28021827, -0.005319174, 0.28282082, 0.9591632, 0.2011, 1.4752, 0.3449)
@@ -45,18 +23,5 @@ shape = SubResource("CapsuleShape3D_s4tuc")
 transform = Transform3D(0.9617573, -0.2692943, 0.05004361, 0.27383536, 0.94122857, -0.19775079, 0.0061506876, 0.2038923, 0.97897345, -0.0083, 4.0858, 1.1711)
 shape = SubResource("CapsuleShape3D_xvewv")
 
-[node name="Branch" type="CollisionShape3D" parent="." unique_id=1440749091]
-transform = Transform3D(0.55111721, 0.14660953, 0.82144718, -0.27759597, 0.96058391, 0.01479969, -0.78689917, -0.23618678, 0.57009254, -0.27896834, 2.6896408, 1.5999947)
-shape = SubResource("BoxShape3D_37p6b")
-
-[node name="Root1" type="CollisionShape3D" parent="." unique_id=625409098]
-transform = Transform3D(0.0200874, -0.4097121, 0.9119937, 0, 0.9121777, 0.4097948, -0.9997982, -0.0082317, 0.0183233, 0.6389, -0.1809, -0.0091)
-shape = SubResource("CapsuleShape3D_gsd1p")
-
-[node name="Root2" type="CollisionShape3D" parent="." unique_id=524695249]
-transform = Transform3D(0.0385392, 0.3945761, -0.9180547, 0, 0.9187373, 0.3948694, 0.9992571, -0.015218, 0.0354074, -0.5445, 0.0615, -0.0027)
-shape = SubResource("CapsuleShape3D_u47kg")
-
-[node name="Root3" type="CollisionShape3D" parent="." unique_id=1773101529]
-transform = Transform3D(-0.999746, -0.0084819, 0.0208814, 0, 0.9264851, 0.3763315, -0.0225383, 0.3762359, -0.9262497, -0.0025, 0.0722, -0.5364)
-shape = SubResource("CapsuleShape3D_stfbj")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=1422102623]
+shape = ExtResource("2_mjyxq")

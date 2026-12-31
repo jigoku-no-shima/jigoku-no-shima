@@ -1,42 +1,11 @@
 [gd_scene format=3 uid="uid://cveh60tnxr4js"]
 
 [ext_resource type="PackedScene" uid="uid://ctp0yb8756hfl" path="res://assets/village/drying_rack.glb" id="1_4d03p"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_do7y1"]
-size = Vector3(0.14, 1.7018813, 0.065)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_7rg51"]
-size = Vector3(0.14, 1.7018813, 0.065)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_rs4mb"]
-size = Vector3(0.14, 1.7018813, 0.065)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_6ecbj"]
-size = Vector3(0.14, 1.7018813, 0.065)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_d08po"]
-size = Vector3(1.6, 0.8, 0.14)
+[ext_resource type="ConcavePolygonShape3D" uid="uid://o2qsxnlg0iub" path="res://assets/village/drying_rack_shape.tres" id="2_lo6qj"]
 
 [node name="DryingRack" type="StaticBody3D" unique_id=1172053961]
 
 [node name="Model" parent="." unique_id=2139422058 instance=ExtResource("1_4d03p")]
 
-[node name="LegLeft1" type="CollisionShape3D" parent="." unique_id=1051237026]
-transform = Transform3D(1, 0, 0, 0, 0.9401361, 0.3407993, 0, -0.3407993, 0.9401361, -0.85, 0.8, 0.16)
-shape = SubResource("BoxShape3D_do7y1")
-
-[node name="LegLeft2" type="CollisionShape3D" parent="." unique_id=633599527]
-transform = Transform3D(1, 0, 0, 0, 0.9401361, -0.3407993, 0, 0.3407993, 0.9401361, -0.85, 0.8, -0.16)
-shape = SubResource("BoxShape3D_7rg51")
-
-[node name="LegRight1" type="CollisionShape3D" parent="." unique_id=1270958488]
-transform = Transform3D(1, 0, 0, 0, 0.9401361, 0.3407993, 0, -0.3407993, 0.9401361, 0.85, 0.8, 0.16)
-shape = SubResource("BoxShape3D_rs4mb")
-
-[node name="LegRight2" type="CollisionShape3D" parent="." unique_id=18944882]
-transform = Transform3D(1, 0, 0, 0, 0.9401361, -0.3407993, 0, 0.3407993, 0.9401361, 0.85, 0.8, -0.16)
-shape = SubResource("BoxShape3D_6ecbj")
-
-[node name="Fish" type="CollisionShape3D" parent="." unique_id=1329785202]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, 0)
-shape = SubResource("BoxShape3D_d08po")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=1051237026]
+shape = ExtResource("2_lo6qj")

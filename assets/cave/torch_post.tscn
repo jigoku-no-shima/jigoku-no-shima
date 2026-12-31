@@ -4,14 +4,7 @@
 [ext_resource type="Script" uid="uid://fpyeip46nosh" path="res://assets/cave/flame_sway.gd" id="2_brkjo"]
 [ext_resource type="PackedScene" uid="uid://b8torchlive01" path="res://assets/cave/torch_live_fire.tscn" id="3_qynq5"]
 [ext_resource type="Shader" path="res://assets/village/hot_coals.gdshader" id="9_c4hyt"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_brkjo"]
-height = 1.65
-radius = 0.13
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_brq0r"]
-height = 0.17
-radius = 0.27
+[ext_resource type="ConcavePolygonShape3D" uid="uid://j81xhq32ii33" path="res://assets/cave/torch_post_shape.tres" id="5_lxl3p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n5gwk"]
 render_priority = 0
@@ -35,14 +28,6 @@ visible = false
 [node name="Fire" parent="." unique_id=447102824 instance=ExtResource("3_qynq5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
 
-[node name="Post" type="CollisionShape3D" parent="." unique_id=24087425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
-shape = SubResource("CylinderShape3D_brkjo")
-
-[node name="Base" type="CollisionShape3D" parent="." unique_id=1382381508]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
-shape = SubResource("CylinderShape3D_brq0r")
-
 [node name="Light" type="OmniLight3D" parent="." unique_id=1616605553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.87, 0)
 light_color = Color(1, 0.6, 0.3, 1)
@@ -56,5 +41,8 @@ omni_attenuation = 1.5
 [node name="FlameSway" type="Node" parent="." unique_id=1301516825 node_paths=PackedStringArray("light")]
 script = ExtResource("2_brkjo")
 light = NodePath("../Light")
+
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=24087425]
+shape = ExtResource("5_lxl3p")
 
 [editable path="Model"]

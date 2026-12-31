@@ -1,14 +1,7 @@
 [gd_scene format=3 uid="uid://ekimdqeu6r5p"]
 
 [ext_resource type="PackedScene" uid="uid://yv63f2dbhl50" path="res://assets/cave/cave_column_b.glb" id="1_81y88"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_k25dy"]
-height = 6.4
-radius = 0.46
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_0xs50"]
-height = 0.6
-radius = 0.72
+[ext_resource type="ConcavePolygonShape3D" uid="uid://dl4u2ocio6s3" path="res://assets/cave/cave_column_b_shape.tres" id="2_8yjp0"]
 
 [node name="CaveColumnB" type="StaticBody3D" unique_id=325182924]
 
@@ -17,12 +10,7 @@ radius = 0.72
 [node name="cave_column_b" parent="Model" index="0" unique_id=1013072843]
 cast_shadow = 0
 
-[node name="Shaft" type="CollisionShape3D" parent="." unique_id=899490041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
-shape = SubResource("CylinderShape3D_k25dy")
-
-[node name="Base" type="CollisionShape3D" parent="." unique_id=439308846]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
-shape = SubResource("CylinderShape3D_0xs50")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=899490041]
+shape = ExtResource("2_8yjp0")
 
 [editable path="Model"]

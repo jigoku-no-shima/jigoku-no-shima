@@ -1,14 +1,7 @@
 [gd_scene format=3 uid="uid://yshd7rl0lu8l"]
 
 [ext_resource type="PackedScene" uid="uid://ebgfpgvex40u" path="res://assets/cave/crystal_giant_b.glb" id="1_enoto"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_vb06d"]
-height = 0.9
-radius = 0.42
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_bnt3r"]
-height = 1.6
-radius = 0.2
+[ext_resource type="ConcavePolygonShape3D" uid="uid://yrmw4biyhdyv" path="res://assets/cave/crystal_giant_b_shape.tres" id="2_qls8q"]
 
 [node name="CrystalGiantB" type="StaticBody3D" unique_id=1659533526]
 
@@ -26,12 +19,7 @@ distance_fade_begin = 20.0
 distance_fade_length = 10.0
 omni_range = 4
 
-[node name="Low" type="CollisionShape3D" parent="." unique_id=736473180]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-shape = SubResource("CylinderShape3D_vb06d")
-
-[node name="Tip" type="CollisionShape3D" parent="." unique_id=1953366603]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-shape = SubResource("CylinderShape3D_bnt3r")
+[node name="Solid" type="CollisionShape3D" parent="." unique_id=736473180]
+shape = ExtResource("2_qls8q")
 
 [editable path="Model"]
