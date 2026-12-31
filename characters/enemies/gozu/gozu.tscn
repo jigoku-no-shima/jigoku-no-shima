@@ -41,6 +41,8 @@
 [ext_resource type="PackedScene" uid="uid://c5hungs3al7wk" path="res://assets/summit/gate_seal_hung.tscn" id="46_sealh"]
 [ext_resource type="Script" path="res://characters/enemies/gozu/gozu_hitbox.gd" id="55_hitbx"]
 
+[ext_resource type="Script" path="res://characters/enemies/mezu/mezu_dead_state.gd" id="56_fades"]
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.55
 height = 2.5
@@ -153,6 +155,9 @@ script = ExtResource("4_chase")
 
 [node name="Attack" parent="StateMachine" index="2" unique_id=227016472]
 script = ExtResource("5_attack")
+
+[node name="Dead" parent="StateMachine" index="3" unique_id=762888872]
+script = ExtResource("56_fades")
 
 [node name="Charge" type="Node" parent="StateMachine" unique_id=161098808]
 script = ExtResource("6_charge")

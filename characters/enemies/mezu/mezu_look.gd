@@ -232,8 +232,19 @@ func _shows(times: Dictionary, clip: StringName, at: float) -> bool:
 func _stroke_way() -> float:
 	return -signf(_stone.global_basis.z.dot(_spear.global_basis.z))
 
+func _drawn_at() -> Transform3D:
+	return _skeleton.global_transform if mezu.in_scene else _skeleton.get_global_transform_interpolated()
+
 func hand_place(bone: StringName) -> Vector3:
-	return _skeleton.global_transform * mezu.life.bend * _skeleton.get_bone_global_pose(_skeleton.find_bone(bone)).origin
+	return _drawn_at() * mezu.life.bend * _skeleton.get_bone_global_pose(_skeleton.find_bone(bone)).origin
+
+func shaft() -> PackedVector3Array:
+	var box := (_spear as MeshInstance3D).get_aabb()
+	var along := box.get_longest_axis() * box.get_longest_axis_size() / 2.0
+	return PackedVector3Array([_spear.global_transform * (box.get_center() - along), _spear.global_transform * (box.get_center() + along)])
+
+func keep_up() -> void:
+	_move_chains(0.0)
 
 func spark() -> void:
 	var at := _stone.to_global(Vector3(0.0, -0.045, 0.0))
@@ -325,7 +336,7 @@ func _move_chains(delta: float) -> void:
 	elif absf(_ground.distance_to(mezu.global_position)) > FAR_OFF:
 		_ground = Plane(Vector3.UP, mezu.global_position)
 	var player := mezu.get_player() as Player
-	_solids.take(_skeleton, player)
+	_solids.take(_skeleton, player, _drawn_at())
 	for bone: StringName in _chains:
 		var chain: Chain = _chains[bone]
 		if not chain.is_inside_tree():

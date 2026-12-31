@@ -1,27 +1,36 @@
 extends Node3D
 
 const Spot := preload("res://systems/audio/spot_sound.gd")
-const SOUND := preload("res://assets/sfx/world/fire_small.wav")
-const FLARE_SECONDS := 1.2
+const SPREADS := 0.25
+const SETTLES := 1.1
+const FLARE := 1.7
+const LOUDNESS := -6.0
 
 @export var boss: ArenaBoss
 
 func _ready() -> void:
-	_set_burning(false)
-	boss.tree_exiting.connect(_light_up)
+	for torch: Node3D in get_children():
+		_set_burning(torch, false)
+	(boss as GozuBoss).torches = self
+	boss.tree_exiting.connect(light_all)
 
-func _light_up() -> void:
-	if not is_inside_tree():
+func light_all() -> void:
+	for torch: Node3D in get_children():
+		light(torch)
+
+func light(torch: Node3D) -> void:
+	var lamp := torch.get_node(^"Light") as OmniLight3D
+	if not is_inside_tree() or lamp.visible:
 		return
-	_set_burning(true)
+	_set_burning(torch, true)
 	if boss.is_alive():
 		return
-	for torch: Node3D in get_children():
-		var light := torch.get_node(^"Light") as OmniLight3D
-		create_tween().tween_property(light, ^"omni_range", light.omni_range, FLARE_SECONDS).from(0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-		Spot.play_at(torch, SOUND, torch.global_position)
+	var usual := lamp.omni_range
+	var flare := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	flare.tween_property(lamp, ^"omni_range", usual * FLARE, SPREADS).from(0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	flare.tween_property(lamp, ^"omni_range", usual, SETTLES).set_trans(Tween.TRANS_SINE)
+	Spot.play_at(torch, (boss as GozuBoss).ignite_sound, torch.global_position, 45.0, LOUDNESS)
 
-func _set_burning(burning: bool) -> void:
-	for torch in get_children():
-		(torch.get_node(^"Light") as Node3D).visible = burning
-		(torch.get_node(^"Fire") as Node3D).visible = burning
+func _set_burning(torch: Node3D, burning: bool) -> void:
+	(torch.get_node(^"Light") as Node3D).visible = burning
+	(torch.get_node(^"Fire") as Node3D).visible = burning

@@ -49,13 +49,12 @@ func begin(skeleton: Skeleton3D, shafts: Array[MeshInstance3D]) -> void:
 	_wide_end.append(HERO)
 	_from.resize(_wide.size())
 	_to.resize(_wide.size())
-	take(skeleton, null)
-	take(skeleton, null)
+	take(skeleton, null, skeleton.global_transform)
+	take(skeleton, null, skeleton.global_transform)
 
-func take(skeleton: Skeleton3D, hero: Player) -> void:
+func take(skeleton: Skeleton3D, hero: Player, place: Transform3D) -> void:
 	var moved := _from.duplicate()
 	var moved_to := _to.duplicate()
-	var place := skeleton.global_transform
 	for i in SHAPES.size():
 		var a := place * skeleton.get_bone_global_pose(_bones[i][0]).origin
 		var b := place * skeleton.get_bone_global_pose(_bones[i][1]).origin
@@ -66,9 +65,9 @@ func take(skeleton: Skeleton3D, hero: Player) -> void:
 		var middle := box.get_center()
 		var along := box.get_longest_axis() * box.get_longest_axis_size() / 2.0
 		var on := _shafts[i].is_visible_in_tree()
-		_from[SHAPES.size() + i] = _shafts[i].global_transform * (middle - along) if on else Vector3.DOWN * 1000.0
-		_to[SHAPES.size() + i] = _shafts[i].global_transform * (middle + along) if on else Vector3.DOWN * 999.0
-	var feet := hero.global_position if hero != null else Vector3.DOWN * 1000.0
+		_from[SHAPES.size() + i] = _shafts[i].get_global_transform_interpolated() * (middle - along) if on else Vector3.DOWN * 1000.0
+		_to[SHAPES.size() + i] = _shafts[i].get_global_transform_interpolated() * (middle + along) if on else Vector3.DOWN * 999.0
+	var feet := hero.get_global_transform_interpolated().origin if hero != null else Vector3.DOWN * 1000.0
 	_from[-1] = feet + Vector3.UP * HERO_LOW
 	_to[-1] = feet + Vector3.UP * HERO_HIGH
 	for i in _from.size():

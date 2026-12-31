@@ -58,6 +58,8 @@ const Fog := preload("res://characters/enemies/mezu/mezu_fog.gd")
 const Dust := preload("res://characters/enemies/mezu/mezu_dust.gd")
 const Hooves := preload("res://characters/enemies/mezu/mezu_hooves.gd")
 const Look := preload("res://characters/enemies/mezu/mezu_look.gd")
+const Kneel := preload("res://characters/enemies/mezu/mezu_kneel.gd")
+const Ram := preload("res://characters/enemies/boss/boss_ram.gd")
 const Life := preload("res://characters/enemies/boss/boss_life.gd")
 const Steps := preload("res://characters/enemies/boss/boss_steps.gd")
 const Ending := preload("res://characters/enemies/mezu/mezu_ending.gd")
@@ -136,6 +138,7 @@ var _feet_rest := false
 var _last_place := Vector3.ZERO
 var _scene_near := false
 var _listener: Listener
+var _kneel: Kneel
 
 func _ready() -> void:
 	super._ready()
@@ -151,6 +154,7 @@ func _ready() -> void:
 	add_child(hooves)
 	Steps.on(self, look._skeleton).stepped.connect(hooves.turned)
 	life = Life.on(self, look._skeleton)
+	add_child(Ram.new(self))
 	_whet.bus = &"SFX"
 	_whet.max_distance = WHET_REACH
 	_whet.position = Vector3.UP
@@ -158,9 +162,15 @@ func _ready() -> void:
 	add_child(_whet)
 	fog = Fog.new()
 	add_child(fog)
+	_kneel = Kneel.on(self)
 	if has_post() and not post.is_empty():
 		global_transform = post_spot(0)
 	_duel = {"attacks": attacks, "cut_off": cut_off_attack, "far": far_cut_off_attack, "rest": attack_cooldown}
+
+func _self_and_player() -> Array[RID]:
+	var skip := super()
+	skip.append(_kneel.get_rid())
+	return skip
 
 func keep_off_bodies(of: Node) -> void:
 	for decal: Decal in of.find_children("*", "Decal", true, false):
@@ -606,6 +616,7 @@ func _ride_to(k: float, face: Vector3, ahead: Vector3) -> void:
 	var way := Vector3.UP.cross(out)
 	rotation.y = atan2(-way.x, -way.z)
 	reset_physics_interpolation()
+	look.keep_up()
 	var t := k * RIDE_TIME
 	_fade_body(1.0 - PASS_DARK * smoothstep(0.0, 0.2, t - PASS_FROM + 0.2) * (1.0 - smoothstep(0.0, 0.25, t - PASS_UNTIL + 0.1)))
 
@@ -615,6 +626,7 @@ func _stand_behind(face: Vector3, ahead: Vector3) -> void:
 	rotation.y = atan2(-ahead.x, -ahead.z)
 	reset_physics_interpolation()
 	play_anim(&"loom", 0.0)
+	look.keep_up()
 	_cast_shadow(true)
 
 func _fade_body(gone: float) -> void:
