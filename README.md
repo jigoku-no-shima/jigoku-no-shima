@@ -21,6 +21,8 @@ Controls are listed under **Controls** in the game's menu. Keyboard and mouse or
 2. Open the folder in [Godot 4.7.2](https://godotengine.org/download).
 3. Press F5 to play, or use **Project > Export** to build.
 
+The project includes the [Godot AI](https://github.com/hi-godot/godot-ai) editor plugin. To turn off its telemetry, set `GODOT_AI_DISABLE_TELEMETRY=1` before opening Godot, or disable the plugin in **Project Settings > Plugins**.
+
 ## Team
 
 - Daniel Avalos

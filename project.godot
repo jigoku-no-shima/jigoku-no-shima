@@ -32,6 +32,7 @@ Items="*uid://en8d5p6vf3su"
 Inventory="*uid://dovc20f1rjjpa"
 Missions="*uid://rmmnxyq16mxc"
 Cursor="*res://systems/cursor.gd"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [display]
 
@@ -40,7 +41,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
+enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg", "res://addons/godot_ai/plugin.cfg")
 
 [filesystem]
 
