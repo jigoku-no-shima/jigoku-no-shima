@@ -19,6 +19,7 @@ const GROUP := &"mission_spot"
 
 const FREE_LOCK := 0.95
 const STAND_OFF := 0.45
+const CAMERA_IGNORE := &"camera_ignore"
 
 var is_open := false
 var _opening := false
@@ -48,8 +49,9 @@ func start_dialogue(player: Player) -> void:
 	act.approach(at + ((player.global_position - at) * Vector3(1.0, 0.0, 1.0)).normalized() * STAND_OFF)
 
 func open_now() -> void:
-	is_open = true
+	_stay_open()
 	_hide_lock()
+	_clear_way()
 	for path in doors:
 		(get_node(path) as Node3D).rotation_degrees = doors[path]
 	spirit.queue_free()
@@ -62,6 +64,7 @@ func _is_last() -> bool:
 
 func _throw_open() -> void:
 	_hide_lock()
+	_clear_way()
 	if door_sound != null:
 		_audio.stream = door_sound
 		_audio.play()
@@ -71,11 +74,22 @@ func _throw_open() -> void:
 	for path in doors:
 		tween.tween_property(get_node(path), ^"rotation_degrees", doors[path], open_seconds)
 
+func _stay_open() -> void:
+	is_open = true
+	add_to_group(CAMERA_IGNORE)
+	if has_node(^"Roof"):
+		($Roof as StaticBody3D).collision_layer = 1
+
+func _clear_way() -> void:
+	for shape: CollisionShape3D in find_children("*", "CollisionShape3D", false):
+		if shape.name.begins_with("Shut") or shape.name.begins_with("Open"):
+			shape.set_deferred(&"disabled", shape.name.begins_with("Shut"))
+
 func _hide_lock() -> void:
 	if lock != null:
 		lock.hide()
 
 func _on_spirit_gone() -> void:
-	is_open = true
+	_stay_open()
 	spirit.queue_free()
 	Missions.talked_to(spot_id)

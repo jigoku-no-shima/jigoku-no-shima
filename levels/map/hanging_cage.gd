@@ -8,6 +8,14 @@ const CHAIN_RESTS := 5.0
 const SLACK_SECONDS := 0.12
 const PULL := 14.0
 const DOOR_OPEN := 91.0
+const NEAR := 4.0
+const HERO := Vector2(0.36, 1.3)
+const TAUT := 0.35
+const TAUT_DRAG := 0.97
+const MOST_ASIDE := 0.5
+const CLEAR := 0.1
+const SETTLE_SECONDS := 2.0
+const WRECK := Rect2(-1.0, -1.1, 2.0, 3.3)
 const CAP_REST := Vector3(-17.0, 0.0, 6.0)
 const CAP_SINKS := Vector3(0.05, -0.06, -0.08)
 
@@ -26,11 +34,13 @@ var _before := PackedVector3Array()
 var _swing_left := 0.0
 var _links: MultiMeshInstance3D
 var _length := 0.0
+var _lets_by := false
 
 @onready var _model: Node3D = $Model
 @onready var _body: StaticBody3D = $Body
 @onready var _closed_shape: CollisionShape3D = $Body/Cage
 @onready var _open_shape: CollisionShape3D = $Body/OpenBack
+@onready var _door_shape: CollisionShape3D = $Body/OpenDoor
 @onready var _door: Node3D = $Model/hanging_cage_door
 @onready var _cap: Node3D = $Model/hanging_cage_cap
 
@@ -50,7 +60,6 @@ func _ready() -> void:
 	_links.multimesh.mesh = link.mesh
 	_links.multimesh.instance_count = int(_length / LINK_STEP) + 1
 	add_child(_links)
-	set_physics_process(false)
 	_lay_free_end(_hook_end())
 	_draw_chain()
 	hook.cage = self
@@ -141,17 +150,20 @@ func _throw_cap(part: float) -> void:
 
 func _become_solid() -> void:
 	for body in get_tree().get_nodes_in_group(&"player"):
-		if to_local((body as Node3D).global_position).slide(Vector3.UP).length() < 1.1:
+		var at := to_local((body as Node3D).global_position)
+		if WRECK.has_point(Vector2(at.x, at.z)):
 			create_tween().tween_callback(_become_solid).set_delay(0.3)
 			return
 	_open_shape.set_deferred(&"disabled", false)
+	_door_shape.set_deferred(&"disabled", false)
 
 
 func open_now() -> void:
 	is_open = true
 	_opening = false
+	set_physics_process(false)
 	_closed_shape.disabled = true
-	_open_shape.disabled = false
+	_become_solid.call_deferred()
 	_fallen = drop
 	_model.position.y = -drop
 	_body.position.y = -drop
@@ -175,7 +187,49 @@ func _is_last() -> bool:
 	return true
 
 
+func _give_way(delta: float) -> void:
+	var hero := get_tree().get_first_node_in_group(&"player") as Node3D
+	var close := hero != null and hero.global_position.distance_to(hook.global_position) < NEAR
+	if not close and _swing_left <= 0.0:
+		return
+	_swing_left = SETTLE_SECONDS if close else _swing_left - delta
+	for i in range(1, FREE_POINTS - 1):
+		var speed := (_free[i] - _before[i]) * TAUT_DRAG
+		_before[i] = _free[i]
+		_free[i] += speed + ((_before[i - 1] + _free[i + 1]) * 0.5 - _free[i]) * TAUT
+	var aside := _widest()
+	_lets_by = aside > MOST_ASIDE or (_lets_by and aside > CLEAR)
+	if close and not _lets_by:
+		_push_aside(to_local(hero.global_position))
+	_draw_chain()
+
+
+func _widest() -> float:
+	var widest := 0.0
+	for i in FREE_POINTS:
+		widest = maxf(widest, _free[i].distance_to(_ring.lerp(_hook_end(), i / float(FREE_POINTS - 1))))
+	return widest
+
+
+func _push_aside(feet: Vector3) -> void:
+	var head := feet + Vector3.UP * HERO.y
+	for i in FREE_POINTS - 1:
+		var near := Geometry3D.get_closest_points_between_segments(feet, head, _free[i], _free[i + 1])
+		var off := (near[1] - near[0]) * Vector3(1.0, 0.0, 1.0)
+		if near[1].y > head.y or off.length() >= HERO.x:
+			continue
+		var push := off.normalized() * (HERO.x - off.length())
+		var along := near[1].distance_to(_free[i]) / _free[i].distance_to(_free[i + 1])
+		if i > 0:
+			_free[i] += push * (1.0 - along)
+		if i < FREE_POINTS - 2:
+			_free[i + 1] += push * along
+
+
 func _physics_process(delta: float) -> void:
+	if not _opening and not is_open:
+		_give_way(delta)
+		return
 	_swing_left -= delta
 	var piece := _free_length() / (FREE_POINTS - 1)
 	var calm := smoothstep(0.0, 2.0, _swing_left)

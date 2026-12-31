@@ -107,6 +107,7 @@ func snap() -> void:
 
 func show_broken() -> void:
 	_ring.hide()
+	($Chain as CollisionShape3D).set_deferred(&"disabled", true)
 	_hurtbox.ignores_hits = true
 	_hurtbox.stats.heal.call_deferred(1.0)
 	show_way()

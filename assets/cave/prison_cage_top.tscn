@@ -3,9 +3,25 @@
 [ext_resource type="PackedScene" uid="uid://bimi32d77yxp8" path="res://assets/cave/prison_cage_top.glb" id="1_jhmh5"]
 [ext_resource type="Script" uid="uid://cjwj0uom1i3og" path="res://levels/map/spirit_cage.gd" id="2_go3ci"]
 [ext_resource type="AudioStream" uid="uid://d1g1q80fsbrj" path="res://assets/sfx/spirit/door.wav" id="3_ecd1t"]
+[ext_resource type="PackedScene" uid="uid://b3ryy0v08mk1m" path="res://assets/beach/barrel.tscn" id="4_b7rql"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rkcc6"]
-size = Vector3(3.04, 2.25, 2.05)
+[sub_resource type="BoxShape3D" id="BoxShape3D_v3seh"]
+size = Vector3(2.96, 0.25, 1.96)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1kvj6"]
+size = Vector3(3, 1.85, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ceuvw"]
+size = Vector3(0.14, 1.85, 1.84)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4efr5"]
+size = Vector3(0.39, 0.05, 2.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_edt3s"]
+size = Vector3(2.25, 0.105, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ywb4w"]
+size = Vector3(1.12, 0.1, 2)
 
 [node name="PrisonCageTop" type="StaticBody3D" unique_id=739034851 node_paths=PackedStringArray("lock")]
 collision_layer = 9
@@ -21,9 +37,50 @@ door_sound = ExtResource("3_ecd1t")
 
 [node name="Model" parent="." unique_id=313038391 instance=ExtResource("1_jhmh5")]
 
-[node name="Body" type="CollisionShape3D" parent="." unique_id=1153556709]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.075, 0)
-shape = SubResource("BoxShape3D_rkcc6")
+[node name="Floor" type="CollisionShape3D" parent="." unique_id=1199367390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+shape = SubResource("BoxShape3D_v3seh")
+
+[node name="Back" type="CollisionShape3D" parent="." unique_id=1005590324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, -0.92)
+shape = SubResource("BoxShape3D_1kvj6")
+
+[node name="SideL" type="CollisionShape3D" parent="." unique_id=1376399590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.43, 1.125, 0.06)
+shape = SubResource("BoxShape3D_ceuvw")
+
+[node name="SideR" type="CollisionShape3D" parent="." unique_id=1166600997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.43, 1.125, 0.06)
+shape = SubResource("BoxShape3D_ceuvw")
+
+[node name="Front" type="CollisionShape3D" parent="." unique_id=1345315469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0.92)
+shape = SubResource("BoxShape3D_1kvj6")
+
+[node name="RimL" type="CollisionShape3D" parent="." unique_id=1596886434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.325, 2.075, 0)
+shape = SubResource("BoxShape3D_4efr5")
+
+[node name="RimR" type="CollisionShape3D" parent="." unique_id=1526256013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.325, 2.075, 0)
+shape = SubResource("BoxShape3D_4efr5")
+
+[node name="ShutLids" type="CollisionShape3D" parent="." unique_id=1638946473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1025, 0)
+shape = SubResource("BoxShape3D_edt3s")
+
+[node name="OpenLidL" type="CollisionShape3D" parent="." unique_id=460881139]
+transform = Transform3D(-0.37460659, -0.92718385, 0, 0.92718385, -0.37460659, 0, 0, 0, 1, -1.2884, 2.693, 0)
+shape = SubResource("BoxShape3D_ywb4w")
+disabled = true
+
+[node name="OpenLidR" type="CollisionShape3D" parent="." unique_id=1411939740]
+transform = Transform3D(-0.37460659, 0.92718385, 0, -0.92718385, -0.37460659, 0, 0, 0, 1, 1.2884, 2.693, 0)
+shape = SubResource("BoxShape3D_ywb4w")
+disabled = true
+
+[node name="Barrel" parent="." unique_id=351461308 groups=["camera_ignore"] instance=ExtResource("4_b7rql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.195, -0.5)
 
 [node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=770328197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
