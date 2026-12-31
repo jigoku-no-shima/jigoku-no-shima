@@ -23,10 +23,11 @@ const FAIR_LOCK := 0.65
 const LEAD := 0.5
 const CLEAR := 1.3
 const SHOVE_SPEED := 7.0
-const FLOOD_LONG := 3.0
-const SPEW_FROM := 0.6
-const SPEW_TO := 2.6
-const FALLS_FOR := 0.8
+const FLOOD_LONG := 3.3
+const SPEW_FROM := 1.4
+const SPEW_TO := 3.02
+const SPEW_GAP := 0.28
+const DEEP_BREATH := 1.3
 const SPITS: Array[float] = [0.75, 1.5, 2.25]
 const SPIT_LONG := 2.6
 const BREATH := 0.55
@@ -48,7 +49,7 @@ var _player: PhysicsBody3D
 var _next: int = 0
 var _held_up: float = 0.0
 var _spots: Array[Vector3] = []
-var _spew: Node3D
+var _pours := false
 
 func enter(_previous_state: State) -> void:
 	_wall = actor.pick_wall()
@@ -121,6 +122,7 @@ func _go(step: Step) -> void:
 			actor.rotation.y = atan2(-_wall.global_basis.z.x, -_wall.global_basis.z.z)
 			actor.play_anim(&"cling", 0.0)
 			_next = 0
+			_pours = false
 			if step == Step.FLOOD:
 				actor.begin_flood()
 				_spots = actor.flood_spots()
@@ -142,30 +144,26 @@ func can_break_off() -> bool:
 func is_flooding() -> bool:
 	return _step == Step.FLOOD
 
-func _breathe(until: float) -> void:
+func _breathe(until: float, breath := BREATH) -> void:
 	var left := until - _elapsed
-	var full := smoothstep(BREATH, BREATH * 0.3, left) if left > 0.0 else 0.0
+	var full := smoothstep(breath, breath * 0.3, left) if left > 0.0 else 0.0
 	actor.pose.gulp = lerpf(actor.pose.gulp, full, 0.5)
 	actor.pose.shake = 0.12 * sin(_elapsed * 60.0) * smoothstep(0.25, 0.0, left) if left > 0.0 else 0.0
 
 func _flood() -> void:
 	actor.set_warning(clampf(_elapsed / SPEW_FROM, 0.0, 1.0) if _elapsed < SPEW_TO else 0.0)
 	actor.tongue.tucked = true
-	var pours := _spew != null
-	_breathe(SPEW_FROM)
-	actor.pose.jerk = lerpf(actor.pose.jerk, 0.9 + 0.12 * sin(_elapsed * 23.0) if pours else 0.0, 0.3)
-	if pours:
-		actor.pose.shake = 1.1 * sin((_elapsed - SPEW_FROM) * 3.4)
-		_spew.global_position = actor.mouth()
-		_spew.rotation.y = -actor.pose.shake * 0.5
-	if _spew == null and _elapsed >= SPEW_FROM and _elapsed < SPEW_TO:
-		_spew = actor.start_spew()
-	elif _spew != null and _elapsed >= SPEW_TO:
-		actor.stop_spew(_spew)
-		_spew = null
-	if _next < _spots.size() and _elapsed >= SPEW_FROM + FALLS_FOR + 0.28 * _next:
-		actor.slime.pour(_spew.lands_at(), _spots[_next], randf_range(2.1, 2.6), actor.slime_life)
-		_next += 1
+	if _pours:
+		actor.pose.gulp = lerpf(actor.pose.gulp, 0.0, 0.5)
+		if _elapsed >= SPEW_TO:
+			actor.pose.shake = lerpf(actor.pose.shake, 0.0, 0.2)
+	else:
+		_breathe(SPEW_FROM, DEEP_BREATH)
+		actor.pose.shake += actor.head_turn(_spots[0]) * smoothstep(0.5, 0.1, SPEW_FROM - _elapsed)
+	actor.pose.jerk = lerpf(actor.pose.jerk, 0.9 + 0.12 * sin(_elapsed * 23.0) if _pours and _elapsed < SPEW_TO else 0.0, 0.3)
+	if not _pours and _elapsed >= SPEW_FROM:
+		_pours = true
+		actor.start_spew(_spots, SPEW_GAP)
 	if _elapsed >= FLOOD_LONG:
 		_go(Step.CLING)
 
@@ -262,9 +260,7 @@ func _release() -> void:
 func exit() -> void:
 	actor.pose.calm()
 	actor.tongue.tucked = false
-	if _spew != null:
-		actor.stop_spew(_spew)
-		_spew = null
+	actor.stop_spew()
 	_release()
 	actor.hitbox.deactivate()
 	actor.marker.hide_marker()

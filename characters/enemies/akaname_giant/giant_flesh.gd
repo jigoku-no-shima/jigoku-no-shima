@@ -32,6 +32,8 @@ const ARM_ROOMS: Dictionary[StringName, float] = {&"twin_sickles": 1.55, &"desti
 const EDGES_BACK := 3.0
 const SPOT_EASE := 9.0
 const TUB_AIM := 0.55
+const KEEPS_OFF := 1.12
+const WAYS_OUT: Array[float] = [0.0, 0.7, -0.7, 1.4, -1.4, 2.1, -2.1, PI]
 
 @onready var _giant: AkanameGiant = get_parent()
 
@@ -78,6 +80,7 @@ func _ready() -> void:
 		_tongue.append(part)
 
 func _physics_process(delta: float) -> void:
+	_keep_out(delta)
 	var worn := _giant.is_alive() and not _giant.broken and _giant._risen
 	_tub.monitorable = worn and _giant.hurtbox.monitorable
 	_tub.global_transform = _giant.pose.tub_now.orthonormalized()
@@ -141,6 +144,25 @@ func _watch_swing(shut: bool) -> void:
 			return
 		before = gap
 		at += FINE
+
+func _keep_out(delta: float) -> void:
+	var player := _giant.get_player() as Player
+	if player == null or _giant.pose.inside <= 0.0 or player.global_position.y - _giant.global_position.y > AkanameGiant.TUB_HEIGHT:
+		return
+	var middle := _giant.pose.tub_place().origin
+	var off := (player.global_position - middle) * Vector3(1.0, 0.0, 1.0)
+	if off.length() >= KEEPS_OFF:
+		return
+	var way := off.normalized() if off.length() > 0.05 else -_giant.global_basis.z
+	var step := way * (KEEPS_OFF - off.length())
+	player.add_collision_exception_with(_giant)
+	for turn in WAYS_OUT:
+		var out := way.rotated(Vector3.UP, turn) * KEEPS_OFF - off
+		if not player.test_move(player.global_transform.translated(Vector3.UP * CLEAR), out) and (not player.is_on_floor() or _giant.player_has_room(out.normalized())):
+			step = out
+			break
+	player.move_and_collide(step.limit_length(GIVES_WAY * delta))
+	player.remove_collision_exception_with(_giant)
 
 func _give_arm_room(delta: float) -> void:
 	var player := _giant.get_player() as Player

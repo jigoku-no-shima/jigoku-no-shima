@@ -7,9 +7,7 @@ const int MOST = 14;
 const float WOBBLES = 0.36;
 const vec3 SHINE_FROM = vec3(-0.42, 0.78, 0.46);
 
-uniform vec4 ends[MOST];
-uniform vec2 sizes[MOST];
-uniform float dryness[MOST];
+uniform vec4 pools[MOST];
 uniform int count = 0;
 uniform vec4 deep : source_color = vec4(0.17, 0.18, 0.045, 1.0);
 uniform vec4 body : source_color = vec4(0.30, 0.32, 0.075, 1.0);
@@ -27,12 +25,10 @@ vec2 field(vec2 p) {
 	float near = 99.0;
 	float dry = 0.0;
 	for (int i = 0; i < count; i++) {
-		vec2 along = ends[i].zw - ends[i].xy;
-		float h = clamp(dot(p - ends[i].xy, along) / max(dot(along, along), 0.0001), 0.0, 1.0);
-		float d = length(p - ends[i].xy - along * h) - mix(sizes[i].x, sizes[i].y, h);
+		float d = length(p - pools[i].xy) - pools[i].z;
 		float k = clamp(0.5 + 0.5 * (near - d) / melt, 0.0, 1.0);
 		near = mix(near, d, k) - melt * k * (1.0 - k);
-		dry = mix(dry, dryness[i], k);
+		dry = mix(dry, pools[i].w, k);
 	}
 	return vec2(near, dry);
 }

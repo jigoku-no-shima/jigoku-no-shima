@@ -33,6 +33,8 @@ const BODY_LAYER := 2
 const Fx := preload("res://characters/enemies/akaname_giant/giant_fx.gd")
 const Tongue := preload("res://characters/enemies/akaname_giant/giant_tongue.gd")
 const Ending := preload("res://characters/enemies/akaname_giant/giant_ending.gd")
+const Puddle := preload("res://characters/enemies/akaname_giant/giant_puddle.gd")
+const DRIP := preload("res://assets/sfx/world/drip_1.wav")
 const Pose := preload("res://characters/enemies/akaname_giant/giant_pose.gd")
 const Flesh := preload("res://characters/enemies/akaname_giant/giant_flesh.gd")
 const Spew := preload("res://characters/enemies/akaname_giant/giant_spew.gd")
@@ -47,6 +49,8 @@ const SLIME_REACH := 13.0
 const SPOTS := 5
 const SPARE := 3.2
 const SQUELCH := 0.36
+const HEAD_TURN := 0.55
+const MOST_TURN := 1.5
 const DUCK_AHEAD := 0.8
 const WOOD_KNOCK := preload("res://assets/sfx/world/chest_lid.wav")
 const SLAP := preload("res://assets/sfx/enemies/akaname/lick_2.wav")
@@ -130,6 +134,7 @@ var broken := false
 var ends_opening := false
 var slime: SlimeFloor
 var globs: Array[SlimeGlob] = []
+var _spew: Spew
 var _lash_at := 0.0
 var _pounce_at := 0.0
 var _slowed: StatsComponent
@@ -144,8 +149,10 @@ var _body_height := 0.0
 var _life: Life
 var _ease: Ease
 var _chains := Chains.new()
+var _puddle: Puddle
 
 func _ready() -> void:
+	add_to_group(&"warm_up")
 	_pieces = $Model.find_children("tub_piece_*", "MeshInstance3D")
 	_body_height = (body_shape.shape as CapsuleShape3D).height
 	_fit_body(TUB_HEIGHT)
@@ -476,13 +483,27 @@ func flood_spots() -> Array[Vector3]:
 		var spot := center + Vector3.FORWARD.rotated(Vector3.UP, turn + TAU * i / SPOTS) * randf_range(4.8, 7.4)
 		if player == null or Vector2(spot.x - player.global_position.x, spot.z - player.global_position.z).length() > SPARE:
 			found.append(Vector3(spot.x, global_position.y, spot.z))
+	found.sort_custom(func(a: Vector3, b: Vector3) -> bool: return _side_of(a) < _side_of(b))
 	return found
+
+func _side_of(spot: Vector3) -> float:
+	var off := to_local(spot)
+	return atan2(off.x, -off.z)
+
+func head_turn(spot: Vector3) -> float:
+	return clampf(_side_of(spot) / HEAD_TURN, -MOST_TURN, MOST_TURN)
+
+func spew_aim(first: Vector3) -> Vector3:
+	return _spew.aims_at() if is_instance_valid(_spew) and _spew.is_pouring() else first
 
 func clear_globs() -> void:
 	for glob in globs:
 		if is_instance_valid(glob):
 			glob.queue_free()
 	globs.clear()
+	if is_instance_valid(_spew):
+		_spew.stop()
+		_spew.queue_free()
 
 func spit_at(from: Vector3, to: Vector3, seconds: float) -> void:
 	globs = globs.filter(func(glob: Variant) -> bool: return is_instance_valid(glob))
@@ -654,20 +675,43 @@ func _on_died() -> void:
 	tongue.release()
 	super._on_died()
 
-## He staggers, topples on his belly, and his tongue slaps into the hero's hands
+## He staggers, topples on his belly, his tongue slaps into the hero's hands, and he melts into his slime
 func make_ending() -> BossEnding:
 	return Ending.new()
 
-func start_spew() -> Node3D:
-	var stream := Spew.new()
-	stream.floor_y = slime.position.y
-	add_child(stream)
-	stream.global_position = mouth()
-	stream.start(spew_sound)
-	return stream
+func warm_up(warmup: Node3D) -> void:
+	var body := MeshInstance3D.new()
+	body.mesh = _skin.mesh
+	body.material_override = Puddle.melting(_skin.get_active_material(0), Puddle.SAG)
+	warmup.add_child(body)
 
-func stop_spew(stream: Node3D) -> void:
-	(stream as Spew).stop()
+func melt() -> Puddle:
+	if _puddle != null:
+		return _puddle
+	set_deferred(&"collision_layer", 0)
+	($Head as BoneShapes).active = false
+	($Mouth/Drool as GPUParticles3D).emitting = false
+	var skeleton: Skeleton3D = $Model/Armature/Skeleton3D
+	var spots: Array[Vector3] = []
+	for bone: String in ["foot.l", "foot.r", "head"]:
+		spots.append((skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(bone))).origin)
+	_puddle = Puddle.new()
+	get_parent().add_child(_puddle)
+	_puddle.pour((spots[0] + spots[1]) / 2.0, spots[2], [get_rid()])
+	_puddle.swallow(self, _skin, skeleton)
+	_puddle.sink_sound = DRIP
+	Spot.play_at(get_parent(), SLAP, _puddle.global_position, 45.0, 4.0, 0.45)
+	Spot.play_at(get_parent(), rise_sound, _puddle.global_position, 45.0, -4.0, 0.8)
+	return _puddle
+
+func start_spew(spots: Array[Vector3], gap: float) -> void:
+	_spew = Spew.new()
+	add_child(_spew)
+	_spew.start(self, spots, gap)
+
+func stop_spew() -> void:
+	if is_instance_valid(_spew):
+		_spew.stop()
 
 func shut_tub() -> void:
 	play_sound(shut_sound)
