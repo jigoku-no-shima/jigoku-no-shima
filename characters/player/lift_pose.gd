@@ -1,4 +1,4 @@
-## Both fists on the shaft of a heavy mallet: pulled loose from the floor, then swung onto the right shoulder.
+## A foot on the drum of the stuck mallet and both fists on its shaft: one long pull, then swung onto the right shoulder.
 ## The mallet follows a path and the arms and legs are solved to it each frame
 extends "res://characters/player/two_hands.gd"
 
@@ -8,48 +8,49 @@ const FIST := Vector3(0.0, 0.19, 0.0)
 const ON_SHAFT: Array[float] = [-0.211, -0.058]
 const MIDDLE := -0.1345
 const ARM := 0.366
-const REACHES: Array[Vector2] = [Vector2(0.3, 0.72), Vector2(0.14, 0.56)]
-const LOOSE := 3.05
-const THUD := 3.42
-const SHOULDERED := 4.74
-const FREE := 5.3
-const WHOLE := 5.65
-const STANCE: Array[Vector3] = [Vector3(-0.035, 0.0, -0.12), Vector3(0.045, 0.0, 0.12)]
-const STEPS_OUT: Array[Vector2] = [Vector2(0.3, 0.52), Vector2(0.04, 0.3)]
-const STEPS_BACK: Array[Vector2] = [Vector2(5.22, 5.44), Vector2(4.98, 5.22)]
-const STEP_HIGH := 0.045
-const SHIVER := 0.0028
+const REACHES: Array[Vector2] = [Vector2(0.18, 0.62), Vector2(0.1, 0.52)]
+const PULLS := 0.8
+const HARDEST := 1.2
+const LOOSE := 1.55
+const SHOULDERED := 2.55
+const PROUD := 2.82
+const FREE := 3.05
+const WHOLE := 3.45
+const DRUM := 0.475
+const DRUM_RADIUS := 0.125
+const ANKLE := 0.043
+const FOOT_ASIDE := 0.09
+const FOOT_ROUND := deg_to_rad(35.0)
+const FOOT_ON := Vector2(0.12, 0.5)
+const FOOT_OFF := Vector2(1.6, 2.0)
+const STEP_HIGH := 0.06
+const SHIVER := 0.004
 ## Part of the turn between upper arm and fist that the forearm takes over
 const FOREARM := 0.5
 ## Time, then turns in degrees of the left and right upper arm about itself and of the elbow about the arm.
 ## They keep the cape over the shoulders
 const ARMS: Array[Array] = [
-	[Vector3(0.4, 0.0, 0.0), Vector3(0.8, -50.0, -20.0), Vector3(2.9, -45.0, -15.0), Vector3(3.3, -40.0, 0.0), Vector3(3.9, -35.0, 0.0), Vector3(4.35, -15.0, 0.0), Vector3(4.65, 0.0, 0.0)],
-	[Vector3(0.3, 0.0, 0.0), Vector3(0.8, 30.0, 0.0), Vector3(1.3, 10.0, 0.0), Vector3(1.7, 30.0, 0.0), Vector3(2.15, 20.0, 0.0), Vector3(2.55, 28.0, 0.0), Vector3(3.05, 10.0, 0.0), Vector3(3.23, -45.0, 15.0), Vector3(3.5, -32.0, 30.0), Vector3(3.95, -55.0, 28.0), Vector3(4.22, -17.0, -15.0), Vector3(4.45, -20.0, -10.0), Vector3(4.65, 0.0, 0.0)],
+	[Vector3.ZERO, Vector3(0.6, -50.0, -20.0), Vector3(1.46, -45.0, -15.0), Vector3(1.7, -40.0, 0.0), Vector3(2.08, -35.0, 0.0), Vector3(2.36, -15.0, 0.0), Vector3(2.52, 0.0, 0.0)],
+	[Vector3.ZERO, Vector3(0.6, 30.0, 0.0), Vector3(1.03, 28.0, 0.0), Vector3(LOOSE, 10.0, 0.0), Vector3(1.7, -40.0, 22.0), Vector3(2.08, -55.0, 28.0), Vector3(2.27, -17.0, -15.0), Vector3(2.4, -20.0, -10.0), Vector3(2.52, 0.0, 0.0)],
 ]
 
 ## Time, then middle between the fists, way of the shaft, hips, body and head turns in degrees (back, left, right side down), right elbow.
 ## Until LOOSE the first two are only added to where the mallet stands
 const KEYS: Array[Array] = [
 	[0.0, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3(0.8, -0.7, 0.2)],
-	[0.55, Vector3.ZERO, Vector3.ZERO, Vector3(0.0, -0.055, -0.01), Vector3(-6.0, -4.0, 0.0), Vector3(-6.0, 0.0, 0.0), Vector3(0.9, -0.4, 0.2)],
-	[0.86, Vector3.ZERO, Vector3.ZERO, Vector3(0.0, -0.075, 0.0), Vector3(-3.0, -4.0, 0.0), Vector3(-6.0, 0.0, 0.0), Vector3(0.9, -0.4, 0.2)],
-	[1.2, Vector3(0.0, 0.004, 0.012), Vector3(0.0, 0.0, -0.02), Vector3(0.0, -0.09, 0.055), Vector3(16.0, -3.0, 0.0), Vector3(-4.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.1)],
-	[1.42, Vector3(0.0, 0.005, 0.014), Vector3(0.0, 0.0, -0.022), Vector3(0.0, -0.09, 0.06), Vector3(18.0, -3.0, 0.0), Vector3(-2.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.1)],
-	[1.68, Vector3.ZERO, Vector3.ZERO, Vector3(0.0, -0.08, 0.01), Vector3(0.0, -4.0, 0.0), Vector3(-8.0, 0.0, 0.0), Vector3(0.9, -0.4, 0.2)],
-	[2.02, Vector3(0.006, 0.008, 0.022), Vector3(0.012, 0.0, -0.035), Vector3(0.0, -0.105, 0.08), Vector3(24.0, -5.0, 3.0), Vector3(2.0, 3.0, 0.0), Vector3(0.8, -0.6, 0.1)],
-	[2.26, Vector3(-0.006, 0.01, 0.026), Vector3(-0.012, 0.0, -0.04), Vector3(0.0, -0.105, 0.085), Vector3(27.0, -1.0, -3.0), Vector3(6.0, -3.0, 0.0), Vector3(0.8, -0.6, 0.1)],
-	[2.5, Vector3(0.0, 0.0, 0.004), Vector3.ZERO, Vector3(0.0, -0.115, 0.02), Vector3(-1.0, -4.0, 0.0), Vector3(-10.0, 0.0, 0.0), Vector3(0.9, -0.4, 0.2)],
-	[2.8, Vector3(0.0, 0.012, 0.03), Vector3(0.0, 0.0, -0.045), Vector3(0.0, -0.105, 0.095), Vector3(30.0, -4.0, 0.0), Vector3(4.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.1)],
-	[LOOSE, Vector3(0.0, 0.018, 0.042), Vector3(0.0, 0.01, -0.06), Vector3(0.0, -0.095, 0.11), Vector3(36.0, -4.0, 0.0), Vector3(8.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.1)],
-	[3.2, Vector3(0.02, 0.665, -0.2), Vector3(0.06, -0.62, -0.78), Vector3(0.0, -0.06, 0.13), Vector3(32.0, -8.0, 0.0), Vector3(-6.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.3)],
-	[THUD, Vector3(0.05, 0.575, -0.272), Vector3(0.24, -0.72, -0.65), Vector3(0.01, -0.1, 0.05), Vector3(-9.0, -14.0, 3.0), Vector3(-8.0, 6.0, 0.0), Vector3(0.8, -0.6, 0.3)],
-	[3.66, Vector3(0.05, 0.56, -0.272), Vector3(0.22, -0.7, -0.68), Vector3(0.005, -0.12, 0.04), Vector3(-10.0, -10.0, 3.0), Vector3(-4.0, 4.0, 0.0), Vector3(0.8, -0.6, 0.3)],
-	[4.04, Vector3(0.11, 0.55, -0.25), Vector3(0.74, -0.42, -0.52), Vector3(-0.02, -0.095, 0.045), Vector3(2.0, -26.0, 0.0), Vector3(-4.0, 10.0, 0.0), Vector3(0.7, -0.6, 0.4)],
-	[4.32, Vector3(0.15, 0.6, -0.235), Vector3(0.98, 0.1, -0.12), Vector3(-0.035, -0.055, 0.045), Vector3(5.0, -30.0, -4.0), Vector3(-2.0, 14.0, 0.0), Vector3(0.6, -0.7, 0.4)],
-	[4.54, Vector3(0.135, 0.665, -0.2), Vector3(0.83, 0.5, 0.26), Vector3(-0.03, -0.03, 0.02), Vector3(3.0, -20.0, -5.0), Vector3(0.0, 11.0, -5.0), Vector3(0.6, -0.8, 0.5)],
-	[SHOULDERED, Vector3(0.112, 0.592, -0.19), Vector3(0.63, 0.47, 0.62), Vector3(0.0, -0.075, 0.0), Vector3(-5.0, -8.0, 5.0), Vector3(-2.0, 7.0, -10.0), Vector3(0.6, -0.8, 0.5)],
-	[4.96, Vector3(0.105, 0.605, -0.19), Vector3(0.62, 0.48, 0.61), Vector3(0.0, -0.06, 0.0), Vector3(-3.0, -5.0, 4.0), Vector3(-2.0, 3.5, -5.0), Vector3(0.6, -0.8, 0.5)],
+	[0.5, Vector3.ZERO, Vector3.ZERO, Vector3(0.0, -0.055, -0.09), Vector3(8.0, -3.0, 0.0), Vector3(-12.0, 0.0, 0.0), Vector3(0.9, -0.4, 0.2)],
+	[PULLS, Vector3.ZERO, Vector3.ZERO, Vector3(0.0, -0.08, -0.11), Vector3(6.0, -3.0, 0.0), Vector3(-14.0, 0.0, 0.0), Vector3(0.9, -0.4, 0.2)],
+	[HARDEST, Vector3(0.0, 0.008, 0.02), Vector3(0.0, 0.0, -0.03), Vector3(0.0, -0.075, -0.08), Vector3(24.0, -4.0, 0.0), Vector3(-2.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.1)],
+	[1.42, Vector3(0.0, 0.014, 0.034), Vector3(0.0, 0.004, -0.05), Vector3(0.0, -0.07, -0.06), Vector3(31.0, -4.0, 0.0), Vector3(4.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.1)],
+	[LOOSE, Vector3(0.0, 0.02, 0.045), Vector3(0.0, 0.01, -0.065), Vector3(0.0, -0.065, -0.05), Vector3(34.0, -4.0, 0.0), Vector3(7.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.1)],
+	[1.7, Vector3(0.03, 0.665, -0.21), Vector3(0.1, -0.62, -0.78), Vector3(0.0, -0.05, 0.05), Vector3(20.0, -8.0, 0.0), Vector3(-6.0, 0.0, 0.0), Vector3(0.8, -0.6, 0.3)],
+	[1.92, Vector3(0.05, 0.6, -0.22), Vector3(0.24, -0.66, -0.71), Vector3(0.0, -0.09, 0.035), Vector3(8.0, -14.0, 0.0), Vector3(-10.0, 4.0, 0.0), Vector3(0.75, -0.6, 0.35)],
+	[2.12, Vector3(0.11, 0.59, -0.25), Vector3(0.74, -0.46, -0.49), Vector3(-0.02, -0.08, 0.03), Vector3(4.0, -24.0, 0.0), Vector3(-4.0, 10.0, 0.0), Vector3(0.7, -0.6, 0.4)],
+	[2.31, Vector3(0.15, 0.62, -0.235), Vector3(0.98, 0.1, -0.12), Vector3(-0.03, -0.05, 0.03), Vector3(4.0, -28.0, -4.0), Vector3(-2.0, 14.0, 0.0), Vector3(0.6, -0.7, 0.4)],
+	[2.45, Vector3(0.135, 0.665, -0.2), Vector3(0.83, 0.5, 0.26), Vector3(-0.025, -0.03, 0.02), Vector3(2.0, -18.0, -5.0), Vector3(0.0, 11.0, -5.0), Vector3(0.6, -0.8, 0.5)],
+	[SHOULDERED, Vector3(0.112, 0.592, -0.19), Vector3(0.63, 0.47, 0.62), Vector3(0.0, -0.065, 0.0), Vector3(-5.0, -8.0, 5.0), Vector3(-2.0, 7.0, -10.0), Vector3(0.6, -0.8, 0.5)],
+	[2.67, Vector3(0.105, 0.58, -0.19), Vector3(0.62, 0.48, 0.61), Vector3(0.0, -0.075, 0.0), Vector3(-4.0, -5.0, 4.0), Vector3(-2.0, 4.0, -6.0), Vector3(0.6, -0.8, 0.5)],
+	[PROUD, Vector3(0.1, 0.644, -0.19), Vector3(0.62, 0.49, 0.6), Vector3.ZERO, Vector3(6.0, 4.0, 0.0), Vector3(7.0, -6.0, 0.0), Vector3(0.6, -0.8, 0.5)],
 	[FREE, Vector3(0.1, 0.634, -0.19), Vector3(0.62, 0.49, 0.6), Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3(0.6, -0.8, 0.5)],
 	[WHOLE, Vector3(0.1, 0.634, -0.19), Vector3(0.62, 0.49, 0.6), Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, Vector3(0.6, -0.8, 0.5)],
 ]
@@ -91,7 +92,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var skeleton := get_skeleton()
 	var turned := skeleton.global_transform.affine_inverse() * armature.global_transform
 	var held := turned.affine_inverse() * _held(skeleton)
-	var settled := smoothstep(SHOULDERED + 0.05, FREE, time)
+	var settled := smoothstep(PROUD - 0.05, FREE, time)
 	var place := _path().interpolate_with(held, settled)
 	_bend_body(skeleton, turned, place, 1.0 - settled)
 	if leads:
@@ -113,10 +114,7 @@ func _path() -> Transform3D:
 
 
 func _strain() -> float:
-	var most := 0.0
-	for pull: Vector3 in [Vector3(1.0, 1.42, 0.35), Vector3(1.8, 2.26, 0.7), Vector3(2.6, LOOSE, 1.0)]:
-		most = maxf(most, smoothstep(pull.x, pull.x + 0.2, time) * (1.0 - smoothstep(pull.y - 0.04, pull.y + 0.08, time)) * pull.z)
-	return most
+	return smoothstep(PULLS, LOOSE - 0.1, time) * (1.0 - smoothstep(LOOSE - 0.04, LOOSE + 0.04, time))
 
 
 func _now() -> int:
@@ -147,8 +145,7 @@ func _bend_body(skeleton: Skeleton3D, turned: Transform3D, place: Transform3D, p
 	var feet: Array[Transform3D] = []
 	for i in 2:
 		var foot := skeleton.get_bone_global_pose(skeleton.find_bone("foot." + SIDES[i]))
-		foot.origin += turned.basis * _step(i)
-		feet.append(foot)
+		feet.append(_brace(foot, turned) if i == 1 else foot)
 	var pose := skeleton.get_bone_global_pose(body)
 	pose.origin += turned.basis * _value(HIPS) * part
 	pose.basis = _tilt(turned.basis, _value(BODY) * part) * pose.basis
@@ -171,10 +168,15 @@ func _tilt(turned: Basis, degrees: Vector3) -> Basis:
 	return turned * Basis(Vector3.UP, turn.y) * Basis(Vector3.RIGHT, turn.x) * Basis(Vector3.FORWARD, turn.z) * turned.inverse()
 
 
-func _step(i: int) -> Vector3:
-	var out := clampf(inverse_lerp(STEPS_OUT[i].x, STEPS_OUT[i].y, time), 0.0, 1.0)
-	var back := clampf(inverse_lerp(STEPS_BACK[i].x, STEPS_BACK[i].y, time), 0.0, 1.0)
-	return STANCE[i] * (smoothstep(0.0, 1.0, out) - smoothstep(0.0, 1.0, back)) + Vector3.UP * STEP_HIGH * (sin(out * PI) + sin(back * PI))
+func _brace(foot: Transform3D, turned: Transform3D) -> Transform3D:
+	var up := clampf(inverse_lerp(FOOT_ON.x, FOOT_ON.y, time), 0.0, 1.0)
+	var down := clampf(inverse_lerp(FOOT_OFF.x, FOOT_OFF.y, time), 0.0, 1.0)
+	var on := smoothstep(0.0, 1.0, up) - smoothstep(0.0, 1.0, down)
+	var out := Vector3(0.0, sin(FOOT_ROUND), cos(FOOT_ROUND))
+	var spot := turned * (_stood * Vector3(FOOT_ASIDE, DRUM, 0.0) + out * (DRUM_RADIUS + ANKLE))
+	foot.origin = foot.origin.lerp(spot, on) + turned.basis.y * STEP_HIGH * (sin(up * PI) + sin(down * PI))
+	foot.basis = turned.basis * Basis(Vector3.RIGHT, (PI * 0.5 - FOOT_ROUND) * on) * turned.basis.inverse() * foot.basis
+	return foot
 
 
 func _reached(i: int) -> float:

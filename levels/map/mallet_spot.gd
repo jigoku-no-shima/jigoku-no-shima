@@ -8,7 +8,7 @@ const WOOD := preload("res://assets/sfx/secrets/wood_hit.tres")
 const CLOTH := preload("res://assets/sfx/life/cloth.tres")
 const MISSION := &"foul_water"
 const FULL_TEXT := "Your inventory is full. Make room for the %s, then come back."
-const FROM_HANDLE := 0.275
+const FROM_HANDLE := 0.19
 const DRUM := 0.475
 const FLOOR := 0.67
 const BOARDS := Color(0.5, 0.4, 0.3)
@@ -59,20 +59,18 @@ func start_dialogue(player: Player) -> void:
 	var out := -_model.global_basis.y
 	_act = Act.lift(self, player, _model, atan2(out.x, out.z), _model.to_global(Vector3.UP * LiftPose.MIDDLE), FROM_HANDLE, _floor().y)
 	_act.ended.connect(_on_ended.bind(player))
-	for plant in LiftPose.STEPS_OUT + LiftPose.STEPS_BACK:
-		_act.beat(plant.y, player.play_plant_sound)
-	_act.beat(1.0, _strain.bind(0.25))
-	_act.beat(1.82, _strain.bind(0.4))
-	_act.beat(2.62, _strain.bind(0.5))
+	for plant: float in [LiftPose.FOOT_ON.y, LiftPose.FOOT_OFF.y]:
+		_act.beat(plant, player.play_plant_sound)
+	_act.beat(LiftPose.PULLS, _strain.bind(0.18))
+	_act.beat(LiftPose.HARDEST, _strain.bind(0.3))
 	_act.beat(LiftPose.LOOSE, _come_loose.bind(player))
-	_act.beat(LiftPose.THUD, _thud)
 	_act.beat(LiftPose.SHOULDERED, _land.bind(player))
 
 
 func _strain(strength: float) -> void:
 	Act.sound(self, tug_sound, _drum())
-	Dirt.puff(self, _floor(), 0.12, strength, BOARDS, 0.16)
-	_act.kick(strength * 0.5)
+	Dirt.puff(self, _floor(), 0.12, 0.5, BOARDS, 0.16)
+	_act.kick(strength)
 
 
 func _come_loose(player: Player) -> void:
@@ -85,12 +83,6 @@ func _come_loose(player: Player) -> void:
 	Act.sound(self, lift_sound, _drum())
 	Dirt.puff(self, _floor(), 0.14, 1.0, BOARDS, 0.24)
 	_act.kick(0.6)
-
-
-func _thud() -> void:
-	Act.sound(self, WOOD, _drum(), 0.7)
-	Dirt.puff(self, _floor(), 0.12, 0.5, BOARDS, 0.2)
-	_act.kick(0.4)
 
 
 func _land(player: Player) -> void:

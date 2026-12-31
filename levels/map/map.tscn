@@ -338,6 +338,7 @@
 [ext_resource type="Script" uid="uid://m4tltuthy2ww" path="res://levels/map/mallet_spot.gd" id="317_wsgdb"]
 [ext_resource type="PackedScene" uid="uid://c6pdmsxge1uy" path="res://systems/items/models/wooden_mallet.tscn" id="318_cs3px"]
 [ext_resource type="AudioStream" uid="uid://5ptdxclhndur" path="res://assets/sfx/combat/wooden_mallet_hit.wav" id="319_om2rf"]
+[ext_resource type="Script" path="res://levels/map/mallet_drum.gd" id="1101_dr3um"]
 [ext_resource type="PackedScene" uid="uid://b02dh6ybk56vr" path="res://assets/secrets/naginata_rock.tscn" id="500_nfixm"]
 [ext_resource type="Script" path="res://assets/beach/boat_bob.gd" id="901_h6vqd"]
 
@@ -2087,6 +2088,9 @@ shader = ExtResource("502_skyhb")
 [sub_resource type="QuadMesh" id="QuadMesh_sky8b"]
 material = SubResource("ShaderMaterial_sky5h")
 size = Vector2(4.4, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dr3um"]
+size = Vector3(0.37, 0.24, 0.24)
 
 [node name="Map" type="Node3D" unique_id=1950631818]
 
@@ -14015,7 +14019,15 @@ lift_sound = ExtResource("909_0cgnr")
 shape = SubResource("SphereShape3D_cs3px")
 
 [node name="Model" parent="Bathhouse/Mallet" unique_id=1958749749 instance=ExtResource("318_cs3px")]
-transform = Transform3D(0.9945219, 0.05995506, 0.0856247, 0, -0.819152, 0.5735764, 0.1045285, -0.5704343, -0.8146646, -0.02847866, -0.1722568, 0.0709563)
+transform = Transform3D(0.9945219, 0.05995506, 0.0856247, 0, -0.819152, 0.5735764, 0.1045285, -0.5704343, -0.8146646, -0.02847866, -0.1502568, 0.0709563)
+
+[node name="Drum" type="StaticBody3D" parent="Bathhouse/Mallet" unique_id=212736807]
+transform = Transform3D(0.9945219, 0.05995506, 0.0856247, 0, -0.819152, 0.5735764, 0.1045285, -0.5704343, -0.8146646, 0, -0.5393, -0.2)
+script = ExtResource("1101_dr3um")
+
+[node name="Shape" type="CollisionShape3D" parent="Bathhouse/Mallet/Drum" unique_id=212736808]
+shape = SubResource("BoxShape3D_dr3um")
+disabled = true
 
 [node name="Stream" type="Node3D" parent="." unique_id=258158852]
 

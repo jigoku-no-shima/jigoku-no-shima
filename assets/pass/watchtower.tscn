@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c70hd67lm647c" path="res://assets/pass/watchtower.glb" id="1_4il5h"]
 [ext_resource type="PackedScene" uid="uid://2f27mknh3j6t" path="res://assets/pass/tower_bell.tscn" id="2_t0wrb"]
+[ext_resource type="ArrayMesh" uid="uid://b4tr3adwt0w3r" path="res://assets/pass/watchtower_tread.tres" id="3_tr3ad"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cfh77"]
 size = Vector3(5.2, 0.3, 4.5)
@@ -109,6 +110,14 @@ size = Vector3(1.15, 0.1, 0.16)
 
 [node name="Model" parent="." unique_id=1395427438 instance=ExtResource("1_4il5h")]
 
+[node name="LooseTread1" type="MeshInstance3D" parent="." unique_id=7730073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.128, 0.936, 3.472)
+mesh = ExtResource("3_tr3ad")
+
+[node name="LooseTread2" type="MeshInstance3D" parent="." unique_id=7730074]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.951, 4.2985, -0.07)
+mesh = ExtResource("3_tr3ad")
+
 [node name="Floor" type="CollisionShape3D" parent="." unique_id=1520157000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.85, -0.25)
 shape = SubResource("BoxShape3D_cfh77")
@@ -164,58 +173,6 @@ shape = SubResource("BoxShape3D_yujmd")
 [node name="Leg4" type="CollisionShape3D" parent="." unique_id=1001905744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.275, 3.76, -2.275)
 shape = SubResource("CylinderShape3D_1bxo7")
-
-[node name="BraceBack" type="CollisionShape3D" parent="." unique_id=838529387]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -2.32)
-shape = SubResource("BoxShape3D_sfpcl")
-
-[node name="BraceLeft" type="CollisionShape3D" parent="." unique_id=1103580108]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 1.38, 0)
-shape = SubResource("BoxShape3D_hqihf")
-
-[node name="RailLeft" type="CollisionShape3D" parent="." unique_id=1197102069]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 5.53, 0)
-shape = SubResource("BoxShape3D_1hnv8")
-
-[node name="RailBack" type="CollisionShape3D" parent="." unique_id=806052903]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 5.5, -2.2)
-shape = SubResource("BoxShape3D_s5mg4")
-
-[node name="RailBackLow" type="CollisionShape3D" parent="." unique_id=776525474]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 5.28, -2.2)
-shape = SubResource("BoxShape3D_yjggy")
-
-[node name="RailFront" type="CollisionShape3D" parent="." unique_id=845281494]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33, 5.48, 2.2)
-shape = SubResource("BoxShape3D_w7r1u")
-
-[node name="LandingRail1" type="CollisionShape3D" parent="." unique_id=484980779]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 2.98, 3.21)
-shape = SubResource("BoxShape3D_bpxej")
-
-[node name="LandingRail2" type="CollisionShape3D" parent="." unique_id=1924141980]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 5.45, -1.65)
-shape = SubResource("BoxShape3D_cchhb")
-
-[node name="LandingPost1" type="CollisionShape3D" parent="." unique_id=240687458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 1.1, 3.99)
-shape = SubResource("BoxShape3D_qh3re")
-
-[node name="LandingPost2" type="CollisionShape3D" parent="." unique_id=1299715700]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 1.1, 2.43)
-shape = SubResource("BoxShape3D_qh3re")
-
-[node name="LandingPost3" type="CollisionShape3D" parent="." unique_id=1213448688]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.12, 1.1, 3.99)
-shape = SubResource("BoxShape3D_qh3re")
-
-[node name="LandingPost4" type="CollisionShape3D" parent="." unique_id=450310235]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.465, -1.13)
-shape = SubResource("BoxShape3D_bd870")
-
-[node name="LandingPost5" type="CollisionShape3D" parent="." unique_id=1553948331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.505, -2.17)
-shape = SubResource("BoxShape3D_2b65j")
 
 [node name="RoofBack" type="CollisionShape3D" parent="." unique_id=1343832689]
 transform = Transform3D(1, 0, 0, 0, 0.8574929, 0.5144958, 0, -0.5144958, 0.8574929, -0.02, 8.085, -1.525)
@@ -323,3 +280,65 @@ shape = SubResource("BoxShape3D_tr07")
 [node name="Tread23" type="CollisionShape3D" parent="Treads" unique_id=7730071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 4.946, -1.075)
 shape = SubResource("BoxShape3D_tr10")
+
+[node name="Tread24" type="CollisionShape3D" parent="Treads" unique_id=7730075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.135, 0.8845, 3.47)
+shape = SubResource("BoxShape3D_tr02")
+
+[node name="Tread25" type="CollisionShape3D" parent="Treads" unique_id=7730076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 4.2465, -0.0675)
+shape = SubResource("BoxShape3D_tr09")
+
+[node name="Rails" type="StaticBody3D" parent="." unique_id=7730072 groups=["camera_ignore", "wood_floor"]]
+
+[node name="BraceBack" type="CollisionShape3D" parent="Rails" unique_id=838529387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -2.32)
+shape = SubResource("BoxShape3D_sfpcl")
+
+[node name="BraceLeft" type="CollisionShape3D" parent="Rails" unique_id=1103580108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.32, 1.38, 0)
+shape = SubResource("BoxShape3D_hqihf")
+
+[node name="RailLeft" type="CollisionShape3D" parent="Rails" unique_id=1197102069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 5.53, 0)
+shape = SubResource("BoxShape3D_1hnv8")
+
+[node name="RailBack" type="CollisionShape3D" parent="Rails" unique_id=806052903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 5.5, -2.2)
+shape = SubResource("BoxShape3D_s5mg4")
+
+[node name="RailBackLow" type="CollisionShape3D" parent="Rails" unique_id=776525474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 5.28, -2.2)
+shape = SubResource("BoxShape3D_yjggy")
+
+[node name="RailFront" type="CollisionShape3D" parent="Rails" unique_id=845281494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33, 5.48, 2.2)
+shape = SubResource("BoxShape3D_w7r1u")
+
+[node name="LandingRail1" type="CollisionShape3D" parent="Rails" unique_id=484980779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 2.98, 3.21)
+shape = SubResource("BoxShape3D_bpxej")
+
+[node name="LandingRail2" type="CollisionShape3D" parent="Rails" unique_id=1924141980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 5.45, -1.65)
+shape = SubResource("BoxShape3D_cchhb")
+
+[node name="LandingPost1" type="CollisionShape3D" parent="Rails" unique_id=240687458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 1.1, 3.99)
+shape = SubResource("BoxShape3D_qh3re")
+
+[node name="LandingPost2" type="CollisionShape3D" parent="Rails" unique_id=1299715700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.38, 1.1, 2.43)
+shape = SubResource("BoxShape3D_qh3re")
+
+[node name="LandingPost3" type="CollisionShape3D" parent="Rails" unique_id=1213448688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.12, 1.1, 3.99)
+shape = SubResource("BoxShape3D_qh3re")
+
+[node name="LandingPost4" type="CollisionShape3D" parent="Rails" unique_id=450310235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.465, -1.13)
+shape = SubResource("BoxShape3D_bd870")
+
+[node name="LandingPost5" type="CollisionShape3D" parent="Rails" unique_id=1553948331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.505, -2.17)
+shape = SubResource("BoxShape3D_2b65j")

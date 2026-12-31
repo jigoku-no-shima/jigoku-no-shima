@@ -242,22 +242,6 @@ surface_material_override/0 = ExtResource("7_rs1qw")
 surface_material_override/1 = ExtResource("8_2ck08")
 surface_material_override/2 = ExtResource("9_td3k6")
 
-[node name="PostFrontLeft" type="CollisionShape3D" parent="." unique_id=1896984151]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.365, 1.65)
-shape = SubResource("BoxShape3D_ny60u")
-
-[node name="PostFrontRight" type="CollisionShape3D" parent="." unique_id=1494377914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 1.365, 1.65)
-shape = SubResource("BoxShape3D_2ho5y")
-
-[node name="PostBackLeft" type="CollisionShape3D" parent="." unique_id=58984807]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.365, -1.65)
-shape = SubResource("BoxShape3D_ysq6l")
-
-[node name="PostBackRight" type="CollisionShape3D" parent="." unique_id=536274918]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 1.365, -1.65)
-shape = SubResource("BoxShape3D_ln7ae")
-
 [node name="Hearth" type="CollisionShape3D" parent="." unique_id=560844242]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.175, 0.62, -1.175)
 shape = SubResource("BoxShape3D_8pwb6")
@@ -432,3 +416,21 @@ collision_mask = 0
 [node name="Tread1" type="CollisionShape3D" parent="Treads" unique_id=7730047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.411, 0.05, 0)
 shape = SubResource("BoxShape3D_tr01")
+
+[node name="Porch" type="StaticBody3D" parent="." unique_id=7730088 groups=["camera_ignore"]]
+
+[node name="PostFrontLeft" type="CollisionShape3D" parent="Porch" unique_id=1896984151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.365, 1.65)
+shape = SubResource("BoxShape3D_ny60u")
+
+[node name="PostFrontRight" type="CollisionShape3D" parent="Porch" unique_id=1494377914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 1.365, 1.65)
+shape = SubResource("BoxShape3D_2ho5y")
+
+[node name="PostBackLeft" type="CollisionShape3D" parent="Porch" unique_id=58984807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 1.365, -1.65)
+shape = SubResource("BoxShape3D_ysq6l")
+
+[node name="PostBackRight" type="CollisionShape3D" parent="Porch" unique_id=536274918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 1.365, -1.65)
+shape = SubResource("BoxShape3D_ln7ae")

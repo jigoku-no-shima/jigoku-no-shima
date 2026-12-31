@@ -56,6 +56,18 @@ size = Vector3(0.397, 1.625, 0.101)
 [sub_resource type="BoxShape3D" id="BoxShape3D_y5rxc"]
 size = Vector3(1.215, 0.717, 0.394)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_st3bg"]
+size = Vector3(0.633, 0.455, 0.098)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_st4bg"]
+size = Vector3(0.859, 0.447, 0.098)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pl2bg"]
+size = Vector3(1.124, 0.409, 0.097)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lg1bg"]
+size = Vector3(1.406, 0.557, 0.37)
+
 [node name="WaterGate" type="StaticBody3D" unique_id=903805056]
 script = ExtResource("3_0p8jx")
 
@@ -99,6 +111,15 @@ mesh = SubResource("PrismMesh_k5wdg")
 transform = Transform3D(0.9396926, 0.3420201, 0, 0.3213938, -0.8830222, 0.3420201, 0.1169778, -0.3213938, -0.9396926, -1.3, 0.98, 0.52)
 shape = SubResource("BoxShape3D_l26i0")
 
+[node name="WedgeRest" type="MeshInstance3D" parent="." unique_id=1365520948]
+transform = Transform3D(0.57357644, -0.81865304, 0.02858799, 0, 0.0348995, 0.99939083, -0.81915204, -0.57322703, 0.02001753, -2.7, 0.33, 0.72)
+visible = false
+mesh = SubResource("PrismMesh_k5wdg")
+
+[node name="WedgeRestBody" type="CollisionShape3D" parent="." unique_id=45602249]
+transform = Transform3D(0.57357644, -0.81865304, 0.02858799, 0, 0.0348995, 0.99939083, -0.81915204, -0.57322703, 0.02001753, -2.7, 0.33, 0.72)
+shape = SubResource("BoxShape3D_l26i0")
+
 [node name="Boards" type="CollisionShape3D" parent="." unique_id=682551915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.21)
 shape = SubResource("BoxShape3D_j1kgw")
@@ -134,3 +155,19 @@ shape = SubResource("BoxShape3D_8kp6a")
 [node name="Plank" type="CollisionShape3D" parent="." unique_id=1074669356]
 transform = Transform3D(0.544639, 0, 0.8386706, 0, 1, 0, -0.8386706, 0, 0.544639, 1.8171, 0.3956, 1.5679)
 shape = SubResource("BoxShape3D_y5rxc")
+
+[node name="Stub3" type="CollisionShape3D" parent="." unique_id=109554676]
+transform = Transform3D(-0.0215485748, 0.99609226, -0.0856496096, 0.712398231, 0.0754046366, 0.6977126, 0.701444507, -0.0459819213, -0.711239278, -0.417478234, -0.330051422, 0.22068873)
+shape = SubResource("BoxShape3D_st3bg")
+
+[node name="Stub4" type="CollisionShape3D" parent="." unique_id=109554677]
+transform = Transform3D(0.179686308, -0.981766105, 0.0620332472, -0.610296071, -0.0617973246, 0.789759338, -0.771525443, -0.179767594, -0.610272169, 0.38235113, -0.297079802, 0.32980594)
+shape = SubResource("BoxShape3D_st4bg")
+
+[node name="Plank2" type="CollisionShape3D" parent="." unique_id=109554678]
+transform = Transform3D(0.331765711, 0.899484217, -0.284358412, 0.325755298, 0.173654631, 0.92936945, 0.8853333, -0.400964171, -0.235399097, -2.86903119, 0.316028088, 2.60262513)
+shape = SubResource("BoxShape3D_pl2bg")
+
+[node name="Log" type="CollisionShape3D" parent="." unique_id=109554679]
+transform = Transform3D(0.577403367, -0.762510836, -0.29186061, 0.339247227, -0.101087332, 0.935250044, -0.742641687, -0.639029384, 0.200311512, -3.31041884, 0.333148509, 2.6140449)
+shape = SubResource("BoxShape3D_lg1bg")

@@ -7,6 +7,8 @@ const REACH := 0.36
 const LOW := 0.1
 const SIZE := 0.056
 const FLOOR := 1
+const TREADS := 8192
+const RISE := 0.05
 const COLORS: Array[Color] = [Color(0.95, 0.36, 0.1), Color(1.0, 0.55, 0.14), Color(0.8, 0.22, 0.09), Color(1.0, 0.74, 0.26)]
 const END := Vector3(0.0, 0.0, -0.6)
 const RESTS := Vector2(5.0, 11.0)
@@ -96,12 +98,17 @@ func _process(delta: float) -> void:
 
 
 func _move(leaf: Leaf, delta: float) -> void:
+	var from := leaf.at
 	leaf.at += leaf.speed * delta
 	var on := _is_on_porch(leaf.at) and leaf.at.y > _home.origin.y - 0.12
 	var ground := _home.origin.y if on else leaf.ground
-	if not on and leaf.ground >= _home.origin.y - 0.01:
-		leaf.ground = _ground(leaf.at)
-		ground = leaf.ground
+	if not on:
+		ground = _ground(leaf.at)
+		if ground > leaf.at.y + RISE:
+			leaf.at = Vector3(from.x, leaf.at.y, from.z)
+			leaf.speed = Vector3(0.0, leaf.speed.y, 0.0)
+			ground = leaf.ground
+		leaf.ground = ground
 	if leaf.at.y > ground + 0.012:
 		leaf.speed.y = maxf(leaf.speed.y - 3.4 * delta, -0.62)
 		leaf.sway += delta * 4.2
@@ -132,8 +139,21 @@ func _is_on_porch(at: Vector3) -> bool:
 
 
 func _ground(at: Vector3) -> float:
-	var hit := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.3, at + Vector3.DOWN * 2.0, FLOOR, [_npc.get_rid()]))
+	var hit := _below(at, TREADS)
+	if hit.is_empty():
+		hit = _below(at, FLOOR)
+		if not hit.is_empty() and _is_ramp(hit):
+			hit = _below(at, FLOOR, hit.rid)
 	return minf(hit.position.y, _home.origin.y - 0.02) if not hit.is_empty() else _home.origin.y - 0.6
+
+
+func _below(at: Vector3, mask: int, skip := RID()) -> Dictionary:
+	return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.3, at + Vector3.DOWN * 2.0, mask, [_npc.get_rid(), skip]))
+
+
+func _is_ramp(hit: Dictionary) -> bool:
+	var body := hit.collider as CollisionObject3D
+	return body != null and (body.shape_owner_get_owner(body.shape_find_owner(hit.shape)) as Node).is_in_group(&"stairs")
 
 
 func _blow_in(leaf: Leaf) -> void:

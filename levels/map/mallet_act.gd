@@ -1,8 +1,8 @@
-## The hero walks up to the mallet, pulls it out of the floor and swings it onto his shoulder
+## The hero walks up to the mallet, puts a foot on it, pulls it out of the floor and swings it onto his shoulder
 extends "res://levels/map/secrets/act.gd"
 
 const LiftPose := preload("res://characters/player/lift_pose.gd")
-const CLOSES: Array[float] = [0.6, 0.44]
+const CLOSES: Array[float] = [0.56, 0.46]
 const WALK := 2.3
 const LENS := 42.0
 const ROUND := 0.62
@@ -11,7 +11,7 @@ const LONGEST_WAY := 2.4
 const FARTHEST := 3.0
 const SLIP := 9.0
 const SLIP_SECONDS := 0.5
-const MOST_ASIDE := deg_to_rad(18.0)
+const MOST_ASIDE := deg_to_rad(6.0)
 
 var _way: Array[Vector3] = []
 var _hands: Node
@@ -26,7 +26,7 @@ static func lift(spot: Node3D, who: Player, model: Node3D, front: float, handle:
 	act._hands = who.get_node(^"Armature/Skeleton3D/Hands")
 	act._plan(front, handle, away, floor_height)
 	spot.add_child(act)
-	act._begin(118.0, 2.0, 0.62, Vector3(0.12, 0.5, -0.12))
+	act._begin(60.0, 2.1, 0.8, Vector3(0.12, 0.5, -0.12))
 	var pose := LiftPose.new()
 	pose.clip = act._clip
 	pose.influence = 0.0

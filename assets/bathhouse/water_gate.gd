@@ -15,7 +15,8 @@ func _swing() -> void:
 	($Shut as Node3D).visible = not open
 	($Wedge as Node3D).visible = not open
 	($Broken as Node3D).visible = open
+	($WedgeRest as Node3D).visible = open
 	for shape: CollisionShape3D in [$Boards, $WedgeBody]:
 		shape.set_deferred(&"disabled", open)
-	for shape: CollisionShape3D in [$Stub1, $Stub2, $Plank]:
+	for shape: CollisionShape3D in [$Stub1, $Stub2, $Stub3, $Stub4, $Plank, $Plank2, $Log, $WedgeRestBody]:
 		shape.set_deferred(&"disabled", not open)
