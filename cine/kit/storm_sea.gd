@@ -74,12 +74,6 @@ func height_at(x: float, z: float, t: float) -> float:
 	return global_position.y + _sea(p, t)
 
 
-func normal_at(x: float, z: float, t: float, span := 1.5) -> Vector3:
-	var across := height_at(x + span, z, t) - height_at(x - span, z, t)
-	var along := height_at(x, z + span, t) - height_at(x, z - span, t)
-	return Vector3(-across, span * 2.0, -along).normalized()
-
-
 func _make_ring(whole: PlaneMesh) -> ArrayMesh:
 	var arrays := whole.get_mesh_arrays()
 	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]

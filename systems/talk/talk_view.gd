@@ -6,7 +6,6 @@ const WIDEST := 74.0
 const LENS := 0.2
 const NEAREST := 1.0
 const FARTHEST := 1.75
-const FAR_TALK := 2.7
 const LONGEST_WALK := 1.7
 const LEVEL := 0.35
 const UNEVEN := 1.2

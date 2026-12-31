@@ -25,7 +25,6 @@ const Moves := preload("res://characters/enemies/enma/enma_moves.gd")
 const Ghosts := preload("res://characters/enemies/enma/enma_ghosts.gd")
 const Burning := preload("res://characters/enemies/enma/enma_burning.gd")
 const Seal := preload("res://characters/enemies/enma/enma_seal.gd")
-const Wood := preload("res://characters/enemies/enma/enma_wood.gd")
 const SEAT_CLIPS := {&"idle": &"sit", &"walk": &"sit", &"run": &"sit", &"stun": &"sit"}
 const SEAT_BODY := Vector3(3.6, 4.6, 4.8)
 const SEAT_AHEAD := 0.0
