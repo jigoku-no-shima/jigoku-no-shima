@@ -168,7 +168,7 @@ func _set_clock(clock: float) -> void:
 	var whole := timer.wait_time
 	timer.start(maxf(whole * (_day_night.phase + 1.0 - clock * _day_night.DAY_PHASES), 0.1))
 	timer.wait_time = whole
-	_day_night.refresh()
+	_day_night.snap_light()
 
 
 func _make_looks() -> void:
