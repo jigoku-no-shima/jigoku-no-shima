@@ -181,7 +181,10 @@ func test_asleep_it_is_only_a_tub() -> void:
 	await wait_seconds(0.5)
 	assert_eq(_state(giant), &"Idle")
 	assert_true(giant.hurtbox.ignores_hits)
-	assert_almost_eq((giant.body_shape.shape as CapsuleShape3D).height, AkanameGiant.TUB_HEIGHT, 0.001)
+	assert_true(giant.body_shape.disabled, "only the tub is solid")
+	assert_false(giant.tub_shape.disabled)
+	assert_almost_eq(giant.global_position.y, 0.0, 0.02, "rests on the floor")
+	assert_lt(giant.tub_shape.global_position.distance_to(giant.pose.tub_now.origin), 0.02, "around the tub")
 
 
 func test_it_is_gone_once_the_quest_is_done() -> void:
