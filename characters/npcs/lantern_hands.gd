@@ -2,11 +2,15 @@
 extends "res://levels/map/secrets/clip_pose.gd"
 
 const SIDES: Array[String] = ["l", "r"]
+const FOOT := 0.1
+const ELBOW_SHARE := 0.8
 
 ## Palms in the world, left then right, and how far they go there
 var goals: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var reach := 0.0
 var lean := 0.0
+var toes := 0.0
+var elbows := Vector2.ZERO
 ## How much of reach each hand takes, left then right
 var share: Array[float] = [1.0, 1.0]
 
@@ -42,7 +46,7 @@ func _process_modification_with_delta(delta: float) -> void:
 	if reach <= 0.0:
 		return
 	_find_arms()
-	if lean != 0.0:
+	if lean != 0.0 or toes != 0.0:
 		_lean_over()
 	for i in SIDES.size():
 		if share[i] > 0.0:
@@ -55,10 +59,17 @@ func _lean_over() -> void:
 	var stood: Array[Transform3D] = [skeleton.get_bone_global_pose(legs[0]), skeleton.get_bone_global_pose(legs[1])]
 	var body := skeleton.find_bone("body")
 	var pose := skeleton.get_bone_global_pose(body)
+	var up := Vector3.UP * toes * reach
+	pose.origin += up
 	pose.basis = Basis(Vector3.RIGHT, lean * reach) * pose.basis
 	skeleton.set_bone_global_pose(body, pose)
 	for i in legs.size():
-		skeleton.set_bone_global_pose(legs[i], stood[i])
+		skeleton.set_bone_global_pose(legs[i], stood[i].translated(up))
+		if toes > 0.0:
+			var foot := skeleton.find_bone("foot." + SIDES[i])
+			var sole := skeleton.get_bone_global_pose(foot)
+			sole.basis = Basis(Vector3.RIGHT, asin(toes * reach / FOOT)) * sole.basis
+			skeleton.set_bone_global_pose(foot, sole)
 
 
 func _reach_for(side: String, goal: Vector3, amount: float) -> void:
@@ -71,6 +82,9 @@ func _reach_for(side: String, goal: Vector3, amount: float) -> void:
 	var along := way.normalized()
 	var pole := elbow - arm
 	pole = (pole - along * pole.dot(along)).normalized()
+	if elbows != Vector2.ZERO:
+		var turned := Vector3(elbows.x if side == "l" else -elbows.x, elbows.y, 0.0).slide(along).normalized()
+		pole = pole.lerp(turned, ELBOW_SHARE * amount).slide(along).normalized()
 	var ahead := (upper * upper - _lower * _lower + length * length) / (2.0 * length)
 	var bend := arm + along * ahead + pole * sqrt(maxf(upper * upper - ahead * ahead, 0.0))
 	_point(_arms["upperarm." + side], bend - arm)

@@ -1,4 +1,4 @@
-## A villager brings out a lantern on his last line, then the hero takes it from his hands
+## A villager brings out a lantern on his last line, then the hero takes it from his hands or off the counter
 extends Node3D
 
 const ACTS := preload("res://ui/ending/lantern_give.res")
@@ -43,21 +43,44 @@ const DARK := 0.25
 const ROUND: Array[float] = [0.0, 25.0, -25.0, 50.0, -50.0, 75.0, -75.0, 100.0, -100.0, 125.0, -125.0, 150.0, -150.0, 180.0]
 const SAME_FLOOR := 0.25
 
-## A free spot on the stall's counter, seen from the merchant's place, and where both stand to reach it
-const COUNTERS: Dictionary[StringName, Vector3] = {
-	&"yohei": Vector3(0.0, 0.45, 0.74),
-	&"mitsu": Vector3(0.3, 0.45, 0.74),
-	&"genzo": Vector3(0.22, 0.45, 0.74),
+## A free lane over the counter from the merchant's place: aside, height, where he stands, front edge
+const COUNTERS: Dictionary[StringName, Vector4] = {
+	&"yohei": Vector4(0.07, 0.45, 0.16, 0.95),
+	&"mitsu": Vector4(0.24, 0.45, 0.25, 1.04),
+	&"genzo": Vector4(0.1, 0.45, 0.2, 1.02),
 }
 const COUNTER_FROM := 0.95
 const COUNTER_SIDE := 1.3
-const COUNTER_HERO := 1.37
-const COUNTER_NPC := 0.27
-const COUNTER_PACE := 0.7
-const COUNTER_LEAN := deg_to_rad(15.0)
-const COUNTER_HOLD := 0.3
-const COUNTER_EDGE := Vector2(0.18, 0.32)
-const COUNTER_LIFT := 0.22
+const COUNTER_HERO := 0.33
+const COUNTER_REST := 0.13
+const COUNTER_PUT := 0.35
+const COUNTER_FOLLOW := 0.12
+const COUNTER_GIVE := 0.62
+const COUNTER_LIFTS := Vector2(0.12, 0.36)
+const COUNTER_STEPS := Vector2(0.26, 0.54)
+const COUNTER_CROSSES := Vector2(0.46, 0.76)
+const COUNTER_LANDS := Vector2(0.68, 0.92)
+const COUNTER_REGRIPS := Vector2(0.97, 1.1)
+const COUNTER_SLIDES := Vector2(1.12, 1.75)
+const COUNTER_LETS_GO := Vector2(1.36, 1.66)
+const COUNTER_BACK := Vector2(1.6, 1.95)
+const COUNTER_ALONE := 2.1
+const COUNTER_CARRY := 0.3
+const COUNTER_GRIP := Vector2(0.05, 0.08)
+const COUNTER_BEHIND := Vector2(0.03, 0.13)
+const COUNTER_HIGHER := 0.03
+const COUNTER_ELBOWS := Vector2(1.0, 0.8)
+const COUNTER_NPC_ELBOWS := Vector2(1.0, -0.3)
+const COUNTER_PACE := 0.5
+const COUNTER_AFTER := 0.75
+const COUNTER_PUT_LEAN := deg_to_rad(6.0)
+const COUNTER_PUSH_LEAN := deg_to_rad(28.0)
+const COUNTER_LEAN := deg_to_rad(11.0)
+const COUNTER_TOES := 0.06
+const COUNTER_ABOVE := 0.08
+const COUNTER_READY := Vector2(0.24, 0.05)
+const COUNTER_ARC := 0.05
+const COUNTER_HOLD := Vector2(0.33, 0.05)
 ## Someone with a thing in front of him hands it over beside it, this many degrees to the side
 const BESIDE: Dictionary[StringName, float] = {&"tetsu": 88.0}
 const BESIDE_EYE := Vector3(0.0, 0.75, 1.75)
@@ -76,6 +99,7 @@ var _giving := false
 var _over := false
 var _step := Vector3.ZERO
 var _step_from := 0.0
+var _step_to := STEP
 var _on_counter := false
 var _through_air := false
 var _together := false
@@ -85,6 +109,7 @@ var _put_side := 1.0
 var _palms: Array[Vector3] = []
 var _grips: Array[Vector3] = []
 var _hold_at := Vector3.ZERO
+var _rides := Vector3.ZERO
 var _mine := Vector3.ZERO
 var _his := Vector3.ZERO
 var _way := Vector3.BACK
@@ -162,7 +187,7 @@ func _place_for(player: Player) -> Vector3:
 	var home := Transform3D(Basis(Vector3.UP, _npc.home_yaw), _npc.home_position)
 	var seen := home.affine_inverse() * player.global_position
 	if COUNTERS.has(_npc.npc_id) and seen.z > COUNTER_FROM and absf(seen.x) < COUNTER_SIDE:
-		var at := home * Vector3(COUNTERS[_npc.npc_id].x, seen.y, COUNTER_HERO)
+		var at := home * Vector3(COUNTERS[_npc.npc_id].x, seen.y, COUNTERS[_npc.npc_id].w + COUNTER_HERO)
 		_on_counter = _way_is_free(player, at)
 		return at if _on_counter else player.global_position
 	var from := _flat(player.global_position - _npc.global_position)
@@ -270,7 +295,7 @@ func _stand_together(player: Player, spot: Vector3) -> void:
 func _spot_beside(player: Player) -> Vector3:
 	var home := Transform3D(Basis(Vector3.UP, _npc.home_yaw), _npc.home_position)
 	if COUNTERS.has(_npc.npc_id):
-		return _floor_at(player, home * Vector3(COUNTERS[_npc.npc_id].x, 0.0, COUNTER_HERO))
+		return _floor_at(player, home * Vector3(COUNTERS[_npc.npc_id].x, 0.0, COUNTERS[_npc.npc_id].w + COUNTER_HERO))
 	var free: Array[Vector3] = []
 	var turns := ROUND.duplicate() if not BESIDE.has(_npc.npc_id) else [BESIDE[_npc.npc_id], -BESIDE[_npc.npc_id]]
 	for turn: float in turns:
@@ -305,15 +330,53 @@ func _meet_at_counter(hero: Vector3) -> void:
 	var home := Transform3D(Basis(Vector3.UP, _npc.home_yaw), _npc.home_position)
 	var spot := COUNTERS[_npc.npc_id]
 	_way = -home.basis.z
-	_step = _flat(home * Vector3(spot.x, 0.0, COUNTER_NPC) - _npc.global_position)
-	_step *= _free_part(_npc, _step)
+	_step = _flat(home * Vector3(spot.x, 0.0, spot.z) - _npc.global_position)
+	var ahead := _step.project(_way)
+	_step -= ahead
+	_step = _step * _free_part(_npc, _step) + ahead * _free_part(_npc, ahead)
 	_through_air = false
-	_mine = home * spot
-	_his = _mine
-	_hold_at = Vector3(hero.x, _mine.y + 0.04, hero.z) + _way * COUNTER_HOLD
-	_pose.lean = COUNTER_LEAN
-	_act.hands().lean = COUNTER_LEAN
+	_his = home * Vector3(spot.x, spot.y, spot.w - COUNTER_REST)
+	_mine = home * Vector3(spot.x, spot.y, spot.z + COUNTER_PUT)
+	_hold_at = Vector3(hero.x, _mine.y + COUNTER_HOLD.y, hero.z) + _way * COUNTER_HOLD.x
+	_rides = _lifted()
+	_step_from = COUNTER_STEPS.x
+	_step_to = COUNTER_STEPS.y
+	var hands := _act.hands()
+	hands.lean = COUNTER_LEAN
+	hands.toes = COUNTER_TOES
+	hands.elbows = COUNTER_ELBOWS
+	_pose.elbows = COUNTER_NPC_ELBOWS
 	_act.pace = COUNTER_PACE
+	_act.holds = true
+
+
+func _span(times: Vector2) -> float:
+	return smoothstep(times.x, times.y, _time)
+
+
+func _lifted() -> Vector3:
+	var ahead := _npc.global_position - _way * COUNTER_CARRY
+	return Vector3(ahead.x, _mine.y + COUNTER_ABOVE, ahead.z)
+
+
+func _slid() -> float:
+	var part := clampf(inverse_lerp(COUNTER_SLIDES.x, COUNTER_SLIDES.y, _time), 0.0, 1.0)
+	return (1.0 - pow(1.0 - part, 2.0)) * smoothstep(0.0, 0.3, part)
+
+
+func _put_on_counter() -> void:
+	var above := Vector3.UP * COUNTER_ABOVE
+	var way := _mine.distance_to(_his) * _slid()
+	var away := _span(COUNTER_LETS_GO)
+	var lifted := _lifted()
+	_rides = lifted.lerp(_mine + above, _span(COUNTER_CROSSES)) - above * _span(COUNTER_LANDS) - _way * way
+	var held := (_rides + _way * maxf(way - COUNTER_FOLLOW, 0.0)).lerp(lifted + above, away)
+	_pose.reach = _span(COUNTER_LIFTS) * (1.0 - _span(COUNTER_BACK))
+	_pose.lean = lerpf(COUNTER_PUT_LEAN * _span(COUNTER_CROSSES), COUNTER_PUSH_LEAN, smoothstep(0.1, 0.5, _slid())) * (1.0 - away)
+	var grip := COUNTER_GRIP.lerp(COUNTER_BEHIND, _span(COUNTER_REGRIPS))
+	var half := _way.cross(Vector3.UP) * (grip.x + _palm_room() * (1.0 + sin(PI * _span(COUNTER_REGRIPS)) + 2.0 * away))
+	var middle := held + Vector3.UP * (GRIP * _size + COUNTER_HIGHER * _span(COUNTER_REGRIPS)) + _way * grip.y
+	_pose.goals = [middle + half, middle - half]
 
 
 func _find_meeting(hero: Vector3, villager: Vector3) -> void:
@@ -347,7 +410,7 @@ func _reach_in(clip: Animation) -> Vector3:
 
 
 func _process(delta: float) -> void:
-	_time += delta
+	_time += delta * _pace()
 	_brought += delta
 	if not _giving:
 		_bring_out()
@@ -364,20 +427,34 @@ func _process(delta: float) -> void:
 		_pose.time = _time
 		return
 	_pose.time = minf(_time, _pose.clip.length)
-	_pose.reach = smoothstep(0.1, 0.55, _time) * (1.0 - smoothstep(0.98, 1.2, _time))
-	_pose.goals = _palms_at(_mine + Vector3.UP * _arc(_pose.reach), _way, _palm_room() * (1.0 + 2.0 * smoothstep(0.92, 1.0, _time)))
+	if _on_counter:
+		_put_on_counter()
+	else:
+		_pose.reach = smoothstep(0.1, 0.55, _time) * (1.0 - smoothstep(0.98, 1.2, _time))
+		_pose.goals = _palms_at(_mine, _way, _palm_room() * (1.0 + 2.0 * smoothstep(0.92, 1.0, _time)))
 	var hands := _act.hands()
 	hands.reach = smoothstep(0.35, 0.84, _act.time)
 	var held := _his
+	var room := FIST_ROOM
 	if _on_counter:
-		_act.pace = COUNTER_PACE if _act.time < _act.mark(&"taken") else 1.0
-		held = _his.lerp(_hold_at, smoothstep(1.0, 1.45, _act.time)) + Vector3.UP * 0.05 * sin(PI * smoothstep(0.95, 1.45, _act.time))
+		hands.reach = smoothstep(0.12, 0.42, _act.time)
+		room *= 1.8 - 0.8 * smoothstep(0.7, 0.86, _act.time)
+		_act.pace = COUNTER_PACE if _act.time < _act.mark(&"taken") else COUNTER_AFTER
+		_act.holds = _time < COUNTER_ALONE
+		held = _over_edge(smoothstep(0.42, 0.84, _act.time)).lerp(_hold_at, smoothstep(1.0, 1.45, _act.time)) + Vector3.UP * 0.05 * sin(PI * smoothstep(0.95, 1.45, _act.time))
 		hands.lean = COUNTER_LEAN * (1.0 - smoothstep(1.0, 1.45, _act.time))
+		hands.toes = COUNTER_TOES * (1.0 - smoothstep(1.05, 1.5, _act.time))
 	else:
 		hands.reach *= 1.0 - smoothstep(1.0, 1.32, _act.time)
-	hands.goals = _palms_at(held, -_way, FIST_ROOM)
+	hands.goals = _palms_at(held, -_way, room)
 	if _put_from != Vector3.INF:
 		_put_away(hands)
+
+
+func _over_edge(over: float) -> Vector3:
+	var hero := _act.player.global_position
+	var ready := Vector3(hero.x, _mine.y + COUNTER_READY.y, hero.z) + _way * COUNTER_READY.x
+	return ready.lerp(_his, over) + Vector3.UP * COUNTER_ARC * sin(PI * over)
 
 
 func _putting() -> float:
@@ -419,10 +496,6 @@ func _put_away(hands: Hands) -> void:
 		mesh.transparency = smoothstep(0.3, 1.0, dim)
 
 
-func _arc(reach: float) -> float:
-	return 0.09 * sin(PI * reach) if _on_counter and _time < 0.7 else 0.0
-
-
 func _step_back() -> void:
 	_pose.influence = move_toward(_pose.influence, 0.0, get_process_delta_time() / FADE)
 	_npc.gestures.open_hands(_pose.influence)
@@ -432,9 +505,13 @@ func _step_back() -> void:
 		queue_free()
 
 
+func _pace() -> float:
+	return COUNTER_GIVE if _on_counter and _giving and not _over and not _act_walks() else 1.0
+
+
 func _physics_process(delta: float) -> void:
-	if _giving and not _over and _time < STEP and not _act.is_walking():
-		_npc.move_and_collide(_step * delta / (STEP - _step_from))
+	if _giving and not _over and _time >= _step_from and _time < _step_to and not _act.is_walking():
+		_npc.move_and_collide(_step * delta * _pace() / (_step_to - _step_from))
 
 
 func _bring_out() -> void:
@@ -492,8 +569,7 @@ func _carry() -> void:
 	var held := _in_mine - Vector3.UP * GRIP * _size * _lantern.scale.y
 	if is_instance_valid(_act) and _in_his != Vector3.ZERO:
 		var passed := smoothstep(0.86, 1.0, _act.time)
-		if _time > 0.8:
-			held = _mine
+		held = held.lerp(_rides, _span(COUNTER_LIFTS)) if _on_counter else held.lerp(_mine, smoothstep(0.45, 0.8, _time))
 		held = held.lerp(_in_his - Vector3.UP * GRIP * _size, passed)
 		if _act.time >= PUTS.x:
 			if _put_from == Vector3.INF:
@@ -505,15 +581,8 @@ func _carry() -> void:
 			held = _put_place(_putting()).lerp(hangs, smoothstep(0.35, 0.5, _putting()))
 	elif _over:
 		_lantern.hide()
-	if _on_counter and _put_from == Vector3.INF:
-		held.y = lerpf(held.y, maxf(held.y, _mine.y), _over_board(held))
 	_lantern.global_position = _path(_come()).lerp(held, smoothstep(0.55, 1.0, _come()))
 	_lantern.global_rotation = Vector3(0.0, atan2(_way.x, _way.z) if _giving and not _act_walks() else _npc.global_rotation.y, 0.0)
-
-
-func _over_board(held: Vector3) -> float:
-	var ahead := (_npc.home_position - held).dot(_way)
-	return smoothstep(COUNTER_EDGE.x, COUNTER_EDGE.y, ahead) * smoothstep(0.0, COUNTER_LIFT, _time)
 
 
 func _act_walks() -> bool:

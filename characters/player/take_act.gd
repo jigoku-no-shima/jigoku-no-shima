@@ -14,6 +14,7 @@ const THERE := 0.05
 var _target := Vector3.INF
 var _way_left := 0.0
 var waits := false
+var holds := false
 
 
 static func begin(who: Player, clip_name: StringName, look_at: Vector3) -> HandAct:
@@ -60,7 +61,7 @@ func _set_out() -> void:
 
 
 func _process(delta: float) -> void:
-	if not is_walking():
+	if not is_walking() and not holds:
 		super(delta)
 
 
