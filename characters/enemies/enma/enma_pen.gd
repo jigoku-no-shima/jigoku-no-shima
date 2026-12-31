@@ -3,7 +3,7 @@ extends SkeletonModifier3D
 const Page := preload("res://characters/enemies/enma/enma_page.gd")
 const TIP := Vector3(0.0, 0.0, -0.4)
 const POT := Vector3(-0.613, Page.HEIGHT + 0.06, 1.6)
-const DIPS := {&"write": [Vector4(-1.0, -0.5, 0.48, 0.75), Vector4(14.45, 14.75, 16.0, 17.0)], &"entrance": [Vector4(3.66, 3.88, 4.1, 4.11)]}
+const DIPS := {&"write": [Vector4(-1.0, -0.5, 0.4, 1.3), Vector4(14.0, 14.75, 16.0, 17.0)], &"entrance": [Vector4(3.38, 3.86, 4.1, 4.11)]}
 const TAKES := Vector4(4.22, 4.4, 4.5, 4.72)
 const LIFTS := Vector4(4.22, 4.4, 4.85, 5.2)
 const ROUND_HANDLE := Vector4(3.98, 4.14, 4.26, 4.44)
@@ -24,13 +24,18 @@ const TURNS := 22.0
 const TURN_SPEED := 2.2
 const REACHES := 0.998
 const HAIR := preload("res://characters/enemies/enma/enma_brush.gdshader")
-const PRESSES := 2.4
-const PRESSES_MOST := 0.14
-const RESTS_ON := 0.06
+const PRESSES := 0.8
+const RESTS_ON := 0.012
 const PRESS_SPEED := 16.0
 const BENDS := 3.0
 const TRAILS := 9.0
-const LEANS := 0.12
+const STANDS := Vector3(0.07, 1.0, 0.125)
+const FOLLOWS := 5.0
+const LAGS_MOST := 0.12
+const HANDLE := 1.0
+const OVER_POT := 0.24
+const WAITS := Vector4(10.5, 11.4, 13.7, 14.3)
+const WAITS_AT := Vector3(-0.17, Page.HEIGHT + 0.12, 1.22)
 const FAR_LEAN := 0.14
 const FAR_ROW := Vector2(1.7, 1.93)
 const OPENS_FOR := 0.2
@@ -80,6 +85,7 @@ var _weight := 0.0
 var _hair := ShaderMaterial.new()
 var _trail := Vector3.ZERO
 var _pressed := 0.0
+var _rests_at := Vector3.INF
 var _last_spot := Vector3.INF
 var _grips: Dictionary[String, float] = {"Right": 1.0, "Left": 1.0}
 
@@ -118,6 +124,7 @@ func _process_modification_with_delta(delta: float) -> void:
 		return
 	_guides = false
 	_guided = &""
+	_rests_at = Vector3.INF
 	if clip == &"entrance":
 		_guide_stamp(at)
 	if clip == &"stand_up":
@@ -198,17 +205,19 @@ func _guide_brush(clip: StringName, at: float, delta: float) -> void:
 	var skeleton := get_skeleton()
 	var spot := page.brush_target()
 	var target: Vector3 = spot["at"]
-	var weight: float = spot["weight"] if DIPS.has(clip) else 0.0
+	var weight := 1.0 if DIPS.has(clip) else 0.0
 	var wide: float = spot["wide"]
-	_pressed = lerpf(_pressed, minf(RESTS_ON + wide * PRESSES, PRESSES_MOST) if wide > 0.0 else 0.0, 1.0 - exp(-PRESS_SPEED * delta))
+	_pressed = lerpf(_pressed, RESTS_ON + wide * PRESSES if wide > 0.0 else 0.0, 1.0 - exp(-PRESS_SPEED * delta))
 	target.y -= _pressed
+	if clip == &"write":
+		target = target.lerp(WAITS_AT, _window(WAITS, at))
 	var dipped := 0.0
 	for dip: Vector4 in DIPS.get(clip, []):
 		var in_pot := _window(dip, at)
 		if in_pot > 0.0:
 			dipped = in_pot
-			target = POT
-			weight = in_pot
+			target = target.lerp(POT, in_pot) + Vector3.UP * OVER_POT * sin(PI * in_pot)
+	_rests_at = target if _rests_at == Vector3.INF else _rests_at.lerp(target, 1.0 - exp(-FOLLOWS * delta))
 	var weapon := skeleton.get_bone_global_pose(_bones[&"weapon"])
 	var tip := weapon * (brush.transform * TIP)
 	var way := skeleton.global_transform.affine_inverse() * _desk() * target - tip
@@ -231,10 +240,11 @@ func _guide_brush(clip: StringName, at: float, delta: float) -> void:
 	by.y += maxf(needs - maxf(over.y - Page.HEIGHT, 0.0), 0.0) / 2.0
 	var inward := (skeleton.global_basis.inverse() * _desk().basis.x).normalized()
 	by += inward * maxf(BESIDE_STAMP.x - over.x, 0.0) * (1.0 - smoothstep(BESIDE_STAMP.y, BESIDE_STAMP.y + 0.3, over.y - Page.HEIGHT)) / 2.0
-	var turn := Basis(Vector3.UP.cross(inward).normalized(), DIP_LEAN * dipped)
-	var leads := skeleton.global_basis.orthonormalized().inverse() * (-_trail * LEANS - _desk().basis.z.normalized() * FAR_LEAN * smoothstep(FAR_ROW.x, FAR_ROW.y, target.z))
-	if leads.length() > 0.001:
-		turn = Basis(Vector3.UP.cross(leads).normalized(), leads.length() * weight * (1.0 - dipped)) * turn
+	var lags := ((_rests_at - target) * Vector3(1.0, 0.0, 1.0)).limit_length(LAGS_MOST) / HANDLE * (1.0 - dipped)
+	var stands := STANDS + lags + Vector3.FORWARD * FAR_LEAN * smoothstep(FAR_ROW.x, FAR_ROW.y, target.z) * (1.0 - dipped)
+	stands = (skeleton.global_basis.inverse() * _desk().basis * stands).normalized() + inward * DIP_LEAN * dipped
+	var handle := (weapon.basis * brush.basis.z).normalized()
+	var turn := Basis(Quaternion(handle, handle.slerp(stands.normalized(), weight).normalized()))
 	turn = Basis(Quaternion(_carried_turn).slerp(Quaternion(turn.orthonormalized()), share))
 	var hand := skeleton.get_bone_global_pose(_bones[&"RightHand"]).origin
 	var wanted := tip + by + turn * (hand - tip) - hand

@@ -27,11 +27,11 @@ const NAME_SEATS: Array[Vector2] = [Vector2(0.6, 1.42), Vector2(1.6, 2.42), Vect
 const STRIKE := Vector2(10.05, 10.45)
 const SECONDS := 15.0
 const NAME_SECONDS := 7.2
-const LIFTED := 0.07
 const BOLD := 1.3
 const PAUSES := 0.36
-const LEAVES := 0.55
-const NAME_LEAVES := 0.28
+const HOVERS := 0.08
+const RISES := 0.3
+const GLIDES := 0.8
 const FINE := 4
 const PIXELS := 96
 const EDGE := 3.5
@@ -92,31 +92,28 @@ static func _length(line: PackedVector3Array) -> float:
 
 
 static func brush_at(column: int, seconds: float) -> Dictionary:
-	var slow := NAME_LEAVES if column == NAMED else LEAVES
 	var before := {}
 	for stroke: Dictionary in strokes(column):
 		var line: PackedVector3Array = stroke["line"]
 		if seconds < stroke["from"]:
+			var left: float = stroke["from"] - seconds
 			if before.is_empty():
-				return _held(line[0], stroke["from"] - seconds, slow)
-			var span: float = stroke["from"] - before["to"]
-			if span > 0.6:
-				return _held(line[0], stroke["from"] - seconds, slow) if stroke["from"] - seconds < span / 2.0 else _held(before["line"][-1], seconds - before["to"], slow)
-			var share: float = (seconds - before["to"]) / span
+				return _held(line[0], left)
 			var from: Vector3 = (before["line"] as PackedVector3Array)[-1]
-			var at := from.lerp(line[0], smoothstep(0.0, 1.0, share))
-			return {"at": Vector3(at.x, sin(share * PI) * minf(LIFTED, span * 0.35), at.y), "weight": 1.0, "wide": 0.0}
+			var gone: float = seconds - before["to"]
+			var share := smoothstep(0.0, 1.0, 1.0 - left / minf(gone + left, GLIDES))
+			var at := from.lerp(line[0], share)
+			return _held(at, minf(gone, left))
 		if seconds <= stroke["to"]:
 			var place: float = (seconds - stroke["from"]) / (stroke["to"] - stroke["from"]) * (line.size() - 1)
 			var here := line[int(place)].lerp(line[mini(int(place) + 1, line.size() - 1)], fposmod(place, 1.0))
-			return {"at": Vector3(here.x, 0.0, here.y), "weight": 1.0, "wide": here.z}
+			return {"at": Vector3(here.x, 0.0, here.y), "wide": here.z}
 		before = stroke
-	return _held((before["line"] as PackedVector3Array)[-1], seconds - before["to"], slow)
+	return _held((before["line"] as PackedVector3Array)[-1], seconds - before["to"])
 
 
-static func _held(at: Vector3, away: float, slow: float) -> Dictionary:
-	var left := smoothstep(0.0, slow, away)
-	return {"at": Vector3(at.x, left * 0.09, at.y), "weight": 1.0 - left, "wide": 0.0}
+static func _held(at: Vector3, away: float) -> Dictionary:
+	return {"at": Vector3(at.x, HOVERS * smoothstep(0.0, RISES, away), at.y), "wide": 0.0}
 
 
 static func ink() -> Texture2D:
