@@ -553,10 +553,6 @@ func _settle() -> void:
 	_settled = true
 	Spot.play_at(self, LAND_SOUND, _head)
 	_burst.restart()
-	for index in Inventory.capacity():
-		if Inventory.slot(index).get("id") == HALO:
-			Inventory.mark_equipped(index)
-			break
 	var halo := Items.get_item(HALO) as EquipmentData
 	if Inventory.count(HALO) > 0 and not _player.equipment.is_equipped(halo):
 		_player.equip(HALO)

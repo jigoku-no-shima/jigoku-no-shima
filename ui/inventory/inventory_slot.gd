@@ -9,28 +9,24 @@ signal mouse_released(index: int, button: MouseButton)
 const OFF_HAND := &"left_hand"
 const BOTH_HANDS := &"both_hands"
 const HANDS: Array[StringName] = [&"right_hand", OFF_HAND, BOTH_HANDS]
-const BAR_INSET := 6.0
-const KEY_GAP := 4.0
 const LOOK := preload("res://ui/hud/ink_slot.tres")
 const LIGHT_TIME := 0.3
 ## Fire leaps this high when a slot is chosen, then settles at 1
 const FLARE := 1.7
 const WAIT_SHADE := Color(0.03, 0.03, 0.045, 0.62)
 const WAIT_INSET := 4.0
-const FAINT := 0.28
+const FAINT := 0.6
 const ICON_COLORS: Array[StringName] = [&"icon_normal_color", &"icon_hover_color", &"icon_focus_color", &"icon_pressed_color", &"icon_hover_pressed_color"]
 
 @onready var _ink: Control = $Ink
 @onready var _count: Label = $Count
 @onready var _key: Label = $Key
-@onready var _left_bar: ColorRect = $Hands/Left
-@onready var _right_bar: ColorRect = $Hands/Right
-@onready var _worn_bar: ColorRect = $Worn
 
 var index: int = -1
 ## No frame until it is chosen
 var bare := false
 var _highlighted := false
+var _held := false
 var _lit := false
 var _lighting: Tween
 var _shade: ColorRect
@@ -45,7 +41,7 @@ func _draw_ink() -> void:
 	if box != null:
 		var plain := bare and not is_hovered() and not _highlighted and not has_focus(true)
 		_ink.set_instance_shader_parameter(&"wash", box.bg_color)
-		_ink.set_instance_shader_parameter(&"line", box.border_color.a)
+		_ink.set_instance_shader_parameter(&"line", 1.0 if _held else box.border_color.a)
 		_ink.self_modulate.a = 0.0 if plain else 1.0
 	_ink.set_instance_shader_parameter(&"box", size)
 	_ink.set_instance_shader_parameter(&"seed", float(get_index() % 7) * 13.7)
@@ -112,20 +108,13 @@ func show_key(number: int) -> void:
 	_key.text = str(number)
 	_key.show()
 
-## Show bottom bar for hand holding slot, top bar if worn, fire if highlighted. Not equipped? No bar
+## White edge for the thing in hand, fire if highlighted
 func mark(equip_slot: StringName, highlighted: bool) -> void:
-	_left_bar.visible = equip_slot == OFF_HAND or equip_slot == BOTH_HANDS
-	_right_bar.visible = equip_slot in HANDS and equip_slot != OFF_HAND
-	_worn_bar.visible = equip_slot != &"" and equip_slot not in HANDS
-	_worn_bar.offset_left = BAR_INSET
-	if _key.visible:
-		var key_font := _key.get_theme_font(&"font")
-		var key_width := key_font.get_string_size(_key.text, HORIZONTAL_ALIGNMENT_LEFT, -1, _key.get_theme_font_size(&"font_size")).x
-		_worn_bar.offset_left = _key.offset_left + key_width + KEY_GAP
+	_held = equip_slot in HANDS
 	_highlighted = highlighted
 	_ink.queue_redraw()
 
-## Faded copy of this slot's item showing amount and its hand bars, without the slot box, to ride the cursor
+## Faded copy of this slot's item showing amount, without the slot box, to ride the cursor
 func picked_copy(amount: int) -> Control:
 	var copy := duplicate(0) as Button
 	copy.focus_mode = FOCUS_NONE
@@ -139,15 +128,13 @@ func picked_copy(amount: int) -> Control:
 	copy.get_node(^"Ink").hide()
 	return copy
 
-## Pale picture of something worn. Its place in the bag stays taken
+## Pale picture of a shield that waits for a free hand
 static func set_faint(slot: Control, on: bool) -> void:
 	for color in ICON_COLORS:
 		if on:
 			slot.add_theme_color_override(color, Color(1.0, 1.0, 1.0, FAINT))
 		else:
 			slot.remove_theme_color_override(color)
-	for bar: CanvasItem in [slot.get_node(^"Worn"), slot.get_node(^"Hands")]:
-		bar.modulate.a = 0.45 if on else 1.0
 
 static func show_copy_count(copy: Control, amount: int) -> void:
 	(copy.get_node(^"Count") as Label).text = str(amount) if amount > 1 else ""

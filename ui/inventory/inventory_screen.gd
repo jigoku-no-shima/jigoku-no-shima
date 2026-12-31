@@ -7,11 +7,14 @@ const NAV_ACTIONS := ["ui_up", "ui_down", "ui_left", "ui_right", "ui_accept", "t
 ## Carried copy shift off highlighted slot, in slot sizes
 const CARRY_OFFSET := Vector2(0.3, -0.3)
 const UI := preload("res://ui/theme.tres")
-const WornRow := preload("res://ui/inventory/worn_row.gd")
 const Figure := preload("res://ui/inventory/hero_figure.gd")
 const About := preload("res://ui/inventory/item_about.gd")
 const SLOT_SIZE := 60.0
 const POCKET_SIZE := 46.0
+const PLACE_NAMES: Array[String] = ["Hat", "Armor", "Shield", "Belt", "Legs", "Feet"]
+const PLACE_SHAPES: Array[StringName] = [&"samurai_helmet", &"samurai_armor", &"iron_shield", &"torch", &"shin_guards", &"travel_boots"]
+const SHAPE := preload("res://ui/inventory/gear_shape.gdshader")
+const SHAPE_INSET := 9.0
 ## Numbers for places that are not in the bag: from here the hero's, then mission items
 const WORN := 100
 const POCKET := 200
@@ -28,7 +31,8 @@ const PAIR_SIDE := 0.05
 @onready var _center: Control = $Dim/Center
 @onready var _hero: TextureRect = $Dim/Center/Panel/Hero
 @onready var _view: SubViewport = $Dim/Center/Panel/Hero/View
-@onready var _worn: Control = $Dim/Center/Panel/Worn
+@onready var _left: VBoxContainer = $Dim/Center/Panel/Left
+@onready var _right: VBoxContainer = $Dim/Center/Panel/Right
 @onready var _grid: GridContainer = $Dim/Center/Panel/Grid
 @onready var _hotbar_row: HBoxContainer = $Dim/Center/Panel/HotbarRow
 @onready var _pocket_title: Label = $Dim/Center/Panel/PocketTitle
@@ -37,16 +41,16 @@ const PAIR_SIDE := 0.05
 
 var _player: Player
 var _slots: Array[InventorySlot] = []
-var _rows: Array[WornRow] = []
+var _worn_slots: Array[InventorySlot] = []
+var _shapes: Array[TextureRect] = []
 var _pocket_slots: Array[InventorySlot] = []
 var _pocket_ids: Array[StringName] = []
 var _figure: Figure
 var _eye: Vector3
-# Slot the carried stack came from. -1 if nothing is carried
+# Place the carried stack came from. -1 if nothing is carried
 var _carry_from: int = -1
 # Copies carried
 var _carry_amount: int = 0
-var _carry_worn: int = -1
 # Copy of picked slot riding pointer or highlight
 var _carry_preview: Control
 var _mouse_mode_before: Input.MouseMode
@@ -74,9 +78,13 @@ func _ready() -> void:
 		else:
 			_grid.add_child(slot)
 		_slots.append(slot)
-	for row: WornRow in _worn.get_children():
-		_listen(row.slot, WORN + _rows.size())
-		_rows.append(row)
+	for i in PLACE_NAMES.size():
+		var slot: InventorySlot = SLOT_SCENE.instantiate()
+		_listen(slot, WORN + i)
+		slot.custom_minimum_size = Vector2.ONE * SLOT_SIZE
+		(_left if i < 3 else _right).add_child(slot)
+		_worn_slots.append(slot)
+		_add_shape(slot, Items.get_item(PLACE_SHAPES[i]).icon)
 	_dim.add_child(_info)
 	_open_audio.bus = &"SFX"
 	_open_audio.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -86,6 +94,18 @@ func _ready() -> void:
 	if _player != null:
 		_place_figure()
 	visible = false
+
+func _add_shape(slot: InventorySlot, icon: Texture2D) -> void:
+	var shape := TextureRect.new()
+	shape.texture = icon
+	shape.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shape.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	shape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shape.material = ShaderMaterial.new()
+	(shape.material as ShaderMaterial).shader = SHAPE
+	slot.add_child(shape)
+	shape.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, int(SHAPE_INSET))
+	_shapes.append(shape)
 
 func _listen(slot: InventorySlot, index: int) -> void:
 	slot.index = index
@@ -133,7 +153,7 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		if _carry_from != -1:
-			var from := _carry_from if _carry_worn == -1 else WORN + _carry_worn
+			var from := _carry_from
 			_drop_carry()
 			if _nav:
 				_spot(from).grab_focus()
@@ -168,7 +188,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var focused := _focused_slot()
 	var bar := _bar_slot(event)
 	if focused == -1 and NAV_ACTIONS.any(event.is_action_pressed):
-		_slots[0 if _carry_from == -1 else _carry_from].grab_focus()
+		_spot(maxi(_carry_from, 0)).grab_focus()
 	elif focused != -1 and event.is_action_pressed("take_half"):
 		_press(focused, true)
 	elif _equip_pressed(event) and _carry_from == -1 and _equip_target(event) != -1:
@@ -219,7 +239,7 @@ func _play(sound: AudioStream) -> void:
 	_open_audio.stream = sound
 	_open_audio.play()
 
-## Redraw every slot from the bag and the hero. Picked slot shows what is left. Worn things in the grid turn pale
+## Redraw every slot from the bag and the hero. Picked slot shows what is left
 func _redraw() -> void:
 	var marks := _marks()
 	for i in _slots.size():
@@ -228,7 +248,6 @@ func _redraw() -> void:
 		_slots[i].show_stack(entry, carried)
 		var emptied: bool = entry.get("count", 0) - carried <= 0
 		_slots[i].mark(&"" if emptied else marks.get(i, &""), _slots[i].is_highlighted())
-		InventorySlot.set_faint(_slots[i], i < Hotbar.first_slot() and marks.has(i))
 		_show_wait(_slots[i], &"" if emptied else entry["id"])
 	_show_worn()
 	_show_pocket()
@@ -241,17 +260,12 @@ func _show_wait(slot: InventorySlot, id: StringName) -> void:
 	slot.show_wait(wait.x, wait.y)
 
 func _show_worn() -> void:
-	var both := _player.equipment.get_equipped(&"both_hands") if _player != null else null
-	for i in _rows.size():
+	for i in _worn_slots.size():
 		var item := _worn_item(i)
-		if i == _carry_worn:
-			_rows[i].show_worn(null, 0)
-		elif item != null:
-			var at := _shown_slot(item.id) if item is FoodData else -1
-			_rows[i].show_worn(item, 1 if at == -1 else Inventory.slot(at).get("count", 1))
-		else:
-			_rows[i].show_worn(both if &"left_hand" in _rows[i].takes else null, 1, true)
-		_show_wait(_rows[i].slot, item.id if item != null and i != _carry_worn else &"")
+		var empty := item == null or _carry_from == WORN + i
+		_worn_slots[i].show_stack({} if empty else {"id": item.id, "count": 1})
+		_shapes[i].visible = empty
+		InventorySlot.set_faint(_worn_slots[i], item != null and _player != null and not _player.equipment.is_equipped(item))
 
 func _show_pocket() -> void:
 	var items := Inventory.mission_items()
@@ -276,14 +290,9 @@ func _show_pocket() -> void:
 		_pocket_slots[i].show_stack({"id": ids[i], "count": items[ids[i]]})
 	_pocket_title.visible = not ids.is_empty()
 
-func _worn_item(row: int) -> EquipmentData:
-	if _player == null:
-		return null
-	for hand in _rows[row].takes:
-		var item := _player.equipment.get_equipped(hand)
-		if item != null:
-			return item
-	return null
+func _worn_item(place: int) -> EquipmentData:
+	var id := Inventory.gear(Inventory.GEAR_PLACES[place])
+	return null if id == &"" else Items.get_item(id) as EquipmentData
 
 ## Item at a place, null if empty
 func _item_at(index: int) -> ItemData:
@@ -297,30 +306,17 @@ func _item_at(index: int) -> ItemData:
 func _spot(index: int) -> InventorySlot:
 	if index >= POCKET:
 		return _pocket_slots[index - POCKET]
-	return _rows[index - WORN].slot if index >= WORN else _slots[index]
+	return _worn_slots[index - WORN] if index >= WORN else _slots[index]
 
 func _spots() -> Array[InventorySlot]:
 	var all := _slots.duplicate()
-	for row in _rows:
-		all.append(row.slot)
+	all.append_array(_worn_slots)
 	all.append_array(_pocket_slots)
 	return all
 
 ## Hero's place an item belongs to. -1 if it can't be worn
-func _row_for(item: ItemData) -> int:
-	for i in _rows.size():
-		if _rows[i].fits(item):
-			return i
-	return -1
-
-## Bag slot of what lies or is worn at a place. -1 if none
-func _bag_index(index: int) -> int:
-	if index >= POCKET:
-		return -1
-	if index >= WORN:
-		var item := _worn_item(index - WORN)
-		return _shown_slot(item.id) if item != null else -1
-	return index
+func _place_for(item: ItemData) -> int:
+	return WORN + Inventory.GEAR_PLACES.find((item as EquipmentData).slot) if Inventory.is_gear(item) else -1
 
 func _show_info(force := false) -> void:
 	var pointed := _pointed_slot() if visible else -1
@@ -329,18 +325,16 @@ func _show_info(force := false) -> void:
 		return
 	_info_slot = pointed
 	var item := _item_at(i)
-	var fit := _row_for(item)
+	var fit := _place_for(item)
 	for slot in _spots():
-		slot.highlight(slot.index == pointed or (fit != -1 and slot.index == WORN + fit))
+		slot.highlight(slot.index == pointed or slot.index == fit)
 	_info.hide()
 	_about.clear()
 	if item == null:
 		if i >= WORN:
-			var row := _rows[i - WORN]
-			var both := _player.equipment.get_equipped(&"both_hands") if _player != null else null
-			_about.show_empty(row.part, "Both hands hold the %s" % both.display_name if both != null and &"left_hand" in row.takes else "Empty")
+			_about.show_empty(PLACE_NAMES[i - WORN], "Empty")
 	elif item.picture != null:
-		_info.show_item(item, Rect2(_worn.global_position, Vector2(get_viewport().get_visible_rect().end.x, 0.0)))
+		_info.show_item(item, Rect2(_hero.global_position + Vector2(0.0, 112.0), Vector2(get_viewport().get_visible_rect().end.x, 0.0)))
 	else:
 		_about.show_item(item, _player)
 
@@ -360,9 +354,9 @@ func _marks() -> Dictionary:
 	var marks := {}
 	if _player == null:
 		return marks
-	for hand in EquipmentComponent.SLOTS:
+	for hand in InventorySlot.HANDS:
 		var item := _player.equipment.get_equipped(hand)
-		if item == null:
+		if item == null or Inventory.is_worn(item.id):
 			continue
 		var at := _shown_slot(item.id)
 		if at != -1:
@@ -390,21 +384,17 @@ func _shown_slot(id: StringName) -> int:
 			return i
 	return -1
 
-## Left picks up the stack, right picks up half, double click wears it or gathers more of the item onto it. Carrying? Left places it here, right places one
+## Left picks up the stack, right picks up half, double click gathers more of the item onto it. Carrying? Left places it here, right places one
 func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> void:
-	_hold_on_release = button == MOUSE_BUTTON_RIGHT and _carry_from != -1
-	if index >= WORN and index < POCKET and (button == MOUSE_BUTTON_RIGHT or double) and (_carry_from == -1 or index == WORN + _carry_worn):
+	_hold_on_release = _carry_from != -1
+	if index >= WORN and index < POCKET and button == MOUSE_BUTTON_RIGHT and _carry_from in [-1, index]:
 		_drop_carry()
 		_take_off(index - WORN)
-		_redraw()
 		return
-	if double and button == MOUSE_BUTTON_LEFT and (_carry_from == -1 or _carry_from == index):
+	if double and button == MOUSE_BUTTON_LEFT and index < WORN and not _is_gear(index) and _carry_from in [-1, index]:
 		var carrying := _carry_from != -1
 		_drop_carry()
-		if _is_gear(index):
-			_toggle_equip(index)
-			return
-		if index < WORN and Inventory.gather(index):
+		if Inventory.gather(index):
 			_pick(index, Inventory.slot(index)["count"])
 			return
 		_redraw()
@@ -416,12 +406,15 @@ func _on_slot_mouse_pressed(index: int, button: MouseButton, double: bool) -> vo
 		return
 	_press(index, button == MOUSE_BUTTON_RIGHT)
 
-## Shift and click sends the stack to the hotbar row or back to the grid. Carrying? Place it here
+## Shift and click puts gear on the hero or back in the bag, and sends the rest to the hotbar row or back. Carrying? Place it here
 func _on_slot_quick_pressed(index: int) -> void:
+	_hold_on_release = _carry_from != -1
 	if _carry_from != -1:
-		_place(index)
+		_place(index, true)
 	elif index >= WORN:
 		_press(index, true)
+	elif Inventory.is_gear(_item_at(index)):
+		_toggle_equip(index)
 	elif Inventory.quick_move(index):
 		Dialogue.sounds.confirm()
 
@@ -446,28 +439,41 @@ func _wear(index: int) -> void:
 	elif not _player.is_holding():
 		Inventory.mark_equipped(index)
 
-func _take_off(row: int) -> void:
-	var item := _worn_item(row)
-	if item != null and not _player.is_holding():
+func _take_off(place: int, to: int = -1) -> void:
+	var item := _worn_item(place)
+	if item == null or _player == null or _player.is_holding():
+		_redraw()
+		return
+	if Inventory.take_off(item.slot, to):
 		_player.unequip_item(item.id)
 		Dialogue.sounds.confirm()
+		_redraw()
+	else:
+		_redraw()
+		Dialogue.sounds.back()
+		_about.show_empty(item.display_name, "No room in the bag")
 
 func _toggle_equip(index: int) -> void:
 	if index >= WORN:
 		if index < POCKET:
 			_take_off(index - WORN)
-			_redraw()
 		return
 	if not _wearable(index) or _player.is_holding():
+		_redraw()
 		return
 	var id: StringName = Inventory.slot(index)["id"]
+	if Inventory.is_gear(_item_at(index)):
+		if not Inventory.is_worn(id) and Inventory.wear(id, index):
+			_player.equip(id)
+		_redraw()
+		return
 	var other_copy := _equipped(id) and _shown_slot(id) != index
 	Inventory.mark_equipped(index)
 	if not other_copy:
 		_player.equip(id)
 	_redraw()
 
-## Let go over another slot? Place it. Same slot, or right press placed one? Keep carrying. Off the grid? Put it back
+## Let go over another slot? Place it. Same slot, or the press placed something? Keep carrying. Off the grid? Put it back
 func _on_slot_mouse_released(_index: int, _button: MouseButton) -> void:
 	var hold := _hold_on_release
 	_hold_on_release = false
@@ -476,39 +482,43 @@ func _on_slot_mouse_released(_index: int, _button: MouseButton) -> void:
 	var under := _slot_under_mouse()
 	if under == -1 and _hero.get_global_rect().has_point(get_viewport().get_mouse_position()):
 		under = ON_HERO
-	if under != (_carry_from if _carry_worn == -1 else WORN + _carry_worn):
+	if under != _carry_from:
 		_place(under)
 
 ## Carrying? Place it here, or one. Else pick up whole stack, or half. On keys gear jumps to its place on the hero, and back
 func _press(index: int, half: bool) -> void:
 	if _carry_from != -1:
-		if half and index < WORN and _carry_worn == -1:
+		if half and index < WORN and _carry_from < WORN:
 			_place_one(index)
 		else:
-			_place(index)
+			_place(index, true)
 		return
 	if index >= WORN:
-		var from := _bag_index(index)
-		if half and index < POCKET:
+		if index >= POCKET or _worn_item(index - WORN) == null:
+			return
+		if half:
 			_toggle_equip(index)
-		elif from != -1:
-			_carry_worn = index - WORN
-			_pick(from, Inventory.slot(from)["count"])
-			if _nav:
-				_slots[from].grab_focus()
+			return
+		_pick(index, 1)
+		if _nav:
+			for slot in _slots:
+				if Inventory.slot(slot.index).is_empty():
+					slot.grab_focus()
+					break
 		return
 	var held: int = Inventory.slot(index).get("count", 0)
 	if held > 0:
 		_pick(index, ceili(held / 2.0) if half else held)
-		if _nav and _is_gear(index) and not _equipped(Inventory.slot(index)["id"]):
-			_rows[_row_for(_item_at(index))].slot.grab_focus()
+		var place := _place_for(_item_at(index))
+		if _nav and place != -1:
+			_spot(place).grab_focus()
 
 ## Lift amount copies out of a slot onto the cursor
 func _pick(index: int, amount: int) -> void:
 	Dialogue.sounds.confirm()
 	_carry_from = index
 	_carry_amount = amount
-	_carry_preview = _slots[index].picked_copy(amount)
+	_carry_preview = _spot(index).picked_copy(amount)
 	_carry_preview.theme = UI
 	# Under Dim, not layer, so theme reaches it
 	_dim.add_child(_carry_preview)
@@ -526,26 +536,49 @@ func _move_preview() -> void:
 	else:
 		_carry_preview.position = get_viewport().get_mouse_position() - _carry_preview.size / 2
 
-## Put the carried stack into a slot or on the hero. Own slot, no slot, or refused? Back where it was
-func _place(index: int) -> void:
+## Put the carried stack into a slot or on the hero. Own slot, no slot, or refused? Back where it was. pick_up takes what lay there onto the cursor
+func _place(index: int, pick_up := false) -> void:
 	var from := _carry_from
 	var amount := _carry_amount
-	var worn := _carry_worn
 	_drop_carry()
-	if index >= WORN:
-		if worn != -1:
-			Dialogue.sounds.back()
-		elif index < POCKET and _rows[index - WORN].fits(_item_at(from)) or index == ON_HERO and _is_gear(from):
+	if from >= WORN:
+		if index >= 0 and index < WORN:
+			_place_worn(from - WORN, index, pick_up)
+			return
+		Dialogue.sounds.back()
+	elif index >= WORN:
+		if index == _place_for(_item_at(from)) or index == ON_HERO and _is_gear(from):
+			var before := _item_at(from)
 			_wear(from)
+			pick_up = pick_up and _item_at(from) != before
 		else:
 			Dialogue.sounds.back()
+			pick_up = false
 	else:
 		Dialogue.sounds.confirm()
-		if worn != -1 and index != -1:
-			_take_off(worn)
+		pick_up = pick_up and index != from and amount == Inventory.slot(from)["count"]
 		if index != from and index != -1:
 			Inventory.move(from, index, amount)
-	_redraw()
+	var left: int = Inventory.slot(from).get("count", 0) if from < WORN else 0
+	if pick_up and left > 0:
+		_pick(from, left)
+	else:
+		_redraw()
+
+func _place_worn(place: int, index: int, pick_up: bool) -> void:
+	var there := _item_at(index)
+	if there == null:
+		_take_off(place, index)
+	elif _place_for(there) == WORN + place:
+		_toggle_equip(index)
+	else:
+		var free := -1
+		for i in _slots.size():
+			if free == -1 and Inventory.slot(i).is_empty():
+				free = i
+		_take_off(place, free)
+		if _worn_item(place) == null and Inventory.move(free, index) and pick_up:
+			_pick(free, Inventory.slot(free)["count"])
 
 func _place_one(index: int) -> void:
 	if index != _carry_from and not Inventory.move(_carry_from, index, 1):
@@ -562,15 +595,14 @@ func _place_one(index: int) -> void:
 func _drop_carry() -> void:
 	_carry_from = -1
 	_carry_amount = 0
-	_carry_worn = -1
 	if _carry_preview != null:
 		_carry_preview.queue_free()
 		_carry_preview = null
 
 ## Move pointed stack into bar slot: swap, pour, or take bar stack out. Carrying or pointing nowhere? Nothing
 func _send_to_bar(bar: int) -> void:
-	var from := _bag_index(_pointed_slot())
-	if _carry_from != -1 or from == -1:
+	var from := _pointed_slot()
+	if _carry_from != -1 or from == -1 or from >= WORN:
 		return
 	# Two empties would still swap and send changed
 	if Inventory.slot(from).is_empty() and Inventory.slot(bar).is_empty():
@@ -589,8 +621,8 @@ func _slot_under_mouse() -> int:
 	for i in _slots.size():
 		if _slots[i].get_global_rect().has_point(pos):
 			return i
-	for i in _rows.size():
-		if _rows[i].get_global_rect().has_point(pos):
+	for i in _worn_slots.size():
+		if _worn_slots[i].get_global_rect().has_point(pos):
 			return WORN + i
 	for i in _pocket_slots.size():
 		if _pocket_slots[i].get_global_rect().has_point(pos):

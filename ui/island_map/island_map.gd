@@ -56,7 +56,6 @@ const WORDS_GAP := Vector2(-8, 6)
 @onready var _marker: Control = $Screen/Body/Marker
 @onready var _name: Label = $Screen/Body/Words/Name
 @onready var _step: Label = $Screen/Body/Words/Step
-@onready var _hint: Label = $Screen/Body/Hint
 @onready var _waypoint: Node = $"../Waypoint"
 @onready var _village: Area3D = $"../Map/BiomeMusic/Village"
 @onready var _forest: Area3D = $"../Map/Forest/Mood"
@@ -74,7 +73,6 @@ var _visited: Array[StringName] = []
 var _burned: Array[StringName] = []
 var _look_wait := LOOK_TIME
 var _time := 0.0
-var _using_pad := false
 var _open_tween: Tween
 var _burn_tween: Tween
 var _mouse_mode_before: Input.MouseMode
@@ -83,17 +81,11 @@ var _mouse_mode_before: Input.MouseMode
 func _ready() -> void:
 	_player = get_tree().get_first_node_in_group(&"player") as Player
 	_marker.draw.connect(_draw_marker)
-	Settings.bindings_changed.connect(_show_hint)
-	_show_hint()
 	visible = false
 	Save.register("island_map", self)
 
 
 func _input(event: InputEvent) -> void:
-	var pad := ControlsMenu.pad_used(event, _using_pad)
-	if pad != _using_pad:
-		_using_pad = pad
-		_show_hint()
 	if visible and (event.is_action_pressed(&"island_map") or event.is_action_pressed(&"ui_cancel")):
 		close()
 		get_viewport().set_input_as_handled()
@@ -272,10 +264,6 @@ func _place_name() -> String:
 		if at.y < LOW and PLACES[place].has_point(Vector2(at.x, at.z)):
 			return place
 	return NAMES[_area]
-
-
-func _show_hint() -> void:
-	_hint.text = "%s or %s to close" % [ControlsMenu.button_name(&"island_map", _using_pad), ControlsMenu.button_name(&"ui_cancel", _using_pad)]
 
 
 func _show_gates() -> void:

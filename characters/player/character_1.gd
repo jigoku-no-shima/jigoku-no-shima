@@ -241,6 +241,7 @@ func _ready() -> void:
 		armature.add_child(_hold_point)
 	$Armature/Skeleton3D.add_child(WornSeal.new())
 	equipment.equipment_changed.connect(_on_equipment_changed)
+	held_item_changed.connect(_raise_shield.unbind(1))
 	_order_reset_tracks()
 	_apply_weapon_profile()
 	# Never rename: id is key in every save file
@@ -393,25 +394,34 @@ func equip(id: StringName) -> void:
 	if item == null:
 		return
 	if equipment.is_equipped(item):
-		equipment.unequip(item.slot)
-	else:
+		unequip_item(id)
+	elif not Inventory.is_gear(item) or Inventory.wear(id):
 		equipment.equip(item)
 		_play_sfx(&"equip", equip_sound)
+		_raise_shield()
+
+func _raise_shield() -> void:
+	var shield := Inventory.gear(&"left_hand")
+	if shield != &"" and not is_holding() and equipment.get_equipped(&"both_hands") == null and equipment.get_equipped(&"left_hand") == null:
+		equipment.equip(Items.get_item(shield) as EquipmentData)
 
 ## Put away whatever the hands hold, leaving worn gear like hats and armor on
 func free_hands() -> void:
 	for slot: StringName in [&"right_hand", &"left_hand", &"both_hands"]:
 		equipment.unequip(slot)
 
-## Take off everything, worn gear included
+## Take everything off his body. Worn gear keeps its places in Inventory
 func unequip() -> void:
 	equipment.unequip_all()
 
-## Take one item out of its hand. Nothing if not in hand
+## Take one item out of its hand, or worn gear back into the bag. Stays on if the bag is full
 func unequip_item(id: StringName) -> void:
 	var item := Items.get_item(id) as EquipmentData
+	if item == null or Inventory.is_worn(id) and not Inventory.take_off(item.slot):
+		return
 	if equipment.is_equipped(item):
 		equipment.unequip(item.slot)
+	_raise_shield()
 
 func holds_food() -> bool:
 	return equipment.get_equipped(&"right_hand") is FoodData
@@ -510,7 +520,14 @@ func load_state(data: Dictionary) -> void:
 		if not Items.exists(id) or Inventory.count(id) == 0:
 			push_error("Player: saved item %s is not in the bag, left unequipped" % id)
 			continue
-		equipment.equip(Items.get_item(id) as EquipmentData)
+		var item := Items.get_item(id) as EquipmentData
+		if not Inventory.is_gear(item) or Inventory.wear(id):
+			equipment.equip(item)
+	for place in Inventory.GEAR_PLACES:
+		var gear := Items.get_item(Inventory.gear(place)) as EquipmentData if Inventory.gear(place) != &"" else null
+		if gear != null and place != &"left_hand" and not equipment.is_equipped(gear):
+			equipment.equip(gear)
+	_raise_shield()
 	velocity = Vector3.ZERO
 	global_position = _saved_vector(data, "position", _spawn_position)
 	_land_check = LAND_CHECK_TICKS if data.has("position") else 0

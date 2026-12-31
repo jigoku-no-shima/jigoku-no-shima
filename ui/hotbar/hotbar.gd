@@ -206,6 +206,8 @@ func marked_slot(item_id: StringName) -> int:
 
 ## Find bar slot holding the equipped copy of item_id, else highlighted first. -1 if none or equipped copy is off the bar
 func _slot_of(item_id: StringName) -> int:
+	if Inventory.is_worn(item_id):
+		return -1
 	var worn := Inventory.equipped_slot(item_id)
 	if worn != -1:
 		return worn - first_slot() if worn >= first_slot() else -1

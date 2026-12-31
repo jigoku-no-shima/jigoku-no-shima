@@ -1,16 +1,18 @@
-## What the player carries: a grid of stacking slots plus a pocket of mission items with no limit
+## What the player carries: a grid of stacking slots, the gear he wears, plus a pocket of mission items with no limit
 extends Node
 
 signal changed
 
 const CAPACITY := 20
 const HOTBAR_SIZE := 5
+const GEAR_PLACES: Array[StringName] = [&"head", &"chest", &"left_hand", &"waist_right", &"legs", &"feet"]
 
 # Each entry {} or {"id": StringName, "count": int}
 var _slots: Array[Dictionary] = []
 # Mission items by id, any count, never a slot
 var _mission: Dictionary = {}
 var _equipped_at: Dictionary[StringName, int] = {}
+var _gear: Dictionary[StringName, StringName] = {}
 
 func _ready() -> void:
 	_reset()
@@ -34,13 +36,49 @@ func slot(index: int) -> Dictionary:
 func mission_items() -> Dictionary:
 	return _mission.duplicate()
 
-## Copies of an item across every stack and the pocket. 0 if none
+## Copies of an item across every stack, the pocket and worn gear. 0 if none
 func count(id: StringName) -> int:
-	var total: int = _mission.get(id, 0)
+	var total: int = _mission.get(id, 0) + int(is_worn(id))
 	for entry in _slots:
 		if entry.get("id") == id:
 			total += entry["count"]
 	return total
+
+func is_gear(item: ItemData) -> bool:
+	return item is EquipmentData and (item as EquipmentData).slot in GEAR_PLACES
+
+func gear(place: StringName) -> StringName:
+	return _gear.get(place, &"")
+
+func is_worn(id: StringName) -> bool:
+	return _gear.values().has(id)
+
+func wear(id: StringName, from: int = -1) -> bool:
+	if is_worn(id):
+		return true
+	if from == -1:
+		from = equipped_slot(id)
+	if from == -1:
+		from = _slots.find_custom(func(entry: Dictionary) -> bool: return entry.get("id") == id)
+	if from == -1 or slot(from).get("id") != id:
+		return false
+	var place := (Items.get_item(id) as EquipmentData).slot
+	var old := gear(place)
+	_slots[from] = {} if old == &"" else {"id": old, "count": 1}
+	_equipped_at.erase(id)
+	_gear[place] = id
+	changed.emit()
+	return true
+
+func take_off(place: StringName, to: int = -1) -> bool:
+	if to == -1:
+		to = _slots.find({})
+	if gear(place) == &"" or to == -1 or not slot(to).is_empty():
+		return false
+	_slots[to] = {"id": _gear[place], "count": 1}
+	_gear.erase(place)
+	changed.emit()
+	return true
 
 func mark_equipped(index: int) -> void:
 	if not _valid_index(index) or _slots[index].is_empty():
@@ -87,7 +125,7 @@ func add(id: StringName, amount: int) -> bool:
 	changed.emit()
 	return true
 
-## Takes from grid then hotbar row, last slot first, equipped copy last, or from the pocket. False and untouched if not enough held
+## Takes from grid then hotbar row, last slot first, equipped copy then worn gear last, or from the pocket. False and untouched if not enough held
 func remove(id: StringName, amount: int) -> bool:
 	if amount < 1:
 		push_error("Inventory.remove expects a positive amount")
@@ -121,6 +159,8 @@ func remove(id: StringName, amount: int) -> bool:
 				_slots[i] = {}
 				if i == worn:
 					_equipped_at.erase(id)
+		if left > 0:
+			_gear.erase((item as EquipmentData).slot)
 	changed.emit()
 	return true
 
@@ -225,9 +265,12 @@ func save_state() -> Dictionary:
 	for id in _equipped_at:
 		if equipped_slot(id) != -1:
 			equipped[String(id)] = _equipped_at[id]
-	return {"slots": slots, "mission": mission, "equipped": equipped}
+	var worn := {}
+	for place in _gear:
+		worn[String(place)] = String(_gear[place])
+	return {"slots": slots, "mission": mission, "equipped": equipped, "gear": worn}
 
-## Rebuilds grid and pocket from a save. {} empties both. Entries go where the current category says
+## Rebuilds grid, worn gear and pocket from a save. {} empties all. Entries go where the current category says
 func load_state(data: Dictionary) -> void:
 	_reset()
 	var saved = data.get("slots", [])
@@ -281,6 +324,18 @@ func load_state(data: Dictionary) -> void:
 			push_error("Inventory.load_state: equipped %s at %s is not in the bag, dropped" % [id, at])
 			continue
 		_equipped_at[id] = int(at)
+	var pieces = data.get("gear", {})
+	if not (pieces is Dictionary):
+		push_error("Inventory.load_state: gear is not a map")
+		pieces = {}
+	for key in pieces:
+		var item := _saved_item(pieces[key], 1, "worn gear")
+		if item == null:
+			continue
+		if is_gear(item) and gear((item as EquipmentData).slot) == &"":
+			_gear[(item as EquipmentData).slot] = item.id
+		elif _fill(item, 1) == 0:
+			push_error("Inventory.load_state: no room for worn %s, dropped" % item.id)
 	changed.emit()
 
 ## A unique item already held, or more than one asked for
@@ -332,13 +387,14 @@ func _saved_item(raw_id, raw_count, where: String) -> ItemData:
 		return null
 	return Items.get_item(id)
 
-## Every slot back to {} and the pocket emptied
+## Every slot back to {}, worn gear and the pocket emptied
 func _reset() -> void:
 	_slots.clear()
 	for _i in CAPACITY:
 		_slots.append({})
 	_mission.clear()
 	_equipped_at.clear()
+	_gear.clear()
 
 ## Check if index is 0 to CAPACITY - 1. Errors if not
 func _valid_index(index: int) -> bool:
