@@ -48,9 +48,12 @@ const ACORN_AGAIN := 3
 const ACORN_FALL := 2.0
 const ACORN_FALLS := 0.85
 const ACORN_LIGHT := 0.46
-const ACORN_OFF := Vector3(0.75, 1.45, 0.45)
+const ACORN_OFF := Vector3(0.55, 1.45, -0.3)
 const ACORN_TURNS := Vector3(5.0, 0.0, 3.0)
-const ACORN_ROUND := 0.035
+const ACORN_SIZE := 2.2
+const ACORN_ROUND := 0.035 * ACORN_SIZE
+const ACORN_BOX := Vector3(0.07, 0.09, 0.07) * ACORN_SIZE
+const ACORN_GLOW := Color(1.0, 0.72, 0.3)
 const ACORN_STAYS := 40.0
 const ACORN_PITCH := 1.7
 const CLOSED := deg_to_rad(84.0)
@@ -168,6 +171,7 @@ func take_place(from: Vector3, toward: Node3D, ignored: Array[RID] = []) -> void
 	if toward != null:
 		var way := toward.global_position - at
 		settle_at(atan2(-way.x, -way.z))
+	_pose_ahead()
 
 
 func settle_at(turn: float) -> void:
@@ -188,11 +192,7 @@ func stand() -> void:
 	_bark.collision_layer = REACH_LAYER
 	for mesh: MeshInstance3D in _model.find_children("*", "MeshInstance3D"):
 		mesh.layers = BODY_LAYER
-	_look = Look.new()
-	add_child(_look)
-	var player := _model.get_node(^"AnimationPlayer") as AnimationPlayer
-	_look.fall_asleep(player)
-	player.active = false
+	_pose_ahead()
 	_leaves = LeafBurst.make(26, 5.0, true, Vector3(2.0, 0.6, 1.6), Vector2(0.1, 0.5), 0.35)
 	_leaves.explosiveness = 0.55
 	add_child(_leaves)
@@ -206,6 +206,16 @@ func stand() -> void:
 	if _sapling != null:
 		_sapling.set_size(_size)
 	_make_room()
+
+
+func _pose_ahead() -> void:
+	if _look != null:
+		return
+	_look = Look.new()
+	add_child(_look)
+	var player := _model.get_node(^"AnimationPlayer") as AnimationPlayer
+	_look.fall_asleep(player)
+	player.active = false
 
 
 ## The earth his roots pushed up when he planted them
@@ -534,12 +544,14 @@ func _drop_acorn(player: Player) -> void:
 	_act = act
 	var acorn := RigidBody3D.new()
 	var ball := CollisionShape3D.new()
-	var shape := SphereShape3D.new()
-	shape.radius = ACORN_ROUND
+	var shape := BoxShape3D.new()
+	shape.size = ACORN_BOX
 	ball.shape = shape
 	acorn.add_child(ball)
 	var nut := ACORN.instantiate() as Node3D
+	nut.scale = Vector3.ONE * ACORN_SIZE
 	acorn.add_child(nut)
+	_light_acorn(nut)
 	acorn.collision_layer = 0
 	acorn.freeze = true
 	get_parent().add_child(acorn)
@@ -558,6 +570,39 @@ func _drop_acorn(player: Player) -> void:
 	act.at(&"up", view.leave)
 	act.ended.connect(view.end)
 	act.ended.connect(_on_act_ended.bind(player, false))
+
+
+func _light_acorn(nut: Node3D) -> void:
+	var light := OmniLight3D.new()
+	light.light_color = ACORN_GLOW
+	light.light_energy = 0.8
+	light.omni_range = 0.5
+	nut.add_child(light)
+	var fade := Gradient.new()
+	fade.offsets = PackedFloat32Array([0.0, 0.4, 0.92])
+	fade.colors = PackedColorArray([Color(1.0, 1.0, 1.0, 0.45), Color(1.0, 1.0, 1.0, 0.14), Color(1.0, 1.0, 1.0, 0.0)])
+	var round_glow := GradientTexture2D.new()
+	round_glow.gradient = fade
+	round_glow.fill = GradientTexture2D.FILL_RADIAL
+	round_glow.fill_from = Vector2(0.5, 0.5)
+	round_glow.fill_to = Vector2(1.0, 0.5)
+	var look := StandardMaterial3D.new()
+	look.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	look.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	look.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	look.billboard_keep_scale = true
+	look.proximity_fade_enabled = true
+	look.proximity_fade_distance = 0.1
+	look.albedo_texture = round_glow
+	look.albedo_color = ACORN_GLOW
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * 0.24
+	quad.material = look
+	var shine := MeshInstance3D.new()
+	shine.mesh = quad
+	shine.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	nut.add_child(shine)
 
 
 func _way_to_fall(player: Player) -> float:
