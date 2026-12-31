@@ -384,6 +384,11 @@ func _show_world() -> void:
 	_section("Freeze")
 	_button(_page, "Freeze and look around", func() -> void: _live(debug.look_around))
 	_words("Everything stands still and you fly a free camera. F1 or Escape brings you back here.")
+	_section("What the camera draws")
+	_switch("View from above", debug.cheats[&"bird"], func(on: bool) -> void: debug.set_cheat(&"bird", on))
+	_words("A second picture shows only what is in the camera's view. Yellow lines mark that view. The game runs slower while it is on.")
+	_switch("Real ground and sea", debug.cheats[&"bird_real"], func(on: bool) -> void: debug.set_cheat(&"bird_real", on))
+	_words("Off, ground and sea are cut at the yellow lines. On, you see the bigger pieces Godot really draws.")
 
 
 func _clock_text(now: float) -> String:

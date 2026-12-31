@@ -3,6 +3,7 @@ extends Node
 const Story := preload("res://dev/debug_menu/story_state.gd")
 const Menu := preload("res://dev/debug_menu/debug_menu.gd")
 const Places := preload("res://dev/debug_menu/places.gd")
+const BirdView := preload("res://dev/debug_menu/bird_view.gd")
 const GAME := "res://game.tscn"
 const FAST := 3.0
 const FADE := 0.4
@@ -20,7 +21,7 @@ const ON_SCREEN: Dictionary[StringName, String] = {
 }
 
 var cheats: Dictionary[StringName, bool] = {
-	&"fly": false, &"no_death": false, &"stamina": false, &"no_enemies": false, &"clock": false, &"info": true,
+	&"fly": false, &"no_death": false, &"stamina": false, &"no_enemies": false, &"clock": false, &"info": true, &"bird": false, &"bird_real": false,
 }
 var fly_speed := 15.0
 var game_speed := 1.0
@@ -35,6 +36,7 @@ var _title := Label.new()
 var _status := Label.new()
 var _status_box := PanelContainer.new()
 var _camera: Camera3D
+var _bird := BirdView.new()
 var _fade: Tween
 var _day_part := 180.0
 var _boss: Boss
@@ -53,6 +55,7 @@ func _ready() -> void:
 	layer.add_child(_status_box)
 	_status.add_theme_font_size_override(&"font_size", 13)
 	_status_box.add_child(_status)
+	add_child(_bird)
 	menu = Menu.new()
 	menu.debug = self
 	add_child(menu)
@@ -265,6 +268,10 @@ func _apply(cheat: StringName) -> void:
 			enemies.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
 		&"clock":
 			_sky().timer.paused = on
+		&"bird":
+			_bird.switch(on, game.get_node(^"Map"))
+		&"bird_real":
+			_bird.real = on
 
 
 func _fly(on: bool) -> void:
