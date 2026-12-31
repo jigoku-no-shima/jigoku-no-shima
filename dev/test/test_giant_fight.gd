@@ -148,6 +148,8 @@ func test_reset_in_the_middle_of_a_move(move: Array = use_parameters([[&"Lash", 
 	assert_false(_player in _giant.get_collision_exceptions())
 	await wait_seconds(1.0)
 	_assert_fresh()
+	assert_true(_giant.body_shape.disabled, "only the tub is solid")
+	assert_false(_giant.tub_shape.disabled)
 
 
 func test_death_of_the_player_resets_and_frees_his_feet() -> void:

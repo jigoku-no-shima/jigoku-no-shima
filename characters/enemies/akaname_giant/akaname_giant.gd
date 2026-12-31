@@ -128,6 +128,7 @@ const TUB_WOOD := Color(0.62, 0.36, 0.17)
 @onready var tongue: Tongue = $Model/Armature/Skeleton3D/TongueGround
 @onready var pose: Pose = $Model/Armature/Skeleton3D/Pose
 @onready var _model: Node3D = $Model
+@onready var tub_shape: CollisionShape3D = $TubShape
 
 var phase := 1
 var broken := false
@@ -191,6 +192,7 @@ func _leave_if_cleared() -> void:
 		queue_free()
 
 func _physics_process(delta: float) -> void:
+	_fit_tub()
 	super._physics_process(delta)
 	_clock += delta
 	_drag_player(delta)
@@ -335,6 +337,12 @@ func _exit_tree() -> void:
 func _fit_body(height: float) -> void:
 	(body_shape.shape as CapsuleShape3D).height = height
 	body_shape.position.y = height / 2.0
+
+func _fit_tub() -> void:
+	tub_shape.disabled = _risen
+	body_shape.disabled = not _risen
+	if not _risen and pose.inside >= 1.0:
+		tub_shape.global_transform = pose.tub_now.orthonormalized()
 
 func duck(share: float) -> void:
 	_fit_body(lerpf(_body_height, TUB_HEIGHT, share))
