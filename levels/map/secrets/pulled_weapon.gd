@@ -18,7 +18,6 @@ const TO_HAND := 0.22
 @onready var _rest: Transform3D = _model.transform
 
 var _player: Player
-var _tugs: Array[float] = []
 var _gone := 0.0
 
 

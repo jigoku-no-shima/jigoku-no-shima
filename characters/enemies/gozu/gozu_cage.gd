@@ -79,9 +79,6 @@ func roof() -> Vector3:
 func center() -> Vector3:
 	return global_position + CENTER
 
-func body_mesh() -> Mesh:
-	return _body.mesh
-
 func take_down() -> void:
 	down = true
 	_held = false

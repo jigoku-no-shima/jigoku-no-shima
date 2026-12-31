@@ -5,7 +5,6 @@ const HANDS := preload("res://characters/player/hands.png")
 const SCARF := preload("res://characters/player/scarf.tscn")
 const HAIR := preload("res://characters/player/leaf_hair.tscn")
 const HeroPose := preload("res://cine/opening/hero_pose.gd")
-const SEA_LEVEL := 0.5431442
 const HARBOUR := Vector3(0.0, 1.75, 0.0)
 const KNEEL := Transform3D(Vector3(0.35836795, 0.0, 0.9335804), Vector3.UP, Vector3(-0.9335804, 0.0, 0.35836795), Vector3(-0.318, 0.0, 0.298))
 const AT_MAST := Vector3(0.0, 0.27, -0.684)

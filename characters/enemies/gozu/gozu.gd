@@ -117,7 +117,6 @@ const EYE_HIGH := 1.7
 const SPARKS := Color(1.0, 0.62, 0.24)
 const DRAGGED: Array[StringName] = [&"idle", &"walk", &"run"]
 const MUZZLE := Vector3(0.0, 0.05, 0.42)
-const VIEW_ROOM := 0.35
 const SHADOW := 0.45
 const HIDES_NEAR := 6.0
 const PATIENCE := 1.5

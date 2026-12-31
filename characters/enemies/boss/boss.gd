@@ -52,13 +52,8 @@ const SETTLE := 2.0
 @export var charge_range: float = 6.0
 @export var charge_cooldown: float = 5.0
 @export var charge_speed: float = 5.0
-@export var charge_duration: float = 0.92
-@export var charge_hit_start: float = 0.3
-@export var charge_hit_end: float = 0.8
 @export_group("Retreat")
 @export var hits_before_retreat: int = 3
-@export var retreat_duration: float = 2.0
-@export var retreat_speed: float = 4.0
 
 ## Wall round its arena, which plays its intro
 var barrier: ArenaBarrier

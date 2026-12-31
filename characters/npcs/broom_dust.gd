@@ -34,10 +34,6 @@ func _ready() -> void:
 	draw_pass_1 = _puff()
 
 
-func is_sweeping() -> bool:
-	return emitting
-
-
 func _process(delta: float) -> void:
 	var tip := _broom.global_transform * END
 	var speed := 0.0 if _last == Vector3.INF else tip.distance_to(_last) / maxf(delta, 0.001)

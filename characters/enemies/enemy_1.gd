@@ -191,11 +191,6 @@ func _can_see(target: Node3D) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(global_position + eye, target.global_position + eye, collision_mask, _self_and_player())
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 	
-func can_notice_player() -> bool:
-	if distance_to_player() > aggro_range or is_player_safe():
-		return false
-	return can_see_player()
-
 func can_see_player() -> bool:
 	var player := get_player()
 	if player == null:

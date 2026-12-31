@@ -34,9 +34,6 @@ func _ready() -> void:
 	_npc.stats.damaged.connect(_on_damaged)
 	_npc.escort_started.connect(_on_escort_started)
 
-func shows_bar() -> bool:
-	return _bar.visible and _alpha > 0.0
-
 func _on_escort_started() -> void:
 	_chip = 1.0
 	_chip_wait = 0.0

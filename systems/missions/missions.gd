@@ -341,13 +341,6 @@ func everyone_line(own_lines: Dictionary[StringName, String] = {}) -> String:
 			return own_lines.get(id, line)
 	return ""
 
-func talk_line(npc_id: StringName) -> String:
-	for id in active():
-		var step := current_step(id)
-		if step != null and step.kind == MissionStep.Kind.TALK and step.target == npc_id and step.line != "":
-			return step.retry_line if id in _retrying and step.retry_line != "" else step.line
-	return ""
-	
 func gave(npc_id: StringName, item_id: StringName) -> void:
 	for id in active():
 		if _wants(id, npc_id, item_id):

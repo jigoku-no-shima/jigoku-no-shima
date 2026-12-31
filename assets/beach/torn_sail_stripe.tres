@@ -1,9 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://d34fvhemn16sx"]
-
-[ext_resource type="Shader" path="res://assets/beach/torn_sail.gdshader" id="1_kwq4e"]
-
-[resource]
-resource_name = "torn_sail_stripe"
-render_priority = 0
-shader = ExtResource("1_kwq4e")
-shader_parameter/albedo = Color(0.3458, 0.061, 0.2209, 1)
